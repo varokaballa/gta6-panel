@@ -1,0 +1,18 @@
+{
+  "name": "GTA VI — Panel Táctico 100%",
+  "short_name": "GTA VI 100%",
+  "description": "Guía táctica interactiva al 100% de Grand Theft Auto VI: checklist oficial, garajes, bancos, bandas, Randy, buceo, caza, Easter Eggs y logros auto-vinculados.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#ec4899",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
