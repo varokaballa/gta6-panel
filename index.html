@@ -248,12 +248,30 @@
         </div>
       </div>
 
-      <!-- Danger zone -->
+      <!-- 4. Share clean panel with friends -->
+      <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+        <div class="font-semibold text-xs sm:text-sm">4. Compartir con amigos (sin spoilers · empieza en 0%)</div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Cualquier persona nueva que abra el enlace empezará con todo a <strong>0%</strong> y guardará su propio progreso de forma independiente en su navegador.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnShareCleanLink" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
+            🔗 Copiar enlace para compartir
+          </button>
+        </div>
+      </div>
+
+      <!-- Danger / Profile zone -->
       <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs text-[var(--muted-foreground)]">Restablecer solo borra tus cambios locales y vuelve a tu partida inicial (67,4%).</span>
-        <button id="btnResetState" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--error)] text-[var(--error)] hover:opacity-80 cursor-pointer">
-          Reiniciar a estado inicial
-        </button>
+        <span class="text-xs text-[var(--muted-foreground)]">Reinicia todo a 0% para una partida nueva, o carga la plantilla Post-Game (67,4%).</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="btnResetState" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--error)] text-[var(--error)] hover:opacity-80 cursor-pointer">
+            🆕 Reiniciar todo a 0%
+          </button>
+          <button id="btnLoadSeedPreset" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+            📦 Plantilla Post-Game (67,4%)
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -367,8 +385,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 91,
     defaultCount: 91,
     mapUrl: 'https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/',
-    summary: 'Final completado (mueren Jason y Lucía). Desbloquea la lista de 100% en Progreso > Estadísticas > 100%.',
-    guide: 'Ya completada. Recuerda que nada de la lista del 100% es perdible en el post-game: todo se puede completar en exploración libre aunque haya acabado la historia.'
+    summary: 'Completa las 91 misiones de la historia principal. Desbloquea el seguimiento oficial del 100% en Progreso > Estadísticas > 100%.',
+    guide: 'Nada de la lista oficial del 100% es perdible en el post-game: todo se puede completar en exploración libre tras terminar la historia.'
   },
   {
     id: 'c100.optional_tasks',
@@ -379,7 +397,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 100,
     defaultCount: 73,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: 'Te faltan 27 tareas opcionales. Hay más de 200-300 en el juego, así que salen solas haciendo lo demás.',
+    summary: 'Completa 100 tareas opcionales (hay más de 200-300 en el juego, así que salen solas haciendo lo demás).',
     guide: 'Cuentan TODOS los iconos morados y los iconos negros con letras rosas del mapa:\n• Cada coche entregado a Randy o Moses suma +1.\n• Cada punto de meditación suma +1 (y +2 si vas con Jason y Lucía juntos).\n• Los desafíos de pesca de Cal, laboratorios de Tyrone, encargos de Kenton, listas de caza de Bret y misiones de Extraños y Locos cuentan todos.\n• Consejo: No farmees esto por separado; al terminar Randy, Kenton, Bret y Cal pasarás de 100 automáticamente.'
   },
   {
@@ -392,8 +410,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 39,
     defaultCount: 12,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-gang-operations-locations',
-    summary: '12 / 39 completadas. 19 salen por historia y 20 son ocultas (aparecen en amarillo al acercarte).',
-    guide: 'Para que una operación cuente como despejada debes recoger TODOS los "objetos clave" (marcados con ? al pasar el cursor sobre su icono en el mapa): armas únicas, relojes de lujo, cajas fuertes y vehículos estacionados (hay que subirse y sacarlos). Ve a la pestaña "Bandas (39)" para ver la lista completa con códigos de cajas fuertes.'
+    summary: '39 operaciones en total: 19 salen por historia y 20 son ocultas (aparecen en amarillo al acercarte).',
+    guide: 'Para que una operación cuente como despejada debes recoger TODOS los "objetos clave" (marcados con ? al pasar el cursor sobre su icono en el mapa): armas únicas, relojes de lujo, cajas fuertes y vehículos estacionados (hay que subirse y sacarlos). Ve a la pestaña "Bandas" para ver la lista completa con códigos de cajas fuertes.'
   },
   {
     id: 'c100.bank_jobs',
@@ -405,7 +423,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 22,
     defaultCount: 1,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    summary: '1 / 22 completados (14 bancos pequeños + 8 grandes bancos con cámara acorazada).',
+    summary: '22 bancos en total (14 bancos pequeños + 8 grandes bancos con cámara acorazada).',
     guide: 'Usa el filtro del mapa: Mapa > Atracos (bolsa de dinero) > Bancos. Los verde brillante están completos; los verde oscuro están pendientes.\n• Bancos pequeños (14): vacía caja registradora Y caja fuerte trasera.\n• Bancos grandes (8): debes atracar también la cámara acorazada (requiere furgón blindado).\n• Revisa la pestaña "Bancos y Cámaras" para ver los 22 bancos y sus códigos.'
   },
   {
@@ -418,7 +436,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 7,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=payday-loan',
-    summary: '0 / 7 completados. Atracos rápidos con mostrador + caja fuerte en trastienda.',
+    summary: '7 locales de préstamos. Atracos rápidos con mostrador + caja fuerte en trastienda.',
     guide: 'Filtra el mapa por Atracos > Payday Loans (icono de mano verde). Amenaza al empleado para que ponga el dinero en el mostrador, cógelo, entra a la trastienda a reventar/abrir la caja fuerte y escapa. Los billetes marcados se lavan con el inhibidor de tinta de Karim.'
   },
   {
@@ -455,8 +473,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 100000,
     defaultCount: 100000,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: '100.000 $ / 100.000 $ — ¡YA COMPLETADO!',
-    guide: 'Ya completado en tus estadísticas. Los narcóticos extra de operaciones de banda y flamencos de cocaína siguen sirviendo para dinero libre.'
+    summary: 'Vende 100.000 $ en narcóticos obtenidos de operaciones de banda, laboratorios y flamencos de cocaína.',
+    guide: 'Consigue paquetes de narcóticos en operaciones de banda, laboratorios de Tyrone y flamencos de cocaína, y véndelos en peristas / puntos de venta.'
   },
   {
     id: 'c100.jewelry',
@@ -468,8 +486,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 100000,
     defaultCount: 100000,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: '100.000 $ / 100.000 $ — ¡YA COMPLETADO!',
-    guide: 'Ya completado en tus estadísticas.'
+    summary: 'Vende 100.000 $ en joyas y relojes de lujo en peristas o casas de empeño.',
+    guide: 'Saquea joyerías (Smash \'N\' Grabs), cajas fuertes de operaciones de banda y relojes de lujo para superar fácilmente los 100.000 $.'
   },
   {
     id: 'c100.marked_bills',
@@ -481,8 +499,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 250000,
     defaultCount: 250000,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: '250.000 $ / 250.000 $ — ¡YA COMPLETADO! (Logro "Dime on the Dollar").',
-    guide: 'Ya completado en tus estadísticas.'
+    summary: 'Lava/vende 250.000 $ en billetes marcados (desbloquea el logro "Dime on the Dollar").',
+    guide: 'Los billetes marcados de bancos, furgones y préstamos se lavan con el inhibidor de tinta de Karim o se venden a peristas. Sale solo haciendo los 22 bancos y 8 cámaras.'
   },
   {
     id: 'c100.vaults',
@@ -494,7 +512,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 8,
     defaultCount: 0,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    summary: '0 / 8 cámaras acorazadas. Desbloquea "Maximum Withdrawal" (40G) al hacer 5.',
+    summary: '8 grandes cámaras acorazadas. Desbloquea "Maximum Withdrawal" (40G) al hacer 5.',
     guide: 'Requiere haber hecho la misión opcional "That\'s Where The Money Is..." (Café Orquídea en Ocean Beach). Después puedes comprar chivatazos de furgones blindados a Yasmani por 10.000 $ (tras hacer sus 2 Payday Loans) o seguir un furgón Gruppe 6 hasta el banco y colarte cuando el guardia abra la cámara. Ve a la pestaña "Bancos y Cámaras".'
   },
   {
@@ -507,8 +525,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     step: 10000,
     defaultCount: 150000,
     mapUrl: 'https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/',
-    summary: 'Con los 16 coches ya entregados a Randy deberías estar muy cerca o ya pasado de 200.000 $. Ajusta tu cifra exacta.',
-    guide: 'Cuentan coches entregados a Moses (Port Gellhorn), Pay \'n\' Spray (rastreador estándar) y las entregas de Randy (35.000 $+ por deportivo en estado impecable). Al terminar los 5 coches restantes + Thrax de Randy superarás esto con creces.'
+    summary: 'Vende 200.000 $ en vehículos robados a Moses, Pay \'n\' Spray o entregas de Randy.',
+    guide: 'Cuentan coches entregados a Moses (Port Gellhorn), Pay \'n\' Spray (rastreador estándar) y las entregas de Randy (35.000 $+ por deportivo en estado impecable). Al completar la Lista de Randy superarás los 200.000 $ con creces.'
   },
 
   // --- EXPLORACIÓN Y ACTIVIDADES (20) ---
@@ -522,7 +540,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 5,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=shipwreck',
-    summary: '0 / 5 (de 7 naufragios disponibles). Completa los 7 igualmente porque cuentan para los 33 descubrimientos submarinos.',
+    summary: '5 de 7 naufragios disponibles. Completa los 7 igualmente porque cuentan para los 33 descubrimientos submarinos.',
     guide: 'Visita el icono verde KR (Island Dreams Boat Charters) en la playa de Key Lento con Jason. Kenton marcará naufragios con cofres morados. Bucea con detector de metales, recoge TODAS las reliquias del pecio y véndeselas a Kenton. Ve a la pestaña "Buceo y Kenton" para ver los 8 pecios y sus 45 reliquias.'
   },
   {
@@ -754,7 +772,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 15,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=hunting',
-    summary: '0 / 15 listas (12 multi-animal + 3 animales únicos). Exclusivo jugando con JASON.',
+    summary: '15 listas (12 multi-animal + 3 animales únicos). Exclusivo jugando con JASON.',
     guide: 'Solo disponible jugando con Jason (Lucía no recibe los mensajes de Bret). Completa primero "Veteran Hunted" en Lummox County para recibir el rifle Killtelligence SM-69. Ve a la pestaña "Caza y Animales" para ver las 15 listas con cada animal y zona.'
   },
 
@@ -769,8 +787,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 200,
     defaultCount: 200,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: '200 / 200 (de 277 modelos básicos) — ¡YA COMPLETADO!',
-    guide: 'Ya completado en tus estadísticas (también desbloquea el logro "Whip It Good" de 100 vehículos).'
+    summary: 'Descubre 200 de los 277 modelos básicos de vehículos en Leonida.',
+    guide: 'Conduce o escanea vehículos distintos por todo el mapa (al llegar a 100 modelos desbloqueas el logro "Whip It Good").'
   },
   {
     id: 'c100.weapons',
@@ -782,8 +800,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 50,
     defaultCount: 50,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    summary: '50 / 50 (de 66 armas estándar) — ¡YA COMPLETADO!',
-    guide: 'Ya completado en tus estadísticas.'
+    summary: 'Consigue o recoge 50 de las 66 armas estándar del juego.',
+    guide: 'Se acumulan comprando en Ammu-Nation, saqueando operaciones de banda y recogiendo armas de enemigos y misiones.'
   },
   {
     id: 'c100.animals',
@@ -795,7 +813,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     target: 100,
     defaultCount: 23,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=hunting',
-    summary: '23 / 100 (de 255 especies). NO hace falta cazarlos: solo míralos con prismáticos (L1/LB > ↑ > mantener R1/RB).',
+    summary: '100 de 255 especies. NO hace falta cazarlos: solo míralos con prismáticos (L1/LB > ↑ > mantener R1/RB).',
     guide: 'Truco rápido: cada raza distinta de perro y gato en Vice City / Port Gellhorn cuenta por separado (+25 especies fáciles). Los peces cuentan nadando cerca de ellos sin caña. Las aves en playas y Grassrivers suman muy rápido. Mira la pestaña "Caza y Animales".'
   }
 ];
@@ -889,35 +907,35 @@ window.GTAVI_DATA.RANDY = [
     priority: 'critica',
     mapUrl: 'https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/',
     altMapUrl: 'https://www.gtabase.com/gta-6/properties/domestic-timbers',
-    requirements: 'Entregar los 5 anteriores + esperar ~1 día de juego + 50 $ ferry + Clonador de llaves',
+    requirements: 'Entregar los 21 anteriores + esperar ~1 día de juego + 50 $ ferry + Clonador de llaves',
     reward: 'Logro "Supply & Demand" (20G) + 25.000 $ + Pegassi Tempesta de Raúl + Garaje Domestic Timbers',
-    summary: 'Se activa tras entregar los 5 coches pendientes y esperar ~1 día in-game.',
-    guide: 'PASO A PASO COMPLETO:\n1. Tras entregar los 5 coches restantes de la pizarra, espera ~1 día in-game hasta recibir el aviso de la misión "Mansion Thrax".\n2. Ve al sur de Waxman Island y toma el FERRY a Dalton Island (cuesta 50 $).\n3. Dirígete al Dalton Island Club, junto al arco "SPA SPLENDIDO".\n4. Actúa en SIGILO con el guardia de traje negro y utiliza el CLONADOR DE LLAVES para robar el Truffade Thrax.\n5. Regresa en el ferry con el coche y entrégalo en el Garaje de Bayside Drive.\n6. Tras la entrega se desbloquea "Delivery Day" (reúnete con Randy): recibirás el logro "Supply & Demand" (20G), 25.000 $, el supercoche Pegassi Tempesta verde de Raúl y el garaje gratuito Domestic Timbers en Balsero (misión "Collect the Tempesta").'
+    summary: 'Se activa tras entregar los 21 coches de la pizarra y esperar ~1 día in-game.',
+    guide: 'PASO A PASO COMPLETO:\n1. Tras entregar los 21 vehículos de la pizarra, espera ~1 día in-game hasta recibir el aviso de la misión "Mansion Thrax".\n2. Ve al sur de Waxman Island y toma el FERRY a Dalton Island (cuesta 50 $).\n3. Dirígete al Dalton Island Club, junto al arco "SPA SPLENDIDO".\n4. Actúa en SIGILO con el guardia de traje negro y utiliza el CLONADOR DE LLAVES para robar el Truffade Thrax.\n5. Regresa en el ferry con el coche y entrégalo en el Garaje de Bayside Drive.\n6. Tras la entrega se desbloquea "Delivery Day" (reúnete con Randy): recibirás el logro "Supply & Demand" (20G), 25.000 $, el supercoche Pegassi Tempesta verde de Raúl y el garaje gratuito Domestic Timbers en Balsero (misión "Collect the Tempesta").'
   },
   {
     id: 'randy.prev_16',
     status: 'done_group',
     defaultDone: true,
-    title: '16 Vehículos Previos Tachados en Pizarra',
+    title: 'Resto de la Pizarra de Randy (16 vehículos)',
     zone: 'Todo Leonida (Múltiples Zonas)',
-    subzone: 'Ya entregados a Randy (16 / 22)',
+    subzone: 'Contador del resto de vehículos de la pizarra (0 – 16)',
     priority: 'completado',
     mapUrl: 'https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/',
-    requirements: 'Ya tachados en tu partida',
+    requirements: 'Entregar en el garaje de Bayside Drive',
     reward: 'Progreso acumulado (cuenta para 200k vehículos y tareas opcionales)',
-    summary: 'Los 16 vehículos que ya tienes tachados en la pizarra de Randy.',
-    guide: 'Estos 16 vehículos ya figuran como entregados en tu partida actual (16 / 22). Con los 5 pendientes + el Truffade Thrax completarás los 22/22.'
+    summary: 'Lleva aquí la cuenta de los otros 16 vehículos de la pizarra de Randy.',
+    guide: 'Suma +1 por cada coche estándar entregado a Randy hasta 16/16. Con los 5 vehículos detallados arriba + el Truffade Thrax completarás los 22/22.'
   }
 ];
 
 // ============================================================================
-// GARAJES (12 YA OBTENIDOS + 6 PENDIENTES + 3 OPCIONALES) + 5 MURALES 1010
+// GARAJES (18 DESBLOQUEABLES + 3 OPCIONALES) + 5 MURALES 1010
 // ============================================================================
 window.GTAVI_DATA.GARAGES = [
-  // --- 6 PENDIENTES ---
+  // --- 6 DESBLOQUEABLES POR MISIÓN / SECRETO ---
   {
     id: 'garage.scuttlebutt',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'Scuttlebutt Drive Garage',
     zone: 'Key Lento / Leonida Keys',
@@ -929,19 +947,19 @@ window.GTAVI_DATA.GARAGES = [
   },
   {
     id: 'garage.mcclane',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'McClane Garage',
     zone: 'Vice City — Balsero / Little Cuba',
     spots: 1,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages',
-    unlock: 'Interactuar con la puerta en el mundo abierto (post-game)',
+    unlock: 'Interactuar con la puerta en el mundo abierto',
     summary: 'En East Hamlet, junto a Big Shots. Es el garaje de la misión de Brian en Cap. 1; incluye la Pistola 1922 de Brian.',
     guide: '1. Dirígete a East Hamlet, justo al lado de Big Shots.\n2. Acércate a la puerta del garaje e interactúa directamente con ella para abrirlo y reclamarlo.\n3. ¡Extra!: Dentro encontrarás la pistola única "Brian\'s 1922 Pistol" (y es el sitio asociado al coche de Jason tras el Cap. 1).'
   },
   {
     id: 'garage.domestic_timbers',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'Domestic Timbers Garage',
     zone: 'Vice City — Balsero / Little Cuba',
@@ -949,11 +967,11 @@ window.GTAVI_DATA.GARAGES = [
     mapUrl: 'https://www.gtabase.com/gta-6/properties/domestic-timbers',
     unlock: 'Completar Delivery Day de Randy',
     summary: 'Almacén con persiana roja en una calle trasera de Balsero (Vice City). Incluye el Pegassi Tempesta verde de Raúl.',
-    guide: '1. Termina los 5 coches pendientes de Randy + Mansion Thrax + Delivery Day.\n2. Aparecerá el objetivo personal "Collect the Tempesta" en Balsero.\n3. Levanta la persiana roja de Domestic Timbers: al entrar desbloqueas el garaje (1 plaza) y el Pegassi Tempesta de Raúl en propiedad.'
+    guide: '1. Termina la Lista de Randy + Mansion Thrax + Delivery Day.\n2. Aparecerá el objetivo personal "Collect the Tempesta" en Balsero.\n3. Levanta la persiana roja de Domestic Timbers: al entrar desbloqueas el garaje (1 plaza) y el Pegassi Tempesta de Raúl en propiedad.'
   },
   {
     id: 'garage.southside_storage',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'Southside Storage (Secreto Murales 1010)',
     zone: 'Vice City — Salton / Southside',
@@ -965,7 +983,7 @@ window.GTAVI_DATA.GARAGES = [
   },
   {
     id: 'garage.del_rio',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'Garaje de Del Rio Boulevard',
     zone: 'Vice City — La Perle',
@@ -973,11 +991,11 @@ window.GTAVI_DATA.GARAGES = [
     mapUrl: 'https://www.gtabase.com/gta-6/properties/del-rio-boulevard-garage',
     unlock: 'Código 92665 junto a Auntie\'s Place',
     summary: 'En La Perle (sur de Del Rio Blvd, junto al local Auntie\'s Place). Código 92665. Incluye Pfister Growler rosa de Vanessa.',
-    guide: '1. Ve a La Perle, cerca de Aunt Zola\'s Soul Food y el salón de tatuajes Twa Ponya.\n2. Antes de llegar a Aline\'s Thrift Store, gira al pequeño aparcamiento del local "Auntie\'s Place" (con toldo).\n3. El garaje está a la derecha; busca el teclado debajo del lazo grafitado e introduce el código: 92665.\n4. Desbloqueas el garaje (con armero) y el Pfister Growler rosa único de Vanessa (puedes quedártelo o venderlo a Moses por 14.750 $).\n• Nota: Al lado de este garaje en un contenedor ya encontraste el Coquette Olvido.'
+    guide: '1. Ve a La Perle, cerca de Aunt Zola\'s Soul Food y el salón de tatuajes Twa Ponya.\n2. Antes de llegar a Aline\'s Thrift Store, gira al pequeño aparcamiento del local "Auntie\'s Place" (con toldo).\n3. El garaje está a la derecha; busca el teclado debajo del lazo grafitado e introduce el código: 92665.\n4. Desbloqueas el garaje (con armero) y el Pfister Growler rosa único de Vanessa (puedes quedártelo o venderlo a Moses por 14.750 $).\n• Nota: Al lado de este garaje en un contenedor también puedes robar el exclusivo Coquette Olvido.'
   },
   {
     id: 'garage.diablo_roofing',
-    category: 'Pendiente Desbloqueable',
+    category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'Diablo Roofing Garage',
     zone: 'Vice City — Rockridge / Crosstown / Stockyard',
@@ -988,19 +1006,19 @@ window.GTAVI_DATA.GARAGES = [
     guide: 'Abre el enlace directo al mapa de garajes de GTA Base para marcar su ubicación exacta en Vice City y revisar la puerta/interacción en el edificio de Diablo Roofing.'
   },
 
-  // --- 12 YA OBTENIDOS ---
-  { id: 'garage.mitchell', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Mitchell Auto Center', zone: 'Port Gellhorn / Kelly County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (5.000 $)', summary: 'Historic Route 628, Kelly County. 1 plaza.', guide: 'Ya obtenido. Parte de los 8 garajes comprables del logro Little Boxes.' },
-  { id: 'garage.port_gellhorn_station', category: 'Ya Obtenido (Historia)', defaultDone: true, title: 'Garaje de la Estación de Port Gellhorn', zone: 'Port Gellhorn / Kelly County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 2: Daily Driver', summary: 'Port Gellhorn, Kelly County. 1 plaza.', guide: 'Ya obtenido automáticamente en historia.' },
-  { id: 'garage.store_n_bolt', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Store n\' Bolt', zone: 'Ambrosía / Grayson', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (16.800 $)', summary: 'Ambrosía, Kelly County. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.wyatt_motors', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Wyatt Motors', zone: 'Ambrosía / Grayson', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (27.000 $)', summary: 'Allied Crystal, Ambrosía. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.persistence_rd', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Garaje de Persistence Road', zone: 'Belville / Waning Sands / Leonard County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (9.500 $)', summary: 'Belville, Leonard County. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.vela_rota', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Garaje de Vela Rota Drive', zone: 'Capri / Watson Bay / Mariana County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (30.000 $)', summary: 'Capri, Mariana County. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.ne_15th', category: 'Ya Obtenido (Historia)', defaultDone: true, title: 'Garaje de NE 15th Street', zone: 'Vice City — Rockridge / Crosstown / Stockyard', spots: 2, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 5: Operation Savage Glory', summary: 'Stockyard, Vice City. 2 plazas.', guide: 'Ya obtenido automáticamente en historia.' },
-  { id: 'garage.bonita_court', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Garaje Bonita Court', zone: 'Vice City — Bayside / Vice Beach / Islas', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (42.500 $)', summary: 'Vice Beach. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.7th_ave', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Garaje de 7th Avenue', zone: 'Vice City — Salton / Southside', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (15.000 $)', summary: 'Salton, Vice City. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.atlantic_court', category: 'Ya Obtenido (Comprable)', defaultDone: true, title: 'Garaje Atlantic Court', zone: 'Vice City — Ocean Beach', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (50.000 $)', summary: 'Ocean Beach, Vice Beach. 1 plaza.', guide: 'Ya obtenido. Parte de Little Boxes.' },
-  { id: 'garage.thompson', category: 'Ya Obtenido (Historia)', defaultDone: true, title: 'Garaje Thompson Court', zone: 'Vice City — Ocean Beach', spots: 2, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 4: Company Cars', summary: 'Ocean Beach, Vice Beach. 2 plazas.', guide: 'Ya obtenido automáticamente en historia.' },
-  { id: 'garage.pegassi_residences', category: 'Ya Obtenido (Historia)', defaultDone: true, title: 'Garaje de Pegassi Residences', zone: 'Vice City — Bayside / Vice Beach / Islas', spots: 3, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 5: Operation Savage Glory', summary: 'Tequesta Retreat, Vice City. 3 plazas.', guide: 'Ya obtenido automáticamente en historia.' },
+  // --- 8 COMPRABLES + 4 HISTORIA ---
+  { id: 'garage.mitchell', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Mitchell Auto Center', zone: 'Port Gellhorn / Kelly County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (5.000 $)', summary: 'Historic Route 628, Kelly County. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de los 8 garajes del logro Little Boxes.' },
+  { id: 'garage.port_gellhorn_station', category: 'Desbloqueados por Historia', defaultDone: true, title: 'Garaje de la Estación de Port Gellhorn', zone: 'Port Gellhorn / Kelly County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 2: Daily Driver', summary: 'Port Gellhorn, Kelly County. 1 plaza.', guide: 'Se desbloquea automáticamente avanzando en la historia (Cap. 2: Daily Driver).' },
+  { id: 'garage.store_n_bolt', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Store n\' Bolt', zone: 'Ambrosía / Grayson', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (16.800 $)', summary: 'Ambrosía, Kelly County. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.wyatt_motors', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Wyatt Motors', zone: 'Ambrosía / Grayson', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (27.000 $)', summary: 'Allied Crystal, Ambrosía. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.persistence_rd', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Garaje de Persistence Road', zone: 'Belville / Waning Sands / Leonard County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (9.500 $)', summary: 'Belville, Leonard County. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.vela_rota', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Garaje de Vela Rota Drive', zone: 'Capri / Watson Bay / Mariana County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (30.000 $)', summary: 'Capri, Mariana County. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.ne_15th', category: 'Desbloqueados por Historia', defaultDone: true, title: 'Garaje de NE 15th Street', zone: 'Vice City — Rockridge / Crosstown / Stockyard', spots: 2, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 5: Operation Savage Glory', summary: 'Stockyard, Vice City. 2 plazas.', guide: 'Se desbloquea automáticamente avanzando en la historia (Cap. 5: Operation Savage Glory).' },
+  { id: 'garage.bonita_court', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Garaje Bonita Court', zone: 'Vice City — Bayside / Vice Beach / Islas', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (42.500 $)', summary: 'Vice Beach. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.7th_ave', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Garaje de 7th Avenue', zone: 'Vice City — Salton / Southside', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (15.000 $)', summary: 'Salton, Vice City. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.atlantic_court', category: 'Comprables (Vice City Real Estate)', defaultDone: true, title: 'Garaje Atlantic Court', zone: 'Vice City — Ocean Beach', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'App Vice City Real Estate (50.000 $)', summary: 'Ocean Beach, Vice Beach. 1 plaza.', guide: 'Comprable desde la app Vice City Real Estate. Parte de Little Boxes.' },
+  { id: 'garage.thompson', category: 'Desbloqueados por Historia', defaultDone: true, title: 'Garaje Thompson Court', zone: 'Vice City — Ocean Beach', spots: 2, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 4: Company Cars', summary: 'Ocean Beach, Vice Beach. 2 plazas.', guide: 'Se desbloquea automáticamente avanzando en la historia (Cap. 4: Company Cars).' },
+  { id: 'garage.pegassi_residences', category: 'Desbloqueados por Historia', defaultDone: true, title: 'Garaje de Pegassi Residences', zone: 'Vice City — Bayside / Vice Beach / Islas', spots: 3, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Misión Cap. 5: Operation Savage Glory', summary: 'Tequesta Retreat, Vice City. 3 plazas.', guide: 'Se desbloquea automáticamente avanzando en la historia (Cap. 5: Operation Savage Glory).' },
 
   // --- 3 OPCIONALES (EDICIONES / GTA+) ---
   { id: 'garage.paradise_ue', category: 'Opcional (Edición / GTA+)', defaultDone: false, title: 'Paradise Garage (Ultimate Edition)', zone: 'Capri / Watson Bay / Mariana County', spots: 1, mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages', unlock: 'Exclusivo Ultimate Edition', summary: 'Watson Bay. 1 plaza + armero + escondite de botín.', guide: 'Solo disponible con Ultimate Edition. No cuenta para el 100% ni para logros.' },
@@ -1168,7 +1186,7 @@ window.GTAVI_DATA.SMALL_BANKS = [
   { id: 'bank.fleeca_key_lento', title: 'Fleeca — Key Lento', zone: 'Key Lento / Leonida Keys', take: '5.000 $ – 20.000 $', security: 'Media', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco pequeño en Key Lento (Mariana County). Vacía caja registradora + caja fuerte trasera.' },
   { id: 'bank.fleeca_ob_small', title: 'Fleeca — Ocean Beach (Pequeño)', zone: 'Vice City — Ocean Beach', take: '5.000 $ – 15.000 $', security: 'Media', safeCode: '1257 (confirmado)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'En el paseo principal de Ocean Beach. La caja fuerte está en la pequeña sala trasera junto a los baños. Código: 1257.' },
   { id: 'bank.fleeca_peacock', title: 'Fleeca — Peacock Bay', zone: 'Vice City — Bayside / Vice Beach / Islas', take: '5.000 $ – 20.000 $', security: 'Alta', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Sucursal en Peacock Bay (Vice-Dale County). Seguridad alta: ponte máscara antes de entrar.' },
-  { id: 'bank.fleeca_washington', title: 'Fleeca — Washington Beach', zone: 'Vice City — Ocean Beach', take: '10.000 $ – 30.000 $', security: 'Alta', safeCode: '0541 (confirmado)', defaultDone: true, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Primer banco de Credit Check (pre-marcado para reflejar tu 1/22; ajústalo si el tuyo fue otro). Caja fuerte en oficina trasera, código: 0541.' },
+  { id: 'bank.fleeca_washington', title: 'Fleeca — Washington Beach', zone: 'Vice City — Ocean Beach', take: '10.000 $ – 30.000 $', security: 'Alta', safeCode: '0541 (confirmado)', defaultDone: true, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Primer banco de la misión Credit Check. Caja fuerte en la oficina trasera, código confirmado: 0541.' },
   { id: 'bank.gibson', title: 'Gibson Brothers Bank', zone: 'Capri / Watson Bay / Mariana County', take: '10.000 $ – 30.000 $', security: 'Estándar', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco en Mariana County. Vacía caja registradora y caja fuerte.' },
   { id: 'bank.lombank_bayside', title: 'Lombank — Bayside', zone: 'Vice City — Bayside / Vice Beach / Islas', take: '15.000 $ – 45.000 $', security: 'Media', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Botín alto para banco pequeño (hasta 45k). Cerca de Status Auto Imports y el piso de Bayside.' },
   { id: 'bank.lombank_ob_small', title: 'Lombank — Ocean Beach (Pequeño)', zone: 'Vice City — Ocean Beach', take: '15.000 $ – 45.000 $', security: 'Alta', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco pequeño de Lombank en Ocean Beach con botín alto. Vacía mostrador y caja fuerte trasera.' },
@@ -1318,7 +1336,7 @@ window.GTAVI_DATA.KENTON_WRECKS = [
     defaultDone: false,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=shipwreck',
     finds: '4 Doblones de Oro (inmersión guiada de historia)',
-    guide: 'Es el pecio de la misión principal "Island Dreams" en Cap. 1 donde recibes el traje de buceo, detector de metales y arpón. Cuenta para los 33 Descubrimientos Submarinos (probablemente tu 1/33 actual).'
+    guide: 'Es el pecio de la misión principal "Island Dreams" en Cap. 1 donde recibes el traje de buceo, detector de metales y arpón. Cuenta como el primero de los 33 Descubrimientos Submarinos.'
   },
   {
     id: 'kenton.noche',
@@ -1460,13 +1478,13 @@ window.GTAVI_DATA.BRET_DECKS = [
 window.GTAVI_DATA.VEHICLES = [
   {
     id: 'veh.coquette_olvido',
-    category: 'Exclusivo Ya Encontrado',
+    category: 'Exclusivos del Mapa',
     defaultDone: true,
     title: 'Invetero Oubliette Coquette ("Coquette Olvido")',
     zone: 'Vice City — La Perle',
     subzone: 'Contenedor junto al garaje de Del Rio Blvd (La Perle)',
     mapUrl: 'https://www.gtabase.com/gta-6/properties/del-rio-boulevard-garage',
-    guide: '✅ YA ENCONTRADO en tu partida.\nVariante única del Coquette \'64 (conjunto Retro) con mejores estadísticas que el modelo base. Requiere clonador de llaves para robarlo y es registrable en tu colección.'
+    guide: 'Variante única del Coquette \'64 (conjunto Retro) con mejores estadísticas que el modelo base. Requiere clonador de llaves para robarlo y es registrable en tu colección.'
   },
   {
     id: 'veh.ff_penumbra',
@@ -1993,7 +2011,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
   { id: 'ach.rehab', cat: 'Secundarias y Extraños (8)', g: 15, defaultDone: false, title: 'Road to Rehabilitation', zone: 'Belville / Waning Sands / Leonard County', guide: 'Completar la misión final de Andy ("Puff Puff Pass", cadena Cellerica).' },
   { id: 'ach.no_boat_accident', cat: 'Secundarias y Extraños (8)', g: 15, defaultDone: false, title: 'This Was No Boat Accident', zone: 'Key Lento / Leonida Keys', guide: 'Completar la misión final de Kenton ("Maritime Dispute").' },
   { id: 'ach.lone_rider', cat: 'Secundarias y Extraños (8)', g: 15, defaultDone: false, title: 'The Lone Rider', zone: 'Ambrosía / Grayson', guide: 'Completar la misión final de Billy ("Hometown Heroes", cadena Thrillbillies / Mud Club).' },
-  { id: 'ach.supply_demand', cat: 'Secundarias y Extraños (8)', g: 20, defaultDone: false, title: 'Supply & Demand', zone: 'Dalton Island / Bobcat Key / Belpoint', guide: 'Completar "Delivery Day" de Randy (tras los 5 coches restantes + Mansion Thrax).' },
+  { id: 'ach.supply_demand', cat: 'Secundarias y Extraños (8)', g: 20, defaultDone: false, title: 'Supply & Demand', zone: 'Dalton Island / Bobcat Key / Belpoint', guide: 'Completar "Delivery Day" de Randy (tras entregar los 21 coches de la lista + Mansion Thrax).' },
   { id: 'ach.spin_on_this', cat: 'Secundarias y Extraños (8)', g: 15, defaultDone: false, title: 'Spin On This!', zone: 'Vice City — Salton / Southside', guide: 'Completar la misión final de Tyrone ("Spin On This", cerrar laboratorios Kitty Litter).' },
   { id: 'ach.strangers_freaks', cat: 'Secundarias y Extraños (8)', g: 30, defaultDone: false, title: 'Strangers & Freaks', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Completar 8 cadenas de misiones de Extraños y Locos en Leonida.' },
   { id: 'ach.fair_game', cat: 'Secundarias y Extraños (8)', g: 15, defaultDone: false, title: 'Fair Game', zone: 'Dalton Island / Bobcat Key / Belpoint', guide: 'Cazar un animal único para Bret Vogel (Listas #13, #14 o #15).' },
@@ -2006,7 +2024,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
   { id: 'ach.max_withdrawal', cat: 'Atracos y Combate (8)', g: 40, defaultDone: false, title: 'Maximum Withdrawal', zone: 'Vice City — Ocean Beach', guide: 'Atracar 5 Cámaras Acorazadas y escapar.' },
   { id: 'ach.blitz_play', cat: 'Atracos y Combate (8)', g: 10, defaultDone: false, title: 'A Classic Blitz Play', zone: 'Vice City — Downtown', guide: 'Atracar un furgón blindado (Armored Truck) y escapar.' },
   { id: 'ach.pest_control', cat: 'Atracos y Combate (8)', g: 20, defaultDone: false, title: 'Pest Control', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Completar al menos 1 Operación Ilegal de cada una de las bandas de Leonida.' },
-  { id: 'ach.dime_dollar', cat: 'Atracos y Combate (8)', g: 20, defaultDone: true, title: 'Dime on the Dollar', zone: 'Todo Leonida (Múltiples Zonas)', guide: '✅ Ganar 250.000 $ lavando billetes marcados (ya completado en tus stats).' },
+  { id: 'ach.dime_dollar', cat: 'Atracos y Combate (8)', g: 20, defaultDone: true, title: 'Dime on the Dollar', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Ganar 250.000 $ lavando billetes marcados en los contactos de lavado.' },
   { id: 'ach.gunslinger', cat: 'Atracos y Combate (8)', g: 10, defaultDone: false, title: 'Gunslinger', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Abatir a 5 enemigos en un solo uso de Concentración de Combate.' },
 
   // Actividades y Desafíos (8)
@@ -2024,10 +2042,10 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
   { id: 'ach.positive_mental', cat: 'Exploración y Dinero (8)', g: 10, defaultDone: false, title: 'Positive Mental Attitude', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Meditar en todos los puntos de Leonida (⚠️ El de la terraza de casa de Jason en Cap. 1 es perdible para este logro; comprueba si lo hiciste).' },
   { id: 'ach.dont_touch_deck', cat: 'Exploración y Dinero (8)', g: 30, defaultDone: false, title: 'Don\'t Touch My Deck', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Completar 3 colecciones de Cartas Coleccionables (empieza por Backyard Wrestling [12] y Delights [18]).' },
   { id: 'ach.you_wainker', cat: 'Exploración y Dinero (8)', g: 30, defaultDone: false, title: 'You WAiNKer!', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Escanear 100 ubicaciones con WAiNK.' },
-  { id: 'ach.whip_it_good', cat: 'Exploración y Dinero (8)', g: 20, defaultDone: true, title: 'Whip It Good', zone: 'Todo Leonida (Múltiples Zonas)', guide: '✅ Descubrir 100 vehículos (ya tienes 200/200 modelos básicos).' },
+  { id: 'ach.whip_it_good', cat: 'Exploración y Dinero (8)', g: 20, defaultDone: true, title: 'Whip It Good', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Descubrir 100 vehículos distintos en Leonida.' },
   { id: 'ach.on_the_spot', cat: 'Exploración y Dinero (8)', g: 15, defaultDone: false, title: 'On the Spot', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Registrar 10 vehículos en la app Scooter Bros.' },
   { id: 'ach.treat_yo_self', cat: 'Exploración y Dinero (8)', g: 15, defaultDone: false, title: 'Treat Yo Self', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Gastar 100.000 $ entre todas las tiendas.' },
-  { id: 'ach.little_boxes', cat: 'Exploración y Dinero (8)', g: 15, defaultDone: true, title: 'Little Boxes', zone: 'Todo Leonida (Múltiples Zonas)', guide: '✅ Comprar los 8 garajes de Vice City Real Estate (ya los tienes todos en tu lista de 12).' },
+  { id: 'ach.little_boxes', cat: 'Exploración y Dinero (8)', g: 15, defaultDone: true, title: 'Little Boxes', zone: 'Todo Leonida (Múltiples Zonas)', guide: 'Comprar los 8 garajes de Vice City Real Estate.' },
 
   // Secretos / Crípticos (9)
   { id: 'ach.catch_me', cat: 'Secretos / Crípticos (9)', g: 10, defaultDone: false, title: 'Catch Me If You Can', zone: 'Vice City — Bayside / Vice Beach / Islas', guide: 'Pista: "Make an unscheduled departure at VCIA" (robar avión / despegar sin permiso en el Aeropuerto VCIA).' },
@@ -2153,34 +2171,32 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     const IDB_NAME = 'GTAVI_Panel_BackupDB';
     const IDB_STORE = 'saves';
 
-    const DEFAULT_USER_DELTA = {
-      schemaVersion: 1,
-      officialPct: 67.4,
-      checks: {},        // id -> boolean (explicit user override!)
-      subChecks: {},     // id -> boolean (e.g. drone.hamlet::r1, range.griffin_3point::0)
-      counters: {},      // id -> number (explicit user override!)
-      notes: {},         // id -> string
-      customTasks: [],   // [{ id, title, zone, guide, mapUrl, done }]
-      lastSaved: null
-    };
-
-    let userState = loadSyncState();
-    let linkedFileHandle = null;
-    let expandAllGuides = false;
-    let activeTab = safeGet('gtavi_panel_active_tab', 'resumen');
-    let searchQuery = '';
-    let zoneFilter = 'ALL';
-    let statusFilter = 'all';
-    let expandedCards = new Set();
-
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(DEFAULT_USER_DELTA));
+    function cloneDefault(mode = 'fresh') {
+      const resolved = (mode === 'seed_varo') ? 'seed_varo' : 'fresh';
+      return {
+        schemaVersion: 2,
+        profileMode: resolved,
+        officialPct: resolved === 'seed_varo' ? 67.4 : 0,
+        checks: {},        // id -> boolean (explicit user override!)
+        subChecks: {},     // id -> boolean (e.g. drone.hamlet::r1, range.griffin_3point::0)
+        counters: {},      // id -> number (explicit user override!)
+        notes: {},         // id -> string
+        customTasks: [],   // [{ id, title, zone, guide, mapUrl, done }]
+        lastSaved: null
+      };
     }
 
     function normalizeState(raw) {
-      const base = cloneDefault();
-      if (!raw || typeof raw !== 'object') return base;
-      base.officialPct = (typeof raw.officialPct === 'number' && !isNaN(raw.officialPct)) ? raw.officialPct : 67.4;
+      if (!raw || typeof raw !== 'object') return cloneDefault('fresh');
+      // Legacy schema v1 saves (without profileMode) belonged to the pre-seeded 67.4% profile;
+      // preserve them seamlessly as 'seed_varo' so existing users never lose progress.
+      const resolvedMode = (raw.profileMode === 'fresh' || raw.profileMode === 'seed_varo')
+        ? raw.profileMode
+        : 'seed_varo';
+      const base = cloneDefault(resolvedMode);
+      base.officialPct = (typeof raw.officialPct === 'number' && !isNaN(raw.officialPct))
+        ? raw.officialPct
+        : (resolvedMode === 'seed_varo' ? 67.4 : 0);
       base.checks = (raw.checks && typeof raw.checks === 'object') ? { ...raw.checks } : {};
       base.subChecks = (raw.subChecks && typeof raw.subChecks === 'object') ? { ...raw.subChecks } : {};
       base.counters = (raw.counters && typeof raw.counters === 'object') ? { ...raw.counters } : {};
@@ -2195,7 +2211,24 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         const raw = safeGet(STORAGE_KEY, null);
         if (raw) return normalizeState(JSON.parse(raw));
       } catch (e) { console.warn('state read failed:', e); }
-      return cloneDefault();
+      try {
+        const perfil = new URLSearchParams(window.location.search).get('perfil');
+        if (perfil === 'postgame' || perfil === 'varo') return cloneDefault('seed_varo');
+      } catch (_) {}
+      return cloneDefault('fresh');
+    }
+
+    let userState = loadSyncState();
+    let linkedFileHandle = null;
+    let expandAllGuides = false;
+    let activeTab = safeGet('gtavi_panel_active_tab', 'resumen');
+    let searchQuery = '';
+    let zoneFilter = 'ALL';
+    let statusFilter = 'all';
+    let expandedCards = new Set();
+
+    function isSeedMode() {
+      return userState.profileMode === 'seed_varo';
     }
 
     function openIDB() {
@@ -2230,6 +2263,8 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       try {
         const hasLocal = !!safeGet(STORAGE_KEY, null);
         if (hasLocal) return;
+        const urlPerfil = new URLSearchParams(window.location.search).get('perfil');
+        if (urlPerfil === 'postgame' || urlPerfil === 'varo' || urlPerfil === 'fresh' || urlPerfil === 'nuevo') return;
         const db = await openIDB();
         const tx = db.transaction(IDB_STORE, 'readonly');
         const req = tx.objectStore(IDB_STORE).get('latest');
@@ -2289,7 +2324,8 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           const ss = String(d.getSeconds()).padStart(2, '0');
           el.innerHTML = `<span>●</span><span>Guardado ${hh}:${mm}:${ss} (${changes} cambios tuyos)</span>`;
         } else {
-          el.innerHTML = `<span>●</span><span>Auto-guardado activo (estado inicial cargado)</span>`;
+          const initialLbl = isSeedMode() ? 'plantilla Post-Game 67,4%' : 'partida nueva · 0%';
+          el.innerHTML = `<span>●</span><span>Auto-guardado activo (${initialLbl})</span>`;
         }
       }
       const flb = document.getElementById('fileLinkBadge');
@@ -2320,7 +2356,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       if (Object.prototype.hasOwnProperty.call(userState.checks, id)) {
         return !!userState.checks[id];
       }
-      return !!defaultVal;
+      return isSeedMode() ? !!defaultVal : false;
     }
 
     function setDone(id, val) {
@@ -2332,7 +2368,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       if (Object.prototype.hasOwnProperty.call(userState.subChecks, subId)) {
         return !!userState.subChecks[subId];
       }
-      return !!defaultVal;
+      return isSeedMode() ? !!defaultVal : false;
     }
 
     function setSubDone(subId, val) {
@@ -2344,7 +2380,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       if (Object.prototype.hasOwnProperty.call(userState.counters, id)) {
         return Number(userState.counters[id]);
       }
-      return Number(defaultVal);
+      return isSeedMode() ? Number(defaultVal) : 0;
     }
 
     function setCounter(id, val, min = 0, max = 9999999) {
@@ -2370,10 +2406,17 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     // 3. LIVE AGGREGATED METRICS ACROSS ALL SECTIONS
     // ========================================================================
     function computeMetrics() {
-      // Randy: 16 base + 5 pending + 1 final = 22
-      const randyPrev = isDone('randy.prev_16', true) ? 16 : 0;
+      // Randy: 16 general cars (counter 0..16) + 5 detailed cars + 1 final mission = 22
+      let randyPrevCount = 0;
+      if (Object.prototype.hasOwnProperty.call(userState.counters, 'randy.prev_16_count')) {
+        randyPrevCount = Math.max(0, Math.min(16, Number(userState.counters['randy.prev_16_count']) || 0));
+      } else if (Object.prototype.hasOwnProperty.call(userState.checks, 'randy.prev_16')) {
+        randyPrevCount = userState.checks['randy.prev_16'] ? 16 : 0;
+      } else {
+        randyPrevCount = isSeedMode() ? 16 : 0;
+      }
       const randyRest = D.RANDY.filter(r => r.id !== 'randy.prev_16' && isDone(r.id, r.defaultDone)).length;
-      const randyDone = randyPrev + randyRest;
+      const randyDone = randyPrevCount + randyRest;
 
       // Garages: 18 unlockable (exclude optional editions from 18 denominator)
       const unlockGarages = D.GARAGES.filter(g => !g.category.startsWith('Opcional'));
@@ -2386,13 +2429,13 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       const banksDone = vaultsDone + smallBanksDone;
       const loansDone = D.PAYDAY_LOANS.filter(l => isDone(l.id, l.defaultDone)).length;
 
-      // Gang Ops: 39 standard (+1 UE). Base counter starts at 12 if user hasn't checked individual ops yet,
-      // OR takes max(manual counter, individually checked count) so user can either check specific hideouts or bump counter!
+      // Gang Ops: 39 standard (+1 UE). Uses seed base (12) only in seed_varo mode, else 0.
       const stdGangOps = D.GANG_OPS.filter(g => !g.id.endsWith('_ue'));
       const gangCheckedCount = stdGangOps.filter(g => isDone(g.id, false)).length;
+      const gangBase = isSeedMode() ? 12 : 0;
       const gangCounter = Object.prototype.hasOwnProperty.call(userState.counters, 'c100.gang_ops')
         ? userState.counters['c100.gang_ops']
-        : Math.max(12, gangCheckedCount);
+        : Math.max(gangBase, gangCheckedCount);
       const gangEffective = Math.min(39, Math.max(gangCounter, gangCheckedCount));
 
       // Shooting Ranges: 42 golds
@@ -2477,7 +2520,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       });
 
       return {
-        randyDone, randyTotal: 22,
+        randyPrevCount, randyDone, randyTotal: 22,
         garagesDone, garagesTotal: 18, muralsDone,
         vaultsDone, smallBanksDone, banksDone, loansDone,
         gangEffective, gangCheckedCount,
@@ -2864,17 +2907,19 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     }
 
     function renderResumen(m) {
+      const randyLeft = Math.max(0, 22 - m.randyDone);
+      const animalsLeft = Math.max(0, 100 - m.animalsCount);
       const cards = [
         { tab: 'checklist100', title: '100% Oficial (35 req.)', val: `${m.c100Completed} / ${m.c100Total}`, cur: m.c100Completed, max: m.c100Total, note: 'Logro "A Long Road" (100G)' },
-        { tab: 'randy', title: 'Lista de Randy', val: `${m.randyDone} / 22`, cur: m.randyDone, max: 22, note: 'Faltan 5 coches + Mansion Thrax' },
+        { tab: 'randy', title: 'Lista de Randy', val: `${m.randyDone} / 22`, cur: m.randyDone, max: 22, note: randyLeft === 0 ? '¡Lista completada! (Delivery Day)' : `${randyLeft} restante${randyLeft === 1 ? '' : 's'} (incl. Mansion Thrax)` },
         { tab: 'garages', title: 'Garajes Desbloqueables', val: `${m.garagesDone} / 18`, cur: m.garagesDone, max: 18, note: `Murales 1010: ${m.muralsDone}/5` },
         { tab: 'robberies', title: 'Cámaras / Bancos / Préstamos', val: `${m.vaultsDone}/8 · ${m.banksDone}/22 · ${m.loansDone}/7`, cur: m.vaultsDone + m.banksDone + m.loansDone, max: 37, note: 'Incluye códigos confirmados' },
         { tab: 'gangs', title: 'Operaciones de Banda', val: `${m.gangEffective} / 39`, cur: m.gangEffective, max: 39, note: 'Todas las bandas + códigos' },
         { tab: 'ranges_drones', title: 'Tiro (Oro) + Drones', val: `${m.rangeGoldsDone}/42 · ${m.dronesDone}/42`, cur: m.rangeGoldsDone + m.dronesDone, max: 84, note: 'Griffin, Rodgers y 14 Top Fun' },
         { tab: 'diving', title: 'Kenton + Submarinos', val: `${m.kentonSetsDone}/5 · ${m.underwaterCount}/33`, cur: m.kentonSetsDone + m.underwaterCount, max: 38, note: '8 pecios, 45 reliquias y arpón' },
-        { tab: 'hunting', title: 'Bret + Animales', val: `${m.bretDone}/15 · ${m.animalsCount}/100`, cur: m.bretDone + m.animalsCount, max: 115, note: 'Exclusivo Jason + prismáticos' },
-        { tab: 'vehicles', title: 'Coches Fast & Furious', val: `${m.ffDone} / ${m.ffTotal}`, cur: m.ffDone, max: m.ffTotal, note: 'Coquette Olvido ya registrado' },
-        { tab: 'achievements', title: 'Logros / Gamerscore', val: `${m.achDone}/55 (${m.achG}G)`, cur: m.achDone, max: 55, note: 'Ajusta tus 2 logros extra en Logros' }
+        { tab: 'hunting', title: 'Bret + Animales', val: `${m.bretDone}/15 · ${m.animalsCount}/100`, cur: m.bretDone + m.animalsCount, max: 115, note: animalsLeft === 0 ? '100 animales estudiados ✓' : `Faltan ${animalsLeft} animales · Bret (Jason)` },
+        { tab: 'vehicles', title: 'Coches Fast & Furious', val: `${m.ffDone} / ${m.ffTotal}`, cur: m.ffDone, max: m.ffTotal, note: 'Coquette Olvido + 6 guiños F&F' },
+        { tab: 'achievements', title: 'Logros / Gamerscore', val: `${m.achDone}/55 (${m.achG}G)`, cur: m.achDone, max: 55, note: `${m.achG} / 1000G desbloqueados` }
       ];
 
       const customHtml = userState.customTasks.length > 0 ? `
@@ -2889,16 +2934,22 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         </section>
       ` : '';
 
+      const stageTag = m.c100Map['c100.story']?.done
+        ? 'Estado Actual de tu Partida · Post-Game'
+        : 'Estado Actual de tu Partida · Progreso Local';
+
+      const heroSub = m.c100Completed === 0 && userState.officialPct === 0
+        ? 'Partida nueva sin spoilers · Marca tus avances en cada pestaña y se guardarán automáticamente en este navegador.'
+        : `Checklist 100%: ${m.c100Completed}/${m.c100Total} bloques · Logros: ${m.achDone}/55 (${m.achG}G) · Easter Eggs: ${m.eggsDone}/${m.eggsTotal} · Guardado local automático.`;
+
       return `
         <!-- Hero Player Status -->
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 lg:p-5 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1">
-              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Estado Actual de tu Partida · Post-Game</div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">${stageTag}</div>
               <h2 class="text-lg xl:text-xl font-bold leading-tight">Ruta Táctica al 100% y Colección Completa de Leonida</h2>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-                Historia completada (final: mueren Jason y Lucía) · Narcóticos, Joyas, Billetes Marcados, 200 Vehículos Base y 50 Armas al 100%.
-              </p>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${heroSub}</p>
             </div>
             <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3.5 py-2">
               <div class="text-xs text-[var(--muted-foreground)]">% En juego:</div>
@@ -2944,13 +2995,13 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         <!-- Priority Action Route & Key Warnings -->
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 lg:p-5 space-y-3">
-            <h3 class="text-sm sm:text-base font-bold">🎯 Orden Táctico Recomendado Ahora Mismo</h3>
+            <h3 class="text-sm sm:text-base font-bold">🎯 Orden Táctico Recomendado</h3>
             <ol class="text-xs xl:text-sm leading-relaxed space-y-2 list-decimal pl-4 text-[var(--foreground)]">
-              <li><strong>Termina Randy (5 coches + Mansion Thrax)</strong>: te da 25.000 $, el Tempesta de Raúl, el garaje <em>Domestic Timbers</em>, logro <em>Supply & Demand</em> y +6 Tareas Opcionales.</li>
-              <li><strong>Recoge los garajes instantáneos</strong>: <em>Del Rio Blvd</em> (código <code class="kbd-code">92665</code> + Growler rosa), <em>McClane Garage</em> (interactuar puerta en East Hamlet) y los <em>5 Murales 1010</em> → <em>Southside Storage</em> (código <code class="kbd-code">1010</code> + Cheetah 1010).</li>
-              <li><strong>Haz los 7 Payday Loans + 8 Cámaras Acorazadas</strong>: usa chivatazos de Yasmani (10k $). Al hacer 5 cámaras salta <em>Maximum Withdrawal</em> (40G).</li>
+              <li><strong>Completa la Lista de Randy (22 objetivos)</strong>: entrega los vehículos reparados al 100% para cobrar el bono impecable. Al acabar <em>Mansion Thrax</em> → <strong>Delivery Day</strong> (25.000 $, Tempesta de Raúl, garaje <em>Domestic Timbers</em> y logro <em>Supply & Demand</em>).</li>
+              <li><strong>Desbloquea los garajes rápidos</strong>: <em>Del Rio Blvd</em> (código <code class="kbd-code">92665</code> + Growler rosa), <em>McClane Garage</em> (interactuar puerta en East Hamlet) y los <em>5 Murales 1010</em> → <em>Southside Storage</em> (código <code class="kbd-code">1010</code> + Cheetah 1010).</li>
+              <li><strong>Haz los 7 Payday Loans + 8 Cámaras Acorazadas</strong>: usa chivatazos de Yasmani (10k $). Al completar 5 cámaras salta <em>Maximum Withdrawal</em> (40G).</li>
               <li><strong>Limpia por zonas</strong>: abre la pestaña <button type="button" data-jump-tab="zonas" class="text-[var(--link)] underline cursor-pointer">🗺️ Por Zona</button> para barrer cada barrio entero (bancos + bandas + drones + murales + coches F&F) en un solo viaje.</li>
-              <li><strong>Buceo (Kenton + 33 submarinos) y Caza (15 listas de Bret con Jason)</strong>: aprovecha para estudiar con prismáticos los 77 animales que te faltan (perros/gatos en ciudad + peces al bucear).</li>
+              <li><strong>Buceo (Kenton + 33 submarinos) y Caza (15 listas de Bret con Jason)</strong>: aprovecha para estudiar 100 animales con prismáticos (perros/gatos en ciudad + peces al bucear).</li>
             </ol>
           </div>
 
@@ -2958,9 +3009,9 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             <h3 class="text-sm sm:text-base font-bold">⚠️ Mecánicas Clave y Recordatorios Anti-Error</h3>
             <ul class="text-xs xl:text-sm leading-relaxed space-y-2 list-disc pl-4 text-[var(--foreground)]">
               <li><strong>Trucos:</strong> Deshabilitan logros y guardado en la ranura activa. Usa SIEMPRE una ranura manual aparte antes de probar trucos.</li>
+              <li><strong>Perdibles de Cap. 1 (si estás empezando):</strong> recoge el <em>Ron de Shirley</em> (salud permanente) y medita en la terraza de la casa de Jason antes de avanzar de capítulo.</li>
               <li><strong>Bug de garaje "lleno":</strong> Vende un coche barato en el taller para forzar el recálculo de plazas libres.</li>
               <li><strong>Traje de buceo y Arpón:</strong> El traje se quita al pisar tierra firme (recoger en muelle de Kenton, Capri o Watson Bay Marina). Arpón permanente <em>Arras Bullhead</em> con Jimmy el Borracho (SO casa de Jason, 02:00–04:00 AM, ≥ 5 $).</li>
-              <li><strong>Vapid Beer Monster Marshall:</strong> Lleva rastreador estándar amarillo y Moses suele rechazarlo → usa Pay 'n' Spray normal, apárcalo en garaje propio o repáralo en <em>Mud Club Auto Repair</em>.</li>
               <li><strong>Bret Vogel es exclusivo de Jason:</strong> Cambia a Jason para recibir sus mensajes y entregar las 15 listas de caza.</li>
             </ul>
           </div>
@@ -3129,14 +3180,17 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     }
 
     function renderRandy(m) {
-      const items = D.RANDY.filter(r => matchesFilters({ ...r, done: isDone(r.id, r.defaultDone) }));
+      const items = D.RANDY.filter(r => {
+        const done = (r.id === 'randy.prev_16') ? (m.randyPrevCount >= 16) : isDone(r.id, r.defaultDone);
+        return matchesFilters({ ...r, done });
+      });
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold">🚗 Lista de Deseos de Randy (${m.randyDone} / 22)</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
-                Bono impecable: <strong>repara siempre al 100% antes de entregar</strong> para cobrar hasta +10.000 $ extra por coche. Al terminar los 5 pendientes + <em>Mansion Thrax</em> → <strong>Delivery Day</strong> (25.000 $, Pegassi Tempesta de Raúl, garaje Domestic Timbers y logro <em>Supply & Demand</em>).
+                Bono impecable: <strong>repara siempre al 100% antes de entregar</strong> para cobrar hasta +10.000 $ extra por coche. Al entregar los 21 vehículos + <em>Mansion Thrax</em> → <strong>Delivery Day</strong> (25.000 $, Pegassi Tempesta de Raúl, garaje Domestic Timbers y logro <em>Supply & Demand</em>).
               </p>
             </div>
             <a href="${D.MAPS.randy_guide}" target="_blank" rel="noopener noreferrer"
@@ -3148,25 +3202,31 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         </section>
 
         <section class="cards-grid">
-          ${items.map(r => renderItemCard({
-            id: r.id,
-            title: r.title,
-            zone: r.zone,
-            subzone: `${r.subzone} · ${r.requirements}`,
-            badge: r.priority === 'critica' ? '★ MISIÓN FINAL' : (r.priority === 'completado' ? '16 previos' : 'Pendiente'),
-            extraBadges: [r.reward],
-            done: isDone(r.id, r.defaultDone),
-            mapUrl: r.mapUrl,
-            altMapUrl: r.altMapUrl,
-            summary: r.summary,
-            guide: r.guide
-          })).join('')}
+          ${items.map(r => {
+            const isPrev = r.id === 'randy.prev_16';
+            const done = isPrev ? (m.randyPrevCount >= 16) : isDone(r.id, r.defaultDone);
+            return renderItemCard({
+              id: r.id,
+              title: r.title,
+              zone: r.zone,
+              subzone: `${r.subzone} · ${r.requirements}`,
+              badge: isPrev ? `${m.randyPrevCount}/16` : (r.priority === 'critica' ? '★ MISIÓN FINAL' : 'Coche Randy'),
+              extraBadges: [r.reward],
+              done,
+              hideCheckbox: isPrev,
+              mapUrl: r.mapUrl,
+              altMapUrl: r.altMapUrl,
+              summary: r.summary,
+              guide: r.guide,
+              customControlsHtml: isPrev ? renderCounterControl('randy.prev_16_count', m.randyPrevCount, 16, 1) : ''
+            });
+          }).join('')}
         </section>
       `;
     }
 
     function renderGarages(m) {
-      const cats = ['Pendiente Desbloqueable', 'Ya Obtenido (Comprable)', 'Ya Obtenido (Historia)', 'Opcional (Edición / GTA+)'];
+      const cats = ['Desbloqueables por Misión / Secreto', 'Comprables (Vice City Real Estate)', 'Desbloqueados por Historia', 'Opcional (Edición / GTA+)'];
       const murals = D.MURALS_1010.filter(x => matchesFilters({ ...x, done: isDone(x.id, false) }));
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
@@ -3333,7 +3393,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             <div>
               <h2 class="text-base font-bold">💀 Operaciones de Banda (${m.gangEffective} / 39)</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
-                19 salen por historia y 20 son ocultas (aparecen en amarillo al acercarte). Recoge TODOS los <strong>?</strong> (armas únicas, relojes, cajas fuertes y vehículos). Tienes tu contador base de <strong>12/39</strong> más los checkboxes individuales de las 39 sedes con todos los códigos conocidos.
+                19 salen por historia y 20 son ocultas (aparecen en amarillo al acercarte). Recoge TODOS los <strong>?</strong> (armas únicas, relojes, cajas fuertes y vehículos). Puedes usar tanto el contador global como los checkboxes individuales de las 39 sedes con todos los códigos conocidos.
               </p>
             </div>
             <a href="${D.MAPS.gangs_guide}" target="_blank" rel="noopener noreferrer"
@@ -3573,7 +3633,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             <div class="text-xs font-semibold">Animales Estudiados con Prismáticos (100 de 255 — L1/LB → Zoom ↑ → mantener R1/RB):</div>
             ${renderCounterControl('c100.animals', m.animalsCount, 100, 1)}
             <p class="text-xs text-[var(--muted-foreground)]">
-              Consejo rápido para pasar de 23 a 100 sin esfuerzo: estudia <strong>todas las razas de perros y gatos</strong> en paseos y barrios de Vice City, <strong>peces</strong> nadando cerca mientras haces Kenton, <strong>aves</strong> en playas/muelles y fauna de Grassrivers + Mount Kalaga.
+              Consejo rápido para llegar a 100 sin esfuerzo: estudia <strong>todas las razas de perros y gatos</strong> en paseos y barrios de Vice City, <strong>peces</strong> nadando cerca mientras haces Kenton, <strong>aves</strong> en playas/muelles y fauna de Grassrivers + Mount Kalaga.
             </p>
           </div>
         </section>
@@ -3594,14 +3654,14 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     }
 
     function renderVehicles(m) {
-      const cats = ['Exclusivo Ya Encontrado', 'Fast & Furious (6)', 'Especiales y Mecánicas'];
+      const cats = ['Exclusivos del Mapa', 'Fast & Furious (6)', 'Especiales y Mecánicas'];
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold">🏎️ Vehículos Exclusivos y los 6 Coches de Fast & Furious (${m.ffDone}/${m.ffTotal})</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
-                Incluye tu <strong>Coquette Olvido</strong> ya encontrado en La Perle, los 6 guiños a Fast & Furious con estadísticas y registro, y soluciones para vehículos con rastreador amarillo como el Beer Monster Marshall.
+                Incluye el exclusivo <strong>Coquette Olvido</strong> en La Perle, los 6 guiños a Fast & Furious con estadísticas y registro, y soluciones para vehículos con rastreador amarillo como el Beer Monster Marshall.
               </p>
             </div>
             <a href="${D.MAPS.ff_guide}" target="_blank" rel="noopener noreferrer"
@@ -3699,7 +3759,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             <div>
               <h2 class="text-base font-bold">🏅 Los 55 Logros / Trofeos (${m.achDone}/55 · ${m.achG}G / 1000G)</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
-                Pre-marcados los <strong>15 logros 100% confirmados</strong> por tu progreso (12 de Historia + <em>Dime on the Dollar</em> + <em>Whip It Good</em> + <em>Little Boxes</em> = 305G). Marca abajo los otros 2 logros que ya tengas desbloqueados en tu perfil para cuadrar exactamente tu <strong>17/55 (325G)</strong> y quedará guardado para siempre.
+                Marca los logros/trofeos que vayas desbloqueando para llevar tu cuenta exacta sobre <strong>1000G</strong> y consultar pistas rápidas de los secretos. Todo se guarda automáticamente en tu navegador.
               </p>
             </div>
             <a href="https://metaforge.app/gta-6/gta-6-achievements-trophies-list" target="_blank" rel="noopener noreferrer"
@@ -3984,19 +4044,25 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     // Save Modal
     const saveModal = document.getElementById('saveModal');
     let resetArmed = false;
+    let seedArmed = false;
     function openSaveModal() {
       resetArmed = false;
+      seedArmed = false;
       const rstBtn = document.getElementById('btnResetState');
-      if (rstBtn) rstBtn.textContent = 'Reiniciar a estado inicial';
+      if (rstBtn) rstBtn.textContent = '🆕 Reiniciar todo a 0%';
+      const seedBtn = document.getElementById('btnLoadSeedPreset');
+      if (seedBtn) seedBtn.textContent = '📦 Plantilla Post-Game (67,4%)';
       const box = document.getElementById('storageStatsBox');
       const changes = countUserChanges();
+      const profileLabel = isSeedMode() ? 'Plantilla Post-Game (67,4%)' : 'Partida nueva desde 0%';
       const modeLabel = storageAvailable
         ? `Activo (localStorage + IndexedDB ${linkedFileHandle ? '+ Archivo local ' + esc(linkedFileHandle.name) : ''})`
         : `Modo vista previa aislada (sandbox). Para auto-guardado automático en disco, descarga este HTML y ábrelo en Chrome/Edge/Safari, o usa Descargar .json / Copiar código aquí abajo.`;
       box.innerHTML = `
         <div><strong>Estado de persistencia:</strong> ${modeLabel}</div>
+        <div><strong>Perfil base activo:</strong> ${profileLabel}</div>
         <div><strong>Cambios propios en sesión:</strong> ${changes} (${Object.keys(userState.checks).length} marcas, ${Object.keys(userState.subChecks).length} sub-marcas, ${Object.keys(userState.counters).length} contadores, ${Object.keys(userState.notes).length} notas, ${userState.customTasks.length} objetivos propios)</div>
-        <div><strong>Último cambio:</strong> ${userState.lastSaved ? new Date(userState.lastSaved).toLocaleString('es-ES') : 'Sin modificaciones aún (usando partida inicial 67,4%)'}</div>
+        <div><strong>Último cambio:</strong> ${userState.lastSaved ? new Date(userState.lastSaved).toLocaleString('es-ES') : `Sin modificaciones aún (${profileLabel})`}</div>
       `;
       const fsMsg = document.getElementById('fsApiMessage');
       if (!window.showSaveFilePicker) {
@@ -4109,21 +4175,58 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       }
     });
 
-    // Reset state (2-click confirmation, sandbox-safe without window.confirm)
+    // Share clean link for friends (starts at 0% on any fresh browser)
+    const shareBtn = document.getElementById('btnShareCleanLink');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async () => {
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        const cleanUrl = isHttp
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://varokaballa.github.io/gta6-panel/';
+        try {
+          await navigator.clipboard.writeText(cleanUrl);
+          showToast('🔗 Enlace copiado (empieza en 0% en navegadores nuevos)');
+        } catch (_) {
+          const box = document.getElementById('backupCodeBox');
+          if (box) { box.value = cleanUrl; box.select(); }
+          showToast('🔗 Enlace listo en el recuadro superior (copia con Ctrl+C)');
+        }
+      });
+    }
+
+    // Reset state to 0% (2-click confirmation, sandbox-safe without window.confirm)
     document.getElementById('btnResetState').addEventListener('click', () => {
       const btn = document.getElementById('btnResetState');
       if (!resetArmed) {
         resetArmed = true;
-        btn.textContent = '⚠️ Pulsa otra vez para confirmar reinicio';
+        btn.textContent = '⚠️ Pulsa otra vez para reiniciar a 0%';
         return;
       }
       resetArmed = false;
-      btn.textContent = 'Reiniciar a estado inicial';
-      userState = cloneDefault();
-      persistState('🔄 Restablecido al estado inicial');
+      btn.textContent = '🆕 Reiniciar todo a 0%';
+      userState = cloneDefault('fresh');
+      persistState('🆕 Todo reiniciado a 0%');
       saveModal.classList.add('hidden');
       render();
     });
+
+    // Load Post-Game 67.4% preset (2-click confirmation)
+    const seedPresetBtn = document.getElementById('btnLoadSeedPreset');
+    if (seedPresetBtn) {
+      seedPresetBtn.addEventListener('click', () => {
+        if (!seedArmed) {
+          seedArmed = true;
+          seedPresetBtn.textContent = '⚠️ Pulsa otra vez para cargar Post-Game (67,4%)';
+          return;
+        }
+        seedArmed = false;
+        seedPresetBtn.textContent = '📦 Plantilla Post-Game (67,4%)';
+        userState = cloneDefault('seed_varo');
+        persistState('📦 Plantilla Post-Game (67,4%) cargada');
+        saveModal.classList.add('hidden');
+        render();
+      });
+    }
 
     // Custom Task Modal
     const customModal = document.getElementById('customModal');
