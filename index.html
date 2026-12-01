@@ -47,88 +47,136 @@
       background: var(--secondary);
       color: var(--foreground);
     }
+    .panel-shell {
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .panel-shell { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+    @media (min-width: 1280px) {
+      .panel-shell { padding-left: 1.75rem; padding-right: 1.75rem; }
+    }
+    @media (min-width: 1920px) {
+      .panel-shell { padding-left: 2.25rem; padding-right: 2.25rem; }
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1680px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 2240px) {
+      .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .zones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .zones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .zones-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 2100px) {
+      .zones-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
 
   <!-- TOP BAR -->
   <header class="sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <!-- Brand & Live Save Indicator -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
-            VI
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">
-              GTA VI — Panel Táctico 100%
-            </h1>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--muted-foreground)]">
-              <span id="saveStatusBadge" class="inline-flex items-center gap-1 font-medium text-[var(--success)]">
-                <span>●</span> <span>Guardado listo</span>
-              </span>
-              <span id="fileLinkBadge" class="hidden text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]"></span>
+    <div class="panel-shell py-2.5">
+      <div class="flex flex-col 2xl:flex-row 2xl:items-center gap-2.5 2xl:gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 2xl:contents">
+          <!-- Brand & Live Save Indicator -->
+          <div class="flex items-center gap-2.5 min-w-0 shrink-0 2xl:order-1">
+            <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
+              VI
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">
+                GTA VI — Panel Táctico 100%
+              </h1>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--muted-foreground)]">
+                <span id="saveStatusBadge" class="inline-flex items-center gap-1 font-medium text-[var(--success)]">
+                  <span>●</span> <span>Guardado listo</span>
+                </span>
+                <span id="fileLinkBadge" class="hidden text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]"></span>
+              </div>
             </div>
           </div>
+
+          <!-- Header Action Buttons -->
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0 2xl:order-3">
+            <button id="btnOpenSaveModal" type="button"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer flex items-center gap-1.5">
+              <span>💾</span><span>Guardado / Backup</span>
+            </button>
+            <button id="btnAddCustom" type="button"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+              + Objetivo
+            </button>
+            <button id="btnThemeStandalone" type="button" title="Cambiar tema (modo archivo local)"
+              class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+              🌓 Tema
+            </button>
+          </div>
         </div>
 
-        <!-- Header Action Buttons -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button id="btnOpenSaveModal" type="button"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer flex items-center gap-1.5">
-            <span>💾</span><span>Guardado / Backup</span>
-          </button>
-          <button id="btnAddCustom" type="button"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-            + Objetivo
-          </button>
-          <button id="btnThemeStandalone" type="button" title="Cambiar tema (modo archivo local)"
-            class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-            🌓 Tema
-          </button>
-        </div>
-      </div>
+        <!-- Compact Progress Strip + Global Search -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 min-w-0 2xl:order-2">
+          <div class="relative flex-1 min-w-0">
+            <input id="globalSearch" type="search" autocomplete="off"
+              placeholder="Buscar coche, zona, código de caja fuerte, animal, naufragio, logro..."
+              class="w-full pl-8 pr-8 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] pointer-events-none">🔍</span>
+            <button id="btnClearSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+          </div>
 
-      <!-- Compact Progress Strip + Global Search -->
-      <div class="mt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <div class="relative flex-1 min-w-0">
-          <input id="globalSearch" type="search" autocomplete="off"
-            placeholder="Buscar coche, zona, código de caja fuerte, animal, naufragio, logro..."
-            class="w-full pl-8 pr-8 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] pointer-events-none">🔍</span>
-          <button id="btnClearSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
-        </div>
-
-        <!-- Quick Filters -->
-        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-          <select id="globalZoneFilter" aria-label="Filtrar por zona"
-            class="flex-1 min-w-[140px] sm:flex-none sm:max-w-[210px] px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
-            <option value="ALL">📍 Todas las zonas</option>
-          </select>
-          <select id="globalStatusFilter" aria-label="Filtrar por estado"
-            class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
-            <option value="all">Todos</option>
-            <option value="pending">Pendientes</option>
-            <option value="done">Completados</option>
-            <option value="noted">Con notas</option>
-          </select>
-          <button id="btnToggleAllGuides" type="button" title="Expandir o contraer todas las guías visibles"
-            class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">
-            📖 Guías
-          </button>
+          <!-- Quick Filters -->
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0 shrink-0">
+            <select id="globalZoneFilter" aria-label="Filtrar por zona"
+              class="flex-1 min-w-[140px] sm:flex-none sm:max-w-[230px] px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="ALL">📍 Todas las zonas</option>
+            </select>
+            <select id="globalStatusFilter" aria-label="Filtrar por estado"
+              class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="all">Todos</option>
+              <option value="pending">Pendientes</option>
+              <option value="done">Completados</option>
+              <option value="noted">Con notas</option>
+            </select>
+            <button id="btnToggleAllGuides" type="button" title="Expandir o contraer todas las guías visibles"
+              class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">
+              📖 Guías
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
       <nav id="mainTabs" aria-label="Secciones del panel"
-        class="mt-2.5 flex items-center gap-1 overflow-x-auto lg:flex-wrap lg:overflow-visible no-scrollbar pb-0.5">
+        class="mt-2.5 flex items-center gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible no-scrollbar pb-0.5">
       </nav>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-5 py-4 pb-16 space-y-4">
+  <main id="appMain" class="panel-shell py-4 lg:py-5 pb-16 space-y-4 lg:space-y-5">
   </main>
 
   <!-- SAVE / BACKUP / SYNC MODAL -->
@@ -2416,7 +2464,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
               No se encontraron elementos con esos filtros.
             </div>
           ` : `
-            <div class="space-y-2.5">
+            <div class="cards-grid">
               ${all.map(item => renderItemCard({
                 id: item.id,
                 title: item.title,
@@ -2457,31 +2505,33 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       ];
 
       const customHtml = userState.customTasks.length > 0 ? `
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold">📌 Tus Objetivos Personalizados (${userState.customTasks.length})</h3>
-          ${userState.customTasks.map(ct => renderItemCard({
-            id: ct.id, title: ct.title, zone: ct.zone, badge: 'Objetivo propio',
-            done: !!ct.done, isCustom: true, mapUrl: ct.mapUrl || D.MAPS.leonida_mapgenie, guide: ct.guide
-          })).join('')}
-        </div>
+        <section class="space-y-2.5">
+          <h3 class="text-sm font-bold px-1">📌 Tus Objetivos Personalizados (${userState.customTasks.length})</h3>
+          <div class="cards-grid">
+            ${userState.customTasks.map(ct => renderItemCard({
+              id: ct.id, title: ct.title, zone: ct.zone, badge: 'Objetivo propio',
+              done: !!ct.done, isCustom: true, mapUrl: ct.mapUrl || D.MAPS.leonida_mapgenie, guide: ct.guide
+            })).join('')}
+          </div>
+        </section>
       ` : '';
 
       return `
         <!-- Hero Player Status -->
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 lg:p-5 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1">
               <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Estado Actual de tu Partida · Post-Game</div>
-              <h2 class="text-lg font-bold leading-tight">Ruta Táctica al 100% y Colección Completa de Leonida</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">
+              <h2 class="text-lg xl:text-xl font-bold leading-tight">Ruta Táctica al 100% y Colección Completa de Leonida</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
                 Historia completada (final: mueren Jason y Lucía) · Narcóticos, Joyas, Billetes Marcados, 200 Vehículos Base y 50 Armas al 100%.
               </p>
             </div>
-            <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+            <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3.5 py-2">
               <div class="text-xs text-[var(--muted-foreground)]">% En juego:</div>
               <input id="inputOfficialPct" type="number" step="0.1" min="0" max="100" value="${userState.officialPct}"
-                class="w-16 text-right font-mono font-bold text-sm bg-transparent text-[var(--foreground)] border-b border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
-              <span class="text-sm font-bold">%</span>
+                class="w-16 text-right font-mono font-bold text-sm sm:text-base bg-transparent text-[var(--foreground)] border-b border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+              <span class="text-sm sm:text-base font-bold">%</span>
             </div>
           </div>
 
@@ -2503,15 +2553,15 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         </section>
 
         <!-- Progress Overview Grid -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
           ${cards.map(c => `
             <button type="button" data-jump-tab="${c.tab}"
-              class="text-left p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer space-y-2">
+              class="text-left p-3.5 lg:p-4 rounded-xl bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer space-y-2.5 transition">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold truncate">${esc(c.title)}</span>
-                <span class="text-xs text-[var(--muted-foreground)]">→</span>
+                <span class="text-xs sm:text-sm font-semibold truncate">${esc(c.title)}</span>
+                <span class="text-xs text-[var(--muted-foreground)] shrink-0">→</span>
               </div>
-              <div class="text-base font-bold font-mono tabular-nums">${esc(c.val)}</div>
+              <div class="text-base xl:text-lg font-bold font-mono tabular-nums">${esc(c.val)}</div>
               ${progressBar(c.cur, c.max, c.cur >= c.max ? '--success' : '--primary')}
               <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(c.note)}</div>
             </button>
@@ -2519,10 +2569,10 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         </section>
 
         <!-- Priority Action Route & Key Warnings -->
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5">
-            <h3 class="text-sm font-bold">🎯 Orden Táctico Recomendado Ahora Mismo</h3>
-            <ol class="text-xs space-y-2 list-decimal pl-4 text-[var(--foreground)]">
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 lg:p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold">🎯 Orden Táctico Recomendado Ahora Mismo</h3>
+            <ol class="text-xs xl:text-sm leading-relaxed space-y-2 list-decimal pl-4 text-[var(--foreground)]">
               <li><strong>Termina Randy (5 coches + Mansion Thrax)</strong>: te da 25.000 $, el Tempesta de Raúl, el garaje <em>Domestic Timbers</em>, logro <em>Supply & Demand</em> y +6 Tareas Opcionales.</li>
               <li><strong>Recoge los garajes instantáneos</strong>: <em>Del Rio Blvd</em> (código <code class="kbd-code">92665</code> + Growler rosa), <em>McClane Garage</em> (interactuar puerta en East Hamlet) y los <em>5 Murales 1010</em> → <em>Southside Storage</em> (código <code class="kbd-code">1010</code> + Cheetah 1010).</li>
               <li><strong>Haz los 7 Payday Loans + 8 Cámaras Acorazadas</strong>: usa chivatazos de Yasmani (10k $). Al hacer 5 cámaras salta <em>Maximum Withdrawal</em> (40G).</li>
@@ -2531,9 +2581,9 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             </ol>
           </div>
 
-          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5">
-            <h3 class="text-sm font-bold">⚠️ Mecánicas Clave y Recordatorios Anti-Error</h3>
-            <ul class="text-xs space-y-2 list-disc pl-4 text-[var(--foreground)]">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 lg:p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold">⚠️ Mecánicas Clave y Recordatorios Anti-Error</h3>
+            <ul class="text-xs xl:text-sm leading-relaxed space-y-2 list-disc pl-4 text-[var(--foreground)]">
               <li><strong>Trucos:</strong> Deshabilitan logros y guardado en la ranura activa. Usa SIEMPRE una ranura manual aparte antes de probar trucos.</li>
               <li><strong>Bug de garaje "lleno":</strong> Vende un coche barato en el taller para forzar el recálculo de plazas libres.</li>
               <li><strong>Traje de buceo y Arpón:</strong> El traje se quita al pisar tierra firme (recoger en muelle de Kenton, Capri o Watson Bay Marina). Arpón permanente <em>Arras Bullhead</em> con Jimmy el Borracho (SO casa de Jason, 02:00–04:00 AM, ≥ 5 $).</li>
@@ -2582,11 +2632,11 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
             ` : ''}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="zones-grid">
             ${zoneCounts.map(zc => {
               const active = selectedZone === zc.zone;
               return `
-                <button type="button" data-pick-zone="${esc(zc.zone)}"
+                <button type="button" data-pick-zone="${esc(zc.zone)}" title="${esc(zc.zone)}"
                   class="text-left p-2.5 rounded-lg border cursor-pointer transition ${
                     active
                       ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
@@ -2604,31 +2654,33 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         </section>
 
         <section class="space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 class="text-sm font-bold">
               ${selectedZone ? `📍 ${esc(selectedZone)} (${filtered.length} elementos)` : `Todas las zonas (${filtered.length} elementos)`}
             </h3>
             <span class="text-xs text-[var(--muted-foreground)]">Usa el filtro superior "Pendientes" para ver solo lo que te falta</span>
           </div>
-          ${filtered.map(item => renderItemCard({
-            id: item.id,
-            title: item.title,
-            zone: item.zone,
-            subzone: item.subzone,
-            badge: item.section,
-            extraBadges: item.badge && item.badge !== item.section ? [item.badge] : [],
-            done: item.done,
-            hideCheckbox: !!item.isMulti,
-            isCustom: !!item.isCustom,
-            mapUrl: item.mapUrl,
-            summary: item.summary,
-            guide: item.guide,
-            customControlsHtml: item.isMulti ? `
-              <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
-                Abrir en ${esc(item.section)} →
-              </button>
-            ` : ''
-          })).join('')}
+          <div class="cards-grid">
+            ${filtered.map(item => renderItemCard({
+              id: item.id,
+              title: item.title,
+              zone: item.zone,
+              subzone: item.subzone,
+              badge: item.section,
+              extraBadges: item.badge && item.badge !== item.section ? [item.badge] : [],
+              done: item.done,
+              hideCheckbox: !!item.isMulti,
+              isCustom: !!item.isCustom,
+              mapUrl: item.mapUrl,
+              summary: item.summary,
+              guide: item.guide,
+              customControlsHtml: item.isMulti ? `
+                <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
+                  Abrir en ${esc(item.section)} →
+                </button>
+              ` : ''
+            })).join('')}
+          </div>
         </section>
       `;
     }
@@ -2665,36 +2717,38 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           return `
             <section class="space-y-2.5">
               <h3 class="text-sm font-bold px-1">${esc(gName)} (${items.length})</h3>
-              ${items.map(item => {
-                const st = m.c100Map[item.id];
-                let ctrl = '';
-                if (item.type === 'counter') {
-                  ctrl = renderCounterControl(item.id, st.cur, item.target, item.step || 1, item.id.includes('fenced') ? ' $' : '');
-                } else if (item.type === 'linked_counter') {
-                  ctrl = `
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-xs font-mono font-semibold">${st.cur} / ${item.target}</span>
-                      <button type="button" data-jump-tab="${item.linkTab}"
-                        class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
-                        Abrir guía y lista detallada →
-                      </button>
-                    </div>
-                    <div class="mt-2">${progressBar(st.cur, item.target, st.done ? '--success' : '--primary')}</div>
-                  `;
-                }
-                return renderItemCard({
-                  id: item.id,
-                  title: item.title,
-                  zone: item.zone,
-                  badge: st.done ? '✓ Completo' : `${st.cur}/${item.target}`,
-                  done: st.done,
-                  hideCheckbox: item.type !== 'check',
-                  mapUrl: item.mapUrl,
-                  summary: item.summary,
-                  guide: item.guide,
-                  customControlsHtml: ctrl
-                });
-              }).join('')}
+              <div class="cards-grid">
+                ${items.map(item => {
+                  const st = m.c100Map[item.id];
+                  let ctrl = '';
+                  if (item.type === 'counter') {
+                    ctrl = renderCounterControl(item.id, st.cur, item.target, item.step || 1, item.id.includes('fenced') ? ' $' : '');
+                  } else if (item.type === 'linked_counter') {
+                    ctrl = `
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono font-semibold">${st.cur} / ${item.target}</span>
+                        <button type="button" data-jump-tab="${item.linkTab}"
+                          class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
+                          Abrir guía y lista detallada →
+                        </button>
+                      </div>
+                      <div class="mt-2">${progressBar(st.cur, item.target, st.done ? '--success' : '--primary')}</div>
+                    `;
+                  }
+                  return renderItemCard({
+                    id: item.id,
+                    title: item.title,
+                    zone: item.zone,
+                    badge: st.done ? '✓ Completo' : `${st.cur}/${item.target}`,
+                    done: st.done,
+                    hideCheckbox: item.type !== 'check',
+                    mapUrl: item.mapUrl,
+                    summary: item.summary,
+                    guide: item.guide,
+                    customControlsHtml: ctrl
+                  });
+                }).join('')}
+              </div>
             </section>
           `;
         }).join('')}
@@ -2720,7 +2774,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           ${progressBar(m.randyDone, 22, m.randyDone >= 22 ? '--success' : '--primary')}
         </section>
 
-        <section class="space-y-2.5">
+        <section class="cards-grid">
           ${items.map(r => renderItemCard({
             id: r.id,
             title: r.title,
@@ -2767,20 +2821,22 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         <!-- 5 Murales 1010 Block -->
         ${murals.length > 0 ? `
           <section class="space-y-2.5">
-            <div class="flex items-center justify-between px-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
               <h3 class="text-sm font-bold">🎨 Secreto de los 5 Murales 1010 (${m.muralsDone}/5 → Southside Storage + Grotti Cheetah \'95)</h3>
               <span class="text-xs text-[var(--muted-foreground)]">Usa CÁMARA del móvil (NO WAiNK)</span>
             </div>
-            ${murals.map(mu => renderItemCard({
-              id: mu.id,
-              title: mu.title,
-              zone: mu.zone,
-              subzone: mu.subzone,
-              badge: 'Mural 1010',
-              done: isDone(mu.id, false),
-              mapUrl: mu.mapUrl,
-              guide: mu.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${murals.map(mu => renderItemCard({
+                id: mu.id,
+                title: mu.title,
+                zone: mu.zone,
+                subzone: mu.subzone,
+                badge: 'Mural 1010',
+                done: isDone(mu.id, false),
+                mapUrl: mu.mapUrl,
+                guide: mu.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
 
@@ -2790,17 +2846,19 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           return `
             <section class="space-y-2.5">
               <h3 class="text-sm font-bold px-1">${esc(cat)} (${items.length})</h3>
-              ${items.map(g => renderItemCard({
-                id: g.id,
-                title: g.title,
-                zone: g.zone,
-                subzone: `${g.unlock} · ${g.spots} plaza${g.spots > 1 ? 's' : ''}`,
-                badge: `${g.spots} plaza${g.spots > 1 ? 's' : ''}`,
-                done: isDone(g.id, g.defaultDone),
-                mapUrl: g.mapUrl,
-                summary: g.summary,
-                guide: g.guide
-              })).join('')}
+              <div class="cards-grid">
+                ${items.map(g => renderItemCard({
+                  id: g.id,
+                  title: g.title,
+                  zone: g.zone,
+                  subzone: `${g.unlock} · ${g.spots} plaza${g.spots > 1 ? 's' : ''}`,
+                  badge: `${g.spots} plaza${g.spots > 1 ? 's' : ''}`,
+                  done: isDone(g.id, g.defaultDone),
+                  mapUrl: g.mapUrl,
+                  summary: g.summary,
+                  guide: g.guide
+                })).join('')}
+              </div>
             </section>
           `;
         }).join('')}
@@ -2831,7 +2889,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
               </a>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
               <div class="font-semibold mb-1">Cámaras Acorazadas: ${m.vaultsDone} / 8</div>
               ${progressBar(m.vaultsDone, 8, '--primary')}
@@ -2850,39 +2908,45 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         ${vaults.length > 0 ? `
           <section class="space-y-2.5">
             <h3 class="text-sm font-bold px-1">🔐 Las 8 Cámaras Acorazadas (Grandes Bancos — hasta 205.000 $ c/u)</h3>
-            ${vaults.map(v => renderItemCard({
-              id: v.id, title: v.title, zone: v.zone,
-              subzone: `Botín: ${v.take} · Seguridad: ${v.security}`,
-              badge: `Código: ${v.safeCode}`,
-              done: isDone(v.id, v.defaultDone),
-              mapUrl: v.mapUrl, guide: v.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${vaults.map(v => renderItemCard({
+                id: v.id, title: v.title, zone: v.zone,
+                subzone: `Botín: ${v.take} · Seguridad: ${v.security}`,
+                badge: `Código: ${v.safeCode}`,
+                done: isDone(v.id, v.defaultDone),
+                mapUrl: v.mapUrl, guide: v.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
 
         ${loans.length > 0 ? `
           <section class="space-y-2.5">
             <h3 class="text-sm font-bold px-1">💸 Los 7 Préstamos a Corto Plazo (Payday Loans)</h3>
-            ${loans.map(l => renderItemCard({
-              id: l.id, title: l.title, zone: l.zone,
-              subzone: `Botín: ${l.take} · Seguridad: ${l.security}`,
-              badge: 'Payday Loan',
-              done: isDone(l.id, l.defaultDone),
-              mapUrl: l.mapUrl, guide: l.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${loans.map(l => renderItemCard({
+                id: l.id, title: l.title, zone: l.zone,
+                subzone: `Botín: ${l.take} · Seguridad: ${l.security}`,
+                badge: 'Payday Loan',
+                done: isDone(l.id, l.defaultDone),
+                mapUrl: l.mapUrl, guide: l.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
 
         ${smalls.length > 0 ? `
           <section class="space-y-2.5">
             <h3 class="text-sm font-bold px-1">🏦 Los 14 Bancos Pequeños (Caja registradora + Caja fuerte)</h3>
-            ${smalls.map(b => renderItemCard({
-              id: b.id, title: b.title, zone: b.zone,
-              subzone: `Botín: ${b.take} · Seguridad: ${b.security}`,
-              badge: `Código: ${b.safeCode}`,
-              done: isDone(b.id, b.defaultDone),
-              mapUrl: b.mapUrl, guide: b.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${smalls.map(b => renderItemCard({
+                id: b.id, title: b.title, zone: b.zone,
+                subzone: `Botín: ${b.take} · Seguridad: ${b.security}`,
+                badge: `Código: ${b.safeCode}`,
+                done: isDone(b.id, b.defaultDone),
+                mapUrl: b.mapUrl, guide: b.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
       `;
@@ -2916,16 +2980,18 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           return `
             <section class="space-y-2.5">
               <h3 class="text-sm font-bold px-1">⚔️ ${esc(gangName)} (${items.length})</h3>
-              ${items.map(g => renderItemCard({
-                id: g.id,
-                title: g.title,
-                zone: g.zone,
-                subzone: `${g.subzone} · Valiosos: ${g.valuables}`,
-                badge: `Código: ${g.safeCode}`,
-                done: isDone(g.id, false),
-                mapUrl: g.mapUrl,
-                guide: g.guide
-              })).join('')}
+              <div class="cards-grid">
+                ${items.map(g => renderItemCard({
+                  id: g.id,
+                  title: g.title,
+                  zone: g.zone,
+                  subzone: `${g.subzone} · Valiosos: ${g.valuables}`,
+                  badge: `Código: ${g.safeCode}`,
+                  done: isDone(g.id, false),
+                  mapUrl: g.mapUrl,
+                  guide: g.guide
+                })).join('')}
+              </div>
             </section>
           `;
         }).join('')}
@@ -2962,7 +3028,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
               </a>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
               <div class="font-semibold mb-1">Galerías de Tiro (Oro): ${m.rangeGoldsDone} / 42 (Logro The Shootist · 40G)</div>
               ${progressBar(m.rangeGoldsDone, 42, '--primary')}
@@ -2981,27 +3047,29 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
               <h3 class="text-sm font-bold">🔫 Galerías de Tiro — Griffin (18 Oros) y Rodgers Ranch (24 Oros)</h3>
               <p class="text-xs text-[var(--muted-foreground)]">Compra el pase de 5 $ al dependiente en cada galería para activar los desafíos en el mapa.</p>
             </div>
-            ${ranges.map(r => {
-              let gd = 0;
-              const checksHtml = r.tiers.map((tier, idx) => {
-                const sid = `${r.id}::g${idx}`;
-                const chk = isSubDone(sid, false);
-                if (chk) gd++;
-                return `
-                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer select-none">
-                    <input type="checkbox" data-subtoggle-id="${esc(sid)}" ${chk ? 'checked' : ''} class="w-3.5 h-3.5" />
-                    <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">🥇 ${esc(tier)}</span>
-                  </label>
-                `;
-              }).join('');
-              return renderItemCard({
-                id: r.id, title: r.title, zone: r.zone, subzone: r.venue,
-                badge: `${gd}/${r.golds} Oros`,
-                done: gd >= r.golds, hideCheckbox: true,
-                mapUrl: r.mapUrl, guide: r.guide,
-                customControlsHtml: `<div class="flex flex-wrap gap-1.5">${checksHtml}</div>`
-              });
-            }).join('')}
+            <div class="cards-grid">
+              ${ranges.map(r => {
+                let gd = 0;
+                const checksHtml = r.tiers.map((tier, idx) => {
+                  const sid = `${r.id}::g${idx}`;
+                  const chk = isSubDone(sid, false);
+                  if (chk) gd++;
+                  return `
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer select-none">
+                      <input type="checkbox" data-subtoggle-id="${esc(sid)}" ${chk ? 'checked' : ''} class="w-3.5 h-3.5" />
+                      <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">🥇 ${esc(tier)}</span>
+                    </label>
+                  `;
+                }).join('');
+                return renderItemCard({
+                  id: r.id, title: r.title, zone: r.zone, subzone: r.venue,
+                  badge: `${gd}/${r.golds} Oros`,
+                  done: gd >= r.golds, hideCheckbox: true,
+                  mapUrl: r.mapUrl, guide: r.guide,
+                  customControlsHtml: `<div class="flex flex-wrap gap-1.5">${checksHtml}</div>`
+                });
+              }).join('')}
+            </div>
           </section>
         ` : ''}
 
@@ -3014,28 +3082,30 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
                 Truco clave: solo debes batir el tiempo par en C1 y C2 (28 tiempos); <strong>en C3 basta con terminar sin tiempo límite</strong>. Baja la sensibilidad de cámara a ≤ 4 y mantén stick izquierdo a fondo.
               </p>
             </div>
-            ${drones.map(v => {
-              let dd = 0;
-              const labels = [`C1 (Par ${v.par1})`, `C2 (Par ${v.par2})`, `C3 (Solo terminar)`];
-              const checksHtml = labels.map((lbl, idx) => {
-                const sid = `${v.id}::r${idx + 1}`;
-                const chk = isSubDone(sid, false);
-                if (chk) dd++;
-                return `
-                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer select-none">
-                    <input type="checkbox" data-subtoggle-id="${esc(sid)}" ${chk ? 'checked' : ''} class="w-3.5 h-3.5" />
-                    <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(lbl)}</span>
-                  </label>
-                `;
-              }).join('');
-              return renderItemCard({
-                id: v.id, title: v.title, zone: v.zone, subzone: v.races,
-                badge: `${dd}/3 · Dif: ${v.difficulty}`,
-                done: dd >= 3, hideCheckbox: true,
-                mapUrl: v.mapUrl, guide: v.guide,
-                customControlsHtml: `<div class="flex flex-wrap gap-1.5">${checksHtml}</div>`
-              });
-            }).join('')}
+            <div class="cards-grid">
+              ${drones.map(v => {
+                let dd = 0;
+                const labels = [`C1 (Par ${v.par1})`, `C2 (Par ${v.par2})`, `C3 (Solo terminar)`];
+                const checksHtml = labels.map((lbl, idx) => {
+                  const sid = `${v.id}::r${idx + 1}`;
+                  const chk = isSubDone(sid, false);
+                  if (chk) dd++;
+                  return `
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer select-none">
+                      <input type="checkbox" data-subtoggle-id="${esc(sid)}" ${chk ? 'checked' : ''} class="w-3.5 h-3.5" />
+                      <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(lbl)}</span>
+                    </label>
+                  `;
+                }).join('');
+                return renderItemCard({
+                  id: v.id, title: v.title, zone: v.zone, subzone: v.races,
+                  badge: `${dd}/3 · Dif: ${v.difficulty}`,
+                  done: dd >= 3, hideCheckbox: true,
+                  mapUrl: v.mapUrl, guide: v.guide,
+                  customControlsHtml: `<div class="flex flex-wrap gap-1.5">${checksHtml}</div>`
+                });
+              }).join('')}
+            </div>
           </section>
         ` : ''}
       `;
@@ -3081,25 +3151,29 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         ${guides.length > 0 ? `
           <section class="space-y-2.5">
             <h3 class="text-sm font-bold px-1">⚓ Equipo Imprescindible y Misión Final</h3>
-            ${guides.map(g => renderItemCard({
-              id: g.id, title: g.title, zone: g.zone, badge: 'Esencial',
-              done: isDone(g.id, false), mapUrl: g.mapUrl, guide: g.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${guides.map(g => renderItemCard({
+                id: g.id, title: g.title, zone: g.zone, badge: 'Esencial',
+                done: isDone(g.id, false), mapUrl: g.mapUrl, guide: g.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
 
         ${wrecks.length > 0 ? `
           <section class="space-y-2.5">
             <h3 class="text-sm font-bold px-1">🏴‍☠️ Los 8 Naufragios y sus 45 Reliquias</h3>
-            ${wrecks.map(w => renderItemCard({
-              id: w.id, title: w.title, zone: w.zone,
-              subzone: `${w.subzone} · ${w.treasures} piezas`,
-              badge: w.countsForSet ? 'Set Kenton' : 'Historia',
-              done: isDone(w.id, w.defaultDone),
-              mapUrl: w.mapUrl,
-              summary: `Reliquias: ${w.finds}`,
-              guide: w.guide
-            })).join('')}
+            <div class="cards-grid">
+              ${wrecks.map(w => renderItemCard({
+                id: w.id, title: w.title, zone: w.zone,
+                subzone: `${w.subzone} · ${w.treasures} piezas`,
+                badge: w.countsForSet ? 'Set Kenton' : 'Historia',
+                done: isDone(w.id, w.defaultDone),
+                mapUrl: w.mapUrl,
+                summary: `Reliquias: ${w.finds}`,
+                guide: w.guide
+              })).join('')}
+            </div>
           </section>
         ` : ''}
       `;
@@ -3133,13 +3207,15 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
 
         <section class="space-y-2.5">
           <h3 class="text-sm font-bold px-1">🎯 Las 15 Target Decks de Bret Vogel (12 Multi-Animal + 3 Únicos)</h3>
-          ${decks.map(b => renderItemCard({
-            id: b.id, title: b.title, zone: b.zone,
-            subzone: `Objetivos: ${b.animals}`,
-            badge: b.num >= 13 ? '★ Animal Único (Fair Game)' : `Lista ${b.num}/15`,
-            done: isDone(b.id, false),
-            mapUrl: b.mapUrl, guide: b.guide
-          })).join('')}
+          <div class="cards-grid">
+            ${decks.map(b => renderItemCard({
+              id: b.id, title: b.title, zone: b.zone,
+              subzone: `Objetivos: ${b.animals}`,
+              badge: b.num >= 13 ? '★ Animal Único (Fair Game)' : `Lista ${b.num}/15`,
+              done: isDone(b.id, false),
+              mapUrl: b.mapUrl, guide: b.guide
+            })).join('')}
+          </div>
         </section>
       `;
     }
@@ -3169,12 +3245,14 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           return `
             <section class="space-y-2.5">
               <h3 class="text-sm font-bold px-1">${esc(cat)} (${items.length})</h3>
-              ${items.map(v => renderItemCard({
-                id: v.id, title: v.title, zone: v.zone, subzone: v.subzone,
-                badge: v.category,
-                done: isDone(v.id, v.defaultDone),
-                mapUrl: v.mapUrl, guide: v.guide
-              })).join('')}
+              <div class="cards-grid">
+                ${items.map(v => renderItemCard({
+                  id: v.id, title: v.title, zone: v.zone, subzone: v.subzone,
+                  badge: v.category,
+                  done: isDone(v.id, v.defaultDone),
+                  mapUrl: v.mapUrl, guide: v.guide
+                })).join('')}
+              </div>
             </section>
           `;
         }).join('')}
@@ -3192,7 +3270,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           ${progressBar(m.eggsDone, m.eggsTotal, '--primary')}
         </section>
 
-        <section class="space-y-2.5">
+        <section class="cards-grid">
           ${items.map(e => renderItemCard({
             id: e.id, title: e.title, zone: e.zone, subzone: e.subzone,
             badge: `Mejora: ${e.stat}`,
@@ -3226,16 +3304,18 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           const items = D.ACHIEVEMENTS.filter(a => a.cat === cat).filter(a => matchesFilters({ ...a, done: isDone(a.id, a.defaultDone) }));
           if (items.length === 0) return '';
           return `
-            <section class="space-y-2">
+            <section class="space-y-2.5">
               <h3 class="text-sm font-bold px-1">${esc(cat)}</h3>
-              ${items.map(a => renderItemCard({
-                id: a.id, title: a.title, zone: a.zone,
-                badge: `${a.g}G`,
-                done: isDone(a.id, a.defaultDone),
-                mapUrl: D.MAPS.leonida_mapgenie,
-                summary: a.guide,
-                guide: a.guide
-              })).join('')}
+              <div class="cards-grid">
+                ${items.map(a => renderItemCard({
+                  id: a.id, title: a.title, zone: a.zone,
+                  badge: `${a.g}G`,
+                  done: isDone(a.id, a.defaultDone),
+                  mapUrl: D.MAPS.leonida_mapgenie,
+                  summary: a.guide,
+                  guide: a.guide
+                })).join('')}
+              </div>
             </section>
           `;
         }).join('')}
