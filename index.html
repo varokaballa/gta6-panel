@@ -318,6 +318,9 @@ window.GTAVI_DATA.MAPS = {
   shooting_ranges: 'https://www.gtabase.com/gta-6/map/?feature=shooting-range',
   drone_races: 'https://www.gtabase.com/gta-6/map/?feature=drone-race',
   murals_1010: 'https://www.gtabase.com/gta-6/map/?feature=mural',
+  easter_eggs: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+  random_events: 'https://www.gtabase.com/gta-6/map/?feature=random-event',
+  stat_boosts_guide: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
   banks_guide: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
   gangs_guide: 'https://metaforge.app/gta-6/gta-6-gang-operations-locations',
   randy_guide: 'https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/',
@@ -1578,26 +1581,394 @@ window.GTAVI_DATA.VEHICLES = [
 ];
 
 // ============================================================================
-// EASTER EGGS (MEJORAS PERMANENTES DE ATRIBUTOS) Y SECRETOS
+// EASTER EGGS (MEJORAS PERMANENTES DE ATRIBUTOS) Y SECRETOS COMPLETOS (27)
 // ============================================================================
 window.GTAVI_DATA.EASTER_EGGS = [
-  // Resistencia
-  { id: 'egg.mushrooms', stat: 'Resistencia', title: 'Circuito Psicodélico de Setas', zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Lago Tallaloko', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Resistencia. Dirígete al entorno del Lago Tallaloko (East Lummox County) y completa el circuito psicodélico de setas.' },
-  { id: 'egg.noflushers', stat: 'Resistencia', title: 'La Descarga Final (#NOFLUSHERS)', zone: 'Key Lento / Leonida Keys', subzone: 'Corsair Key', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Resistencia. Misión de Dr. Merle (#NOFLUSHERS) en Corsair Key. ¡CRUCIAL!: Métete dentro de la cámara ANTES de salir para recibir la mejora permanente.' },
-  { id: 'egg.kyle_strawberry', stat: 'Resistencia', title: 'Fresa Mutante de Kyle', zone: 'Port Gellhorn / Kelly County', subzone: 'Starlet Motel / McKittrick Farm', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Resistencia. Durante/tras la cadena secundaria de Kyle (McKittrick Farm / Starlet Motel), encuentra y COME la fresa mutante.' },
-  { id: 'egg.alien', stat: 'Resistencia + Salud + Concentración', title: '★ Abducción Alienígena y Rescate (Triple Mejora + Logro)', zone: 'Port Gellhorn / Kelly County', subzone: 'Cerca de Starlet Motel (DE NOCHE)', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de los 3 ATRIBUTOS (Resistencia, Salud y Concentración) y relacionado con el logro secreto "The Truth Is Out There" (5G).\n1. Busca de noche un coche con las luces parpadeando cerca del Starlet Motel.\n2. Interactúa con el evento.\n3. Ve a dormir para activar la secuencia de abducción y el rescate posterior.' },
+  // --- 1. MEJORAS PERMANENTES DE ATRIBUTOS (9) ---
+  {
+    id: 'egg.alien',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Salud + Resistencia + Concentración',
+    time: '🌙 00:00 – 04:00 (mejor ~02:00)',
+    prereq: 'Ir SOLO · Cap. 2+ · Logro 5G',
+    title: '★ Abducción Alienígena y Rescate (Triple Mejora + Logro)',
+    zone: 'Port Gellhorn / Kelly County',
+    subzone: 'Fase 1: caminos rurales al O/NO del Starlet Motel · Fase 3: Nave vallada (Abandoned Site) al sur de Hamlet',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
+    guide: '📍 CÓMO LLEGAR:\n• Fase 1: caminos de tierra al oeste/noroeste del Starlet Motel (Port Gellhorn, Kelly County).\n• Fase 3: recinto vallado "Abandoned Site" junto a la vieja pista de aterrizaje al sur de Hamlet / noreste de Cottonmouth Lake (Grassrivers).\n\n⏰ HORA Y REQUISITOS:\n• Fase 1 SOLO DE NOCHE (00:00–04:00, ideal ~02:00 AM) e IR SOLO (sin pareja). Disponible desde Cap. 2 con Jason o Lucía. Si el coche no sale, vuelve otra noche.\n\n📋 PASO A PASO:\n1. Fase 1 (Abducción): busca el coche abandonado con luces parpadeando junto a un cartel de sendero, sigue el rastro de ropa al bosque y vuelve al coche. Al despertar salta el logro "The Truth Is Out There" (5G).\n2. Fase 2 (Sueño): duerme en tu piso franco con el personaje abducido hasta despertar en una sala blanca. Pasa la puerta negra, cruza en sigilo la sala de huevos e interactúa con el orbe del sistema solar.\n3. ANOTA TU CÓDIGO DE 4 DÍGITOS leyendo las rayas sobre el teclado (cambia en cada partida; el "2314" pintado en la pared NO sirve).\n4. Panel de luces azules: pulsa en orden 4º → 3º → 4º → 3º → 1º. Coge la botella de leche (puerta izq.) e insértala en la máquina (puerta der.).\n5. Fase 3 (Rescate real): embiste la verja del Abandoned Site al sur de Hamlet, introduce TU código del sueño (aparece en Notas al acercarte), baja en ascensor, repite el orden de botones (4-3-4-3-1), coloca la leche en la cápsula y saca al alien en brazos hasta el exterior.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Salud, Resistencia y Concentración + logro "The Truth Is Out There" (5G) + Meteorito vendible.'
+  },
+  {
+    id: 'egg.hell_circles',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Salud Permanente',
+    time: '🌙 22:00 – 04:00 (mejor 00:00–04:00)',
+    prereq: 'Ir SOLO · Cap. 2+ · Arma única',
+    title: 'Círculos del Infierno (Pelea contra Satán)',
+    zone: 'Port Gellhorn / Kelly County',
+    subzone: 'Norte de Port Gellhorn, Gellhorn Avenue — garaje abierto con luz roja y grafiti "Hellhole"',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
+    guide: '📍 CÓMO LLEGAR:\n• Parte norte de Port Gellhorn, siguiendo Gellhorn Avenue (pasada la zona de atracos). Busca una casa residencial con el garaje abierto iluminado en rojo, música metal y grafiti "Hellhole".\n\n⏰ HORA Y REQUISITOS:\n• Entre 22:00 y 04:00 AM (más fiable entre 00:00 y 04:00).\n• ⚠️ IMPRESCINDIBLE IR SOLO: si llevas a tu pareja contigo, el garaje estará cerrado (usa Split Up antes). Disponible desde Cap. 2.\n\n📋 PASO A PASO:\n1. Entra al garaje rojo y habla con los dos metaleros (elige "Having fun?" / "It\'s good" / "Rock On").\n2. Cuando llegue Steve the Serpent, súbete a la furgoneta hasta el campamento y mira fijamente la hoguera (L2/LT).\n3. En el Infierno, avanza limpiando demonios con la escopeta.\n4. Jefe Satán: es invulnerable al principio — dispara primero a las CABRAS NEGRAS que invoca hasta que su barra de vida se ponga roja, y entonces remátalo.\n5. ⚠️ ¡NO TE VAYAS SIN EL ARMA!: al despertar en el trono, recoge la escopeta única debajo del trono.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Salud máxima + escopeta única "Hellspawn Comshot 12" + camiseta y tatuaje Circles of Hell.'
+  },
+  {
+    id: 'egg.mushrooms',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Resistencia Permanente',
+    time: '🕒 Cualquier hora',
+    prereq: 'Cap. 1+ · Solo beneficia a quien come',
+    title: 'Circuito Psicodélico de Setas (Mushroom Trip / Backrooms)',
+    zone: 'Mount Kalaga / Lummox County / Emerald Springs',
+    subzone: 'Orilla sureste de Lake Tallaloko, zona de obras al norte de Millport (contenedor naranja abierto)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
+    guide: '📍 CÓMO LLEGAR:\n• Ve al norte de Millport hasta el pequeño campamento de obras pegado a la orilla sureste de Lake Tallaloko (East Lummox County). Busca un contenedor marítimo NARANJA abierto.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora del día o de la noche. Sin requisitos de historia (desde exploración libre en Cap. 1).\n• Nota: el aumento permanente solo se aplica al protagonista que consume las setas (elige a quien quieras subir).\n\n📋 PASO A PASO:\n1. Entra al contenedor naranja y acércate a la mesa de trabajo donde hay un bote/caja etiquetado como "???".\n2. Interactúa para comer las setas y entrar al laberinto psicodélico flotante.\n3. Supera el circuito de contenedores, troncos, agua y plataformas activando los interruptores hasta llegar de vuelta a tu propio cuerpo.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Resistencia máxima + tatuaje "Mind Maze Left Leg Award".'
+  },
+  {
+    id: 'egg.noflushers',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Resistencia Permanente',
+    time: '🕒 Cualquier hora',
+    prereq: 'Cap. 1+ · ⚠️ Entrar a la cámara al final',
+    title: 'La Descarga Final (#NOFLUSHERS — Dr. Merle)',
+    zone: 'Key Lento / Leonida Keys',
+    subzone: 'Inicio: baño público de Corsair Key (o club NINE1NINE) → Frank\'s Waffles (Tequesta) → Depuradora Gloriana Key',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
+    guide: '📍 CÓMO LLEGAR:\n• Inicio: baño público masculino de Corsair Key (junto a Key Lento) o el último cubículo del baño del club NINE1NINE en Vice City.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde Cap. 1 (Jason o Lucía). ⚠️ PERDIBLE SI SALES SIN ENTRAR A LA CÁMARA AL FINAL.\n\n📋 PASO A PASO:\n1. Escanea el póster QR "Stop! Don\'t Flush" (#NOFLUSHERS) con la app WAiNK IT.\n2. Responde "TRUTH" al mensaje de texto.\n3. Ve a Frank\'s Waffles en Tequesta (Vice City) y siéntate frente al Dr. Merle.\n4. Síguele en su camión hasta la planta depuradora de aguas de Gloriana Key.\n5. En el panel de control interior, deja TODOS los botones en verde y luego pulsa el botón rojo separado.\n6. Cuando el Dr. Merle entre en la cámara, pulsa el botón para descargarlo.\n7. ⚠️ ¡PASO CRUCIAL!: ANTES de irte de la planta, MÉTETE TÚ dentro de la cámara para ser descargado también.\n\n🎁 RECOMPENSA: Despiertas en tu piso franco con mejora PERMANENTE de Resistencia máxima.'
+  },
+  {
+    id: 'egg.kyle_strawberry',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Resistencia Permanente',
+    time: '🕒 Cualquier hora (2 fases)',
+    prereq: 'Cap. 2+ · ⚠️ Acepta comer la fresa al entregar',
+    title: 'Fresa Mutante de Kyle (McKittrick Farm)',
+    zone: 'Port Gellhorn / Kelly County',
+    subzone: 'Anuncio fuera de recepción del Starlet Motel → McKittrick Farm (Frogswater, este de Ambrosía)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6',
+    guide: '📍 CÓMO LLEGAR:\n• Escanea el cartel de piloto fumigador fuera de recepción del Starlet Motel (Port Gellhorn) o ve directamente al signo "?" rosa en McKittrick Farm (Frogswater, Kelly County, al este de Ambrosía).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde Cap. 2. Cadena de 2 encargos (cuenta también para Strangers & Freaks).\n• ⚠️ PERDIBLE si rechazas comer la fresa cuando te la ofrece.\n\n📋 PASO A PASO:\n1. Encargo 1 (Check Out McKittrick Farm): acepta el trabajo de Kyle y fumiga sus campos con la avioneta (500 $).\n2. Espera unas horas in-game hasta recibir su SMS para el Encargo 2 (Collect Chemicals for Kyle).\n3. Ve al laboratorio Fix Farm Meth Lab en Belville (Leonard County) y consigue la furgoneta de químicos (pagando 5.000 $, negociando garantía o robándola a tiros).\n4. Devuelve la furgoneta a McKittrick Farm.\n5. ⚠️ ¡CRUCIAL!: Kyle te ofrecerá probar su fresa gigante mutante — ACÉPTALA Y CÓMELA al momento (si la rechazas puede no volver a estar; comer más después no acumula).\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Resistencia máxima + 1.000 $.'
+  },
+  {
+    id: 'egg.rumba',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Concentración Permanente',
+    time: '🕒 Cualquier hora',
+    prereq: 'Cap. 3+ · Guardar antes de sentarte en la silla',
+    title: 'Proyecto Rumba / Búnkeres del Presidente Russo (Brainwashed)',
+    zone: 'Vice City — Downtown',
+    subzone: 'Inicio: Monumento Joe S. Russo (Downtown VC) → Búnker 1 Sharktooth Island (010317) → Búnker 2 Big Pine (085355)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://gta6bible.com/how-to-get-all-permanent-stat-upgrades-in-gta-6/',
+    guide: '📍 CÓMO LLEGAR (3 UBICACIONES):\n• Inicio: parque del monumento IAA Friends of Freedom / Joe S. Russo en Downtown Vice City.\n• Búnker 1: Sharktooth Island (al norte de Waning Sands, Leonard County).\n• Búnker 2: zona de Big Pine, norte de Mariana County (cerca de Tola Bay; teclado pegado a un árbol).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde Cap. 3. Haz un guardado manual antes de sentarte en la silla del Búnker 2.\n\n📋 PASO A PASO:\n1. En Downtown VC, habla con el hombre que grita junto al muro del monumento Joe S. Russo.\n2. Búnker 1 (Sharktooth Island): abre la entrada con 010317 y la caja fuerte interior con 2975 (pista "OBSESS").\n3. Búnker 2 (Big Pine): introduce 085355 en el teclado del árbol y entra.\n4. En la sala de control (el botón rojo abre el hangar de botín), pulsa el SEGUNDO botón del panel para desbloquear la sala con silla y monitor iluminado.\n5. Siéntate para iniciar el lavado de cerebro (oficina surrealista): contesta los 4 teléfonos para conseguir la pistola "Brainwasher 1922".\n6. Vuelve a recepción, usa el reloj para cambiar al pasado, elige "Break the Cycle" en el ordenador y entra a matar al Presidente Russo.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Concentración máxima + pistola única "Brainwasher 1922" + tatuaje "Brainwash".'
+  },
+  {
+    id: 'egg.iguanas',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Concentración Permanente',
+    time: '☀️ De día (sin icono en mapa)',
+    prereq: 'Llevar ≥ 250 $ · ⚠️ 1 solo intento (no matar NPCs)',
+    title: 'Tiro a las Iguanas (Leonida Ecological Society)',
+    zone: 'Port Gellhorn / Kelly County',
+    subzone: 'Bosque junto a las obras de carretera al este de Port Gellhorn, cerca de Gellhorn Roadhouse',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=random-event',
+    altMapUrl: 'https://beebom.com/gta-6-iguana-shooting-challenge/',
+    guide: '📍 CÓMO LLEGAR:\n• NO tiene icono en el mapa. Ve a la zona boscosa junto a las obras de carretera al este de Port Gellhorn (cerca de Gellhorn Roadhouse y la zona OVNI). Conduce despacio y pulsa Concentración (L3+R3) para seguir las ondas de sonido de voces y disparos hasta 3 tipos disparando calabazas.\n\n⏰ HORA Y REQUISITOS:\n• De día, desde Cap. 2 (elige a Jason o Lucía según a quién quieras subir Concentración). Lleva al menos 250 $.\n• ⚠️ ¡ADVERTENCIA CRÍTICA!: Es un evento aleatorio de 1 sola resolución. HAZ GUARDADO MANUAL ANTES. Si disparas/matas a los ecologistas o te alejas del área tras apostar, el evento se cierra y NO vuelve a salir.\n\n📋 PASO A PASO:\n1. Acércate sin arma, calma la conversación ("Defuse") y acepta practicar.\n2. Recoge el rifle rojo Duke 556 del bidón y dispara a las calabazas y dianas fijas.\n3. Acepta la apuesta (100–250 $) para la competición de iguanas.\n4. En cuanto abran la jaula, activa Concentración (L3+R3) y abate más iguanas que tus rivales antes de que acabe el tiempo.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Concentración máxima + dinero de la apuesta + rifle Duke 556 gratis.'
+  },
+  {
+    id: 'egg.merman',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Concentración (+3% Perm.)',
+    time: '☀️ De día (spawn aleatorio)',
+    prereq: 'Cap. 1+ · Barco o moto de agua · Provocar diálogo',
+    title: 'El Hombre Sirena (Merman Encounter)',
+    zone: 'Key Lento / Leonida Keys',
+    subzone: 'Islote remoto cerca de Key Lento (islote al oeste de Key Lento o cerca de Shoeless Keys al noreste)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=random-event',
+    altMapUrl: 'https://www.noobfeed.com/articles/gta-6-merman-easter-egg',
+    guide: '📍 CÓMO LLEGAR:\n• Coge un barco (el de la casa de Jason en Key Lento) o moto de agua y revisa los islotes remotos cercanos a Key Lento: aparece en la playa de un islote al oeste de Key Lento o junto a Shoeless Keys al noreste (si el islote está vacío, haz otra actividad y vuelve en otra visita).\n\n⏰ HORA Y REQUISITOS:\n• De día desde Cap. 1 (Jason o Lucía). No lo mates ni rechaces su petición.\n\n📋 PASO A PASO:\n1. Acércate al hombre tumbado en la arena con cola de sirena turquesa grabando vídeo.\n2. Truco del diálogo: búrlate / provócalo ("Taunt") repetidamente hasta que te pida que le rocíes agua en la cola para refrescarla.\n3. ACEPTA rociarle agua.\n\n🎁 RECOMPENSA: +3% PERMANENTE a Concentración.'
+  },
+  {
+    id: 'egg.shirley_rum',
+    cat: '⭐ Mejoras Permanentes de Atributos',
+    stat: 'Concentración (⚠️ Perdible)',
+    time: '🕒 Solo Capítulo 1 (antes de Tourist Trap)',
+    prereq: '⚠️ PERDIBLE en Post-Game · Solo Jason',
+    title: 'Ron de Shirley (Shirley\'s Rum — Solo Cap. 1)',
+    zone: 'Key Lento / Leonida Keys',
+    subzone: 'Casa rosa de Shirley junto a la casa de Jason (Key Lento) → Three Sheets Liquor',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gamespot.com/articles/gta-6-permanent-health-stamina-focus-increase-boosts/',
+    guide: '📍 CÓMO LLEGAR:\n• Casa rosa de tu vecina Shirley, justo al lado de la casa inicial de Jason en Key Lento.\n\n⏰ HORA Y REQUISITOS:\n• ⚠️ PERDIBLE EN POST-GAME: Solo está disponible durante el Capítulo 1 con Jason ANTES de iniciar la misión principal "Tourist Trap". (Incluida para que tengas el registro completo de mejoras permanentes y no la busques en vano tras acabar la historia).\n\n📋 PASO A PASO (en una partida en Cap. 1):\n1. Habla con Shirley cuando llame a Jason desde su casa rosa.\n2. Ve a Three Sheets Liquor a recoger su ron (en el patio trasero hay un loro rojo al que puedes preguntar por el dinero escondido en el respiradero blanco junto al generador).\n3. Devuelve el ron a Shirley.\n\n🎁 RECOMPENSA: Mejora PERMANENTE de Concentración para Jason.'
+  },
 
-  // Salud
-  { id: 'egg.hell_circles', stat: 'Salud', title: 'Círculos del Infierno', zone: 'Port Gellhorn / Kelly County', subzone: 'Garaje rojo al norte de Port Gellhorn (22:00 – 04:00)', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Salud. Acude al garaje rojo situado al norte de Port Gellhorn entre las 22:00 y las 04:00 AM y completa el reto.' },
+  // --- 2. MISIONES SECRETAS Y RECOMPENSAS ÚNICAS (7) ---
+  {
+    id: 'egg.vc_portal',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'Camisa + Moto Tommy Vercetti',
+    time: '🌙 Portal: 19:00 – 06:00 (estricto)',
+    prereq: 'Solo Jason · Sin viaje rápido ni morir/arresto',
+    title: '★ Portal a Vice City 2002 (Club Malibu + Tommy Vercetti)',
+    zone: 'Todo Leonida (Múltiples Zonas)',
+    subzone: 'Inicio: Torre Badger R&D (Key Lento) → 12 subestaciones LPL → Reactor 2 en T.H. Power Station (este de Hamlet)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.vice.com/en/article/gta-6-tommy-vercetti-shirt-vice-city-easter-egg/',
+    guide: '📍 CÓMO LLEGAR:\n• Inicio: Badger R&D Radio Tower en el centro de Key Lento (cerca de Nifty Threads Island Wear).\n• Final: Reactor 2 en LPL Turtle Head Power Station (central eléctrica al este de Hamlet).\n\n⏰ HORA Y REQUISITOS:\n• Juega como JASON (desde Cap. 1+; NO desactiva logros ni guardado).\n• ⚠️ REGLAS ESTRICTAS durante las 12 subestaciones: NO uses viaje rápido (RydeMe/taxi), NO mueras ni te arreste la policía o el progreso se reinicia. Recomendado usar helicóptero.\n• El portal del Reactor 2 SOLO abre entre las 19:00 y las 06:00 AM (si vas de día te saltan 5 estrellas y no aparece).\n\n📋 PASO A PASO:\n1. Sube las escaleras de Badger R&D Radio Tower hasta la sala del póster "LPL / Lose Track of Time", acciona la palanca de energía y pulsa el botón (verás el logo del Malibu Club en la TV).\n2. Recorre en orden exacto las 12 subestaciones de LPL repartidas por Leonida activando solo el botón/palanca correspondiente a las letras azules "LIFEISPASSINGMEBY".\n3. Tras la 12ª subestación recibirás un SMS anónimo: "U-235 REACTOR2 19-06".\n4. Vuela en helicóptero a Turtle Head Power Station entre las 19:00 y las 06:00 AM, baja junto a la puerta del Reactor 2, tira de la palanca izquierda y entra al portal morado.\n5. En el Club Malibu retro (gráficos PS2 de 2002), sube las escaleras a la izquierda de la barra para hablar con Kent Paul y sal por el portal de vuelta.\n\n🎁 RECOMPENSA: Camisa hawaiana azul de Tommy Vercetti + su moto Chopper Standout (¡REGÍSTRALA inmediatamente o la perderás!).'
+  },
+  {
+    id: 'egg.skunk_ape',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'Rifle Único + Strangers',
+    time: '🌙 Misiones de Kirk: de noche',
+    prereq: 'Cap. 1+ · Cuenta para Strangers & Freaks',
+    title: 'Skunk Ape (Bigfoot de Leonida) y Cadena de Kirk',
+    zone: 'Grassrivers / Buckskin Swamp',
+    subzone: 'Avistamiento: pista entre Cottonmouth Lake y Gambit Bay · Cartel Kirk: Skeeter\'s Bar (Hamlet) / Rusty Anchor',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/',
+    guide: '📍 CÓMO LLEGAR:\n• Avistamiento libre: pista de tierra sin salida en la orilla sureste de Cottonmouth Lake hacia Gambit Bay (al sur de Hamlet, frente a Key Lento).\n• Inicio misiones de Kirk: cartel "Have You Seen Skunk Ape???" en Skeeter\'s Bar (Hamlet) o en Rusty Anchor (Key Lento).\n\n⏰ HORA Y REQUISITOS:\n• Avistamiento libre: día o noche desde Cap. 1.\n• Misiones de Kirk: SOLO DE NOCHE (disponible también en post-game; cuenta para Strangers & Freaks).\n\n📋 PASO A PASO:\n1. Avistamiento libre: conduce por la pista de Cottonmouth Lake usando Concentración (L3+R3) para oír gruñidos; verás al Skunk Ape comiendo un ciervo. NO dispares (es inmune): síguelo a pie por el rastro verde/sangre hasta la efigie de madera atada a un árbol e inspecciónala (L2/LT) para desmayarte y ver la cinemática.\n2. Lee el cartel de Kirk para añadirlo a Contactos y llámalo.\n3. Completa sus 3 misiones nocturnas: Skunk Apeology 101 (Pelican Valley junto a Thorp Adventures) → Search for Tree Effigies (3 efigies) → espera unos días in-game a su SMS para el final "Help Kirk Find Mr. Mangrove" (Longneck Trail junto a Cottonmouth Lake).\n\n🎁 RECOMPENSA: Rifle tranquilizante único "Mister Mangrove Laird 350" + hasta 10.000 $ según tu decisión final.'
+  },
+  {
+    id: 'egg.hyde_island',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: '30.000 $ + Francotirador Único',
+    time: '🕒 Cualquier hora',
+    prereq: 'Ir SOLO (sin pareja) · Barco/hidroavión',
+    title: 'Hyde Island — La Cacería Humana (Easter Egg de Saw)',
+    zone: 'Mount Kalaga / Lummox County / Emerald Springs',
+    subzone: 'Hyde Island (norte de Lummox County, cruzar en barco desde muelles del río Moreau) o evento mujer del sofá en VC',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.powerpyx.com/gta-6-hyde-island-kidnapping-easter-egg/',
+    guide: '📍 CÓMO LLEGAR:\n• Método garantizado: roba un barco o hidroavión en los muelles del río Moreau (norte de Lummox County) y desembarca en Hyde Island.\n• Método alternativo: evento aleatorio en Vice City (p. ej. parking cerca de Aline\'s Vintage) ayudando a una mujer a subir un sofá a su pickup.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora, desde Cap. 1+.\n• ⚠️ DEBES IR SOLO: si vas con Jason y Lucía juntos NO se activa el dardo tranquilizante.\n• Si mueres durante la cacería, despiertas en tierra firme y puedes volver a la isla a reintentarlo.\n\n📋 PASO A PASO:\n1. Camina unos pasos por Hyde Island → recibirás un dardo y despertarás sin armas dentro de un contenedor.\n2. Al abrirse, corre a la zona iluminada frontal (pistola con 2 balas) → contenedores al NO (escopeta y balas) → cajas al sur (munición y adrenalina).\n3. Elimina al perro con 1 tiro en Concentración.\n4. Localiza al cazador blindado por sus gafas verdes de visión nocturna: dispárale con escopeta a las piernas para derribarlo y remátalo a la cabeza en Concentración.\n5. ⚠️ ¡NO OLVIDES SAQUEAR SU CADÁVER!: recoge el francotirador único antes de irte de la isla o lo perderás.\n6. Ve al cobertizo de barcos en la orilla oeste y coge la bolsa del asiento del bote.\n\n🎁 RECOMPENSA: 30.000 $ (15k efectivo + 15k BuckMe) + francotirador único "Island Poacher FF-50" (y cuchillo Shark Knife en la isla).'
+  },
+  {
+    id: 'egg.hurricane',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'Clima Huracán + SUV Único',
+    time: '🕒 Cualquier hora (2 visitas)',
+    prereq: 'Sin icono en mapa · Cap. 1+ · Elegir "Marchar"',
+    title: 'Huracán Secreto y Búnker de Freddie Gibbs',
+    zone: 'Belville / Waning Sands / Leonard County',
+    subzone: 'Recinto vallado electrificado en la orilla noroeste de Lake Leonida (North Leonard County, pista con torre de agua caída)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://outputlag.com/guides/gta-6-hurricane/',
+    guide: '📍 CÓMO LLEGAR:\n• NO tiene marcador en el mapa. Ve a la orilla noroeste de Lake Leonida (North Leonard County) y busca un camino de tierra con una torre de agua caída junto a la pista que lleva a un recinto vallado con puerta eléctrica.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora, Jason o Lucía, sin requisitos de historia (no perdible).\n\n📋 PASO A PASO:\n1. 1ª visita: coge el bulldozer cercano, aparta el contenedor naranja y baja por el túnel subterráneo para entrar al recinto. Evita/destruye drones y minas (disparándoles) hasta llegar al búnker de Freddie.\n2. Espera su SMS invitándote a volver para probar las nuevas defensas.\n3. 2ª visita: el túnel estará sellado → escala la torre de agua para saltar dentro, despeja drones/minas e intenta abrir la puerta (calambre + sale Freddie).\n4. ⚠️ DECISIÓN CLAVE: cuando salte la alerta de huracán en la TV gigante del búnker, elige MARCHAR (Leave) para salir en plena tormenta (si eliges quedarte, te saltas el huracán).\n\n🎁 RECOMPENSA: Desbloqueo del clima Huracán + 5.000–7.500 $ + SUV único "Benefactor Freddie\'s Dubsta" en su garaje.'
+  },
+  {
+    id: 'egg.scarface',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'SMG Única Silenciada',
+    time: '☀️ 12:00 – 13:00 (máx. 14:00)',
+    prereq: 'Horario estricto · Bajar por escalera trasera',
+    title: 'Motel de Scarface (Apartamento 3C — Little Friend W-10)',
+    zone: 'Vice City — Ocean Beach',
+    subzone: 'Sunlite Motel en Shore Drive (extremo SE de Ocean Beach, junto a Atlantic Hotel y Hurricane\'s Cafe, frente a Sandy Muscles Gym)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.vice.com/en/article/gta-6-scarface-easter-egg-little-friend-smg/',
+    guide: '📍 CÓMO LLEGAR:\n• Sunlite Motel en Shore Drive (extremo sureste de Ocean Beach, Vice City). Referencias inconfundibles: pegado al Atlantic/Cortez Hotel, con Hurricane\'s Cafe (toldos rojos) en los bajos y el gimnasio playero Sandy Muscles Gym justo enfrente.\n\n⏰ HORA Y REQUISITOS:\n• ⚠️ HORARIO ESTRICTO: llega entre las 12:00 y las 13:00 in-game (a veces funciona hasta las 14:00; duerme en piso franco para cuadrar mediodía). Jason o Lucía.\n\n📋 PASO A PASO:\n1. Sube por la escalera exterior DELANTERA (junto al toldo rojo de Hurricane\'s Cafe) hasta el pasillo del 2º piso.\n2. Empuja/prueba la manilla cerrada de la primera puerta a la derecha (Apartamento 3C, junto a la ventana de bloques de vidrio).\n3. ⚠️ ¡NO BAJES POR LAS MISMAS ESCALERAS! (eso rompe el trigger). Recorre todo el balcón hasta el extremo opuesto, baja por la escalera TRASERA y vuelve por el callejón lateral hasta Shore Drive.\n4. Al salir a la calle estallará el tiroteo homenaje a Scarface (un descapotable granate huye dejando a un hombre en la calzada).\n5. Sube rápido otra vez por la escalera delantera: el Apartamento 3C ya estará abierto con el famoso baño y el arma en el suelo de la entrada.\n\n🎁 RECOMPENSA: Micro SMG silenciada única "Little Friend W-10" + efectivo en la habitación.'
+  },
+  {
+    id: 'egg.karkinos',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'SMG Única + Códigos + Animal',
+    time: '🕒 Cualquier hora',
+    prereq: 'Barco o 4x4 alto (caimanes) · Clave CLEAVES',
+    title: 'Karkinos — Cangrejo Mutante Gigante y Lab de Pelican Valley',
+    zone: 'Grassrivers / Buckskin Swamp',
+    subzone: 'Isla de barro en Gullet Marsh / Pelican Valley Outpost (al SE de la torre de fracking) + isla de Wetman Bay',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://retrobroker.com/en-US/us/blog/giant-mutant-crab-easter-egg-gta-6-guide',
+    guide: '📍 CÓMO LLEGAR:\n• En Gullet Marsh (SO de la etiqueta Pelican Valley, SE de Watson Bay y NO de Key Lento), guíate por la gran torre de fracking y ve a la isla de barro justo al sureste con cabañas de madera, piscinas azules y jaulas de cangrejos (lleva barco o 4x4 alto por los caimanes).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde exploración libre. (Nota: un contenedor amarillo extra con adrenalina requiere la radial del Cap. 3 "Meet the Heders").\n\n📋 PASO A PASO:\n1. Luz: activa la caja de fusibles gris en la pared exterior de la cabaña principal (junto a las jaulas azules).\n2. Pista: dentro del dormitorio lateral inspecciona las tablas rotas del suelo (clave: CLEAVES).\n3. PC: inicia sesión en el ordenador junto a la caja fuerte con CLEAVES y lee los informes del Espécimen 0036 (Karkinos).\n4. Al alejarte del monitor salta la emboscada del cangrejo gigante — pulsa rápido el botón en pantalla para liberarte.\n5. Caja fuerte TITANVAULT: introduce 0072 ("DOUBLE SUCCESS" = 2×0036) para ~1.050 $ y la nota del muelle.\n6. Cobertizo del muelle: sigue la pasarela ensangrentada e introduce 0212 en el teclado.\n\n🎁 RECOMPENSA: SMG única "Crabshack VF5" + ~1.050 $. *(Extra fauna: también puedes cazar a Karkinos en la isla de Wetman Bay al norte de Key Lento y enviar foto Snapmatic a Bret).*'
+  },
+  {
+    id: 'egg.cool_dog',
+    cat: '🗝️ Misiones Secretas y Recompensas Únicas',
+    stat: 'Gafas Gratis + Dinero',
+    time: '☀️ De día (spawn aleatorio)',
+    prereq: 'Flotar en mar abierto lejos del barco · Esperar recompensa',
+    title: 'Cool Dog (Perro en Moto de Agua) e Isla de los Perros',
+    zone: 'Key Lento / Leonida Keys',
+    subzone: 'Aguas abiertas de Gambit Bay (entre Key Lento y el continente)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=random-event',
+    altMapUrl: 'https://duuro.net/blog/gta-6-cool-dog-dog-island',
+    guide: '📍 CÓMO LLEGAR:\n• Coge un barco en Key Lento y adéntrate en mar abierto en Gambit Bay, bien alejado de la costa y de los islotes.\n\n⏰ HORA Y REQUISITOS:\n• De día desde Cap. 1+. Puede requerir varios intentos si no aparece a la primera.\n• ⚠️ NO te vayas pronto de la isla: espera a que los perros terminen de desenterrar el botín o pueden desaparecer para siempre.\n\n📋 PASO A PASO:\n1. Tírate al agua y nada alejándote de tu barco para quedar "náufrago" en mar abierto.\n2. Quédate flotando 1–2 minutos atento a ladridos: llegará Cool Dog (con chaleco y gafas) en una moto de agua Seashark.\n3. Súbete detrás y no te bajes hasta que llegue a Dog Island.\n4. Sigue a los perros playa arriba, juega con ellos y espera a que desentierren la cartera junto al bote y recoge las gafas del estuche.\n\n🎁 RECOMPENSA: Gafas de sol gratis + cartera con dinero en efectivo.'
+  },
 
-  // Concentración
-  { id: 'egg.rumba', stat: 'Concentración', title: 'Proyecto Rumba', zone: 'Vice City — Downtown', subzone: 'Monumento a Joe S. Russo (Vice City)', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Concentración. Visita el monumento a Joe S. Russo en Vice City y completa el easter egg Proyecto Rumba.' },
-  { id: 'egg.iguanas', stat: 'Concentración', title: 'Tiro a las Iguanas', zone: 'Port Gellhorn / Kelly County', subzone: 'Obras al este de Port Gellhorn', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Mejora PERMANENTE de Concentración. Dirígete a la zona de obras al este de Port Gellhorn y completa el desafío de tiro a las iguanas.' },
+  // --- 3. ENCUENTROS PARANORMALES Y DE TERROR (4) ---
+  {
+    id: 'egg.lighthouse_ghost',
+    cat: '👻 Encuentros Paranormales y Terror',
+    stat: 'Arma Única (Cursed Knife)',
+    time: '🌙 00:00 – 01:30 (rango 22:00–04:00)',
+    prereq: 'Detector de metales + Buceo · Puede ir con pareja',
+    title: 'Faro Embrujado de St. Lucia, Barco Fantasma y Cuchillo Maldito',
+    zone: 'Dalton Island / Bobcat Key / Belpoint',
+    subzone: 'St. Lucia Lighthouse en Little Hardin Island (extremo NE del mapa, cruzar desde Vinewood Beach)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/',
+    guide: '📍 CÓMO LLEGAR:\n• Ve a Vinewood Beach (extremo noreste del mapa) y cruza nadando o en barco a la isla justo al norte: Little Hardin Island (St. Lucia Lighthouse).\n\n⏰ HORA Y REQUISITOS:\n• ⚠️ BLOQUEO DIURNO ESTRICTO: no ocurre nada de día. Llega justo a las 00:00 AM (rango 22:00–04:00) para enlazar todas las fases en una sola noche.\n• Lleva Detector de Metales (de Kenton). Hay lancha con traje de buceo en el muelle cercano. Puedes ir solo o con pareja.\n\n📋 PASO A PASO:\n1. 00:00–01:00: sube a la pasarela superior de la linterna del faro y observa la pelea de los 2 fantasmas hasta que caen al vacío.\n2. 00:30–01:00: baja a la base del faro, recoge y voltea la foto de 1909 en el suelo; luego entra forzando la puerta de la casa abandonada del farero y lee el diario en la chimenea.\n3. 01:00–01:30: sube a la lancha del muelle y navega directo al ESTE del faro hasta que te envuelva la niebla y se apague el motor. Sumérgete con traje de buceo y detector para encontrar el arma.\n4. 01:30–amanecer: si vuelves a lo alto del faro mirando al E/NE con prismáticos verás el barco fantasma.\n\n🎁 RECOMPENSA: Arma cuerpo a cuerpo legendaria "Cursed Knife".'
+  },
+  {
+    id: 'egg.pennywise',
+    cat: '👻 Encuentros Paranormales y Terror',
+    stat: 'Susto IT / Ticket Broma',
+    time: '🌙 00:00 – 02:00 (rango 22:00–04:00)',
+    prereq: 'Cap. 1+ · Salir a la calle si no hay globo rojo',
+    title: 'Payaso Asesino en el Ascensor (Easter Egg de IT / Pennywise)',
+    zone: 'Vice City — Ocean Beach',
+    subzone: 'Hotel The Haymarket (borde oeste de Ocean Beach / Vice Beach, mirando hacia Starfish Island)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://duuro.net/blog/gta-6-pennywise-easter-egg',
+    guide: '📍 CÓMO LLEGAR:\n• Hotel The Haymarket en la costa oeste de Ocean Beach (mirando por la bahía hacia Starfish Island). Entra por la puerta principal, pasa recepción y gira a la izquierda hacia los ascensores.\n\n⏰ HORA Y REQUISITOS:\n• Más fiable entre 00:00 y 02:00 AM (reportado 22:00–04:00; nunca funciona antes de las 22:00). Jason o Lucía.\n• ⚠️ Si entras y ambos ascensores funcionan normal sin globo, SAL completamente a la calle para reiniciar el interior y vuelve tras medianoche.\n\n📋 PASO A PASO:\n1. Confirma el trigger en el ascensor izquierdo: barrera amarilla "No Entry", nota "Sorry, Out of Order" y un GLOBO ROJO flotando.\n2. Llama al ascensor derecho (abrirá lleno de globos) y sube hacia la azotea.\n3. Vive el apagón y susto del payaso con machete (es scriptado y no te mata).\n4. Al abrirse las puertas arriba, mira el suelo justo fuera del ascensor y voltea el ticket rosa del programa de bromas "Scared S***" de Benny Bedson.\n\n🎁 RECOMPENSA: Cinemática/susto homenaje a IT + ticket coleccionable de Benny Bedson.'
+  },
+  {
+    id: 'egg.marbelle_hotel',
+    cat: '👻 Encuentros Paranormales y Terror',
+    stat: 'Terror + Caja Fuerte 955214',
+    time: '🌙 Recomendado de noche',
+    prereq: 'Cap. 1+ · Entrar por la parte trasera',
+    title: 'Hotel Embrujado Marbelle (Silent Hill + Caja Fuerte)',
+    zone: 'Vice City — Rockridge / Crosstown / Stockyard',
+    subzone: 'Marbelle Hotel, zona sur de Crosstown (Vice City)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://duuro.net/blog/gta-6-easter-eggs',
+    guide: '📍 CÓMO LLEGAR:\n• Marbelle Hotel en el sur de Crosstown (Vice City). Rodea el edificio para acceder por la puerta trasera.\n\n⏰ HORA Y REQUISITOS:\n• Recomendado de noche para mejor ambiente paranormal. Disponible desde exploración libre.\n\n📋 PASO A PASO:\n1. Entra por la parte trasera del hotel embrujado.\n2. Sube hasta la azotea para encontrar la pista oculta y activar los fenómenos estilo Silent Hill.\n3. Baja a la planta baja y abre la caja fuerte con el código 955214.\n\n🎁 RECOMPENSA: Botín de la caja fuerte (código 955214) + secuencia de terror.'
+  },
+  {
+    id: 'egg.ghost_lady',
+    cat: '👻 Encuentros Paranormales y Terror',
+    stat: 'Terror / Coche Maldito',
+    time: '🌙 01:00 – 04:00 (estricto)',
+    prereq: 'Ir SOLO · En coche · Conducir muy despacio',
+    title: 'La Dama Fantasma de la Niebla Verde (Lummox County)',
+    zone: 'Mount Kalaga / Lummox County / Emerald Springs',
+    subzone: 'Carreteras secundarias al norte de Bret\'s Killtelligence Provisions y caminos traseros de Grayson',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://retrobroker.com/en-US/us/blog/gta-6-ghost-lady-lummox-county-guide',
+    guide: '📍 CÓMO LLEGAR:\n• Carreteras rurales al norte de la tienda de Bret (Killtelligence Provisions) en Lummox County o caminos secundarios alrededor de Grayson.\n\n⏰ HORA Y REQUISITOS (4 REGLAS ESTRICTAS):\n1. Hora exacta: SOLO entre 01:00 y 04:00 AM.\n2. Ir SOLO (si vas con pareja usa Split Up antes).\n3. Ir DENTRO DE UN COCHE (a pie no salta el evento) — usa un coche que no te importe maldecir porque el espíritu se queda pegado a ese vehículo.\n4. Conducir MUY DESPACIO (si vas rápido te saltas el trigger).\n\n📋 PASO A PASO:\n• Circula lentamente de madrugada hasta que aparezca la niebla verde brillante, se cale el motor y aparezca la mujer arrastrándose por la carretera.\n\n🎁 RECOMPENSA: Encuentro paranormal + coche maldito (no da logro ni cuenta para 100%).'
+  },
 
-  // Otros secretos & mecánicas clave
-  { id: 'egg.vault_radio', stat: 'Secreto / Playlist', title: 'Emisora Secreta "The Vault" (DJ Pretzel)', zone: 'Vice City — Downtown', subzone: 'Club The Vault (sur de Jack of Hearts, oeste de NINE1NINE)', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Entra al club The Vault en Downtown Vice City, busca el póster rojo justo en la entrada y escanéalo con WAiNK (R1/RB). Desbloquea la emisora secreta de house/techno (y ayuda a Playlists Únicas).' },
-  { id: 'egg.belville_sa', stat: 'Easter Egg', title: 'Casa de GTA: San Andreas en Belville', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Belville, Leonard County', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'La famosa casa filtrada en la foto de GTA: San Andreas Definitive Edition desde 2021. Fuerza su garaje en Belville.' },
-  { id: 'egg.horse_monument', stat: 'Misterio', title: 'Monumento del Caballo y Círculos de Piedra', zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Manifest Canyon / Cima de Mount Kalaga', defaultDone: false, mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida', guide: 'Misterio con vibración en el mando y pitidos tipo código Morse junto al monumento de Manifest Canyon conectado con los círculos de piedra en la cima de Mount Kalaga.' }
+  // --- 4. SECRETOS, CULTURA POP Y MISTERIOS DE LEONIDA (7) ---
+  {
+    id: 'egg.vault_radio',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Emisora Secreta + Playlist',
+    time: '🕒 Cualquier hora',
+    prereq: 'Escanear póster con WAiNK (R1/RB)',
+    title: 'Emisoras Secretas: "The Vault" (DJ Pretzel) y Kodak Black',
+    zone: 'Vice City — Downtown',
+    subzone: 'Club The Vault (Downtown VC, sur de Jack of Hearts y oeste de NINE1NINE) + pósters en La Perle/Crosstown',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.redbull.com/int-en/gta-6-easter-eggs',
+    guide: '📍 CÓMO LLEGAR:\n• Club The Vault en Downtown Vice City, situado justo al sur de Jack of Hearts y al oeste de NINE1NINE.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora. Solo necesitas escanear con la app WAiNK (mantener ↑ y pulsar R1/RB).\n\n📋 PASO A PASO:\n1. Entra al club The Vault y busca el póster rojo justo en la entrada.\n2. Escanéalo con WAiNK para desbloquear la emisora underground de house/techno "The Vault" (DJ Pretzel) en coches y auriculares.\n3. Extra: escanea los pósters de La Perle y Crosstown para desbloquear también la emisora secreta "The Sniper of La Perle" (Kodak Black).\n\n🎁 RECOMPENSA: Emisoras secretas y progreso para Playlists Únicas (0/2) del 100%.'
+  },
+  {
+    id: 'egg.fountain_youth',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Buff Triple Temporal',
+    time: '🕒 Cualquier hora',
+    prereq: 'Cap. 1+ · Repetible (efecto temporal)',
+    title: 'Fuente de la Juventud (Capri)',
+    zone: 'Capri / Watson Bay / Mariana County',
+    subzone: 'Pequeño parque al sur de Capri, al oeste/noroeste de la armería Woodhatch',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.gtaboom.com/where-to-find-the-fountain-of-youth-in-gta-6-0ccc',
+    guide: '📍 CÓMO LLEGAR:\n• Pequeño parque en la parte sur de Capri (Mariana County), justo al oeste/noroeste de la tienda de armas Woodhatch. Busca la fuente de piedra bajo un cenador/pérgola abierta.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora, desde Cap. 1+ (Jason o Lucía). Se puede usar tantas veces como quieras.\n\n📋 PASO A PASO:\n• Acércate a la fuente de piedra e interactúa para beber un sorbo.\n\n🎁 RECOMPENSA: Potenciador TEMPORAL simultáneo de Salud, Resistencia y Concentración (aclaración: NO es permanente, es un buff temporal repetible).'
+  },
+  {
+    id: 'egg.radio_egg',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Cinemática + Salto BASE',
+    time: '🕒 Cualquier hora',
+    prereq: '~7 min subiendo escaleras · Lleva paracaídas',
+    title: 'El Huevo de Pascua Literal (Bluegrass Radio Mast)',
+    zone: 'Grassrivers / Buckskin Swamp',
+    subzone: 'Torre de radio más alta (Bluegrass Radio Mast, al norte de Hamlet / sur de Vice-Dale County)',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.redbull.com/int-en/gta-6-easter-eggs',
+    guide: '📍 CÓMO LLEGAR:\n• Bluegrass Radio Mast, la torre de radio gigante al norte de Hamlet (en el límite sur de Vice-Dale County).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora. Lleva paracaídas o usa el salto BASE de la cima para bajar. Subir las escaleras lleva ~6–7 minutos.\n\n📋 PASO A PASO:\n1. Escala hasta la plataforma superior de la antena.\n2. Busca el nido de pájaro en la barandilla con huevos de Pascua pintados (guiño al huevo de chocolate de Vice City 2002).\n3. Coge un huevo y lánzalo por el borde con fuerza máxima para ver la cinemática secreta del agente inmobiliario en la calle.\n4. Usa el Salto BASE con puntos de control de la misma plataforma para descender.\n\n🎁 RECOMPENSA: Cinemática oculta + punto de Salto BASE.'
+  },
+  {
+    id: 'egg.dexter',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Referencia TV (Dexter)',
+    time: '🕒 Cualquier hora',
+    prereq: 'Cap. 1+ · Subir a la azotea y mirar muelle',
+    title: 'Apartamento de Dexter Morgan (Trinity Apartments + Barco)',
+    zone: 'Vice City — Bayside / Vice Beach / Islas',
+    subzone: 'Washington Island (Vice Beach), Trinity Apartments junto a Top Fun Drones y Pay \'n\' Spray',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.redbull.com/int-en/gta-6-easter-eggs',
+    guide: '📍 CÓMO LLEGAR:\n• Washington Island (Vice Beach), edificio cilíndrico llamado "Trinity Apartments" junto al Pay \'n\' Spray y el punto de Top Fun Drones.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde que puedas llegar a Vice City.\n\n📋 PASO A PASO:\n1. El piso del 2º no es accesible por dentro, pero sube hasta la AZOTEA para encontrar la caja de herramientas de Dexter (jeringa, cuchillo, cinta americana y cuerda).\n2. Baja al embarcadero frente al edificio para ver amarrada la réplica de su barco "Slice of Life".\n3. Bonus extra: en el sur de Key Lento existe además una habitación forrada de plástico estilo Dexter.\n\n🎁 RECOMPENSA: Homenaje completo a la serie Dexter.'
+  },
+  {
+    id: 'egg.arthur_hat',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Sombrero RDR2 + TMNT',
+    time: '☀️ Mercadillo día · 🌙 Tortugas noche',
+    prereq: 'Cap. 2+ · 35 $ (stock rotatorio)',
+    title: 'Sombrero de Arthur Morgan (RDR2) y Tortugas Ninja (TMNT)',
+    zone: 'Port Gellhorn / Kelly County',
+    subzone: 'Mercadillo en Orchard Avenue (sur de Port Gellhorn, sobre el circuito, NO de Dirt Merchants) + Desagüe norte de Millport',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://outputlag.com/guides/gta-6-easter-eggs/',
+    guide: '📍 CÓMO LLEGAR:\n• Sombrero de Arthur Morgan: sur de Port Gellhorn (Orchard Avenue, justo encima del circuito y al NO de Dirt Merchants). Sigue carteles de "Yard Sale" con globos y bandera en la entrada.\n• Tortugas Ninja (TMNT): desagüe de hormigón inclinado al norte de Millport (entre la autopista y Lake Tallaloko).\n\n⏰ HORA Y REQUISITOS:\n• Mercadillo: de día desde Cap. 2 (lleva 35 $; el stock cambia, si no está vuelve otro día).\n• Tortugas Ninja: tarde/noche para ver el agua verde brillar.\n\n📋 PASO A PASO:\n1. En el mercadillo busca un sofá blanco junto a la casa: sobre un estuche de guitarra está el "Genuine Cowboy Hat" (cuero marrón con cuerda anudada, usable por Jason y Lucía).\n2. En el desagüe al norte de Millport verás 4 tortugas bebé, 2 cajas de pizza, una rata y agua verde fluorescente escaneable con WAiNK ("Intriguing Substance").\n\n🎁 RECOMPENSA: Sombrero de Arthur Morgan (35 $) + escaneo WAiNK.'
+  },
+  {
+    id: 'egg.belville_sa',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Easter Egg Histórico',
+    time: '☀️ Garaje abierto de día',
+    prereq: 'Cap. 1+ · Entrar o forzar garaje',
+    title: 'Casa de GTA: San Andreas en Belville (Conspiración Simulación)',
+    zone: 'Belville / Waning Sands / Leonard County',
+    subzone: 'Zona residencial de Belville (Leonard County) — casa suburbana con dos palmeras',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://www.redbull.com/int-en/gta-6-easter-eggs',
+    guide: '📍 CÓMO LLEGAR:\n• Barrio residencial de Belville (Leonard County). Busca la casa suburbana con dos palmeras idéntica a la fotografía del cuadro del Lil\' Probe\'Inn en GTA: San Andreas Definitive Edition (2021).\n\n⏰ HORA Y REQUISITOS:\n• De día el garaje suele estar abierto (si está cerrado, fuérzalo). Disponible desde Cap. 1+.\n\n📋 PASO A PASO:\n• Entra en el garaje para explorar las notas y pizarras de un conspiranoico convencido de que vive dentro de un videojuego.\n\n🎁 RECOMPENSA: Guiño histórico de Rockstar a la filtración de 2021.'
+  },
+  {
+    id: 'egg.horse_monument',
+    cat: '🕵️ Secretos, Cultura Pop y Misterios',
+    stat: 'Misterio + Final Tenebrae Lux',
+    time: '🕒 Cualquier hora (rayos en tormenta)',
+    prereq: 'WAiNK para escanear · Consola casa de Jason',
+    title: 'Monumento de los 4 Caballos, Círculos de Piedra y Tenebrae Lux',
+    zone: 'Mount Kalaga / Lummox County / Emerald Springs',
+    subzone: 'Manifest Canyon (Monumento "Leonidafication") + cima de Mount Kalaga + consola en casa de Jason',
+    defaultDone: false,
+    mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+    altMapUrl: 'https://outputlag.com/guides/gta-6-easter-eggs/',
+    guide: '📍 CÓMO LLEGAR:\n• Monumento de los 4 Caballos: Manifest Canyon (norte de Kelly/Lummox County), conectado en lore con los círculos de piedra en la cima de Mount Kalaga.\n• Tenebrae Lux: consola de videojuegos dentro de la casa de Jason (Key Lento).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora (si cae un rayo durante una tormenta sobre el monumento, el globo superior arde).\n\n📋 PASO A PASO:\n1. En el Monumento de los 4 Caballos verás 4 sementales con símbolos e inscripción sobre "Leonidafication": la vibración y pitidos del mando son la alerta de WAiNK para escanear la estatua.\n2. Final secreto de Tenebrae Lux: en la consola de casa de Jason, anota las 6 anomalías de fechas de octubre (reloj mal, foto con persona extra, timbres de teléfono) para sacar tu código único de 6 dígitos del teléfono del búnker y abrir la puerta al final del muelle (cabina secreta del desarrollador).\n\n🎁 RECOMPENSA: Escaneo WAiNK + final oculto y checklist completo del minijuego Tenebrae Lux.'
+  }
 ];
 
 // ============================================================================
@@ -2229,8 +2600,9 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         list.push({
           id: e.id, section: 'Easter Eggs y Atributos', tab: 'easter_eggs',
           title: e.title, zone: e.zone, subzone: e.subzone,
-          badge: e.stat,
-          done: isDone(e.id, e.defaultDone), mapUrl: e.mapUrl, guide: e.guide, summary: `${e.stat} — ${e.subzone}`
+          badge: e.stat, time: e.time, prereq: e.prereq, cat: e.cat,
+          done: isDone(e.id, e.defaultDone), mapUrl: e.mapUrl, altMapUrl: e.altMapUrl, guide: e.guide,
+          summary: [e.time, e.prereq].filter(Boolean).join(' · ')
         });
       });
       D.ACHIEVEMENTS.forEach(a => {
@@ -2261,6 +2633,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
         const q = searchQuery.toLowerCase();
         const hay = [
           item.title, item.zone, item.subzone, item.badge, item.summary, item.guide,
+          item.time, item.prereq, item.cat, item.stat,
           item.safeCode, item.valuables, item.animals, item.finds, item.gang, getNote(item.id)
         ].filter(Boolean).join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -3260,24 +3633,61 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     }
 
     function renderEasterEggs(m) {
-      const items = D.EASTER_EGGS.filter(e => matchesFilters({ ...e, done: isDone(e.id, e.defaultDone) }));
+      const cats = [...new Set(D.EASTER_EGGS.map(e => e.cat || 'Easter Eggs'))];
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
-          <h2 class="text-base font-bold">🥚 Easter Eggs de Mejora Permanente de Atributos y Secretos (${m.eggsDone}/${m.eggsTotal})</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">
-            Aumentan de forma permanente <strong>Resistencia</strong>, <strong>Salud</strong> y <strong>Concentración</strong>. La Abducción Alienígena mejora los 3 atributos a la vez.
-          </p>
-          ${progressBar(m.eggsDone, m.eggsTotal, '--primary')}
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">🥚 Easter Eggs, Mejoras Permanentes y Secretos de Leonida (${m.eggsDone}/${m.eggsTotal})</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Incluye todas las mejoras permanentes de <strong>Salud</strong>, <strong>Resistencia</strong> y <strong>Concentración</strong>, misiones secretas con armas/ropa única, encuentros paranormales y referencias con <strong>ubicación exacta, horario, prerrequisitos y paso a paso</strong>. ⚠️ Haz <strong>guardado manual</strong> antes de encuentros aleatorios de 1 intento (ej. Tiro a las Iguanas) o elecciones finales (#NOFLUSHERS, Kyle, Freddie).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="${D.MAPS.easter_eggs}" target="_blank" rel="noopener noreferrer"
+                class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
+                🗺️ Mapa Easter Eggs ↗
+              </a>
+              <a href="${D.MAPS.random_events}" target="_blank" rel="noopener noreferrer"
+                class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
+                🗺️ Eventos Aleatorios ↗
+              </a>
+              <a href="${D.MAPS.stat_boosts_guide}" target="_blank" rel="noopener noreferrer"
+                class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
+                📖 Mejoras Permanentes ↗
+              </a>
+            </div>
+          </div>
+          ${progressBar(m.eggsDone, m.eggsTotal, m.eggsDone >= m.eggsTotal ? '--success' : '--primary')}
         </section>
 
-        <section class="cards-grid">
-          ${items.map(e => renderItemCard({
-            id: e.id, title: e.title, zone: e.zone, subzone: e.subzone,
-            badge: `Mejora: ${e.stat}`,
-            done: isDone(e.id, e.defaultDone),
-            mapUrl: e.mapUrl, guide: e.guide
-          })).join('')}
-        </section>
+        ${cats.map(cat => {
+          const allInCat = D.EASTER_EGGS.filter(e => (e.cat || 'Easter Eggs') === cat);
+          const doneInCat = allInCat.filter(e => isDone(e.id, e.defaultDone)).length;
+          const items = allInCat.filter(e => matchesFilters({ ...e, done: isDone(e.id, e.defaultDone) }));
+          if (items.length === 0) return '';
+          return `
+            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <h3 class="text-sm font-bold">${esc(cat)} (${doneInCat}/${allInCat.length})</h3>
+              </div>
+              <div class="cards-grid">
+                ${items.map(e => renderItemCard({
+                  id: e.id,
+                  title: e.title,
+                  zone: e.zone,
+                  subzone: e.subzone,
+                  badge: e.stat,
+                  extraBadges: [e.time, e.prereq].filter(Boolean),
+                  done: isDone(e.id, e.defaultDone),
+                  mapUrl: e.mapUrl,
+                  altMapUrl: e.altMapUrl || '',
+                  guide: e.guide
+                })).join('')}
+              </div>
+            </section>
+          `;
+        }).join('')}
       `;
     }
 
