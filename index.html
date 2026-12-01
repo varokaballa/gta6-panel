@@ -5137,9 +5137,10 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     // Share clean link for friends (starts at 0% on any fresh browser)
     const getBaseShareUrl = () => {
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      return isHttp
-        ? `${window.location.origin}${window.location.pathname}`
-        : 'https://varokaballa.github.io/gta6-panel/';
+      if (!isHttp) return 'https://varokaballa.github.io/gta6-panel/';
+      let p = window.location.pathname || '/';
+      if (!p.endsWith('/') && !p.endsWith('.html')) p += '/';
+      return `${window.location.origin}${p}`;
     };
 
     const shareBtn = document.getElementById('btnShareCleanLink');
@@ -5182,11 +5183,27 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     function checkIncomingHashSync() {
       try {
         const h = window.location.hash || '';
-        if (!h.startsWith('#save=')) return;
-        const encoded = h.slice(6).trim();
-        if (!encoded) return;
+        if (!h.startsWith('#save=')) return false;
+        let encoded = h.slice(6).trim();
+        if (!encoded) return false;
+        if (encoded.includes('%')) {
+          try { encoded = decodeURIComponent(encoded); } catch (_) {}
+        }
         const parsed = decodeStateFromHash(encoded);
         const normalized = normalizeState(parsed);
+
+        // If this browser has NO saved progress yet, apply immediately without extra click!
+        const hasExistingLocal = !!safeGet(STORAGE_KEY, null) && (countUserChanges() > 0 || userState.officialPct > 0 || isSeedMode());
+        if (!hasExistingLocal) {
+          pushUndo();
+          userState = normalized;
+          cleanUrlHash();
+          persistState(`📱 Progreso sincronizado automáticamente (${normalized.officialPct}%)`, { skipAchToast: true, allowUndo: true });
+          render();
+          return true;
+        }
+
+        // Otherwise ask before overwriting existing progress on this device
         pendingHashState = normalized;
         const banner = document.getElementById('hashImportBanner');
         const txt = document.getElementById('hashImportText');
@@ -5195,10 +5212,13 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
           txt.innerHTML = `📱 <strong>Enlace de progreso detectado:</strong> ${normalized.officialPct}% en juego · ${ch} marcas/contadores (${normalized.profileMode === 'seed_varo' ? 'Post-Game' : 'Partida nueva'}).`;
         }
         if (banner) banner.classList.remove('hidden');
+        return true;
       } catch (err) {
         console.warn('Invalid #save hash:', err);
+        return false;
       }
     }
+    window.addEventListener('hashchange', checkIncomingHashSync);
 
     const cleanUrlHash = () => {
       try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
@@ -5297,8 +5317,9 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     populateZoneSelects();
     syncPrevUnlockedAchievements();
     render();
-    checkIncomingHashSync();
-    recoverFromIDBIfEmpty();
+    if (!checkIncomingHashSync()) {
+      recoverFromIDBIfEmpty();
+    }
   })();
   </script>
 </body>
