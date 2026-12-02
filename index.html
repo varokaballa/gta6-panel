@@ -229,74 +229,32 @@
       .zones-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
 
-    /* 60 FPS GPU-Accelerated Interactive Leonida Tactical Map */
-    .leonida-map-viewport {
+    /* Real Interactive Leonida Map Iframe Container (persistent across zone clicks) */
+    .real-map-frame-wrap {
       position: relative;
       width: 100%;
-      height: 360px;
-      overflow: hidden;
+      height: 440px;
       border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at 62% 48%, #0d2b45 0%, #07192a 60%, #040d18 100%);
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: grab;
+      background: #0b2239;
+      transition: height 200ms ease;
     }
     @media (min-width: 640px) {
-      .leonida-map-viewport { height: 430px; }
+      .real-map-frame-wrap { height: 540px; }
     }
-    @media (min-width: 1024px) {
-      .leonida-map-viewport { height: 490px; }
+    @media (min-width: 1280px) {
+      .real-map-frame-wrap { height: 620px; }
     }
-    .leonida-map-viewport.is-dragging {
-      cursor: grabbing;
+    .real-map-frame-wrap.is-expanded {
+      height: 78vh;
+      min-height: 560px;
     }
-    .leonida-map-stage {
+    .real-map-frame-wrap iframe {
+      display: block;
       width: 100%;
       height: 100%;
-      transform-origin: 0 0;
-      will-change: transform;
-    }
-    .leonida-map-stage.is-animating {
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .map-region {
-      cursor: pointer;
-    }
-    .map-region .region-shape {
-      transition: fill 150ms ease, stroke 150ms ease, stroke-width 150ms ease, filter 150ms ease;
-    }
-    .map-region:hover .region-shape {
-      filter: brightness(1.24);
-      stroke: #38bdf8;
-      stroke-width: 2.6;
-    }
-    .map-region.is-selected .region-shape {
-      stroke: #ec4899;
-      stroke-width: 3.4;
-      filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
-    }
-    .map-ctrl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 32px;
-      height: 32px;
-      padding: 0 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(13, 17, 23, 0.84);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      color: #f1f5f9;
-      backdrop-filter: blur(6px);
-      cursor: pointer;
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-    .map-ctrl-btn:hover {
-      background: rgba(236, 72, 153, 0.28);
-      border-color: rgba(236, 72, 153, 0.75);
+      border: 0;
     }
     .dpad-key {
       display: inline-flex;
@@ -482,9 +440,62 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <main id="appMain" class="flex-1 min-w-0 px-3 sm:px-5 xl:px-7 py-4 lg:py-5 pb-20 space-y-4 lg:space-y-5">
-    </main>
+    <!-- CONTENT COLUMN (PERSISTENT REAL MAP + DYNAMIC MAIN) -->
+    <div class="flex-1 min-w-0 px-3 sm:px-5 xl:px-7 py-4 lg:py-5 pb-20 space-y-4 lg:space-y-5">
+      <!-- PERSISTENT REAL INTERACTIVE LEONIDA MAP (never reloads when ticking checkboxes/zones!) -->
+      <section id="realMapSection" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold">🗺️ Mapa Real Interactivo de Leonida (GTA VI)</h2>
+              <span class="pill pill-boost">⚡ Sin anuncios · Fluido</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Mapa HD real con todas las calles, barrios, 3.002+ marcadores, modo <strong>2.5D</strong> y <strong>Día/Noche</strong>. No se recarga al marcar casillas o cambiar de zona abajo.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnMapExpand"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
+              ⛶ Ampliar mapa
+            </button>
+            <a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener noreferrer"
+              class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
+              GTA Base ↗
+            </a>
+            <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer"
+              class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
+              MapGenie Full ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Real Map Engine Switcher -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-map-engine="leonida_hd"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent">
+            🗺️ Leonida HD (Español · 2.5D · 3.002 pines)
+          </button>
+          <button type="button" data-map-engine="mapgenie"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]">
+            🎯 MapGenie (Motor IGN sin anuncios · 100%)
+          </button>
+        </div>
+
+        <div id="realMapFrameWrap" class="real-map-frame-wrap">
+          <iframe id="realLeonidaIframe" title="Mapa Real Interactivo de Leonida (GTA VI)"
+            allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div id="realMapCredit" class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+          <span>Mapa interactivo: <a href="https://gta6map.page/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gta6map.page</a> (base <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">map.gtadb.org</a> CC BY 4.0) · Pulsa <strong>Leyenda</strong> para filtrar categorías o <strong>2.5D / Día / Noche</strong> para cambiar la vista.</span>
+        </div>
+      </section>
+
+      <!-- MAIN CONTENT -->
+      <main id="appMain" class="space-y-4 lg:space-y-5">
+      </main>
+    </div>
   </div>
 
   <!-- SAVE / BACKUP / SYNC MODAL -->
@@ -3362,7 +3373,9 @@ window.GTAVI_DATA.CHEATS = [
     const undoStack = [];
     let prevUnlockedAchIds = null;
     let mapCatFilter = 'ALL';
-    let mapTransform = { x: 0, y: 0, scale: 1 };
+    let realMapEngine = safeGet('gtavi_panel_map_engine', 'leonida_hd');
+    let realMapLoadedEngine = null;
+    let realMapExpanded = false;
     let cheatFilter = 'ALL';
 
     function isSeedMode() {
@@ -4257,7 +4270,7 @@ window.GTAVI_DATA.CHEATS = [
     function getTabs(m) {
       return [
         { id: 'resumen', icon: '⚡', label: 'Resumen', badge: `${userState.officialPct}%`, cur: userState.officialPct, max: 100 },
-        { id: 'zonas', icon: '🗺️', label: 'Mapa y Zonas', badge: '60 FPS', cur: 0, max: 0 },
+        { id: 'zonas', icon: '🗺️', label: 'Mapa y Zonas', badge: 'HD', cur: 0, max: 0 },
         { id: 'checklist100', icon: '🏆', label: '100% Oficial', badge: `${m.c100Completed}/${m.c100Total}`, cur: m.c100Completed, max: m.c100Total },
         { id: 'randy', icon: '🚗', label: 'Lista de Randy', badge: `${m.randyDone}/${m.randyTotal}`, cur: m.randyDone, max: m.randyTotal },
         { id: 'garages', icon: '🏠', label: 'Garajes + 1010', badge: `${m.garagesDone}/${m.garagesTotal}`, cur: m.garagesDone, max: m.garagesTotal },
@@ -4511,7 +4524,7 @@ window.GTAVI_DATA.CHEATS = [
           <!-- Direct Interactive Maps Hub + Tactical Quick Shortcuts -->
           <div class="pt-1 flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">🗺️ Mapas:</span>
-            <button type="button" data-jump-tab="zonas" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">⚡ Mapa Leonida 60 FPS</button>
+            <button type="button" data-jump-tab="zonas" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">🗺️ Mapa Real HD</button>
             <a href="${D.MAPS.leonida_gtabase}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">GTA Base (Rápido) ↗</a>
             <a href="${D.MAPS.leonida_mapgenie}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">MapGenie ↗</a>
             <a href="${D.MAPS.weapons}" target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--link)]">Armas ↗</a>
@@ -4582,116 +4595,80 @@ window.GTAVI_DATA.CHEATS = [
       { id: 'easter_eggs', label: '🥚 Secretos', color: '#818cf8' }
     ];
 
-    const LEONIDA_MAP_REGIONS = [
-      {
-        zone: 'Dalton Island / Bobcat Key / Belpoint',
-        short: 'Dalton / Belpoint',
-        cx: 132, cy: 112,
-        path: 'M 48,118 L 76,68 L 154,54 L 222,74 L 228,136 L 176,162 L 94,160 Z'
+    const REAL_MAP_ENGINES = {
+      leonida_hd: {
+        src: 'https://gta6map.page/embed/?lang=es',
+        credit: 'Mapa interactivo: <a href="https://gta6map.page/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gta6map.page</a> (base <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">map.gtadb.org</a> CC BY 4.0) · Pulsa <strong>Leyenda</strong> para filtrar categorías o <strong>2.5D / Día / Noche</strong> para cambiar la vista.'
       },
-      {
-        zone: 'Mount Kalaga / Lummox County / Emerald Springs',
-        short: 'Mount Kalaga / Lummox',
-        cx: 486, cy: 110,
-        path: 'M 234,74 L 368,36 L 568,34 L 728,66 L 734,148 L 626,184 L 352,172 L 238,144 Z'
-      },
-      {
-        zone: 'Belville / Waning Sands / Leonard County',
-        short: 'Belville / Leonard',
-        cx: 422, cy: 230,
-        path: 'M 262,158 L 354,178 L 588,188 L 584,284 L 468,296 L 358,284 L 274,244 Z'
-      },
-      {
-        zone: 'Port Gellhorn / Kelly County',
-        short: 'Port Gellhorn',
-        cx: 184, cy: 266,
-        path: 'M 86,182 L 254,162 L 268,248 L 314,302 L 268,354 L 156,348 L 96,296 L 74,232 Z'
-      },
-      {
-        zone: 'Ambrosía / Grayson',
-        short: 'Ambrosía / Grayson',
-        cx: 446, cy: 368,
-        path: 'M 332,302 L 466,304 L 568,302 L 564,418 L 444,432 L 326,412 Z'
-      },
-      {
-        zone: 'Capri / Watson Bay / Mariana County',
-        short: 'Capri / Watson Bay',
-        cx: 230, cy: 432,
-        path: 'M 142,358 L 276,360 L 320,418 L 336,488 L 258,512 L 166,484 L 128,424 Z'
-      },
-      {
-        zone: 'Grassrivers / Buckskin Swamp',
-        short: 'Grassrivers',
-        cx: 468, cy: 492,
-        path: 'M 334,424 L 446,438 L 574,430 L 588,538 L 496,558 L 368,546 L 340,492 Z'
-      },
-      {
-        zone: 'Key Lento / Leonida Keys',
-        short: 'Leonida Keys / Key Lento',
-        cx: 486, cy: 618,
-        path: 'M 294,640 L 348,608 L 434,598 L 534,586 L 636,568 L 692,582 L 664,616 L 560,636 L 434,648 L 316,658 Z'
-      },
-      {
-        zone: 'Vice City — Bayside / Vice Beach / Islas',
-        short: 'VC · Bayside / Islas',
-        cx: 794, cy: 178,
-        path: 'M 634,186 L 740,152 L 866,126 L 928,176 L 906,246 L 784,252 L 694,220 Z'
-      },
-      {
-        zone: 'Vice City — La Perle',
-        short: 'VC · La Perle',
-        cx: 668, cy: 258,
-        path: 'M 594,192 L 690,224 L 748,256 L 732,306 L 590,300 Z'
-      },
-      {
-        zone: 'Vice City — Downtown',
-        short: 'VC · Downtown',
-        cx: 786, cy: 326,
-        path: 'M 738,258 L 844,258 L 850,394 L 728,392 L 734,308 Z'
-      },
-      {
-        zone: 'Vice City — Ocean Beach',
-        short: 'VC · Ocean Beach',
-        cx: 912, cy: 344,
-        path: 'M 866,256 L 936,250 L 954,352 L 926,446 L 872,442 L 864,344 Z'
-      },
-      {
-        zone: 'Vice City — Rockridge / Crosstown / Stockyard',
-        short: 'VC · Rockridge',
-        cx: 648, cy: 356,
-        path: 'M 574,306 L 726,310 L 722,402 L 570,404 Z'
-      },
-      {
-        zone: 'Vice City — Balsero / Little Cuba',
-        short: 'VC · Balsero / Cuba',
-        cx: 656, cy: 468,
-        path: 'M 578,412 L 736,408 L 736,522 L 596,528 Z'
-      },
-      {
-        zone: 'Vice City — Salton / Southside',
-        short: 'VC · Salton / Port',
-        cx: 820, cy: 468,
-        path: 'M 744,406 L 864,404 L 898,466 L 854,534 L 744,524 Z'
+      mapgenie: {
+        src: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light',
+        credit: 'Motor oficial de <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">MapGenie</a> (el mismo mapa que IGN, pero sin anuncios ni sobrecarga). Usa <strong>Day / Night</strong> abajo a la derecha o abre <strong>MapGenie Full ↗</strong> para filtros avanzados.'
       }
-    ];
+    };
+
+    function syncRealLeonidaMap(showMap) {
+      const sec = document.getElementById('realMapSection');
+      const iframe = document.getElementById('realLeonidaIframe');
+      const wrap = document.getElementById('realMapFrameWrap');
+      const credit = document.getElementById('realMapCredit');
+      if (!sec || !iframe) return;
+
+      sec.classList.toggle('hidden', !showMap);
+      if (!showMap) return;
+
+      const engineKey = REAL_MAP_ENGINES[realMapEngine] ? realMapEngine : 'leonida_hd';
+      const eng = REAL_MAP_ENGINES[engineKey];
+
+      // Only touch iframe.src when engine changes (never reloads on zone clicks or checkbox ticks!)
+      if (realMapLoadedEngine !== engineKey) {
+        iframe.src = eng.src;
+        realMapLoadedEngine = engineKey;
+      }
+
+      if (credit) credit.innerHTML = `<span>${eng.credit}</span>`;
+      if (wrap) wrap.classList.toggle('is-expanded', realMapExpanded);
+
+      const btnExp = document.getElementById('btnMapExpand');
+      if (btnExp) btnExp.textContent = realMapExpanded ? '🗗 Tamaño normal' : '⛶ Ampliar mapa';
+
+      document.querySelectorAll('[data-map-engine]').forEach(btn => {
+        const on = btn.dataset.mapEngine === engineKey;
+        btn.className = on
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]';
+      });
+    }
+
+    // Bind persistent Real Map switcher & expand controls once
+    document.querySelectorAll('[data-map-engine]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        realMapEngine = btn.dataset.mapEngine;
+        safeSet('gtavi_panel_map_engine', realMapEngine);
+        syncRealLeonidaMap(true);
+      });
+    });
+    const btnMapExpandEl = document.getElementById('btnMapExpand');
+    if (btnMapExpandEl) {
+      btnMapExpandEl.addEventListener('click', () => {
+        realMapExpanded = !realMapExpanded;
+        syncRealLeonidaMap(true);
+      });
+    }
 
     function renderZonasPlanner(m) {
       const all = buildUnifiedItems(m);
       const selectedZone = zoneFilter !== 'ALL' ? zoneFilter : null;
 
-      // Apply category filter for map & counts
+      // Apply category filter for checklist & zone counts
       const catFilteredAll = mapCatFilter === 'ALL'
         ? all
         : all.filter(i => i.tab === mapCatFilter);
 
-      // Zone summary counts (reflecting active map category)
       const zoneCounts = D.ZONES.map(z => {
         const items = catFilteredAll.filter(i => i.zone === z);
         const pend = items.filter(i => !i.done).length;
-        const catSet = new Set(items.filter(i => !i.done).map(i => i.tab));
-        return { zone: z, total: items.length, pending: pend, done: items.length - pend, pendingCats: [...catSet] };
+        return { zone: z, total: items.length, pending: pend, done: items.length - pend };
       });
-      const zoneCountMap = Object.fromEntries(zoneCounts.map(zc => [zc.zone, zc]));
 
       const filtered = catFilteredAll.filter(i => {
         if (selectedZone && i.zone !== selectedZone) return false;
@@ -4703,83 +4680,25 @@ window.GTAVI_DATA.CHEATS = [
         return true;
       });
 
-      const catColorMap = Object.fromEntries(LEONIDA_MAP_CATS.map(c => [c.id, c.color]));
-
-      const svgRegionsHtml = LEONIDA_MAP_REGIONS.map(reg => {
-        const zc = zoneCountMap[reg.zone] || { total: 0, pending: 0, done: 0, pendingCats: [] };
-        const pct = zc.total > 0 ? Math.round((zc.done / zc.total) * 100) : 0;
-        const isSel = selectedZone === reg.zone;
-        let fill = '#16283d';
-        let stroke = '#2c4a6b';
-        if (zc.total === 0) {
-          fill = '#111e2e';
-          stroke = '#20354d';
-        } else if (zc.pending === 0) {
-          fill = '#12382b';
-          stroke = '#22c55e';
-        } else if (pct >= 50) {
-          fill = '#2a2246';
-          stroke = '#a855f7';
-        } else if (pct > 0) {
-          fill = '#271e3a';
-          stroke = '#ec4899';
-        }
-        if (isSel) {
-          fill = '#3d1c3d';
-        }
-        const badgeText = zc.total === 0 ? '0' : (zc.pending === 0 ? '✓ 100%' : `${zc.pending} pend.`);
-        const badgeFill = zc.total === 0 ? '#1e293b' : (zc.pending === 0 ? '#16a34a' : '#ec4899');
-        const dots = zc.pendingCats.slice(0, 6).map((catId, idx) => {
-          const offset = (idx - (Math.min(zc.pendingCats.length, 6) - 1) / 2) * 10;
-          return `<circle cx="${reg.cx + offset}" cy="${reg.cy + 25}" r="3.4" fill="${catColorMap[catId] || '#38bdf8'}" stroke="#071625" stroke-width="1" />`;
-        }).join('');
-
-        return `
-          <g class="map-region ${isSel ? 'is-selected' : ''}" data-map-zone="${esc(reg.zone)}">
-            <path class="region-shape" d="${reg.path}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3.2 : 1.7}" stroke-linejoin="round" />
-            <text x="${reg.cx}" y="${reg.cy - 4}" text-anchor="middle" fill="#eef4fb" font-size="11.5" font-weight="700" style="pointer-events:none; paint-order:stroke; stroke:#061321; stroke-width:3px;">${esc(reg.short)}</text>
-            <g style="pointer-events:none;">
-              <rect x="${reg.cx - 31}" y="${reg.cy + 3}" width="62" height="15" rx="7.5" fill="${badgeFill}" fill-opacity="0.92" />
-              <text x="${reg.cx}" y="${reg.cy + 13.5}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">${badgeText}</text>
-            </g>
-            ${dots}
-          </g>
-        `;
-      }).join('');
-
       const activeCatObj = LEONIDA_MAP_CATS.find(c => c.id === mapCatFilter) || LEONIDA_MAP_CATS[0];
 
       return `
-        <!-- 60 FPS INTERACTIVE TACTICAL MAP OF LEONIDA -->
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div class="space-y-0.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-base font-bold">🗺️ Mapa Táctico Interactivo de Leonida</h2>
-                <span class="pill pill-boost">⚡ 60 FPS Offline · Sin anuncios</span>
-              </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold">📍 Planificador de Objetivos por Zona y Categoría</h3>
               <p class="text-xs text-[var(--muted-foreground)]">
-                Arrastra y haz zoom con la rueda o pellizco. Pulsa cualquier región para filtrar sus objetivos abajo. Los puntos de colores indican categorías pendientes en cada zona.
+                Filtra tus pendientes abajo mientras navegas el mapa real arriba (tu zoom y posición en el mapa se mantienen intactos).
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <a href="${D.MAPS.leonida_gtabase}" target="_blank" rel="noopener noreferrer"
-                class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
-                🛰️ GTA Base (Rápido) ↗
-              </a>
-              <a href="${D.MAPS.leonida_mapgenie}" target="_blank" rel="noopener noreferrer"
-                class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
-                🛰️ MapGenie ↗
-              </a>
-              ${selectedZone ? `
-                <button type="button" data-pick-zone="ALL" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
-                  ✕ Ver todo Leonida
-                </button>
-              ` : ''}
-            </div>
+            ${selectedZone ? `
+              <button type="button" data-pick-zone="ALL" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                ✕ Ver todo Leonida
+              </button>
+            ` : ''}
           </div>
 
-          <!-- Map Category Pin Filter Chips -->
+          <!-- Category Filter Chips -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${LEONIDA_MAP_CATS.map(c => {
               const on = mapCatFilter === c.id;
@@ -4797,66 +4716,7 @@ window.GTAVI_DATA.CHEATS = [
             }).join('')}
           </div>
 
-          <!-- GPU-Accelerated Pan/Zoom Viewport -->
-          <div id="leonidaMapViewport" class="leonida-map-viewport">
-            <div id="leonidaMapStage" class="leonida-map-stage">
-              <svg viewBox="0 0 1000 680" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-label="Mapa Táctico Interactivo de Leonida">
-                <defs>
-                  <pattern id="tacGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1" />
-                  </pattern>
-                </defs>
-                <!-- Tactical Ocean Grid & Bathymetry -->
-                <rect x="0" y="0" width="1000" height="680" fill="url(#tacGrid)" />
-                <ellipse cx="520" cy="340" rx="465" ry="315" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1.5" stroke-dasharray="6 6" />
-                <ellipse cx="520" cy="340" rx="390" ry="260" fill="none" stroke="rgba(236,72,153,0.06)" stroke-width="1" />
-
-                <!-- Major Highways (underneath labels) -->
-                <path d="M 184,266 Q 310,240 422,230 T 668,258 L 786,326 L 912,344" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="2.2" stroke-dasharray="5 4" />
-                <path d="M 486,110 L 422,230 L 446,368 L 468,492 L 580,586 L 420,624" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="2.2" stroke-dasharray="5 4" />
-                <path d="M 230,432 L 446,368 L 650,356 L 786,326" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1.8" stroke-dasharray="4 4" />
-
-                <!-- Clickable Leonida Regions -->
-                ${svgRegionsHtml}
-
-                <!-- Lake Leonida (Inland landmark) -->
-                <g style="pointer-events:none;">
-                  <path d="M 294,252 Q 338,236 376,262 Q 386,296 350,312 Q 308,314 288,284 Z" fill="#082a45" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
-                  <text x="334" y="282" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="600" opacity="0.85">Lago Leonida</text>
-                </g>
-
-                <!-- Ocean Labels & Compass Rose -->
-                <text x="90" y="555" fill="rgba(125,211,252,0.42)" font-size="11" font-weight="700" letter-spacing="3" style="pointer-events:none;">GOLFO DE LEONIDA</text>
-                <text x="892" y="96" text-anchor="end" fill="rgba(125,211,252,0.42)" font-size="11" font-weight="700" letter-spacing="3" style="pointer-events:none;">OCÉANO ATLÁNTICO</text>
-                <g transform="translate(946, 598)" style="pointer-events:none;" opacity="0.72">
-                  <circle cx="0" cy="0" r="22" fill="rgba(7,22,37,0.75)" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
-                  <polygon points="0,-16 4,-2 0,-5 -4,-2" fill="#ec4899" />
-                  <polygon points="0,16 4,2 0,5 -4,2" fill="#64748b" />
-                  <text x="0" y="-19" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="800">N</text>
-                </g>
-              </svg>
-            </div>
-
-            <!-- Floating Map Controls (Top-Right) -->
-            <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
-              <button type="button" id="btnMapZoomVC" class="map-ctrl-btn" title="Hacer zoom rápido a los 7 barrios de Vice City">⚡ Vice City</button>
-              <button type="button" id="btnMapZoomIn" class="map-ctrl-btn" title="Acercar">+</button>
-              <button type="button" id="btnMapZoomOut" class="map-ctrl-btn" title="Alejar">−</button>
-              <button type="button" id="btnMapReset" class="map-ctrl-btn" title="Centrar mapa">⌖</button>
-            </div>
-
-            <!-- Floating Map Legend / Status (Bottom-Left) -->
-            <div class="absolute bottom-2.5 left-2.5 pointer-events-none flex flex-wrap items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg"
-              style="background:rgba(13,17,23,0.82); border:1px solid rgba(148,163,184,0.25); color:#cbd5e1; backdrop-filter:blur(6px);">
-              <span>Capa: <strong style="color:#fff;">${esc(activeCatObj.label)}</strong></span>
-              <span>·</span>
-              <span style="color:#ec4899;">● En progreso</span>
-              <span style="color:#22c55e;">● 100%</span>
-              <span id="mapZoomReadout" class="font-mono opacity-80">100%</span>
-            </div>
-          </div>
-
-          <!-- Compact Zone Selector Grid (synced with map!) -->
+          <!-- Compact Zone Selector Grid -->
           <div class="zones-grid">
             ${zoneCounts.map(zc => {
               const active = selectedZone === zc.zone;
@@ -4893,7 +4753,7 @@ window.GTAVI_DATA.CHEATS = [
           </div>
           ${filtered.length === 0 ? `
             <div class="p-6 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-              No hay elementos que coincidan con esta zona y capa. Prueba a cambiar la capa del mapa a <strong>Todo</strong>.
+              No hay elementos que coincidan con esta zona y capa. Prueba a cambiar el filtro de categoría a <strong>Todo</strong>.
             </div>
           ` : `
             <div class="cards-grid">
@@ -4924,147 +4784,6 @@ window.GTAVI_DATA.CHEATS = [
           `}
         </section>
       `;
-    }
-
-    function initLeonidaMap() {
-      const vp = document.getElementById('leonidaMapViewport');
-      const stage = document.getElementById('leonidaMapStage');
-      if (!vp || !stage) return;
-
-      const readout = document.getElementById('mapZoomReadout');
-      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-
-      function applyTransform(animate = false) {
-        const w = vp.clientWidth || 800;
-        const h = vp.clientHeight || 460;
-        mapTransform.scale = clamp(mapTransform.scale, 0.9, 3.6);
-        const maxPanX = w * 0.45 * mapTransform.scale;
-        const maxPanY = h * 0.45 * mapTransform.scale;
-        mapTransform.x = clamp(mapTransform.x, -w * (mapTransform.scale - 0.55), maxPanX);
-        mapTransform.y = clamp(mapTransform.y, -h * (mapTransform.scale - 0.55), maxPanY);
-        stage.classList.toggle('is-animating', animate);
-        stage.style.transform = `translate3d(${mapTransform.x.toFixed(1)}px, ${mapTransform.y.toFixed(1)}px, 0) scale(${mapTransform.scale.toFixed(3)})`;
-        if (readout) readout.textContent = `${Math.round(mapTransform.scale * 100)}%`;
-      }
-
-      function zoomAt(factor, clientX, clientY, animate = false) {
-        const rect = vp.getBoundingClientRect();
-        const px = clientX - rect.left;
-        const py = clientY - rect.top;
-        const oldScale = mapTransform.scale;
-        const newScale = clamp(oldScale * factor, 0.9, 3.6);
-        const ratio = newScale / oldScale;
-        mapTransform.x = px - (px - mapTransform.x) * ratio;
-        mapTransform.y = py - (py - mapTransform.y) * ratio;
-        mapTransform.scale = newScale;
-        applyTransform(animate);
-      }
-
-      applyTransform(false);
-
-      // Multi-touch + mouse pointer pan & pinch-zoom at 60 FPS
-      const activePointers = new Map();
-      let dragging = false;
-      let startX = 0;
-      let startY = 0;
-      let baseTx = 0;
-      let baseTy = 0;
-      let dragMoved = 0;
-      let pinchStartDist = 0;
-      let pinchStartScale = 1;
-
-      vp.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button')) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 1) {
-          dragging = true;
-          dragMoved = 0;
-          startX = e.clientX;
-          startY = e.clientY;
-          baseTx = mapTransform.x;
-          baseTy = mapTransform.y;
-          vp.classList.add('is-dragging');
-        } else if (activePointers.size === 2) {
-          dragging = false;
-          const pts = [...activePointers.values()];
-          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-          pinchStartScale = mapTransform.scale;
-        }
-      });
-
-      vp.addEventListener('pointermove', (e) => {
-        if (!activePointers.has(e.pointerId)) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 2) {
-          const pts = [...activePointers.values()];
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-          const midX = (pts[0].x + pts[1].x) / 2;
-          const midY = (pts[0].y + pts[1].y) / 2;
-          const targetScale = clamp(pinchStartScale * (dist / pinchStartDist), 0.9, 3.6);
-          zoomAt(targetScale / mapTransform.scale, midX, midY, false);
-          dragMoved = 20;
-          return;
-        }
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        dragMoved = Math.max(dragMoved, Math.hypot(dx, dy));
-        mapTransform.x = baseTx + dx;
-        mapTransform.y = baseTy + dy;
-        applyTransform(false);
-      });
-
-      const endPointer = (e) => {
-        activePointers.delete(e.pointerId);
-        if (activePointers.size === 0) {
-          dragging = false;
-          vp.classList.remove('is-dragging');
-        }
-      };
-      vp.addEventListener('pointerup', endPointer);
-      vp.addEventListener('pointercancel', endPointer);
-      vp.addEventListener('pointerleave', endPointer);
-
-      // Wheel zoom centered on cursor
-      vp.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-        zoomAt(factor, e.clientX, e.clientY, false);
-      }, { passive: false });
-
-      // Click region (only if not dragged)
-      vp.querySelectorAll('[data-map-zone]').forEach(g => {
-        g.addEventListener('click', () => {
-          if (dragMoved > 6) return;
-          const z = g.getAttribute('data-map-zone');
-          zoneFilter = (zoneFilter === z) ? 'ALL' : z;
-          render();
-        });
-      });
-
-      // Overlay Zoom / Vice City / Reset buttons
-      const btnIn = document.getElementById('btnMapZoomIn');
-      const btnOut = document.getElementById('btnMapZoomOut');
-      const btnReset = document.getElementById('btnMapReset');
-      const btnVC = document.getElementById('btnMapZoomVC');
-      if (btnIn) btnIn.addEventListener('click', () => {
-        const r = vp.getBoundingClientRect();
-        zoomAt(1.32, r.left + r.width / 2, r.top + r.height / 2, true);
-      });
-      if (btnOut) btnOut.addEventListener('click', () => {
-        const r = vp.getBoundingClientRect();
-        zoomAt(1 / 1.32, r.left + r.width / 2, r.top + r.height / 2, true);
-      });
-      if (btnReset) btnReset.addEventListener('click', () => {
-        mapTransform = { x: 0, y: 0, scale: 1 };
-        applyTransform(true);
-      });
-      if (btnVC) btnVC.addEventListener('click', () => {
-        const w = vp.clientWidth || 800;
-        const h = vp.clientHeight || 460;
-        mapTransform = { x: -w * 0.92, y: -h * 0.42, scale: 2.15 };
-        applyTransform(true);
-      });
     }
 
     function renderChecklist100(m) {
@@ -6052,10 +5771,13 @@ window.GTAVI_DATA.CHEATS = [
         || (activeTab === 'resumen' && (nightOnly || missableOnly || zoneFilter !== 'ALL' || statusFilter !== 'all'));
 
       if (useGlobalView) {
+        syncRealLeonidaMap(false);
         main.innerHTML = renderGlobalSearchResults(m);
         bindDynamicEvents(m);
         return;
       }
+
+      syncRealLeonidaMap(activeTab === 'zonas');
 
       let html = '';
       switch (activeTab) {
@@ -6080,7 +5802,6 @@ window.GTAVI_DATA.CHEATS = [
 
       main.innerHTML = html;
       bindDynamicEvents(m);
-      if (activeTab === 'zonas') initLeonidaMap();
     }
 
     // ========================================================================
