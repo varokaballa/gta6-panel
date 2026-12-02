@@ -5380,81 +5380,271 @@ window.GTAVI_DATA.PLAYLISTS = [
       resumen: { icon: '📌', color: '#ec4899' }
     };
 
-    // Verified real in-game meter coordinates (gx, gy) from gtadb.org (CC BY 4.0)
+    // 234 Verified exact in-game meter coordinates (gx, gy) on gtadb.org CC BY 4.0 projection
     const EXACT_ITEM_COORDS = {
-      'randy.zorrusso': [1971, 111],
-      'randy.pegassi_toros': [48, -1081],
-      'randy.baller_std': [-3378, 5357],
-      'randy.buckingham_jubilee': [1781, 1392],
-      'randy.bravado_banshee': [-1618, -1810],
-      'garage.del_rio': [-989, 1405],
-      'garage.paradise_ue': [-4088, -2424],
-      'mural.compliance': [-491, -475],
-      'vault.lombank_ob_high': [1751, 1309],
-      'vault.lombank_ob_med': [1630, 37],
-      'vault.shorefront_ob': [1769, 1148],
-      'vault.lombank_downtown': [-1112, -1462],
-      'vault.fleeca_tequesta': [-945, -1088],
-      'vault.sinfrontera': [-963, -1245],
-      'bank.druthers': [-1393, 2792],
-      'bank.fleeca_peacock': [-1133, -2051],
-      'bank.fleeca_washington': [1506, 1812],
-      'bank.fleeca_key_lento': [-2694, -6148],
-      'bank.fleeca_hamlet': [-2224, -3274],
-      'bank.fleeca_ob': [1704, 58],
-      'bank.gibson': [-6935, 281],
-      'bank.shorefront_downtown': [-406, -501],
-      'bank.shorefront_rockridge': [-1347, 801],
-      'gang.fishing_shacks': [-4381, -4770],
-      'gang.sunrise_rv': [-3477, -4497],
-      'gang.la_cascara': [-6860, 3970],
-      'gang.palmer_fishing': [-6807, -1010],
-      'gang.illegal_goods_ue': [-1714, -1826],
-      'gang.gas_station_meth': [-4081, 2034],
-      'veh.thrax_node': [825, 495],
-      'veh.dante_vitello': [685, 468],
-      'veh.burnished_alvino': [795, 420],
-      'veh.emilio_lectro': [-1101, 724],
-      'veh.coquette_olvido': [-989, 1405],
-      'veh.vanessa_growler': [-965, 1390],
-      'veh.ff_skyline': [-6733, 2325],
-      'veh.status_rsx': [-6564, 2056],
-      'veh.dragon_gate_furia': [1965, 1815],
-      'veh.atlantic_volatus': [-2152, -593],
-      'veh.black_widow_emerus': [597, -494],
-      'wpn.store_backdoor_hobo': [-1119, 1320],
-      'wpn.store_star_spangled_556': [-1812, -2463],
-      'wpn.store_honky_tonk': [-1795, -2445],
-      'wpn.crabshack_smg': [-3679, -3601],
-      'wpn.sm69_radio_tower': [-2539, -5858],
-      'egg.alien': [-5317, 3476],
-      'egg.marbelle_hotel': [-648, 665],
-      'egg.giant_crab': [-3640, -3565],
-      'egg.talking_parrot': [-2410, -5680],
-      'egg.dexter_apartment': [1459, 1915],
-      'egg.vercetti_estate': [762, 479],
-      'egg.mile_zero_base': [-6956, -6403],
-      'egg.strip_clubs_3': [-679, 483],
-      'egg.zombie_minigame': [-2352, -5530],
-      'egg.shirley_rum': [-2310, -5490],
-      'dive.harpoon': [-2420, -5595],
-      'med.tutorial': [-2352, -5530],
-      'med.smooth_sand': [-7879, -497],
-      'med.swamp': [-4062, 820],
-      'med.worn_stone': [-4282, 2248],
-      'med.red_rocks': [-4150, 5600],
-      'med.seaside': [323, 4446],
-      'med.water_wheel': [-4800, 6100],
-      'med.jutting_cliff': [-2850, 7100],
-      'med.waterfall': [-3600, 7550],
-      'med.ascent': [-3234, 7371],
-      'pl.sniper_1': [-920, 1510],
-      'pl.sniper_2': [-865, 1615],
-      'pl.sniper_3': [-765, 1340],
-      'pl.sniper_4': [-655, 1185],
-      'pl.vault_1': [-690, -175],
-      'pl.vault_2': [-640, -140],
-      'pl.vault_3': [-595, -210]
+      // === CÁMARAS ACORAZADAS / VAULTS (8/8 EXACTOS) ===
+      'vault.fleeca_vcia':            [-1727, -488],
+      'vault.fleeca_tequesta':        [-942, -1102],
+      'vault.lombank_downtown':       [-587, -308],
+      'vault.fleeca_downtown':        [-723, -174],
+      'vault.lombank_ob_med':         [1651, 32],
+      'vault.fleeca_ob':              [1686, 50],
+      'vault.lombank_ob_high':        [1408, 356],
+      'vault.shorefront_ob':          [1762, 1159],
+
+      // === BANCOS PEQUEÑOS (14/14 EXACTOS) ===
+      'bank.fleeca_key_lento':        [-2689, -6149],
+      'bank.shorefront_watson':       [-5056, -3273],
+      'bank.gibson':                  [-6935, 272],
+      'bank.lombank_peacock':         [-1319, -1801],
+      'bank.fleeca_peacock':          [-1265, -1697],
+      'bank.shorefront_downtown':     [-762, -228],
+      'bank.shorefront_rockridge':    [-1354, 803],
+      'bank.lombank_bayside':         [-349, 1614],
+      'bank.fleeca_washington':       [1502, 1814],
+      'bank.lombank_ob_small':        [1748, 1317],
+      'bank.fleeca_ob_small':         [1796, 511],
+      'bank.shorefront_ob_small':     [1621, 233],
+      'bank.druthers':                [-1393, 2802],
+      'bank.shorefront_ambrosia':     [-2764, 4375],
+
+      // === PAYDAY LOANS (7/7 EXACTOS) ===
+      'loan.quick_buck_hamlet':       [-2551, -3640],
+      'loan.payline_247':             [-2234, -3262],
+      'loan.southside':               [-1654, -2047],
+      'loan.little_cuba':             [-1299, 442],
+      'loan.rockridge':               [-1152, 1012],
+      'loan.quick_buck_la_perle':     [-626, 1642],
+      'loan.cash_flow':               [-6404, 3913],
+
+      // === GARAJES (16 EXACTOS) ===
+      'garage.mitchell':              [-5450, 3594],
+      'garage.7th_ave':               [-1407, -698],
+      'garage.vela_rota':             [-6838, 20],
+      'garage.persistence_rd':        [-1710, 2636],
+      'garage.wyatt_motors':          [-2682, 4033],
+      'garage.bonita_court':          [1509, 2056],
+      'garage.atlantic_court':        [1823, 1020],
+      'garage.store_n_bolt':          [-2921, 4218],
+      'garage.port_gellhorn_station': [-6630, 3656],
+      'garage.thompson':              [1652, 444],
+      'garage.ne_15th':               [-345, 1712],
+      'garage.pegassi_residences':    [-5, -1001],
+      'garage.del_rio':               [-943, 1486],
+      'garage.domestic_timbers':      [-2502, 763],
+      'garage.scuttlebutt':           [-3836, -5911],
+      'garage.paradise_ue':           [-4088, -2424],
+
+      // === MURALES 1010 (5/5 EXACTOS) ===
+      'mural.privatized':             [1386, 1373],
+      'mural.terms':                  [-664, 974],
+      'mural.loophole':               [-1332, 746],
+      'mural.extraction':             [-484, -118],
+      'mural.compliance':             [-498, -472],
+
+      // === OPERACIONES DE BANDA (40/40 EXACTOS) ===
+      'gang.fishing_shacks':          [-4576, -4311],
+      'gang.sunrise_rv':              [-3343, -4452],
+      'gang.manatee_motel':           [-2977, -4072],
+      'gang.sound4sound':             [-415, 1921],
+      'gang.la_perle_trap':           [-779, 1714],
+      'gang.illegal_sneaker':         [-1011, 1495],
+      'gang.janjaks_garage':          [-1345, 1168],
+      'gang.parlor_apts':             [-1404, 659],
+      'gang.kingpin_bowling':         [-6353, 3277],
+      'gang.june_warehouse':          [-6493, 3644],
+      'gang.la_cascara':              [-6868, 3985],
+      'gang.brooks_boatworks':        [-6580, 4301],
+      'gang.stash_house':             [-6259, 4269],
+      'gang.kamar_devon':             [-1778, -1995],
+      'gang.southside_trap':          [-1746, -2182],
+      'gang.illegal_goods_ue':        [-1671, -1621],
+      'gang.m7_compound':             [-2487, -3407],
+      'gang.weed_grow_m7':            [-1470, 7127],
+      'gang.saber_yard':              [-1445, 318],
+      'gang.casa_guardia':            [-1077, 310],
+      'gang.saber_facility':          [-1737, 628],
+      'gang.palmer_fishing':          [-5359, -3129],
+      'gang.watson_safehouse':        [-4442, -2928],
+      'gang.exotic_animals':          [-2451, -5817],
+      'gang.slator_towing':           [-1510, -1382],
+      'gang.chatfield_storage':       [74, 362],
+      'gang.leonida_carrier':         [-2275, 624],
+      'gang.cigar_import':            [-1071, 1259],
+      'gang.gas_station_meth':        [-3420, 2675],
+      'gang.backroom_weed':           [-6177, 3344],
+      'gang.carter_mining':           [-3893, 8594],
+      'gang.mill_station':            [-4964, -2520],
+      'gang.industrial_weed':         [-5336, -1092],
+      'gang.ocean_beach_lab':         [1758, 638],
+      'gang.vespucci_mansion':        [540, 1392],
+      'gang.walker_farm':             [-4664, 4226],
+      'gang.farm_fix':                [-1267, 3777],
+      'gang.biker_hideout':           [-2097, 4024],
+      'gang.irons_building':          [-3026, 3968],
+      'gang.hog_stars':               [-2831, 3905],
+
+      // === GALERÍAS DE TIRO (12/12 EXACTOS) ===
+      'range.griffin_3point':         [-2345, 1242],
+      'range.griffin_hook':           [-2310, 1246],
+      'range.griffin_loop':           [-2335, 1393],
+      'range.griffin_maze':           [-2249, 1328],
+      'range.griffin_compound':       [-2503, 1291],
+      'range.griffin_freefire':       [-2354, 1402],
+      'range.rodgers_market':         [-5988, 4503],
+      'range.rodgers_zombie':         [-5946, 4495],
+      'range.rodgers_hunting':        [-6031, 4421],
+      'range.rodgers_saloon':         [-5924, 4580],
+      'range.rodgers_cops':           [-5891, 4627],
+      'range.rodgers_alien':          [-5910, 4566],
+
+      // === DRONES TOP FUN (14/14 EXACTOS) ===
+      'drone.hamlet':                 [-2225, -3204],
+      'drone.watson_bay':             [-4038, -2827],
+      'drone.capri':                  [-6442, 592],
+      'drone.buckskin':               [-4046, 995],
+      'drone.balsero':                [-2852, 888],
+      'drone.downtown':               [112, 290],
+      'drone.dalton':                 [1729, -805],
+      'drone.vice_beach':             [1314, 2344],
+      'drone.waning_sands':           [-310, 3582],
+      'drone.ambrosia':               [-2728, 3373],
+      'drone.port_gellhorn':          [-5700, 5173],
+      'drone.draper':                 [-7378, 5105],
+      'drone.moreau':                 [-3568, 7594],
+      'drone.millport':               [-705, 6223],
+
+      // === MEDITACIONES (10/10 EXACTOS) ===
+      'med.tutorial':                 [-2351, -5536],
+      'med.smooth_sand':              [-8691, 1087],
+      'med.swamp':                    [-3803, 1640],
+      'med.worn_stone':               [-4354, 1980],
+      'med.red_rocks':                [-5181, 5090],
+      'med.seaside':                  [401, 4888],
+      'med.water_wheel':              [-4054, 7406],
+      'med.jutting_cliff':            [-3073, 7173],
+      'med.waterfall':                [-2273, 7636],
+      'med.ascent':                   [-3409, 6321],
+
+      // === POSTERS DE PLAYLISTS ÚNICAS (7/7 EXACTOS) ===
+      'pl.sniper_1':                  [-938, 1295],
+      'pl.sniper_2':                  [-1063, 1389],
+      'pl.sniper_3':                  [-1069, 1642],
+      'pl.sniper_4':                  [-1011, 1498],
+      'pl.vault_1':                   [-786, 490],
+      'pl.vault_2':                   [-823, 502],
+      'pl.vault_3':                   [-756, 488],
+
+      // === LISTA DE RANDY (20/20 EXACTOS) ===
+      'randy.pegassi_vitello':        [600, 3759],
+      'randy.pegassi_infernus':       [-850, 804],
+      'randy.windsor_drop':           [-546, 1467],
+      'randy.pegassi_toros':          [-68, -938],
+      'randy.pegassi_tempesta':       [-631, 182],
+      'randy.grotti_itali_rsx':       [-530, 1455],
+      'randy.pfister_growler':        [1803, 754],
+      'randy.gauntlet_hellfire':      [-2492, -3407],
+      'randy.piccia_furia':           [-1128, -2793],
+      'randy.benefactor_dubsta':      [-560, 1472],
+      'randy.coquette_d10':           [248, 494],
+      'randy.pfister_neon':           [-1123, -1838],
+      'randy.mamba_gt':               [379, 2451],
+      'randy.ascot_paragon':          [1941, 496],
+      'randy.baller_std':             [-3378, 5357],
+      'randy.ocelot_jugular':         [-1274, 2682],
+      'randy.buckingham_jubilee':     [795, 465],
+      'randy.bravado_banshee':        [-1635, -1798],
+      'randy.truffade_thrax':         [1819, -918],
+      'randy.zorrusso':               [1971, 111],
+
+      // === BUCEO Y NAUFRAGIOS DE KENTON ===
+      'dive.gear':                    [-2012, -5710],
+      'dive.harpoon':                 [-2270, -5265],
+      'dive.maritime_dispute':        [-2012, -5710],
+      'kenton.ocio':                  [-519, -5390],
+      'kenton.noche':                 [-2449, -5870],
+      'kenton.bobcat':                [-6484, -1528],
+      'kenton.belpoint':              [-7997, -482],
+      'kenton.etica_laxa':            [-4475, -7428],
+
+      // === VEHÍCULOS EXCLUSIVOS (20/22 EXACTOS) ===
+      'veh.thrax_node':               [818, 434],
+      'veh.black_widow_emerus':       [501, 1217],
+      'veh.status_rsx':               [-6564, 2056],
+      'veh.dante_vitello':            [762, 479],
+      'veh.dragon_gate_furia':        [1958, 1591],
+      'veh.gold_rope_infernus':       [-2724, 4589],
+      'veh.burnished_alvino':         [795, 465],
+      'veh.emilio_lectro':            [-1101, 724],
+      'veh.atlantic_volatus':         [-1865, 7261],
+      'veh.utility_trunks':           [-6653, 42],
+      'veh.coquette_olvido':          [-943, 1486],
+      'veh.ff_penumbra':              [528, 1282],
+      'veh.ff_charger_rt':            [-5554, 6828],
+      'veh.ff_skyline':               [-6774, 2551],
+      'veh.ff_daytona':               [-2579, 4239],
+      'veh.ff_challenger':            [-2745, 4022],
+      'veh.ff_vamos':                 [-6873, 273],
+      'veh.beer_monster':             [-3855, 4978],
+      'veh.raul_tempesta':            [-2502, 763],
+      'veh.vanessa_growler':          [-943, 1486],
+
+      // === ARMAS ÚNICAS Y TIENDAS (22/26 EXACTOS) ===
+      'wpn.donnie_revolver':          [-2658, -5881],
+      'wpn.francisco_lmg':            [-2383, -775],
+      'wpn.cpd_moreland':             [-7042, 193],
+      'wpn.mangrove_rifle':           [-3960, -3880],
+      'wpn.cold_war_556':             [-5706, -1624],
+      'wpn.explorers_knife':          [-4533, 2695],
+      'wpn.low_point_nipper':         [-1299, 442],
+      'wpn.cursed_knife':             [674, 6342],
+      'wpn.killtelligence':           [-2788, 7372],
+      'wpn.martha_1922':              [-4012, 8299],
+      'wpn.lyle_revolver':            [-4012, 8299],
+      'wpn.store_backdoor_hobo':      [-1131, 1334],
+      'wpn.store_spangled_vatra':     [-1717, 437],
+      'wpn.store_woodhatch_longshot': [-6767, -85],
+      'wpn.store_star_spangled_556':  [-1793, -2456],
+      'wpn.store_little_cuba_hind':   [-1216, 150],
+      'wpn.store_dazzler_dq9':        [-269, 1860],
+      'wpn.store_honky_tonk':         [-1793, -2456],
+      'wpn.store_firebreak_sm69':     [-3171, 6975],
+      'wpn.crabshack_smg':            [-3736, -3098],
+      'wpn.sm69_radio_tower':         [-2555, -5860],
+      'wpn.conspiracist_type9':       [-2330, 1250],
+
+      // === EASTER EGGS Y SECRETOS (31/34 EXACTOS) ===
+      'egg.alien':                    [-5630, 3602],
+      'egg.hell_circles':             [-6351, 4380],
+      'egg.mushrooms':                [-1397, 7035],
+      'egg.noflushers':               [-1254, -4532],
+      'egg.kyle_strawberry':          [-5339, 3508],
+      'egg.rumba':                    [207, 5281],
+      'egg.shirley_rum':              [-2298, -5534],
+      'egg.vc_portal':                [-1548, -3619],
+      'egg.skunk_ape':                [-2965, -3786],
+      'egg.hyde_island':              [-2756, 8831],
+      'egg.hurricane':                [-3078, -4000],
+      'egg.scarface':                 [1926, 414],
+      'egg.karkinos':                 [-3736, -3098],
+      'egg.cool_dog':                 [-3180, -5560],
+      'egg.lighthouse_ghost':         [674, 6342],
+      'egg.marbelle_hotel':           [-651, 698],
+      'egg.ghost_lady':               [-2789, 7371],
+      'egg.vault_radio':              [-786, 490],
+      'egg.fountain_youth':           [-6799, 324],
+      'egg.radio_egg':                [-2540, -2350],
+      'egg.dexter':                   [1424, 2198],
+      'egg.arthur_hat':               [-6535, 3782],
+      'egg.belville_sa':              [-1480, 2935],
+      'egg.horse_monument':           [-4990, 5127],
+      'egg.giant_crab':               [-3736, -3098],
+      'egg.talking_parrot':           [-2479, -5968],
+      'egg.dexter_apartment':         [1424, 2198],
+      'egg.vercetti_estate':          [906, 661],
+      'egg.mile_zero_base':           [-6957, -7104],
+      'egg.strip_clubs_3':            [-671, 468],
+      'egg.zombie_minigame':          [-2354, -5532]
     };
 
     const SUBZONE_COORDS = [
@@ -5465,24 +5655,25 @@ window.GTAVI_DATA.PLAYLISTS = [
       ['vice beach', [1716, 1043]],
       ['vespucci island', [509, 1250]],
       ['vcia', [-2152, -593]],
-      ['port vice city', [597, -494]],
+      ['port vice city', [323, -468]],
       ['bayside', [-380, 1027]],
-      ['la perle', [-906, 1495]],
-      ['auntie', [-989, 1405]],
+      ['la perle', [-943, 1486]],
+      ['auntie', [-943, 1486]],
       ['downtown', [-660, -147]],
       ['tequesta', [-849, -1046]],
       ['catalan', [-370, -1614]],
+      ['east hamlet', [-2546, -3326]],
       ['hamlet', [-2666, -3240]],
       ['boone speedway', [-3097, -3362]],
-      ['southside', [-1773, -2057]],
-      ['salton', [-1418, -577]],
+      ['southside', [-1746, -2080]],
+      ['salton', [-1450, -900]],
       ['balsero', [-2318, 563]],
       ['little cuba', [-1182, 102]],
       ['rockridge', [-1246, 819]],
       ['crosstown', [-646, 1176]],
       ['stockyard', [-352, 1785]],
       ['goose key', [-6584, -6403]],
-      ['mile zero', [-6956, -6403]],
+      ['mile zero', [-6957, -7104]],
       ['southwind', [-6332, -6397]],
       ['key lento', [-2438, -5856]],
       ['gellhorn international raceway', [-6564, 2056]],
@@ -5495,35 +5686,35 @@ window.GTAVI_DATA.PLAYLISTS = [
       ['grayson', [-5649, 6789]],
       ['waning sands', [23, 3667]],
       ['belville', [-1329, 2873]],
-      ['gullet marsh', [-3679, -3601]],
+      ['gullet marsh', [-3736, -3098]],
       ['watson bay', [-4990, -3285]],
       ['capri', [-6849, 193]],
       ['grassrivers', [-3078, -4000]],
-      ['buckskin', [-4062, 820]],
-      ['emerald springs', [-4282, 2248]],
+      ['buckskin', [-3803, 1640]],
+      ['emerald springs', [-4354, 1980]],
       ['mount kalaga', [-3234, 7371]],
       ['lummox', [-3162, 6980]],
-      ['dalton island', [1717, -1368]],
-      ['bobcat key', [-6408, -1322]],
-      ['belpoint', [-7879, -497]]
+      ['dalton island', [1819, -918]],
+      ['bobcat key', [-6484, -1528]],
+      ['belpoint', [-7997, -482]]
     ];
 
     const ZONE_COORDS = {
       'Vice City — Ocean Beach': [1730, 845],
       'Vice City — Downtown': [-660, -147],
-      'Vice City — La Perle': [-906, 1495],
-      'Vice City — Salton / Southside': [-1580, -1380],
+      'Vice City — La Perle': [-943, 1486],
+      'Vice City — Salton / Southside': [-1580, -1580],
       'Vice City — Balsero / Little Cuba': [-1740, 320],
       'Vice City — Rockridge / Crosstown / Stockyard': [-840, 1140],
       'Vice City — Bayside / Vice Beach / Islas': [1120, 1160],
       'Key Lento / Leonida Keys': [-2438, -5856],
       'Port Gellhorn / Kelly County': [-6320, 3450],
-      'Ambrosía / Grayson': [-3050, 4120],
+      'Ambrosía / Grayson': [-2950, 4120],
       'Belville / Waning Sands / Leonard County': [-680, 3360],
       'Capri / Watson Bay / Mariana County': [-5820, -1480],
       'Grassrivers / Buckskin Swamp': [-3350, -3450],
       'Mount Kalaga / Lummox County / Emerald Springs': [-3380, 6650],
-      'Dalton Island / Bobcat Key / Belpoint': [1717, -1368]
+      'Dalton Island / Bobcat Key / Belpoint': [1819, -918]
     };
 
     function hashString(str) {
@@ -5537,23 +5728,28 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     function resolveItemCoords(item) {
       if (!item || item.zone === 'Todo Leonida (Múltiples Zonas)') return null;
-      if (EXACT_ITEM_COORDS[item.id]) return EXACT_ITEM_COORDS[item.id];
+      if (EXACT_ITEM_COORDS[item.id]) {
+        return { coords: EXACT_ITEM_COORDS[item.id], exact: true };
+      }
       const hay = `${item.title || ''} ${item.subzone || ''}`.toLowerCase();
       let base = null;
-      let spread = 210;
+      let spread = 55;
       for (const [kw, xy] of SUBZONE_COORDS) {
-        if (hay.includes(kw)) { base = xy; spread = 165; break; }
+        if (hay.includes(kw)) { base = xy; spread = 45; break; }
       }
       if (!base) {
         base = ZONE_COORDS[item.zone] || null;
-        spread = 320;
+        spread = item.tab === 'hunting' ? 140 : 75;
       }
       if (!base) return null;
-      // Deterministic golden-angle offset so items in the same district never overlap invisibly
+      // Tight deterministic offset ONLY for biome / approximate zone items (never throws pins into ocean/wrong district)
       const h = hashString(item.id);
       const angle = (h % 360) * (Math.PI / 180);
-      const radius = (0.28 + ((h >>> 9) % 72) / 100) * spread;
-      return [Math.round(base[0] + Math.cos(angle) * radius), Math.round(base[1] + Math.sin(angle) * radius)];
+      const radius = (0.35 + ((h >>> 9) % 65) / 100) * spread;
+      return {
+        coords: [Math.round(base[0] + Math.cos(angle) * radius), Math.round(base[1] + Math.sin(angle) * radius)],
+        exact: false
+      };
     }
 
     // 60 FPS Native Tile Engine for gtadb.org CC BY 4.0 real HD Leonida tiles
@@ -5584,15 +5780,26 @@ window.GTAVI_DATA.PLAYLISTS = [
       const m = computeMetrics();
       const all = buildUnifiedItems(m);
       hdPinsData = [];
+      const bucketCount = new Map();
       all.forEach(item => {
         if (item.tab === 'achievements') return;
         if (typeof item.gx === 'number' && typeof item.gy === 'number') {
-          hdPinsData.push({ ...item, gx: item.gx, gy: item.gy });
+          hdPinsData.push({ ...item, gx: item.gx, gy: item.gy, exactCoord: true });
           return;
         }
-        const coords = resolveItemCoords(item);
-        if (!coords) return;
-        hdPinsData.push({ ...item, gx: coords[0], gy: coords[1] });
+        const resolved = resolveItemCoords(item);
+        if (!resolved) return;
+        let [gx, gy] = resolved.coords;
+        // Micro-separate pins sharing the exact same building (18m) so both remain clickable
+        const bKey = `${Math.round(gx / 16)},${Math.round(gy / 16)}`;
+        const dupIdx = bucketCount.get(bKey) || 0;
+        bucketCount.set(bKey, dupIdx + 1);
+        if (dupIdx > 0) {
+          const ang = (dupIdx - 1) * 2.1 + 0.6;
+          gx = Math.round(gx + Math.cos(ang) * 22);
+          gy = Math.round(gy + Math.sin(ang) * 22);
+        }
+        hdPinsData.push({ ...item, gx, gy, exactCoord: !!resolved.exact });
       });
     }
 
@@ -5653,6 +5860,11 @@ window.GTAVI_DATA.PLAYLISTS = [
       const catMeta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
       const jMedDone = item.isMeditationDual && isSubDone(`${item.id}::jason`, false);
       const lMedDone = item.isMeditationDual && isSubDone(`${item.id}::lucia`, false);
+      const precBadge = item.isCustomPin
+        ? '<span class="pill pill-muted">📌 Pin propio</span>'
+        : (item.exactCoord
+          ? '<span class="pill pill-boost" title="Coordenada exacta verificada en el mapa real de Leonida">📍 Exacto</span>'
+          : `<span class="pill pill-muted" title="Zona o bioma aproximado de búsqueda">${item.tab === 'hunting' ? '🦌 Zona de caza' : '📍 Zona aprox.'}</span>`);
 
       pop.innerHTML = `
         <div class="space-y-2">
@@ -5661,6 +5873,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                 <span class="pill" style="border-color:${catMeta.color};color:#fff;background:${catMeta.color}33;">${catMeta.icon} ${esc(item.section)}</span>
                 ${item.done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                ${precBadge}
               </div>
               <div class="text-sm font-bold leading-snug text-white">${esc(item.title)}</div>
               ${item.subzone ? `<div class="text-[11px] text-slate-300 mt-0.5">${esc(item.subzone)}</div>` : ''}
@@ -6032,6 +6245,8 @@ window.GTAVI_DATA.PLAYLISTS = [
         btn.addEventListener('click', () => {
           const j = HD_JUMPS[btn.dataset.hdJump];
           if (!j) return;
+          hdSelectedPinId = null;
+          renderHdPopup();
           hdCam.cx = j.cx; hdCam.cy = j.cy; hdCam.z = j.z;
           scheduleHdDraw();
         });
