@@ -333,11 +333,72 @@
       image-rendering: auto;
       pointer-events: none;
     }
+    .synced-hd-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 11;
+    }
+    .hd-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: center center;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      line-height: 1.15;
+      will-change: transform;
+      text-shadow:
+        -1.6px -1.6px 0 rgba(5, 10, 18, 0.96),
+         1.6px -1.6px 0 rgba(5, 10, 18, 0.96),
+        -1.6px  1.6px 0 rgba(5, 10, 18, 0.96),
+         1.6px  1.6px 0 rgba(5, 10, 18, 0.96),
+         0 0 8px rgba(5, 10, 18, 0.95),
+         0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+    .hd-label-city {
+      font-size: calc(0.9rem * var(--font-mult));
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .hd-label-county {
+      font-size: calc(0.74rem * var(--font-mult));
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(253, 224, 71, 0.96);
+    }
+    .hd-label-water {
+      font-size: calc(0.74rem * var(--font-mult));
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.92);
+    }
+    .hd-label-district {
+      font-size: calc(0.8rem * var(--font-mult));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .hd-label-poi {
+      font-size: calc(0.72rem * var(--font-mult));
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #bae6fd;
+    }
     .synced-hd-pins {
       position: absolute;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
+      z-index: 6;
     }
     .hd-pin {
       position: absolute;
@@ -702,6 +763,7 @@
           <!-- ENGINE 1: NATIVE SYNCED HD MAP (gtadb.org CC BY 4.0 real tiles) -->
           <div id="syncedHdMapViewport" class="synced-hd-viewport">
             <div id="syncedHdTiles" class="synced-hd-tiles"></div>
+            <div id="syncedHdLabels" class="synced-hd-labels"></div>
             <svg id="syncedHdRouteSvg" class="synced-hd-route"></svg>
             <div id="syncedHdPins" class="synced-hd-pins"></div>
 
@@ -717,6 +779,7 @@
               <div class="flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 pointer-events-auto max-w-full">
                 <button type="button" id="btnHdRoute" class="hd-hud-btn shrink-0" title="Trazar ruta automática más corta entre tus pines pendientes">🧭 Ruta</button>
                 <button type="button" id="btnHdDropPin" class="hd-hud-btn shrink-0" title="Colocar tu propio pin personalizado en cualquier punto del mapa">📌 + Pin</button>
+                <button type="button" id="btnHdLabels" class="hd-hud-btn shrink-0 is-on" title="Mostrar u ocultar los nombres de ciudades, barrios y zonas en el mapa">🏷️ Sitios</button>
                 <button type="button" id="btnHdHideDone" class="hd-hud-btn shrink-0" title="Ocultar pines ya completados">👁️ Pend.</button>
                 <button type="button" id="btnHdNight" class="hd-hud-btn shrink-0" title="Cambiar vista Día / Noche">🌙</button>
                 <button type="button" id="btnHdZoomIn" class="hd-hud-btn shrink-0" title="Acercar">+</button>
@@ -4091,6 +4154,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     let realMapExpanded = false;
     let hdHideDone = false;
     let hdNightMode = false;
+    let hdShowLabels = safeGet('gtavi_panel_hd_labels', '1') !== '0';
     let hdSelectedPinId = null;
     let hdRouteActive = false;
     let hdDropPinMode = false;
@@ -5806,6 +5870,107 @@ window.GTAVI_DATA.PLAYLISTS = [
       gellhorn: { cx: -5150, cy: 3350, z: 1.9 },
       kalaga: { cx: -3250, cy: 6150, z: 1.85 }
     };
+    // Verified Leonida map place labels (exact real in-game coordinates from gtadb.org CC BY 4.0)
+    // Format: [name, gx, gy, kind ('city'|'county'|'water'|'district'|'poi'), minZ, maxZ]
+    const HD_MAP_LABELS = [
+      // Tier 1: Major Cities & Macro Regions (visible from full-island zoom)
+      ['Vice City', -980, 350, 'city', 0.4, 2.05],
+      ['Vice Beach', 1800, 1220, 'city', 0.4, 2.05],
+      ['Port Gellhorn', -6402, 3766, 'city', 0.4, 3.3],
+      ['Ambrosia', -2774, 4130, 'city', 0.4, 3.3],
+      ['Mount Kalaga', -3445, 6425, 'city', 0.4, 3.6],
+      ['Grassrivers', -3350, -4050, 'city', 0.4, 3.2],
+      ['Leonida Keys', -4100, -6450, 'city', 0.4, 2.3],
+      ['Capri', -6790, 197, 'city', 0.4, 3.6],
+      ['Hamlet', -2588, -3319, 'city', 0.55, 3.6],
+      ['Waning Sands', -136, 4029, 'city', 0.55, 3.6],
+      ['Watson Bay', -4943, -3180, 'city', 0.55, 3.6],
+      ['Key Lento', -2473, -5810, 'city', 0.65, 3.8],
+      ['Mile Zero', -6956, -6403, 'city', 0.65, 3.8],
+      // Tier 1b: Counties & Major Bodies of Water
+      ['Kelly County', -4839, 3590, 'county', 0.4, 2.25],
+      ['Lummox County', -3172, 7450, 'county', 0.4, 2.25],
+      ['Leonard County', -1568, 3270, 'county', 0.4, 2.25],
+      ['Mariana County', -4102, -2650, 'county', 0.4, 2.25],
+      ['Lake Leonida', -1950, 4700, 'water', 0.4, 2.8],
+      ['Gulf of Leonida', -8600, 1600, 'water', 0.4, 2.5],
+      ['Atlantic Ocean', 3200, 1400, 'water', 0.4, 2.5],
+      ['Leonida Straits', -2282, -8150, 'water', 0.4, 2.5],
+      ['Peregrine Bay', -1852, -3539, 'water', 0.85, 2.9],
+      // Tier 2: Vice City & Vice Beach Districts / Islands
+      ['Ocean Beach', 1762, 604, 'district', 1.45, 5.1],
+      ['Washington Beach', 1838, 1951, 'district', 1.45, 5.1],
+      ['North Beaches', 1150, 3350, 'district', 1.35, 5.1],
+      ['Downtown', -642, -189, 'district', 1.5, 5.1],
+      ['Little Cuba', -1189, 171, 'district', 1.55, 5.1],
+      ['Crosstown', -657, 1192, 'district', 1.65, 5.1],
+      ['La Perle', -976, 1498, 'district', 1.65, 5.1],
+      ['Rockridge', -1295, 890, 'district', 1.75, 5.1],
+      ['Bayside', -417, 943, 'district', 1.8, 5.1],
+      ['Shoreline', -301, 95, 'district', 1.8, 5.1],
+      ['Stockyard', -366, 1809, 'district', 1.75, 5.1],
+      ['Vice Decor District', -187, 2136, 'district', 1.75, 5.1],
+      ['Salton', -1517, -287, 'district', 1.75, 5.1],
+      ['Tequesta', -911, -1074, 'district', 1.65, 5.1],
+      ['Tequesta Retreat', -188, -1021, 'district', 1.95, 5.1],
+      ['Peacock Bay', -1269, -1791, 'district', 1.6, 5.1],
+      ['Southside', -1754, -2064, 'district', 1.6, 5.1],
+      ['Balsero', -2102, 464, 'district', 1.7, 5.1],
+      ['Tisha-Wocka', -2778, 764, 'district', 1.65, 5.1],
+      ['Starfish Island', 665, 434, 'district', 1.5, 5.1],
+      ['Rialto Islands', 491, 1245, 'district', 1.6, 5.1],
+      ['Port Vice City', 391, -487, 'district', 1.5, 5.1],
+      ['Vice City Intl. Airport', -2318, -764, 'district', 1.25, 5.1],
+      ['Leaf Links', 750, 2440, 'district', 1.55, 5.1],
+      ['Catalan Key', -39, -1753, 'district', 1.65, 5.1],
+      ['Gloriana Key', 597, -1837, 'district', 1.65, 5.1],
+      ['Dalton Island', 1819, -1331, 'district', 1.55, 5.1],
+      ['Fisher Island', 1583, -1517, 'district', 2.0, 5.1],
+      // Tier 2b: Towns, Keys & Iconic Hubs across Leonida
+      ['Belville', -1319, 2884, 'district', 1.3, 5.1],
+      ['Sundown', -841, 4308, 'district', 1.45, 5.1],
+      ['Millport', -1113, 6439, 'district', 1.25, 5.1],
+      ['Redhill', -3809, 7453, 'district', 1.35, 5.1],
+      ['Moreau', -3915, 7954, 'district', 1.45, 5.1],
+      ['Yorktown', -5766, 6641, 'district', 1.3, 5.1],
+      ['Frampton Islands', -1888, 7998, 'district', 1.45, 5.1],
+      ['Little Hardin Island', 664, 6335, 'district', 1.4, 5.1],
+      ['Emerald Springs', -3998, 2140, 'district', 1.3, 5.1],
+      ['Buckskin', -4145, 1007, 'district', 1.35, 5.1],
+      ['Bluegrass', -2671, -2197, 'district', 1.45, 5.1],
+      ['Belpoint', -8264, -929, 'district', 1.3, 5.1],
+      ['Draper Island', -7339, 4984, 'district', 1.45, 5.1],
+      ['Southwind', -6387, -6392, 'district', 1.45, 5.1],
+      ['Goose Key', -6340, -6529, 'district', 1.9, 5.1],
+      ['Abismo Key', -4919, -7330, 'district', 1.45, 5.1],
+      ['Maroon Key', -4432, -6827, 'district', 1.55, 5.1],
+      ['Bobcat Key', -6547, -2396, 'district', 1.45, 5.1],
+      ['Gellhorn Intl. Raceway', -6733, 2240, 'district', 1.35, 5.1],
+      ['Ambrosia Raceway', -2997, 4735, 'district', 1.55, 5.1],
+      ['Allied Crystal', -2831, 3935, 'district', 1.75, 5.1],
+      ['Watson Bay Airport', -5911, -2472, 'district', 1.45, 5.1],
+      ['Leonida State Prison', -5056, 1831, 'district', 1.4, 5.1],
+      ['Thrillbilly Mud Club', -4007, 4756, 'district', 1.55, 5.1],
+      ['Hoffman Observatory', -4441, 5342, 'district', 1.65, 5.1],
+      ['Starlet Motel', -5314, 3513, 'district', 1.95, 5.1],
+      ['Vice City Casino', -173, 3109, 'district', 1.7, 5.1],
+      ['Evergreen Mall', -334, 4052, 'district', 1.85, 5.1],
+      ['Vice Beach Marina', 1357, -112, 'district', 1.95, 5.1],
+      ["Brian's Boat Works", -2555, -5860, 'district', 2.05, 5.1],
+      // Tier 3: Highways, Stadiums & Mini-Islands (high zoom)
+      ['Route 1', -3006, -6520, 'poi', 2.2, 5.1],
+      ['Interstate 404', -6367, 3589, 'poi', 2.3, 5.1],
+      ['Moonstone Hwy', -6069, 4397, 'poi', 2.3, 5.1],
+      ['Historic Route 628', -5258, 3533, 'poi', 2.4, 5.1],
+      ['Route 32', -3939, 4725, 'poi', 2.35, 5.1],
+      ['Route 61', -2591, -3572, 'poi', 2.35, 5.1],
+      ['Capri Jackals Stadium', -6409, -211, 'poi', 2.25, 5.1],
+      ['Aqua Stadium', 594, -1839, 'poi', 2.35, 5.1],
+      ['Courtland Park Stadium', -264, -1909, 'poi', 2.35, 5.1],
+      ['King Gator Golf', -3883, 709, 'poi', 2.25, 5.1],
+      ['Salton Memorial Island', 793, 931, 'poi', 2.3, 5.1],
+      ['Ferry Island', 680, 33, 'poi', 2.3, 5.1]
+    ];
     const hdCam = { cx: -2400, cy: 100, z: 0.95 };
     const hdTileCache = new Map();
     let hdPinsData = [];
@@ -6042,6 +6207,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     function drawSyncedHdMap() {
       const vp = document.getElementById('syncedHdMapViewport');
       const tilesEl = document.getElementById('syncedHdTiles');
+      const labelsEl = document.getElementById('syncedHdLabels');
       const routeSvg = document.getElementById('syncedHdRouteSvg');
       const pinsEl = document.getElementById('syncedHdPins');
       const statusEl = document.getElementById('syncedHdStatus');
@@ -6103,6 +6269,41 @@ window.GTAVI_DATA.PLAYLISTS = [
       for (const [k, img] of hdTileCache.entries()) {
         if (!activeKeys.has(k) && img.parentNode === tilesEl) {
           tilesEl.removeChild(img);
+        }
+      }
+
+      // Draw crisp cartographic place labels (zoom-tiered + collision-free)
+      if (labelsEl) {
+        if (!hdShowLabels) {
+          if (labelsEl.innerHTML) labelsEl.innerHTML = '';
+        } else {
+          const placed = [];
+          const labelParts = [];
+          const topSafe = vw < 640 ? 86 : 56;
+          for (let i = 0; i < HD_MAP_LABELS.length; i++) {
+            const [name, gx, gy, kind, minZ, maxZ] = HD_MAP_LABELS[i];
+            if (hdCam.z < minZ || hdCam.z > maxZ) continue;
+            const sx = vw / 2 + (gx - hdCam.cx) * ppm;
+            const sy = vh / 2 - (gy - hdCam.cy) * ppm;
+            if (sx < -80 || sx > vw + 80 || sy < topSafe || sy > vh - 26) continue;
+            const charW = kind === 'city' ? 9.5 : (kind === 'district' ? 8.2 : 7.6);
+            const hw = (name.length * charW + 18) * 0.5;
+            const hh = kind === 'city' ? 13 : 11;
+            let hit = false;
+            for (let j = 0; j < placed.length; j++) {
+              const p = placed[j];
+              if (Math.abs(sx - p[0]) < (hw + p[2]) && Math.abs(sy - p[1]) < (hh + p[3])) {
+                hit = true;
+                break;
+              }
+            }
+            if (hit) continue;
+            placed.push([sx, sy, hw, hh]);
+            labelParts.push(
+              `<div class="hd-label hd-label-${kind}" style="transform:translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%);">${esc(name)}</div>`
+            );
+          }
+          labelsEl.innerHTML = labelParts.join('');
         }
       }
 
@@ -6303,7 +6504,18 @@ window.GTAVI_DATA.PLAYLISTS = [
       const bIn = document.getElementById('btnHdZoomIn');
       const bOut = document.getElementById('btnHdZoomOut');
       const bNight = document.getElementById('btnHdNight');
+      const bLabels = document.getElementById('btnHdLabels');
       const bHide = document.getElementById('btnHdHideDone');
+      if (bLabels) {
+        bLabels.classList.toggle('is-on', hdShowLabels);
+        bLabels.addEventListener('click', () => {
+          hdShowLabels = !hdShowLabels;
+          safeSet('gtavi_panel_hd_labels', hdShowLabels ? '1' : '0');
+          bLabels.classList.toggle('is-on', hdShowLabels);
+          scheduleHdDraw();
+          showToast(hdShowLabels ? '🏷️ Nombres de zonas y barrios activados' : '🏷️ Nombres ocultos en el mapa');
+        });
+      }
       if (bRoute) bRoute.addEventListener('click', () => {
         hdRouteActive = !hdRouteActive;
         bRoute.classList.toggle('is-on', hdRouteActive);
