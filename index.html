@@ -1368,11 +1368,13 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     zone: 'Todo Leonida (Múltiples Zonas)',
     type: 'linked_counter',
     linkTab: 'robberies',
+    linkFold: 'robberies.banks22',
+    linkLabel: 'Abrir los 22 Bancos →',
     target: 22,
     defaultCount: 1,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    summary: '22 bancos en total (14 bancos pequeños + 8 grandes bancos con cámara acorazada).',
-    guide: 'Usa el filtro del mapa: Mapa > Atracos (bolsa de dinero) > Bancos. Los verde brillante están completos; los verde oscuro están pendientes.\n• Bancos pequeños (14): vacía caja registradora Y caja fuerte trasera.\n• Bancos grandes (8): debes atracar también la cámara acorazada (requiere furgón blindado).\n• Revisa la pestaña "Bancos y Cámaras" para ver los 22 bancos y sus códigos.'
+    summary: '22 bancos en total (14 pequeños + 8 grandes). Se marca 100% aparte de las 8 Cámaras Acorazadas.',
+    guide: 'Usa el filtro del mapa: Mapa > Atracos (bolsa de dinero) > Bancos. Verde brillante = completo; verde oscuro = pendiente.\n• Bancos pequeños (14): vacía caja registradora + caja fuerte trasera.\n• Bancos grandes (8): vacía caja registradora + caja fuerte de oficina (y la cámara acorazada para que quede en verde brillante).\n• En este panel los 22 Bancos y las 8 Cámaras Acorazadas están 100% separados para que marques cada uno a tu ritmo.'
   },
   {
     id: 'c100.payday_loans',
@@ -1381,6 +1383,8 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     zone: 'Vice City — Salton / Southside',
     type: 'linked_counter',
     linkTab: 'robberies',
+    linkFold: 'robberies.loans',
+    linkLabel: 'Abrir los 7 Préstamos →',
     target: 7,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=payday-loan',
@@ -1457,11 +1461,13 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     zone: 'Vice City — Ocean Beach',
     type: 'linked_counter',
     linkTab: 'robberies',
+    linkFold: 'robberies.vaults',
+    linkLabel: 'Abrir las 8 Cámaras →',
     target: 8,
     defaultCount: 0,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    summary: '8 grandes cámaras acorazadas. Desbloquea "Maximum Withdrawal" (40G) al hacer 5.',
-    guide: 'Requiere haber hecho la misión opcional "That\'s Where The Money Is..." (Café Orquídea en Ocean Beach). Después puedes comprar chivatazos de furgones blindados a Yasmani por 10.000 $ (tras hacer sus 2 Payday Loans) o seguir un furgón Gruppe 6 hasta el banco y colarte cuando el guardia abra la cámara. Ve a la pestaña "Bancos y Cámaras".'
+    summary: '8 grandes cámaras acorazadas (100% independiente de los 22 Bancos). Logro "Maximum Withdrawal" (40G) al hacer 5.',
+    guide: 'Requiere la misión opcional "That\'s Where The Money Is..." (Café Orquídea, Ocean Beach). Después compra chivatazos de furgones blindados a Yasmani (10.000 $) o sigue un furgón Gruppe 6 hasta el banco y cuélate cuando el guardia abra la cámara. Se marca 100% por separado de los 22 Atracos a Bancos.'
   },
   {
     id: 'c100.vehicles_fenced',
@@ -2324,7 +2330,24 @@ window.GTAVI_DATA.VAULTS = [
 ];
 
 // ============================================================================
-// 14 BANCOS PEQUEÑOS (TOTAL BANCOS = 14 PEQUEÑOS + 8 GRANDES = 22)
+// 8 GRANDES BANCOS COMO ATRACO A BANCO (100% SEPARADOS DE LAS 8 CÁMARAS)
+// ============================================================================
+window.GTAVI_DATA.LARGE_BANK_JOBS = window.GTAVI_DATA.VAULTS.map(v => ({
+  id: 'bank.big_' + v.id.slice(6),
+  vaultId: v.id,
+  isLargeBank: true,
+  title: v.title.replace(/\s*\(Cámara[^)]*\)/gi, ' (Banco Grande)'),
+  zone: v.zone,
+  take: 'Caja + Caja fuerte oficina',
+  security: v.security,
+  safeCode: v.safeCode,
+  defaultDone: false,
+  mapUrl: v.mapUrl,
+  guide: 'Atraco normal de sucursal grande (independiente de su cámara acorazada).\n• Vacía el mostrador/caja registradora y la caja fuerte de la oficina trasera (código con L3+R3 sobre personal o correo en el PC de oficina).\n• Para el 100% de "Cámaras Acorazadas (0/8)", marca aparte su cámara en el bloque superior.'
+}));
+
+// ============================================================================
+// 14 BANCOS PEQUEÑOS (TOTAL ATRACOS A BANCOS = 14 PEQUEÑOS + 8 GRANDES = 22)
 // ============================================================================
 window.GTAVI_DATA.SMALL_BANKS = [
   { id: 'bank.druthers', title: 'Druthers State Bank', zone: 'Belville / Waning Sands / Leonard County', take: '15.000 $ – 45.000 $', security: 'Estándar', safeCode: 'Aleatorio (L3+R3 / PC)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Uno de los bancos pequeños mejor pagados (hasta 45k). Código aleatorio por atraco: usa Concentración (L3+R3) para ver qué empleado lo sabe, mira el PC de oficina o usa bomba lapa.' },
@@ -5116,10 +5139,11 @@ window.GTAVI_DATA.PLAYLISTS = [
       const purchasableGaragesDone = purchasableGarages.filter(g => sDone(g.id, g.defaultDone)).length;
       const muralsDone = D.MURALS_1010.filter(m => sDone(m.id, m.defaultDone)).length;
 
-      // Vaults (8), Small Banks (14), Total Banks (22), Payday Loans (7)
+      // 100% SEPARATED: Vaults (8) vs Bank Robberies (22 = 14 small + 8 large bank jobs) vs Payday Loans (7)
       const vaultsDone = D.VAULTS.filter(v => sDone(v.id, v.defaultDone)).length;
       const smallBanksDone = D.SMALL_BANKS.filter(b => sDone(b.id, b.defaultDone)).length;
-      const banksDone = vaultsDone + smallBanksDone;
+      const largeBanksDone = (D.LARGE_BANK_JOBS || []).filter(b => sDone(b.id, b.defaultDone)).length;
+      const banksDone = smallBanksDone + largeBanksDone;
       const loansDone = D.PAYDAY_LOANS.filter(l => sDone(l.id, l.defaultDone)).length;
 
       // Gang Ops: 39 standard (+1 UE). Uses seed base (12) only in seed_varo mode, else 0.
@@ -5359,7 +5383,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       return {
         randyDone, randyTotal,
         garagesDone, garagesTotal: 18, muralsDone, purchasableGaragesDone,
-        vaultsDone, smallBanksDone, banksDone, loansDone,
+        vaultsDone, smallBanksDone, largeBanksDone, banksDone, loansDone,
         gangEffective, gangCheckedCount,
         rangeGoldsDone, dronesDone, droneVenuesWon,
         kentonSetsDone, underwaterCount,
@@ -5445,10 +5469,18 @@ window.GTAVI_DATA.PLAYLISTS = [
       });
       D.SMALL_BANKS.forEach(b => {
         list.push({
-          id: b.id, section: 'Bancos Pequeños', tab: 'robberies',
+          id: b.id, section: 'Atracos a Bancos (Pequeños)', tab: 'robberies',
           title: b.title, zone: b.zone, subzone: `${b.take} · Código: ${b.safeCode}`,
-          badge: 'Banco', safeCode: b.safeCode,
+          badge: 'Banco Pequeño', safeCode: b.safeCode,
           done: sDone(b.id, b.defaultDone), mapUrl: b.mapUrl, guide: b.guide, summary: `Botín: ${b.take}`
+        });
+      });
+      (D.LARGE_BANK_JOBS || []).forEach(b => {
+        list.push({
+          id: b.id, section: 'Atracos a Bancos (Grandes)', tab: 'robberies',
+          title: b.title, zone: b.zone, subzone: `${b.take} · Código: ${b.safeCode}`,
+          badge: 'Banco Grande', safeCode: b.safeCode, hideOnMap: true, vaultId: b.vaultId,
+          done: sDone(b.id, b.defaultDone), mapUrl: b.mapUrl, guide: b.guide, summary: b.take
         });
       });
       D.PAYDAY_LOANS.forEach(l => {
@@ -6954,7 +6986,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       hdPinsData = [];
       const bucketCount = new Map();
       all.forEach(item => {
-        if (item.tab === 'achievements') return;
+        if (item.tab === 'achievements' || item.hideOnMap) return;
         if (typeof item.gx === 'number' && typeof item.gy === 'number') {
           hdPinsData.push({ ...item, gx: item.gx, gy: item.gy, exactCoord: true });
           return;
@@ -7063,7 +7095,20 @@ window.GTAVI_DATA.PLAYLISTS = [
                 class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${lMedDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
                 ${lMedDone ? '✓ Lucía' : '○ Lucía'}
               </button>
-            ` : (item.isMulti ? `
+            ` : (item.id.startsWith('vault.') ? (() => {
+              const bigBankId = 'bank.big_' + item.id.slice(6);
+              const bigBankDone = isDone(bigBankId, false);
+              return `
+                <button type="button" id="btnHdPopupToggle"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${item.done ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+                  ${item.done ? '✓ Cámara (0/8)' : '○ Cámara (0/8)'}
+                </button>
+                <button type="button" id="btnHdPopupBankToggle" data-bank-id="${esc(bigBankId)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+                  ${bigBankDone ? '✓ Banco (0/22)' : '○ Banco (0/22)'}
+                </button>
+              `;
+            })() : (item.isMulti ? `
               <button type="button" data-popup-jump="${esc(item.tab)}"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
                 Abrir en ${esc(item.section)} →
@@ -7077,7 +7122,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 }">
                 ${item.done ? '↩️ Marcar como pendiente' : '✓ Marcar como hecho'}
               </button>
-            `)}
+            `))}
             ${item.isCustomPin ? `
               <button type="button" id="btnHdDeleteCustomPin"
                 class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-red-500/60 text-red-300 hover:bg-red-900/40 cursor-pointer">
@@ -7120,6 +7165,15 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const closeBtn = document.getElementById('btnCloseHdPopup');
       if (closeBtn) closeBtn.addEventListener('click', () => { hdSelectedPinId = null; renderHdPopup(); scheduleHdDraw(); });
+
+      const togBankBtn = document.getElementById('btnHdPopupBankToggle');
+      if (togBankBtn) togBankBtn.addEventListener('click', () => {
+        const bid = togBankBtn.dataset.bankId;
+        setDone(bid, !isDone(bid, false));
+        render();
+        renderHdPopup();
+        scheduleHdDraw();
+      });
 
       const togBtn = document.getElementById('btnHdPopupToggle');
       if (togBtn) togBtn.addEventListener('click', () => {
@@ -7637,7 +7691,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       zoneFilter = 'ALL';
       clearSearchInputs();
       refreshHdPinsData();
-      const target = hdPinsData.find(p => p.id === itemId);
+      const lookupId = itemId && itemId.startsWith('bank.big_') ? ('vault.' + itemId.slice(9)) : itemId;
+      const target = hdPinsData.find(p => p.id === lookupId);
       if (target) {
         hdCam.cx = target.gx;
         hdCam.cy = target.gy;
@@ -7960,9 +8015,9 @@ window.GTAVI_DATA.PLAYLISTS = [
                   ctrl = `
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="text-xs font-mono font-semibold tabular-nums">${st.cur} / ${item.target}</span>
-                      <button type="button" data-jump-tab="${item.linkTab}"
+                      <button type="button" data-jump-tab="${item.linkTab}" ${item.linkFold ? `data-jump-fold="${esc(item.linkFold)}"` : ''}
                         class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
-                        Abrir guía y lista detallada →
+                        ${esc(item.linkLabel || 'Abrir guía y lista detallada →')}
                       </button>
                     </div>
                     <div class="mt-2">${progressBar(st.cur, item.target, st.done ? '--success' : '--primary')}</div>
@@ -8102,6 +8157,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderRobberies(m) {
       const vaults = D.VAULTS.filter(v => matchesFilters({ ...v, done: isDone(v.id, v.defaultDone) }));
       const smalls = D.SMALL_BANKS.filter(b => matchesFilters({ ...b, done: isDone(b.id, b.defaultDone) }));
+      const bigBanks = (D.LARGE_BANK_JOBS || []).filter(b => matchesFilters({ ...b, done: isDone(b.id, b.defaultDone) }));
       const loans = D.PAYDAY_LOANS.filter(l => matchesFilters({ ...l, done: isDone(l.id, l.defaultDone) }));
       const codeGuideBody = `
         <div class="space-y-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
@@ -8118,13 +8174,51 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         </div>
       `;
+
+      const banks22Body = `
+        <div class="space-y-4">
+          ${smalls.length > 0 ? `
+            <div class="space-y-2">
+              <h4 class="text-xs sm:text-sm font-bold px-0.5 text-[var(--primary)]">🏦 14 Bancos Pequeños (${m.smallBanksDone}/14 · Caja registradora + Caja fuerte)</h4>
+              <div class="cards-grid">
+                ${smalls.map(b => renderItemCard({
+                  id: b.id, title: b.title, zone: b.zone,
+                  subzone: `Botín: ${b.take} · Seguridad: ${b.security}`,
+                  badge: 'Banco Pequeño',
+                  extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : ''].filter(Boolean),
+                  safeCode: b.safeCode,
+                  done: isDone(b.id, b.defaultDone),
+                  mapUrl: b.mapUrl, guide: b.guide
+                })).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${bigBanks.length > 0 ? `
+            <div class="space-y-2">
+              <h4 class="text-xs sm:text-sm font-bold px-0.5 text-[var(--warning)]">🏛️ 8 Bancos Grandes como Atraco a Banco (${m.largeBanksDone}/8 · 100% independiente de su cámara)</h4>
+              <div class="cards-grid">
+                ${bigBanks.map(b => renderItemCard({
+                  id: b.id, title: b.title, zone: b.zone,
+                  subzone: `${b.take} · Seguridad: ${b.security}`,
+                  badge: 'Banco Grande',
+                  extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : ''].filter(Boolean),
+                  safeCode: b.safeCode,
+                  done: isDone(b.id, b.defaultDone),
+                  mapUrl: b.mapUrl, guide: b.guide
+                })).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🏦 Cámaras Acorazadas (${m.vaultsDone}/8), Bancos (${m.banksDone}/22) y Préstamos (${m.loansDone}/7)</h2>
+              <h2 class="text-base font-bold">🏦 Cámaras Acorazadas (${m.vaultsDone}/8) · Atracos a Bancos (${m.banksDone}/22) · Préstamos (${m.loansDone}/7)</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
-                En el mapa del juego: verde brillante = completado, verde oscuro = pendiente. Cámaras desbloqueadas tras <em>That's Where The Money Is...</em> (Café Orquídea).
+                <strong>100% separados:</strong> marcar una Cámara Acorazada (0/8) NO marca su Atraco a Banco (0/22) ni al revés, igual que los dos requisitos independientes del 100% del juego. Pulsa cualquier tarjeta abajo para ir directo a ese bloque.
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -8143,18 +8237,33 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold mb-1">Cámaras Acorazadas: ${m.vaultsDone} / 8</div>
-              ${progressBar(m.vaultsDone, 8, '--primary')}
-            </div>
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold mb-1">Total Bancos: ${m.banksDone} / 22</div>
-              ${progressBar(m.banksDone, 22, '--primary')}
-            </div>
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold mb-1">Préstamos (Payday): ${m.loansDone} / 7</div>
-              ${progressBar(m.loansDone, 7, '--primary')}
-            </div>
+            <button type="button" data-open-fold="robberies.vaults"
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
+              <div class="flex items-center justify-between font-semibold mb-1">
+                <span>🔐 Cámaras Acorazadas: ${m.vaultsDone} / 8</span>
+                <span class="text-[var(--muted-foreground)]">↓</span>
+              </div>
+              ${progressBar(m.vaultsDone, 8, m.vaultsDone >= 8 ? '--success' : '--primary')}
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Requisito 100% aparte · Logro a 5/8</div>
+            </button>
+            <button type="button" data-open-fold="robberies.banks22"
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
+              <div class="flex items-center justify-between font-semibold mb-1">
+                <span>🏦 Atracos a Bancos: ${m.banksDone} / 22</span>
+                <span class="text-[var(--muted-foreground)]">↓</span>
+              </div>
+              ${progressBar(m.banksDone, 22, m.banksDone >= 22 ? '--success' : '--primary')}
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">${m.smallBanksDone}/14 peq. + ${m.largeBanksDone}/8 grandes (aparte)</div>
+            </button>
+            <button type="button" data-open-fold="robberies.loans"
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
+              <div class="flex items-center justify-between font-semibold mb-1">
+                <span>💸 Préstamos (Payday): ${m.loansDone} / 7</span>
+                <span class="text-[var(--muted-foreground)]">↓</span>
+              </div>
+              ${progressBar(m.loansDone, 7, m.loansDone >= 7 ? '--success' : '--primary')}
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Requisito 100% aparte (7 locales)</div>
+            </button>
           </div>
         </section>
 
@@ -8165,23 +8274,32 @@ window.GTAVI_DATA.PLAYLISTS = [
           subtitle: 'L3+R3 (empleado), PC de oficina, Yasmani, C4 y furgones blindados.'
         })}
 
-        ${renderFoldControls('3 grupos de atracos (29 locales)')}
+        ${renderFoldControls('3 requisitos 100% independientes (8 cámaras · 22 bancos · 7 préstamos)')}
 
         ${vaults.length > 0 ? renderFold(
           'robberies.vaults',
-          '🔐 Las 8 Cámaras Acorazadas (Grandes Bancos — hasta 205.000 $ c/u)',
+          '🔐 Las 8 Cámaras Acorazadas (Requisito 100% independiente · hasta 205.000 $ c/u)',
           `${m.vaultsDone}/8`,
           `<div class="cards-grid">
             ${vaults.map(v => renderItemCard({
               id: v.id, title: v.title, zone: v.zone,
               subzone: `Botín: ${v.take} · Seguridad: ${v.security}`,
-              badge: `Código: ${v.safeCode}`,
+              badge: 'Cámara Acorazada',
+              extraBadges: [v.safeCode ? `Código: ${v.safeCode}` : ''].filter(Boolean),
               safeCode: v.safeCode,
               done: isDone(v.id, v.defaultDone),
               mapUrl: v.mapUrl, guide: v.guide
             })).join('')}
           </div>`,
-          { defaultOpen: true }
+          { defaultOpen: true, subtitle: 'Solo cuenta para "Cámaras Acorazadas (0/8)" y el logro Maximum Withdrawal (5/8).' }
+        ) : ''}
+
+        ${(smalls.length + bigBanks.length) > 0 ? renderFold(
+          'robberies.banks22',
+          '🏦 Los 22 Atracos a Bancos (Requisito 100% independiente · 14 pequeños + 8 grandes)',
+          `${m.banksDone}/22`,
+          banks22Body,
+          { defaultOpen: false, subtitle: 'Solo cuenta para "Atracos a Bancos Completados (0/22)". No modifica las Cámaras Acorazadas.' }
         ) : ''}
 
         ${loans.length > 0 ? renderFold(
@@ -8195,23 +8313,6 @@ window.GTAVI_DATA.PLAYLISTS = [
               badge: 'Payday Loan',
               done: isDone(l.id, l.defaultDone),
               mapUrl: l.mapUrl, guide: l.guide
-            })).join('')}
-          </div>`,
-          { defaultOpen: false }
-        ) : ''}
-
-        ${smalls.length > 0 ? renderFold(
-          'robberies.smalls',
-          '🏦 Los 14 Bancos Pequeños (Caja registradora + Caja fuerte)',
-          `${D.SMALL_BANKS.filter(b => isDone(b.id, b.defaultDone)).length}/14`,
-          `<div class="cards-grid">
-            ${smalls.map(b => renderItemCard({
-              id: b.id, title: b.title, zone: b.zone,
-              subzone: `Botín: ${b.take} · Seguridad: ${b.security}`,
-              badge: `Código: ${b.safeCode}`,
-              safeCode: b.safeCode,
-              done: isDone(b.id, b.defaultDone),
-              mapUrl: b.mapUrl, guide: b.guide
             })).join('')}
           </div>`,
           { defaultOpen: false }
@@ -9230,18 +9331,44 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     function bindDynamicEvents(m) {
-      // Tab switches inside main content (track return tab when jumping to map!)
+      // Tab switches inside main content (track return tab when jumping to map + optional target fold!)
       document.querySelectorAll('[data-jump-tab]').forEach(el => {
         el.addEventListener('click', () => {
           const target = el.dataset.jumpTab;
+          const jumpFold = el.dataset.jumpFold || '';
           if (target === 'zonas' && activeTab !== 'zonas') lastTabBeforeMap = activeTab;
           else if (target !== 'zonas') lastTabBeforeMap = null;
           activeTab = target;
           ensureTabGroupOpen(activeTab);
           safeSet('gtavi_panel_active_tab', activeTab);
           clearSearchInputs();
+          if (jumpFold) {
+            if (target === 'robberies') {
+              ['robberies.vaults', 'robberies.banks22', 'robberies.loans'].forEach(k => setFoldOpen(k, k === jumpFold));
+            } else {
+              setFoldOpen(jumpFold, true);
+            }
+          }
           render();
+          if (jumpFold) {
+            const det = document.querySelector(`#appMain details[data-fold-key="${CSS.escape(jumpFold)}"]`);
+            if (det) { det.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Clickable summary cards that open and scroll to a specific accordion block on the current page
+      document.querySelectorAll('[data-open-fold]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fk = btn.dataset.openFold;
+          const det = document.querySelector(`#appMain details[data-fold-key="${CSS.escape(fk)}"]`);
+          if (det) {
+            det.open = true;
+            det._prevOpen = true;
+            setFoldOpen(fk, true);
+            det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       });
 
