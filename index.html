@@ -7951,7 +7951,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               }).join('')}
             </div>
           `;
-          return renderFold(`c100.g${gIdx}`, esc(gName), `${doneInG}/${allInG}`, body, { defaultOpen: gIdx === 0 });
+          return renderFold(`c100.g${gIdx}`, esc(gName), `${doneInG}/${allInG.length}`, body, { defaultOpen: gIdx === 0 });
         }).join('')}
       `;
     }
