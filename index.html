@@ -981,20 +981,23 @@
 
   <!-- MASTER SAFE / KEYPAD / GARAGE CODES DIRECTORY MODAL -->
   <div id="codesModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-start justify-between gap-3 p-4 border-b border-[var(--border)]">
         <div>
           <h2 class="text-base font-bold">🔑 Directorio Maestro de Códigos de Leonida</h2>
           <p id="codesSummary" class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            Todos los códigos confirmados de cajas fuertes, cámaras, garajes, bandas y secretos listos para copiar o saltar al mapa.
+            Todos los códigos confirmados de cajas fuertes, puertas, garajes, búnkeres, joyerías, bandas y ordenadores.
           </p>
         </div>
         <button id="btnCloseCodesModal" type="button" class="text-sm px-2 py-1 rounded hover:bg-[var(--secondary)] cursor-pointer">✕</button>
       </div>
       <div class="p-3 sm:p-4 border-b border-[var(--border)] space-y-2.5 bg-[var(--background)]">
+        <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--warning)]/45 text-xs leading-relaxed text-[var(--muted-foreground)]">
+          <strong class="text-[var(--warning)]">🎲 ¿Cambian los códigos de los 22 bancos y 7 préstamos? SÍ:</strong> en atracos libres los códigos de bancos, tiendas, casas de empeño y joyerías son <strong>aleatorios en cada robo</strong>. Para sacarlos al instante: usa <strong>Concentración (<code class="kbd-code">L3+R3</code>)</strong> para ver qué empleado lo sabe, lee el <strong>PC de la oficina</strong>, compra chivatazo a <strong>Yasmani</strong> o usa <strong>C4</strong> (185 $). Los <strong>+75 códigos de abajo</strong> (garajes, bandas, búnkeres, barcos, puertas, misiones y joyerías de Yasmani) son <strong>FIJOS</strong> (⚠️ respeta siempre los <strong>ceros iniciales</strong> como <code class="kbd-code">0300</code> o <code class="kbd-code">031462</code>).
+        </div>
         <div class="relative">
           <input id="codesSearch" type="search" autocomplete="off"
-            placeholder="Buscar código (ej: 92665, 1010, 0072), banco, garaje, banda o zona..."
+            placeholder="Buscar código (ej: 031462, 789987, 92665, 1010, CLEAVES), banco, garaje, joyería o zona..."
             class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] pointer-events-none">🔍</span>
         </div>
@@ -2179,10 +2182,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Downtown',
     take: '135.000 $ – 205.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: '8256 (oficina · cambia por atraco)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'El mayor botín individual del juego junto al Lombank grande de Ocean Beach.\n1. Compra chivatazo de furgón a Yasmani (10.000 $) o sigue un furgón Gruppe 6 hasta el banco.\n2. Espera a que el guardia meta el maletín en la cámara acorazada y cuélate antes de que cierre.\n3. Recoge cámara + cajas de seguridad + caja fuerte de oficina + cajas registradoras (pasa bolsa extra a tu compañero con →).\n4. Fuga 4★: aparca una moto rápida en la puerta, escapa del cono policial y cambia de coche + ropa del maletero.'
+    guide: 'El mayor botín individual del juego junto al Lombank grande de Ocean Beach.\n1. Compra chivatazo de furgón a Yasmani (10.000 $) o sigue un furgón Gruppe 6 hasta el banco.\n2. Espera a que el guardia meta el maletín en la cámara acorazada y cuélate antes de que cierre.\n3. Caja fuerte de oficina (sala de fotocopiadoras): el código rota por partida (reportados: 8256, 6749, 1561, 1264, 2935) y SIEMPRE está en un correo de seguridad en el PC de esa oficina (o usa Concentración L3+R3 para ver qué empleado lo sabe).\n4. Fuga 4★: aparca una moto rápida en la puerta, escapa del cono policial y cambia de coche + ropa del maletero.'
   },
   {
     id: 'vault.lombank_ob_high',
@@ -2190,10 +2193,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Ocean Beach',
     take: '135.000 $ – 205.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: 'Aleatorio (L3+R3 personal / PC oficina)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Sucursal principal de Lombank en Ocean Beach (hasta 205.000 $ en barrido completo). Sigue el furgón blindado o usa chivatazo de Yasmani. ¡No olvides vaciar también la caja registradora y la caja fuerte de oficina para que cuente como Banco Completado (22/22)!'
+    guide: 'Sucursal principal de Lombank en Ocean Beach (hasta 205.000 $ en barrido completo). Sigue el furgón blindado o usa chivatazo de Yasmani. La caja fuerte de oficina genera código aleatorio en cada atraco: usa L3+R3 (Concentración) para ver qué empleado lo sabe, mira el PC de oficina o usa bomba lapa (C4).'
   },
   {
     id: 'vault.fleeca_vcia',
@@ -2201,10 +2204,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Bayside / Vice Beach / Islas',
     take: '100.000 $ – 150.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: 'Aleatorio (L3+R3 personal / PC oficina)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Sucursal grande de Fleeca junto al Aeropuerto Internacional de Vice City (VCIA). Lleva moto rápida para huir por las vías de servicio hacia las autopistas.'
+    guide: 'Sucursal grande de Fleeca junto al Aeropuerto Internacional de Vice City (VCIA). Lleva moto rápida para huir por las vías de servicio hacia las autopistas. Código de caja fuerte aleatorio: L3+R3 sobre empleados o PC de oficina.'
   },
   {
     id: 'vault.fleeca_downtown',
@@ -2212,10 +2215,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Downtown',
     take: '100.000 $ – 150.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: 'Aleatorio (L3+R3 personal / PC oficina)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Gran sucursal Fleeca en Downtown Vice City. Recuerda: cámara acorazada + caja fuerte + caja registradora para que quede en verde brillante en el mapa.'
+    guide: 'Gran sucursal Fleeca en Downtown Vice City. Recuerda: cámara acorazada + caja fuerte (código aleatorio en PC/personal con L3+R3) + caja registradora para que quede en verde brillante en el mapa.'
   },
   {
     id: 'vault.shorefront_ob',
@@ -2223,10 +2226,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Ocean Beach',
     take: '95.000 $ – 140.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: '4300 (oficina · cambia por atraco)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Sucursal principal de Shorefront en Ocean Beach con cámara acorazada. Muy cerca de los otros 3 bancos grandes de Ocean Beach.'
+    guide: 'Sucursal principal de Shorefront en Ocean Beach con cámara acorazada. Caja fuerte de oficina (~11.600 $ en billetes marcados): el código aparece en un correo de Shorefront Security Management en el PC de la sala de seguridad (pool reportado: 4300, 4265, 7148, 0285, 9640).'
   },
   {
     id: 'vault.fleeca_ob',
@@ -2234,10 +2237,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Ocean Beach',
     take: '75.000 $ – 135.000 $',
     security: 'Alta',
-    safeCode: '5228 (confirmado)',
+    safeCode: '5228 (Credit Check · libre cambia)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Código de caja fuerte confirmado: 5228 (en la oficina del pasillo trasero, pasando la puerta de la cámara acorazada). Es la tercera sucursal de la misión Credit Check.'
+    guide: 'Tercera sucursal de la misión Credit Check. Código de caja fuerte en la misión: 5228 (en la oficina del pasillo trasero, pasando la puerta de la cámara). En atracos libres posteriores cambia: mira el PC o usa L3+R3 con el personal.'
   },
   {
     id: 'vault.lombank_ob_med',
@@ -2245,10 +2248,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Ocean Beach',
     take: '75.000 $ – 135.000 $',
     security: 'Media',
-    safeCode: 'Amenazar personal',
+    safeCode: 'Aleatorio (L3+R3 personal / PC oficina)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Segunda sucursal con cámara de Lombank en Ocean Beach (seguridad media). Excelente opción para practicar tu primer atraco a cámara acorazada.'
+    guide: 'Segunda sucursal con cámara de Lombank en Ocean Beach (seguridad media). Excelente opción para practicar tu primer atraco a cámara acorazada. Código de caja fuerte aleatorio (L3+R3 o PC de oficina).'
   },
   {
     id: 'vault.fleeca_tequesta',
@@ -2256,10 +2259,10 @@ window.GTAVI_DATA.VAULTS = [
     zone: 'Vice City — Bayside / Vice Beach / Islas',
     take: '65.000 $ – 110.000 $',
     security: 'Alta',
-    safeCode: 'Amenazar personal',
+    safeCode: 'Aleatorio (L3+R3 personal / PC oficina)',
     defaultDone: false,
     mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault',
-    guide: 'Sucursal con cámara en Tequesta (cerca de Pegassi Residences). Ideal tener un coche de cambio guardado en el garaje de Pegassi Residences para limpiar las 4★ al instante.'
+    guide: 'Sucursal con cámara en Tequesta (cerca de Pegassi Residences). Ideal tener un coche de cambio guardado en el garaje de Pegassi Residences para limpiar las 4★ al instante. Caja fuerte aleatoria (L3+R3 o PC de oficina).'
   }
 ];
 
@@ -2267,11 +2270,11 @@ window.GTAVI_DATA.VAULTS = [
 // 14 BANCOS PEQUEÑOS (TOTAL BANCOS = 14 PEQUEÑOS + 8 GRANDES = 22)
 // ============================================================================
 window.GTAVI_DATA.SMALL_BANKS = [
-  { id: 'bank.druthers', title: 'Druthers State Bank', zone: 'Belville / Waning Sands / Leonard County', take: '15.000 $ – 45.000 $', security: 'Estándar', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Uno de los bancos pequeños mejor pagados (hasta 45k). Usa Concentración (Focus) para ver qué empleado sabe el código de la caja fuerte o usa bomba lapa.' },
-  { id: 'bank.fleeca_key_lento', title: 'Fleeca — Key Lento', zone: 'Key Lento / Leonida Keys', take: '5.000 $ – 20.000 $', security: 'Media', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco pequeño en Key Lento (Mariana County). Vacía caja registradora + caja fuerte trasera.' },
-  { id: 'bank.fleeca_ob_small', title: 'Fleeca — Ocean Beach (Pequeño)', zone: 'Vice City — Ocean Beach', take: '5.000 $ – 15.000 $', security: 'Media', safeCode: '1257 (confirmado)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'En el paseo principal de Ocean Beach. La caja fuerte está en la pequeña sala trasera junto a los baños. Código: 1257.' },
-  { id: 'bank.fleeca_peacock', title: 'Fleeca — Peacock Bay', zone: 'Vice City — Bayside / Vice Beach / Islas', take: '5.000 $ – 20.000 $', security: 'Alta', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Sucursal en Peacock Bay (Vice-Dale County). Seguridad alta: ponte máscara antes de entrar.' },
-  { id: 'bank.fleeca_washington', title: 'Fleeca — Washington Beach', zone: 'Vice City — Ocean Beach', take: '10.000 $ – 30.000 $', security: 'Alta', safeCode: '0541 (confirmado)', defaultDone: true, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Primer banco de la misión Credit Check. Caja fuerte en la oficina trasera, código confirmado: 0541.' },
+  { id: 'bank.druthers', title: 'Druthers State Bank', zone: 'Belville / Waning Sands / Leonard County', take: '15.000 $ – 45.000 $', security: 'Estándar', safeCode: 'Aleatorio (L3+R3 / PC)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Uno de los bancos pequeños mejor pagados (hasta 45k). Código aleatorio por atraco: usa Concentración (L3+R3) para ver qué empleado lo sabe, mira el PC de oficina o usa bomba lapa.' },
+  { id: 'bank.fleeca_key_lento', title: 'Fleeca — Key Lento', zone: 'Key Lento / Leonida Keys', take: '5.000 $ – 20.000 $', security: 'Media', safeCode: 'Aleatorio (L3+R3 / PC)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco pequeño en Key Lento (Mariana County). Vacía caja registradora + caja fuerte trasera (código aleatorio en PC de oficina o preguntando al personal con L3+R3).' },
+  { id: 'bank.fleeca_ob_small', title: 'Fleeca — Ocean Beach (Pequeño)', zone: 'Vice City — Ocean Beach', take: '5.000 $ – 15.000 $', security: 'Media', safeCode: '1257 (Credit Check · libre ej. 9283)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'En el paseo principal de Ocean Beach. La caja fuerte está en la pequeña sala trasera junto a los baños. En Credit Check es 1257, pero en atracos libres cambia cada vez (ej. 9283 con chivatazo de Yasmani). Mira tus Notas o pregunta al personal.' },
+  { id: 'bank.fleeca_peacock', title: 'Fleeca — Peacock Bay', zone: 'Vice City — Bayside / Vice Beach / Islas', take: '5.000 $ – 20.000 $', security: 'Alta', safeCode: 'Aleatorio (L3+R3 / PC)', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Sucursal en Peacock Bay (Vice-Dale County). Seguridad alta: ponte máscara antes de entrar. Código aleatorio por atraco (L3+R3 o PC de oficina).' },
+  { id: 'bank.fleeca_washington', title: 'Fleeca — Washington Beach', zone: 'Vice City — Ocean Beach', take: '10.000 $ – 30.000 $', security: 'Alta', safeCode: '0541 (Credit Check · libre cambia)', defaultDone: true, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Primer banco de la misión Credit Check. Caja fuerte en la oficina trasera: 0541 en la misión (en atracos libres cambia — usa L3+R3 para ver qué empleado lo sabe o mira el PC).' },
   { id: 'bank.gibson', title: 'Gibson Brothers Bank', zone: 'Capri / Watson Bay / Mariana County', take: '10.000 $ – 30.000 $', security: 'Estándar', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco en Mariana County. Vacía caja registradora y caja fuerte.' },
   { id: 'bank.lombank_bayside', title: 'Lombank — Bayside', zone: 'Vice City — Bayside / Vice Beach / Islas', take: '15.000 $ – 45.000 $', security: 'Media', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Botín alto para banco pequeño (hasta 45k). Cerca de Status Auto Imports y el piso de Bayside.' },
   { id: 'bank.lombank_ob_small', title: 'Lombank — Ocean Beach (Pequeño)', zone: 'Vice City — Ocean Beach', take: '15.000 $ – 45.000 $', security: 'Alta', safeCode: 'Amenazar personal', defaultDone: false, mapUrl: 'https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault', guide: 'Banco pequeño de Lombank en Ocean Beach con botín alto. Vacía mostrador y caja fuerte trasera.' },
@@ -4535,6 +4538,75 @@ window.GTAVI_DATA.PLAYLISTS = [
         ]
       }
     };
+
+    // Complete Verified Fixed / Mission / Exploration Codes Catalog (Output Lag + MeowDB + MetaForge)
+    window.GTAVI_DATA.EXTRA_CODES = [
+      // === 🚪 PUERTAS, GARAJES Y TECLADOS ===
+      { id: 'xcode.black_eagle_door', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '789987', title: 'Black Eagle Warehouse — Puerta Oficina (6 dígitos)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Almacén Ammu-Nation en Balsero · Da acceso a la caja fuerte 031462' },
+      { id: 'xcode.black_eagle_safe', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '031462', title: 'Black Eagle Warehouse — Caja Fuerte Oficina (6 dígitos, 0 inicial)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Pistola única Black Eagle Import Kalinga .50 + ~5.112 $' },
+      { id: 'xcode.red_apple_orchard', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '360782', title: 'Red Apple Orchard — Garaje Granja (6 dígitos)', zone: 'Port Gellhorn / Kelly County', subzone: 'Oeste de Manifest Canyon · Pickup única Declasse Applesauce Bobcat' },
+      { id: 'xcode.west_ambrosia_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '120113', title: 'Garaje Oeste de Ambrosía (Pista Túnel Prisión)', zone: 'Ambrosía', subzone: 'Coche único Lavieja · Tarjeta en túnel minero al norte de la Prisión de Leonida' },
+      { id: 'xcode.party_house_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '092319', title: 'Party House Garage (6 dígitos, 0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Sureste de Key Lento · Invetero Spiderweb Coquette (pista en cuadro interior)' },
+      { id: 'xcode.vamos_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '2727', title: "Garaje Declasse '74 Vamos (Encargo Moses)", zone: 'Mount Kalaga / Lummox County', subzone: 'Grayson / Oeste de Moreau · Placas 2727 en la casa contigua' },
+      { id: 'xcode.moreau_crawler', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '6156', title: "Garaje Caravana Moreau (Canis Nancy's Crawler)", zone: 'Mount Kalaga / Lummox County', subzone: 'Moreau · Todoterreno único Canis Nancy\'s Crawler + efectivo (pista en torre Manifest Canyon)' },
+      { id: 'xcode.kalaga_firewatch', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '69185', displayCode: '69185 / 691865', title: 'Mount Kalaga Firewatch Tower — Caseta (Stone Hills)', zone: 'Mount Kalaga / Lummox County', subzone: 'Diario del guardia Area 69 · Post-it morado arriba en la torre' },
+      { id: 'xcode.brians_lockup', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '7700', title: "Brian's Lockup — Puerta Almacén (Perista Cap. 1)", zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Trawls Deep, Key Lento · Caja fuerte para vender bolsas de droga y billetes marcados' },
+      { id: 'xcode.moonstone_acid', catGroup: 'Misiones Historia', kind: 'mission', code: '0420', title: 'Moonstone Boutique — Puerta Lab de Ácido (Cap. 1 Lab Fees)', zone: 'Port Gellhorn / Kelly County', subzone: 'Puerta trasera al laboratorio de ácido (0 inicial obligatorio)' },
+      { id: 'xcode.savannah_lockup', catGroup: 'Misiones Historia', kind: 'mission', code: '2404', title: 'Savannah Lockup — Persiana (Misión First Impressions)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Waxman Island · Schafter V12 negro de Raúl' },
+      { id: 'xcode.kitty_litter_lab', catGroup: 'Misiones Historia', kind: 'mission', code: '1999', title: 'Kitty Litter Lab Garage (Take Out Kitty Litter)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Norte de Balsero · Garaje laboratorio + ~2.500 $' },
+      { id: 'xcode.tallaloko_cabin', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '7304', title: 'Tallaloko Resort — Puerta Evergreen Cabin', zone: 'Mount Kalaga / Lummox County', subzone: 'Planta alta · Cuchillo único Tallaloko Knife + caja de joyas' },
+
+      // === 🏛️ BÚNKERES, BARCOS HUNDIDOS Y SECRETOS ===
+      { id: 'xcode.presidential_door', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '010317', title: 'Presidential Bunker — Puerta de Acero (6 dígitos, 0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Sharktooth Island / Richard Barebone · Túnel del Búnker Presidencial' },
+      { id: 'xcode.presidential_safe', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '2975', title: 'Presidential Bunker — Caja Fuerte Reforzada Interior', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Interior del búnker de Richard Barebone · Pistola única' },
+      { id: 'xcode.iaa_black_site', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '085355', title: 'IAA Black Site — Escotilla Subterránea (6 dígitos, 0 inicial)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Norte de Mariana County (poste junto a árbol al sur de Ammu-Nation)' },
+      { id: 'xcode.frampton_bunker', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '3612', title: 'Frampton Islands Bunker — Puerta Colina', zone: 'Mount Kalaga / Lummox County', subzone: 'Costa NO de Frampton Islands ("Water Analysis and Testing")' },
+      { id: 'xcode.gabriella_ship', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '0521', title: 'Barco Hundido Gabriella — Caja Titanvault Puente (0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Última misión de Kenton · Brazalete de Bancroft + cash (inmune a C4)' },
+      { id: 'xcode.belpoint_shipwreck', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '731997', title: 'Yate Hundido Belpoint Shipwreck (6 dígitos)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Belpoint · Caja fuerte submarina (escrito en pared izquierda interior)' },
+      { id: 'xcode.marbelle_hotel', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '955214', title: 'Hotel Embrujado Marbelle — Caja Fuerte (Silent Hill, 6 dígitos)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Crosstown · Reloj Crowex Ambassador "Breakfast" + cash (nota en azotea)' },
+      { id: 'xcode.ufo_bunker', catGroup: 'Búnkeres y Secretos', kind: 'random', code: '2314', displayCode: '1-2-3-4 (Aleatorio)', title: 'Base Alienígena / Búnker OVNI (South Point Airfield)', zone: 'Grassrivers / Hamlet', subzone: 'Cambia por partida (ej. 2314 o 1324) · Cuenta las rayas sobre el teclado en el sueño' },
+
+      // === 💍 JOYERÍAS DE YASMANI Y MISIONES ===
+      { id: 'xcode.yasmani_empeno', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '1680', title: 'Casa de Empeño (Encargo Yasmani — Cadena Buffalo Skull)', zone: 'Vice City — Ocean Beach', subzone: 'Oficina trasera cerrada · En atracos libres posteriores el código cambia' },
+      { id: 'xcode.yasmani_donovan', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '0104', title: 'Donovan Banks & Co. (Encargo Yasmani — Collar Amatista)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Peacock Bay · 0 inicial obligatorio · Nota verde bajo estante blanco' },
+      { id: 'xcode.yasmani_richardson', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '6815', title: 'Richardson Jewelry (Encargo Yasmani — Anillo Diamante)', zone: 'Vice City — Downtown', subzone: 'Trastienda tras puerta Staff Only · En atracos libres cambia' },
+      { id: 'xcode.yasmani_icegem', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '2532', title: 'ICEGEM (Encargo Yasmani — Collar Fuego Necklace)', zone: 'Vice City — Downtown', subzone: 'Oficina cerrada en Downtown · Nota verde en mesa de trabajo trasera' },
+      { id: 'xcode.yasmani_rococo', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '5853', title: 'Rococo Rich (Encargo Yasmani — Reloj Novak Watch)', zone: 'Vice City — Ocean Beach', subzone: 'Oficina trasera tras puerta Staff Only en Ocean Beach' },
+      { id: 'xcode.crowex_blanc', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '1632', title: 'Blanc & Giroux (Steal the Crowex Watch)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Oficina trasera' },
+      { id: 'xcode.crowex_covgari', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '0502', title: 'Covgari (Steal the Crowex Watch, 0 inicial)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Trastienda' },
+      { id: 'xcode.crowex_roval', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '7256', title: 'Roval Jewelry (Steal the Crowex Watch)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Reloj Crowex en oficina trasera' },
+      { id: 'xcode.mall_rats_jewelry', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '4207', title: 'Legendary Custom Jewelry (Misión Mall Rats)', zone: 'Vice City — Ocean Beach', subzone: 'Centro comercial de Ocean Beach · Billetes marcados en trastienda' },
+      { id: 'xcode.marshals_jewelry', catGroup: 'Joyerías y Misiones', kind: 'fixed', code: '4688', title: "Marshal's Jewelry (Joyería Ocean Beach)", zone: 'Vice City — Ocean Beach', subzone: 'Junto a Lombank y Slinger en Ocean Beach' },
+      { id: 'xcode.delights_club', catGroup: 'Misiones Historia', kind: 'mission', code: '2008', title: 'Delights Cabaret (Misión Afternoon Delight)', zone: 'Port Gellhorn / Kelly County', subzone: 'Oficina del gerente · Billetes marcados (SMS de Vicki)' },
+      { id: 'xcode.sundown_pete', catGroup: 'Misiones Historia', kind: 'mission', code: '3718', title: "Sundown Private Airfield Hangar 3 (Recover Pete's Plane)", zone: 'Belville / Waning Sands / Leonard County', subzone: "Oficina puerta roja · Cocaína + 3.600 $ + rifle Pete's KZ-59" },
+
+      // === 🔐 CAJAS FUERTES DE EXPLORACIÓN (CARTAS, DINERO Y OBJETOS) ===
+      { id: 'xcode.cottonmouth_trailer', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '44017', title: 'Caravana Abandonada Cottonmouth Lake (5 dígitos)', zone: 'Grassrivers / Hamlet', subzone: 'Bajo el microondas · Carta Los Santos Pounders (Laki Maivia) + cash' },
+      { id: 'xcode.deserted_emerald', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '23554', title: 'Deserted Home — Emerald Springs (5 dígitos)', zone: 'Port Gellhorn / Kelly County', subzone: 'Carta Los Santos Panic (Oro) + 500–600 $ · Código en tejado de la letrina' },
+      { id: 'xcode.belville_laundromat', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '62412', title: 'Lavandería Abandonada Belville (5 dígitos)', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Caja reforzada de pared · Código escrito bajo carta coleccionable' },
+      { id: 'xcode.riquezas_meteor', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '80085', title: 'Riquezas Keys — Caja Reforzada (5 dígitos)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Contiene Meteorito raro' },
+      { id: 'xcode.dalton_card_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '02605', title: 'Dalton Island — Caja Teclado (5 dígitos, 0 inicial)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Carta Vice City Manatees (Oro) + ~1.050 $' },
+      { id: 'xcode.jacksons_tire', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '4242', title: "Jackson's Tire Co. — Caja Reforzada", zone: 'Vice City — Downtown', subzone: 'Carta Los Santos Panic (Plata) + efectivo' },
+      { id: 'xcode.fast_cash_lc', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '3916', title: 'Fast Cash — Little Cuba (Oficina Superior)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Junto a Trouble & Strife en Little Cuba' },
+      { id: 'xcode.mount_hailes', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '1818', title: 'Mount Hailes Country Club — Caja Grande', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Caja fuerte grande en el club de campo' },
+      { id: 'xcode.waning_sands_1', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '1282', title: 'Waning Sands — Caja Fuerte Grande #1', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Waning Sands (norte de Vice City)' },
+      { id: 'xcode.waning_sands_2', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '2407', title: 'Waning Sands — Caja Fuerte Grande #2', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Segunda caja grande en Waning Sands' },
+      { id: 'xcode.ob_manatees_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '1739', title: 'Ocean Beach — Caja Mediana Reforzada', zone: 'Vice City — Ocean Beach', subzone: 'Carta Vice City Manatees (Bronce) + efectivo' },
+      { id: 'xcode.ob_medium_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '0161', title: 'Ocean Beach — Caja Mediana Teclado (0 inicial)', zone: 'Vice City — Ocean Beach', subzone: 'Ocean Beach' },
+      { id: 'xcode.ambrosia_safe_1', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '6241', title: 'Ambrosía — Caja Reforzada Pequeña (Cocaína x2 + Cash)', zone: 'Ambrosía', subzone: 'Ambrosía' },
+      { id: 'xcode.ambrosia_safe_2', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '7468', title: 'Ambrosía — Caja Mediana Teclado', zone: 'Ambrosía', subzone: 'Ambrosía' },
+      { id: 'xcode.downtown_med', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '3101', title: 'Downtown — Caja Mediana Teclado', zone: 'Vice City — Downtown', subzone: 'Downtown Vice City' },
+      { id: 'xcode.salton_small', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '5721', title: 'Salton — Caja Pequeña / Pawn City (3562)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Salton · Pawn City reportado: 3562 (~1.000 $ + joyas)' },
+      { id: 'xcode.stormy_backroom', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '7869', title: 'Stormy Back Room (Bayside / Vice City)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Trastienda de Stormy (reportado)' },
+      { id: 'xcode.stockyard_top', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '2217', title: 'Top-Floor Office — Stockyard', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Post-it en escritorio de la sala contigua' },
+      { id: 'xcode.pg_trailer', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '5710', title: 'Port Gellhorn Trailer (Mesa de Trabajo)', zone: 'Port Gellhorn / Kelly County', subzone: 'Nota verde en mesa de trabajo' },
+      { id: 'xcode.watson_small', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '0135', title: 'Watson Bay — Caja Pequeña Teclado (0 inicial)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Carta Vice City Narcos (Bronce) + cash' },
+      { id: 'xcode.slum_rock_hamlet', catGroup: 'Cajas de Exploración', kind: 'random', code: '5454', displayCode: '5454 / 1046 / 9790', title: 'Cajas Grandes Reportadas (Rockridge / Hamlet / Slum House)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Rockridge: 5454 · Hamlet: 1046 · Slum House VC: 9790 (reportados)' },
+
+      // === 💻 CONTRASEÑAS DE ORDENADORES ===
+      { id: 'xcode.pw_vanessa_laptop', catGroup: 'Contraseñas PC', kind: 'password', code: 'MuffinsQueen15', title: 'Portátil Apartamento Cap. 3 (Vanessa — ¡Perdible!)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Muffins + Queen + 15 · Te da el código 92665 del garaje Del Rio Blvd (Growler rosa)' },
+      { id: 'xcode.pw_pelican_pc', catGroup: 'Contraseñas PC', kind: 'password', code: 'CLEAVES', title: 'Ordenador Lab Pelican Valley (Cangrejo Gigante)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Tallado en las tablas del suelo · Da la pista para 0072 y puerta 0212 (Crabshack SMG)' }
+    ];
 
     const D = window.GTAVI_DATA;
 
@@ -7805,6 +7877,12 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--warning)]/45 text-xs leading-relaxed text-[var(--muted-foreground)] space-y-1">
+            <div><strong class="text-[var(--warning)]">🎲 ¿Cómo sacar el código de cualquier banco (pequeño o grande) o Payday Loan?</strong> En atracos libres los códigos de bancos y tiendas <strong>cambian en cada robo</strong> (no hay código fijo).</div>
+            <div>• <strong>Método rápido 1 (Personal):</strong> pulsa <code class="kbd-code">L3 + R3</code> (Concentración) al entrar → el juego resalta al empleado que sabe el código; apúntale y pulsa <em>¿Código de caja fuerte?</em></div>
+            <div>• <strong>Método rápido 2 (PC Oficina):</strong> entra en el despacho o sala de seguridad y lee el correo del ordenador → el juego guarda el código en tus <strong>Notas</strong> abajo a la derecha.</div>
+            <div>• <strong>Método rápido 3 (Fuerza / Chivatazo):</strong> compra chivatazo a Yasmani (5k–10k $) o vuela la caja con <strong>C4</strong> (<em>Plant Explosive</em>, 185 $ en Iron &amp; Oak). Para las <strong>8 Grandes Cámaras</strong>, entra cuando el furgón blindado abra la puerta acorazada con <strong>Dye Pack Jammer</strong>.</div>
+          </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-x-3 gap-y-1">
             <strong class="text-[var(--foreground)]">💰 Potencial total de atracos:</strong>
             <span>8 Cámaras: hasta <strong class="text-[var(--success)]">1.230.000 $</strong></span>
@@ -9625,8 +9703,9 @@ window.GTAVI_DATA.PLAYLISTS = [
           ? '0072 / 0212'
           : (item.safeCode && /\d{4,7}/.test(item.safeCode) && item.safeCode.length <= 28 ? item.safeCode : copyCode);
         let catGroup = 'Secretos y Coches';
-        if (item.tab === 'garages') catGroup = 'Garajes';
-        else if (item.tab === 'robberies') catGroup = 'Bancos y Cámaras';
+        let kind = 'fixed';
+        if (item.tab === 'garages') catGroup = 'Puertas y Garajes';
+        else if (item.tab === 'robberies') { catGroup = 'Bancos (Pool / Misión)'; kind = 'random'; }
         else if (item.tab === 'gangs') catGroup = 'Bandas';
         else if (item.tab === 'custom_pin') catGroup = 'Mis Pines';
         out.push({
@@ -9635,11 +9714,31 @@ window.GTAVI_DATA.PLAYLISTS = [
           zone: item.zone,
           section: item.section,
           catGroup,
+          kind,
           copyCode,
           displayCode,
           done: !!item.done,
           isCustomPin: !!item.isCustomPin,
+          hasMapPin: true,
           subzone: item.subzone || ''
+        });
+      });
+      (D.EXTRA_CODES || []).forEach(ec => {
+        if (seen.has(ec.id)) return;
+        seen.add(ec.id);
+        out.push({
+          id: ec.id,
+          title: ec.title,
+          zone: ec.zone,
+          section: ec.catGroup,
+          catGroup: ec.catGroup,
+          kind: ec.kind || 'fixed',
+          copyCode: ec.code,
+          displayCode: ec.displayCode || ec.code,
+          done: isDone(ec.id, false),
+          isCustomPin: false,
+          hasMapPin: false,
+          subzone: ec.subzone || ''
         });
       });
       return out;
@@ -9685,7 +9784,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const doneCount = allCodes.filter(c => c.done).length;
       const sumEl = document.getElementById('codesSummary');
       if (sumEl) {
-        sumEl.textContent = `${allCodes.length} códigos confirmados en todo Leonida (${doneCount} completados · ${allCodes.length - doneCount} pendientes).`;
+        sumEl.textContent = `${allCodes.length} códigos y contraseñas verificados en todo Leonida (${doneCount} usados · ${allCodes.length - doneCount} pendientes).`;
       }
 
       const listEl = document.getElementById('codesList');
@@ -9694,26 +9793,35 @@ window.GTAVI_DATA.PLAYLISTS = [
         listEl.innerHTML = '<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">No se encontraron códigos con ese filtro.</div>';
         return;
       }
+      const kindPill = (k) => {
+        if (k === 'password') return '<span class="pill pill-night">💻 Password</span>';
+        if (k === 'mission') return '<span class="pill pill-accent">📖 Misión</span>';
+        if (k === 'random') return '<span class="pill pill-warn">🎲 Cambia en libre</span>';
+        return '<span class="pill pill-boost">✅ Fijo</span>';
+      };
       listEl.innerHTML = filtered.map(c => `
         <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2.5 ${c.done ? 'opacity-70' : ''}">
           <div class="min-w-0 flex-1 space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="pill pill-muted">${esc(c.catGroup)}</span>
-              ${c.done ? '<span class="pill pill-boost">✓ Hecho</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+              ${kindPill(c.kind)}
+              ${c.done ? '<span class="pill pill-boost">✓ Hecho</span>' : ''}
             </div>
             <div class="text-xs sm:text-sm font-bold leading-snug ${c.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(c.title)}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate">📍 ${esc(c.zone)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">📍 ${esc(c.zone)}${c.subzone ? ` · ${esc(c.subzone)}` : ''}</div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <button type="button" data-code-copy="${esc(c.copyCode)}" title="Copiar código ${esc(c.copyCode)}"
               class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[var(--card)] border border-[var(--primary)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
               📋 ${esc(c.displayCode)}
             </button>
-            <button type="button" data-code-focus="${esc(c.id)}" title="Ir a este pin en Mi Mapa HD"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
-              🎯 Mapa
-            </button>
-            <button type="button" data-code-toggle="${esc(c.id)}" data-code-pin="${c.isCustomPin ? '1' : '0'}" title="${c.done ? 'Marcar pendiente' : 'Marcar hecho'}"
+            ${c.hasMapPin ? `
+              <button type="button" data-code-focus="${esc(c.id)}" title="Ir a este pin en Mi Mapa HD"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
+                🎯 Mapa
+              </button>
+            ` : ''}
+            <button type="button" data-code-toggle="${esc(c.id)}" data-code-pin="${c.isCustomPin ? '1' : '0'}" title="${c.done ? 'Marcar pendiente' : 'Marcar usado'}"
               class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
               ${c.done ? '↩️' : '✓'}
             </button>
