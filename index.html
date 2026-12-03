@@ -130,6 +130,7 @@
       border: 1px solid var(--card-border);
       background: var(--card);
       overflow: hidden;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
     .ux-fold > summary {
       list-style: none;
@@ -150,6 +151,31 @@
     .ux-fold[open] > summary {
       border-bottom: 1px solid var(--card-border);
     }
+    .ux-fold.is-completed {
+      border-color: color-mix(in srgb, var(--success) 45%, var(--card-border));
+      background: color-mix(in srgb, var(--success) 6%, var(--card));
+    }
+    .ux-fold.is-completed > summary:hover {
+      background: color-mix(in srgb, var(--success) 11%, var(--card));
+    }
+    .ux-fold.is-completed[open] > summary {
+      border-bottom-color: color-mix(in srgb, var(--success) 32%, var(--card-border));
+    }
+    .ux-done-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 24%, transparent);
+    }
     .ux-fold-chev {
       display: inline-block;
       transition: transform 160ms ease;
@@ -160,6 +186,9 @@
     .ux-fold[open] > summary .ux-fold-chev {
       transform: rotate(90deg);
       color: var(--primary);
+    }
+    .ux-fold.is-completed[open] > summary .ux-fold-chev {
+      color: var(--success);
     }
     .ux-fold-body {
       padding: 12px 14px;
@@ -184,10 +213,26 @@
       border-color: color-mix(in srgb, var(--primary) 42%, var(--card-border));
     }
     .item-card.is-done {
-      opacity: 0.76;
+      opacity: 0.86;
+      border-color: color-mix(in srgb, var(--success) 42%, var(--card-border));
+      background: color-mix(in srgb, var(--success) 5%, var(--card));
     }
     .item-card.is-done:hover {
       opacity: 1;
+      border-color: color-mix(in srgb, var(--success) 68%, var(--card-border));
+    }
+    .item-card.is-done input[type="checkbox"]:checked {
+      accent-color: var(--success);
+    }
+    .card-completed {
+      border-color: color-mix(in srgb, var(--success) 48%, var(--card-border)) !important;
+      background: color-mix(in srgb, var(--success) 6%, var(--background)) !important;
+    }
+    .sidebar-badge-done {
+      background: color-mix(in srgb, var(--success) 18%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
+      font-weight: 700;
     }
     .guide-text {
       white-space: pre-line;
@@ -241,6 +286,11 @@
       background: rgba(34, 197, 94, 0.14);
       border-color: rgba(34, 197, 94, 0.4);
       color: #22c55e;
+    }
+    .pill-done {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      border-color: color-mix(in srgb, var(--success) 48%, transparent);
+      color: var(--success);
     }
     .pill-code {
       background: rgba(56, 189, 248, 0.13);
@@ -5704,22 +5754,26 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     function renderFold(key, title, badgeText, bodyHtml, opts = {}) {
-      const { defaultOpen = true, subtitle = '', compact = false, rightHtml = '', accent = '' } = opts;
+      const { defaultOpen = true, subtitle = '', compact = false, rightHtml = '', accent = '', completed = false } = opts;
       const open = isFoldOpen(key, defaultOpen);
-      const cls = compact ? 'ux-fold ux-fold-compact' : 'ux-fold';
+      const cls = `${compact ? 'ux-fold ux-fold-compact' : 'ux-fold'}${completed ? ' is-completed' : ''}`;
       const titleColor = accent === 'warn' ? 'text-[var(--warning)]' : (accent === 'primary' ? 'text-[var(--primary)]' : '');
+      const badgeHtml = completed
+        ? `<span class="pill pill-done font-semibold whitespace-nowrap">Completado${badgeText ? ` · <span class="font-mono">${esc(badgeText)}</span>` : ''}</span>`
+        : (badgeText ? `<span class="pill pill-muted font-mono whitespace-nowrap">${esc(badgeText)}</span>` : '');
       return `
         <details class="${cls}" data-fold-key="${esc(key)}" ${open ? 'open' : ''}>
           <summary>
             <div class="flex items-center gap-2 min-w-0 flex-1">
               <span class="ux-fold-chev">▸</span>
+              ${completed ? `<span class="ux-done-check" title="Bloque completado" aria-label="Completado">✓</span>` : ''}
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-bold leading-snug ${titleColor}">${title}</div>
                 ${subtitle ? `<div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(subtitle)}</div>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${badgeText ? `<span class="pill pill-muted font-mono">${esc(badgeText)}</span>` : ''}
+              ${badgeHtml}
               ${rightHtml}
             </div>
           </summary>
@@ -5817,8 +5871,9 @@ window.GTAVI_DATA.PLAYLISTS = [
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
 
       const allExtra = extraBadges.filter(Boolean);
+      const hasDoneBadge = /complet/i.test(badge || '');
       const badgeHtml = [
-        badge ? `<span class="${classifyPill(badge, true)}">${esc(badge)}</span>` : '',
+        badge && !(done && hasDoneBadge) ? `<span class="${classifyPill(badge, true)}">${esc(badge)}</span>` : '',
         ...allExtra.map(b => `<span class="${classifyPill(b, false)}">${esc(b)}</span>`),
         note ? `<span class="pill pill-warn" title="Tienes una nota guardada">📝 Nota</span>` : ''
       ].filter(Boolean).join('');
@@ -5842,12 +5897,15 @@ window.GTAVI_DATA.PLAYLISTS = [
                     </h3>
                     ${subzone ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${esc(subzone)}</p>` : ''}
                   </div>
-                  ${isCustom ? `
-                    <button type="button" data-delete-custom="${esc(id)}" title="Eliminar objetivo propio"
-                      class="shrink-0 text-xs px-2 py-1 rounded-lg border border-[var(--error)] text-[var(--error)] hover:opacity-80 cursor-pointer">
-                      🗑️
-                    </button>
-                  ` : ''}
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${done ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+                    ${isCustom ? `
+                      <button type="button" data-delete-custom="${esc(id)}" title="Eliminar objetivo propio"
+                        class="shrink-0 text-xs px-2 py-1 rounded-lg border border-[var(--error)] text-[var(--error)] hover:opacity-80 cursor-pointer">
+                        🗑️
+                      </button>
+                    ` : ''}
+                  </div>
                 </div>
                 ${badgeHtml ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">${badgeHtml}</div>` : ''}
               </div>
@@ -6049,6 +6107,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         const renderTabBtn = (t) => {
           const isActive = (activeTab === t.id);
           const pct = t.max > 0 ? Math.min(100, Math.round((t.cur / t.max) * 100)) : 0;
+          const isDoneTab = t.max > 0 && t.cur >= t.max;
           return `
             <button type="button" data-tab="${t.id}"
               class="sidebar-tab w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
@@ -6062,8 +6121,10 @@ window.GTAVI_DATA.PLAYLISTS = [
                   <span class="truncate ${isActive ? 'font-semibold' : ''}">${esc(t.label)}</span>
                 </span>
                 <span class="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded shrink-0 ${
-                  isActive ? 'bg-[var(--primary)]/20 text-[var(--foreground)] font-semibold' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]'
-                }">${esc(t.badge)}</span>
+                  isDoneTab
+                    ? 'sidebar-badge-done'
+                    : (isActive ? 'bg-[var(--primary)]/20 text-[var(--foreground)] font-semibold' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]')
+                }">${isDoneTab ? `✓ ${esc(t.badge)}` : esc(t.badge)}</span>
               </div>
               ${t.max > 0 ? `
                 <div class="mt-1 w-full h-1 rounded-full bg-[var(--secondary)] overflow-hidden">
@@ -6102,6 +6163,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (mobileNav) {
         mobileNav.innerHTML = tabs.map(t => {
           const isActive = (activeTab === t.id);
+          const isDoneTab = t.max > 0 && t.cur >= t.max;
           return `
             <button type="button" data-tab="${t.id}"
               class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer inline-flex items-center gap-1.5 border ${
@@ -6110,7 +6172,11 @@ window.GTAVI_DATA.PLAYLISTS = [
                   : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
               }">
               <span>${t.icon} ${esc(t.label)}</span>
-              <span class="text-[11px] font-mono tabular-nums px-1 rounded ${isActive ? 'bg-black/20' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]'}">${esc(t.badge)}</span>
+              <span class="text-[11px] font-mono tabular-nums px-1 rounded ${
+                isActive
+                  ? 'bg-black/20'
+                  : (isDoneTab ? 'sidebar-badge-done' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]')
+              }">${isDoneTab ? `✓ ${esc(t.badge)}` : esc(t.badge)}</span>
             </button>
           `;
         }).join('');
@@ -6269,17 +6335,18 @@ window.GTAVI_DATA.PLAYLISTS = [
         { tab: 'achievements', title: 'Logros / Gamerscore', val: `${m.achDone}/55 (${m.achG}G)`, cur: m.achDone, max: 55, note: `${m.achAutoCount} auto-desbloqueados · ${m.achG}/1000G` }
       ];
 
+      const customDone = userState.customTasks.filter(ct => !!ct.done).length;
       const customHtml = userState.customTasks.length > 0 ? renderFold(
         'resumen.custom',
         '📌 Tus Objetivos Personalizados',
-        `${userState.customTasks.length}`,
+        `${customDone}/${userState.customTasks.length}`,
         `<div class="cards-grid">
           ${userState.customTasks.map(ct => renderItemCard({
             id: ct.id, title: ct.title, zone: ct.zone, badge: 'Objetivo propio',
             done: !!ct.done, isCustom: true, mapUrl: ct.mapUrl || D.MAPS.leonida_mapgenie, guide: ct.guide
           })).join('')}
         </div>`,
-        { defaultOpen: true }
+        { defaultOpen: true, completed: customDone >= userState.customTasks.length }
       ) : '';
 
       const stageTag = m.c100Map['c100.story']?.done
@@ -6355,18 +6422,23 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const cardsBody = `
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-3">
-          ${cards.map(c => `
+          ${cards.map(c => {
+            const isDoneCard = c.max > 0 && c.cur >= c.max;
+            return `
             <button type="button" data-jump-tab="${c.tab}"
-              class="text-left p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer space-y-2 transition">
+              class="text-left p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer space-y-2 transition ${isDoneCard ? 'card-completed' : ''}">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs sm:text-sm font-semibold truncate">${esc(c.title)}</span>
-                <span class="text-xs text-[var(--muted-foreground)] shrink-0">→</span>
+                ${isDoneCard
+                  ? `<span class="pill pill-done font-semibold shrink-0 whitespace-nowrap">✓ Completado</span>`
+                  : `<span class="text-xs text-[var(--muted-foreground)] shrink-0">→</span>`}
               </div>
-              <div class="text-base xl:text-lg font-bold font-mono tabular-nums">${esc(c.val)}</div>
-              ${progressBar(c.cur, c.max, c.cur >= c.max ? '--success' : '--primary')}
+              <div class="text-base xl:text-lg font-bold font-mono tabular-nums ${isDoneCard ? 'text-[var(--success)]' : ''}">${esc(c.val)}</div>
+              ${progressBar(c.cur, c.max, isDoneCard ? '--success' : '--primary')}
               <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(c.note)}</div>
             </button>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
 
@@ -7866,16 +7938,20 @@ window.GTAVI_DATA.PLAYLISTS = [
             ${zoneCounts.map(zc => {
               const active = selectedZone === zc.zone;
               const pct = zc.total > 0 ? Math.round((zc.done / zc.total) * 100) : 0;
+              const isZoneDone = zc.total > 0 && zc.pending === 0;
               return `
                 <button type="button" data-pick-zone="${esc(zc.zone)}" title="${esc(zc.zone)}"
                   class="text-left p-2.5 rounded-lg border cursor-pointer transition space-y-1.5 ${
                     active
                       ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-                      : 'bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--primary)]'
+                      : `bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--primary)] ${isZoneDone ? 'card-completed' : ''}`
                   }">
-                  <div class="text-xs font-semibold truncate">📍 ${esc(zc.zone)}</div>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-xs font-semibold truncate">📍 ${esc(zc.zone)}</span>
+                    ${isZoneDone ? `<span class="text-[11px] font-bold shrink-0 ${active ? 'text-white' : 'text-[var(--success)]'}">✓</span>` : ''}
+                  </div>
                   <div class="flex items-center justify-between text-[11px] font-mono tabular-nums ${active ? 'opacity-90' : 'text-[var(--muted-foreground)]'}">
-                    <span>${zc.pending} pend.</span>
+                    <span class="${isZoneDone && !active ? 'text-[var(--success)] font-semibold' : ''}">${isZoneDone ? '✓ Completado' : `${zc.pending} pend.`}</span>
                     <span>${zc.done}/${zc.total} (${pct}%)</span>
                   </div>
                   <div class="w-full h-1 rounded-full overflow-hidden ${active ? 'bg-black/25' : 'bg-[var(--secondary)]'}">
@@ -7922,6 +7998,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       `;
 
       const listTitle = `${selectedZone ? `📋 ${esc(selectedZone)}` : '📋 Lista completa de objetivos del mapa'}${mapCatFilter !== 'ALL' ? ` · ${esc(activeCatObj.label)}` : ''}`;
+      const listPool = selectedZone ? catFilteredAll.filter(i => i.zone === selectedZone) : catFilteredAll;
+      const listCompleted = listPool.length > 0 && listPool.every(i => i.done);
 
       return `
         ${renderFold('zonas.picker', '📍 Selector rápido por Zona y Categoría', selectedZone ? selectedZone : `${zoneCounts.length} zonas`, pickerBody, {
@@ -7931,6 +8009,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         })}
         ${renderFold('zonas.list', listTitle, `${filtered.length} elementos`, listBody, {
           defaultOpen: !!(selectedZone || mapCatFilter !== 'ALL'),
+          completed: listCompleted,
           subtitle: selectedZone || mapCatFilter !== 'ALL'
             ? 'Mostrando elementos filtrados para esta zona/capa.'
             : 'Plegada por defecto para no saturar debajo del mapa — pulsa para ver los ' + filtered.length + ' objetivos.'
@@ -7945,11 +8024,15 @@ window.GTAVI_DATA.PLAYLISTS = [
         { sid: 'c100.cards::set2', label: 'Set 2: Delights (18)' },
         { sid: 'c100.cards::set3', label: 'Set 3: 3ª Colección completa' }
       ];
+      const c100Complete = m.c100Total > 0 && m.c100Completed >= m.c100Total;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 ${c100Complete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🏆 Checklist Oficial 100% — Los 35 Requisitos ("A Long Road" · 100G)</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🏆 Checklist Oficial 100% — Los 35 Requisitos ("A Long Road" · 100G)</h2>
+                ${c100Complete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Nada es perdible tras la historia. Los requisitos vinculados y sus logros se actualizan solos.
               </p>
@@ -8038,18 +8121,25 @@ window.GTAVI_DATA.PLAYLISTS = [
               }).join('')}
             </div>
           `;
-          return renderFold(`c100.g${gIdx}`, esc(gName), `${doneInG}/${allInG.length}`, body, { defaultOpen: gIdx === 0 });
+          return renderFold(`c100.g${gIdx}`, esc(gName), `${doneInG}/${allInG.length}`, body, {
+            defaultOpen: gIdx === 0,
+            completed: allInG.length > 0 && doneInG >= allInG.length
+          });
         }).join('')}
       `;
     }
 
     function renderRandy(m) {
       const items = D.RANDY.filter(r => matchesFilters({ ...r, done: isDone(r.id, r.defaultDone) }));
+      const randyComplete = m.randyTotal > 0 && m.randyDone >= m.randyTotal;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${randyComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🚗 Lista de Deseos de Randy — Los ${m.randyTotal} Vehículos (${m.randyDone} / ${m.randyTotal})</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🚗 Lista de Deseos de Randy — Los ${m.randyTotal} Vehículos (${m.randyDone} / ${m.randyTotal})</h2>
+                ${randyComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Bono impecable: <strong>repara siempre al 100% en la gasolinera al norte del taller de Randy</strong> para cobrar hasta +10.000 $ extra. Al marcar <em>Mansion Thrax</em> se auto-desbloquea el logro <strong>Supply & Demand (20G)</strong>.
               </p>
@@ -8059,7 +8149,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               🗺️ Mapa y Guía Randy ↗
             </a>
           </div>
-          ${progressBar(m.randyDone, m.randyTotal, m.randyDone >= m.randyTotal ? '--success' : '--primary')}
+          ${progressBar(m.randyDone, m.randyTotal, randyComplete ? '--success' : '--primary')}
         </section>
 
         <section class="cards-grid">
@@ -8084,11 +8174,15 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderGarages(m) {
       const cats = ['Desbloqueables por Misión / Secreto', 'Comprables (Vice City Real Estate)', 'Desbloqueados por Historia', 'Opcional (Edición / GTA+)'];
       const murals = D.MURALS_1010.filter(x => matchesFilters({ ...x, done: isDone(x.id, false) }));
+      const garagesComplete = m.garagesDone >= 18;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${garagesComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🏠 Garajes (${m.garagesDone} / 18 Desbloqueables) + Murales 1010 (${m.muralsDone}/5)</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🏠 Garajes (${m.garagesDone} / 18 Desbloqueables) + Murales 1010 (${m.muralsDone}/5)</h2>
+                ${garagesComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Bug de garaje "lleno": vende un coche barato en el taller para forzar el recálculo. Código Del Rio Blvd: <code class="kbd-code">92665</code> · Southside Storage: <code class="kbd-code">1010</code>.
               </p>
@@ -8104,7 +8198,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
-          ${progressBar(m.garagesDone, 18, m.garagesDone >= 18 ? '--success' : '--primary')}
+          ${progressBar(m.garagesDone, 18, garagesComplete ? '--success' : '--primary')}
         </section>
 
         ${renderFoldControls('Murales 1010 y 4 categorías de garajes')}
@@ -8126,7 +8220,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               guide: mu.guide
             })).join('')}
           </div>`,
-          { defaultOpen: true, subtitle: 'Usa CÁMARA del móvil (NO WAiNK) para fotografiar los 5 murales.' }
+          { defaultOpen: true, completed: m.muralsDone >= 5, subtitle: 'Usa CÁMARA del móvil (NO WAiNK) para fotografiar los 5 murales.' }
         ) : ''}
 
         ${cats.map((cat, idx) => {
@@ -8149,7 +8243,10 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`garages.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`garages.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+          });
         }).join('')}
       `;
     }
@@ -8238,31 +8335,31 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
             <button type="button" data-open-fold="robberies.vaults"
-              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
-              <div class="flex items-center justify-between font-semibold mb-1">
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition ${m.vaultsDone >= 8 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold mb-1">
                 <span>🔐 Cámaras Acorazadas: ${m.vaultsDone} / 8</span>
-                <span class="text-[var(--muted-foreground)]">↓</span>
+                ${m.vaultsDone >= 8 ? `<span class="text-[var(--success)] font-bold shrink-0">✓</span>` : `<span class="text-[var(--muted-foreground)]">↓</span>`}
               </div>
               ${progressBar(m.vaultsDone, 8, m.vaultsDone >= 8 ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Requisito 100% aparte · Logro a 5/8</div>
+              <div class="text-[11px] ${m.vaultsDone >= 8 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'} mt-1">${m.vaultsDone >= 8 ? '✓ Completado · 8/8 cámaras' : 'Requisito 100% aparte · Logro a 5/8'}</div>
             </button>
             <button type="button" data-open-fold="robberies.banks22"
-              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
-              <div class="flex items-center justify-between font-semibold mb-1">
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition ${m.banksDone >= 22 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold mb-1">
                 <span>🏦 Atracos a Bancos: ${m.banksDone} / 22</span>
-                <span class="text-[var(--muted-foreground)]">↓</span>
+                ${m.banksDone >= 22 ? `<span class="text-[var(--success)] font-bold shrink-0">✓</span>` : `<span class="text-[var(--muted-foreground)]">↓</span>`}
               </div>
               ${progressBar(m.banksDone, 22, m.banksDone >= 22 ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">${m.smallBanksDone}/14 peq. + ${m.largeBanksDone}/8 grandes (aparte)</div>
+              <div class="text-[11px] ${m.banksDone >= 22 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'} mt-1">${m.banksDone >= 22 ? '✓ Completado · 22/22 bancos' : `${m.smallBanksDone}/14 peq. + ${m.largeBanksDone}/8 grandes (aparte)`}</div>
             </button>
             <button type="button" data-open-fold="robberies.loans"
-              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition">
-              <div class="flex items-center justify-between font-semibold mb-1">
+              class="text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer transition ${m.loansDone >= 7 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold mb-1">
                 <span>💸 Préstamos (Payday): ${m.loansDone} / 7</span>
-                <span class="text-[var(--muted-foreground)]">↓</span>
+                ${m.loansDone >= 7 ? `<span class="text-[var(--success)] font-bold shrink-0">✓</span>` : `<span class="text-[var(--muted-foreground)]">↓</span>`}
               </div>
               ${progressBar(m.loansDone, 7, m.loansDone >= 7 ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Requisito 100% aparte (7 locales)</div>
+              <div class="text-[11px] ${m.loansDone >= 7 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'} mt-1">${m.loansDone >= 7 ? '✓ Completado · 7/7 locales' : 'Requisito 100% aparte (7 locales)'}</div>
             </button>
           </div>
         </section>
@@ -8291,7 +8388,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               mapUrl: v.mapUrl, guide: v.guide
             })).join('')}
           </div>`,
-          { defaultOpen: true, subtitle: 'Solo cuenta para "Cámaras Acorazadas (0/8)" y el logro Maximum Withdrawal (5/8).' }
+          { defaultOpen: true, completed: m.vaultsDone >= 8, subtitle: 'Solo cuenta para "Cámaras Acorazadas (0/8)" y el logro Maximum Withdrawal (5/8).' }
         ) : ''}
 
         ${(smalls.length + bigBanks.length) > 0 ? renderFold(
@@ -8299,7 +8396,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           '🏦 Los 22 Atracos a Bancos (Requisito 100% independiente · 14 pequeños + 8 grandes)',
           `${m.banksDone}/22`,
           banks22Body,
-          { defaultOpen: false, subtitle: 'Solo cuenta para "Atracos a Bancos Completados (0/22)". No modifica las Cámaras Acorazadas.' }
+          { defaultOpen: false, completed: m.banksDone >= 22, subtitle: 'Solo cuenta para "Atracos a Bancos Completados (0/22)". No modifica las Cámaras Acorazadas.' }
         ) : ''}
 
         ${loans.length > 0 ? renderFold(
@@ -8315,18 +8412,22 @@ window.GTAVI_DATA.PLAYLISTS = [
               mapUrl: l.mapUrl, guide: l.guide
             })).join('')}
           </div>`,
-          { defaultOpen: false }
+          { defaultOpen: false, completed: m.loansDone >= 7 }
         ) : ''}
       `;
     }
 
     function renderGangs(m) {
       const gangsOrder = [...new Set(D.GANG_OPS.map(g => g.gang))];
+      const gangsComplete = m.gangEffective >= 39;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 ${gangsComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">💀 Operaciones de Banda (${m.gangEffective} / 39)</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">💀 Operaciones de Banda (${m.gangEffective} / 39)</h2>
+                ${gangsComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 19 salen por historia y 20 son ocultas (aparecen en amarillo al acercarte). Recoge TODOS los <strong>?</strong> (armas únicas, relojes, cajas fuertes y vehículos).
               </p>
@@ -8364,7 +8465,10 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`gangs.g${idx}`, `⚔️ ${esc(gangName)}`, `${doneInG}/${allInG.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`gangs.g${idx}`, `⚔️ ${esc(gangName)}`, `${doneInG}/${allInG.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInG.length > 0 && doneInG >= allInG.length
+          });
         }).join('')}
       `;
     }
@@ -8453,24 +8557,32 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold mb-1">Galerías de Tiro (Oro): ${m.rangeGoldsDone} / 42 (Logro The Shootist · 40G)</div>
-              ${progressBar(m.rangeGoldsDone, 42, '--primary')}
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] ${m.rangeGoldsDone >= 42 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-2 font-semibold mb-1">
+                <span>Galerías de Tiro (Oro): ${m.rangeGoldsDone} / 42 (Logro The Shootist · 40G)</span>
+                ${m.rangeGoldsDone >= 42 ? `<span class="pill pill-done font-semibold whitespace-nowrap shrink-0">✓ Completado</span>` : ''}
+              </div>
+              ${progressBar(m.rangeGoldsDone, 42, m.rangeGoldsDone >= 42 ? '--success' : '--primary')}
             </div>
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold mb-1">Drones Top Fun: ${m.dronesDone} / 42 (Logro Top Fun · 15G)</div>
-              ${progressBar(m.dronesDone, 42, '--primary')}
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] ${m.dronesDone >= 42 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-2 font-semibold mb-1">
+                <span>Drones Top Fun: ${m.dronesDone} / 42 (Logro Top Fun · 15G)</span>
+                ${m.dronesDone >= 42 ? `<span class="pill pill-done font-semibold whitespace-nowrap shrink-0">✓ Completado</span>` : ''}
+              </div>
+              ${progressBar(m.dronesDone, 42, m.dronesDone >= 42 ? '--success' : '--primary')}
             </div>
           </div>
         </section>
 
         ${ranges.length > 0 ? renderFold('rd.ranges', '🔫 Galerías de Tiro — Griffin (18 Oros) y Rodgers Ranch (24 Oros)', `${m.rangeGoldsDone}/42`, rangesBody, {
           defaultOpen: true,
+          completed: m.rangeGoldsDone >= 42,
           subtitle: 'Compra el pase de 5 $ al dependiente en cada galería para activar los desafíos.'
         }) : ''}
 
         ${drones.length > 0 ? renderFold('rd.drones', '🛸 Las 14 Sedes de Drones Top Fun (42 Contrarrelojes)', `${m.dronesDone}/42`, dronesBody, {
           defaultOpen: false,
+          completed: m.dronesDone >= 42,
           subtitle: 'En C3 basta con terminar sin tiempo límite. Baja sensibilidad de cámara a ≤ 4.'
         }) : ''}
       `;
@@ -8479,6 +8591,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderDiving(m) {
       const wrecks = D.KENTON_WRECKS.filter(w => matchesFilters({ ...w, done: isDone(w.id, w.defaultDone) }));
       const guides = D.DIVING_GUIDE.filter(g => matchesFilters({ ...g, done: isDone(g.id, false) }));
+      const guidesDone = D.DIVING_GUIDE.filter(g => isDone(g.id, false)).length;
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -8528,20 +8641,20 @@ window.GTAVI_DATA.PLAYLISTS = [
               guide: w.guide
             })).join('')}
           </div>`,
-          { defaultOpen: true }
+          { defaultOpen: true, completed: m.kentonSetsDone >= 5 }
         ) : ''}
 
         ${guides.length > 0 ? renderFold(
           'diving.gear',
           '⚓ Equipo Imprescindible (Traje de Buceo, Arpón) y Misión Final',
-          `${guides.length} guías`,
+          `${guidesDone}/${D.DIVING_GUIDE.length}`,
           `<div class="cards-grid">
             ${guides.map(g => renderItemCard({
               id: g.id, title: g.title, zone: g.zone, badge: 'Esencial',
               done: isDone(g.id, false), mapUrl: g.mapUrl, guide: g.guide
             })).join('')}
           </div>`,
-          { defaultOpen: false, compact: true }
+          { defaultOpen: false, compact: true, completed: D.DIVING_GUIDE.length > 0 && guidesDone >= D.DIVING_GUIDE.length }
         ) : ''}
       `;
     }
@@ -8573,7 +8686,10 @@ window.GTAVI_DATA.PLAYLISTS = [
         </section>
 
         <section class="space-y-2.5">
-          <h3 class="text-sm font-bold px-1">🎯 Las 15 Target Decks de Bret Vogel (12 Multi-Animal + 3 Únicos)</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 class="text-sm font-bold">🎯 Las 15 Target Decks de Bret Vogel (12 Multi-Animal + 3 Únicos)</h3>
+            ${m.bretDone >= 15 ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado · 15/15</span>` : ''}
+          </div>
           <div class="cards-grid">
             ${decks.map(b => renderItemCard({
               id: b.id, title: b.title, zone: b.zone,
@@ -8594,11 +8710,15 @@ window.GTAVI_DATA.PLAYLISTS = [
         'Fast & Furious (6)',
         'Especiales y Mecánicas'
       ];
+      const vehComplete = m.vehTotal > 0 && m.vehDone >= m.vehTotal;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${vehComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🏎️ Top 10 Standout, Exclusivos y los 6 de Fast & Furious (${m.vehDone}/${m.vehTotal})</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🏎️ Top 10 Standout, Exclusivos y los 6 de Fast & Furious (${m.vehDone}/${m.vehTotal})</h2>
+                ${vehComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Incluye el <strong>#1 más rápido (Andrew Node's Thrax, Vel 9.2, sin rastreador)</strong>, las motos gratuitas sin clonador, el <strong>Coquette Olvido</strong> y los 6 guiños a Fast & Furious (el #7 <em>Devil's Rope Gauntlet</em> está listado en F&F #5 para no duplicarlo).
               </p>
@@ -8614,7 +8734,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
-          ${progressBar(m.vehDone, m.vehTotal, m.vehDone >= m.vehTotal ? '--success' : '--primary')}
+          ${progressBar(m.vehDone, m.vehTotal, vehComplete ? '--success' : '--primary')}
         </section>
 
         ${renderFoldControls(`${cats.length} categorías de vehículos`)}
@@ -8635,18 +8755,25 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`veh.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`veh.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+          });
         }).join('')}
       `;
     }
 
     function renderEasterEggs(m) {
       const cats = [...new Set(D.EASTER_EGGS.map(e => e.cat || 'Easter Eggs'))];
+      const eggsComplete = m.eggsTotal > 0 && m.eggsDone >= m.eggsTotal;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${eggsComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🥚 Easter Eggs, Mejoras Permanentes y Secretos de Leonida (${m.eggsDone}/${m.eggsTotal})</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🥚 Easter Eggs, Mejoras Permanentes y Secretos de Leonida (${m.eggsDone}/${m.eggsTotal})</h2>
+                ${eggsComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Mejoras permanentes de <strong>Salud</strong>, <strong>Resistencia</strong> y <strong>Concentración</strong>, misiones secretas y encuentros paranormales con horario y paso a paso. ⚠️ Haz <strong>guardado manual</strong> antes de encuentros de 1 intento.
               </p>
@@ -8666,7 +8793,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
-          ${progressBar(m.eggsDone, m.eggsTotal, m.eggsDone >= m.eggsTotal ? '--success' : '--primary')}
+          ${progressBar(m.eggsDone, m.eggsTotal, eggsComplete ? '--success' : '--primary')}
         </section>
 
         ${renderFoldControls(`${cats.length} categorías · ${m.eggsTotal} secretos`)}
@@ -8697,18 +8824,25 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`eggs.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`eggs.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+          });
         }).join('')}
       `;
     }
 
     function renderAchievements(m) {
       const cats = [...new Set(D.ACHIEVEMENTS.map(a => a.cat))];
+      const achComplete = m.achDone >= 55;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${achComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🏅 Los 55 Logros / Trofeos (${m.achDone}/55 · ${m.achG}G / 1000G)</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🏅 Los 55 Logros / Trofeos (${m.achDone}/55 · ${m.achG}G / 1000G)</h2>
+                ${achComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 <strong>32 logros están auto-vinculados</strong> a tus misiones y contadores. Puedes activar <strong>🙈 Sin Spoilers</strong> arriba para ocultar secretos.
               </p>
@@ -8718,7 +8852,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               📖 Lista Completa ↗
             </a>
           </div>
-          ${progressBar(m.achG, 1000, '--primary')}
+          ${progressBar(m.achG, 1000, achComplete ? '--success' : '--primary')}
         </section>
 
         ${renderFoldControls(`${cats.length} categorías de logros`)}
@@ -8747,18 +8881,25 @@ window.GTAVI_DATA.PLAYLISTS = [
               }).join('')}
             </div>
           `;
-          return renderFold(`ach.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`ach.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+          });
         }).join('')}
       `;
     }
 
     function renderWeapons(m) {
       const cats = [...new Set((D.WEAPONS || []).map(w => w.cat))];
+      const weapComplete = m.weaponsTotal > 0 && m.weaponsDone >= m.weaponsTotal;
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${weapComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">🔫 Armas Únicas Standout — Perdibles, Secretas y Tiendas (${m.weaponsDone}/${m.weaponsTotal})</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🔫 Armas Únicas Standout — Perdibles, Secretas y Tiendas (${m.weaponsDone}/${m.weaponsTotal})</h2>
+                ${weapComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Las <strong>Armas Standout (icono dorado)</strong> quedan guardadas para siempre en tu armería/maletero. ⚠️ ¡Atención a las <strong>5 perdibles</strong> en misiones de Cap. 1–4!
               </p>
@@ -8774,7 +8915,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </button>
             </div>
           </div>
-          ${progressBar(m.weaponsDone, m.weaponsTotal, m.weaponsDone >= m.weaponsTotal ? '--success' : '--primary')}
+          ${progressBar(m.weaponsDone, m.weaponsTotal, weapComplete ? '--success' : '--primary')}
         </section>
 
         ${renderFoldControls(`${cats.length} categorías de armas`)}
@@ -8799,7 +8940,10 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`weap.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`weap.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+          });
         }).join('')}
       `;
     }
@@ -8831,12 +8975,16 @@ window.GTAVI_DATA.PLAYLISTS = [
           }).join('')}
         </div>
       `;
+      const missablesComplete = m.missablesTotal > 0 && m.missablesDone >= m.missablesTotal;
       return `
         <!-- BLOCK 1: CHAPTER-BY-CHAPTER ANTI-MISSABLE CHECKLIST -->
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${missablesComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold">⚠️ Guía Anti-Perdibles por Capítulos (${m.missablesDone}/${m.missablesTotal}) + 34 Controles Ocultos</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">⚠️ Guía Anti-Perdibles por Capítulos (${m.missablesDone}/${m.missablesTotal}) + 34 Controles Ocultos</h2>
+                ${missablesComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Nada del <strong>100% oficial</strong> es perdible, pero SÍ hay mejoras permanentes, armas Standout doradas y misiones con reloj de arena que caducan al avanzar de capítulo.
               </p>
@@ -8846,7 +8994,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               🔫 Ir a Armas Únicas →
             </button>
           </div>
-          ${progressBar(m.missablesDone, m.missablesTotal, m.missablesDone >= m.missablesTotal ? '--success' : '--warning')}
+          ${progressBar(m.missablesDone, m.missablesTotal, missablesComplete ? '--success' : '--warning')}
         </section>
 
         ${renderFoldControls(`${chapters.length} capítulos + 34 controles ocultos`)}
@@ -8870,7 +9018,10 @@ window.GTAVI_DATA.PLAYLISTS = [
               })).join('')}
             </div>
           `;
-          return renderFold(`guides.ch${idx}`, `📖 ${esc(ch)}`, `${doneInCh}/${allInCh.length}`, body, { defaultOpen: idx === 0 });
+          return renderFold(`guides.ch${idx}`, `📖 ${esc(ch)}`, `${doneInCh}/${allInCh.length}`, body, {
+            defaultOpen: idx === 0,
+            completed: allInCh.length > 0 && doneInCh >= allInCh.length
+          });
         }).join('')}
 
         <!-- BLOCK 2: 34 HIDDEN CONTROLS & SECRET MECHANICS -->
@@ -8903,12 +9054,16 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const cats = [...new Set(visible.map(c => c.cat))];
       const renderDpad = (seq) => seq.split(/\s+/).filter(Boolean).map(k => `<span class="dpad-key">${esc(k)}</span>`).join('');
+      const cheatsComplete = m.cheatsTotal > 0 && m.cheatsDone >= m.cheatsTotal;
 
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 ${cheatsComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1">
-              <h2 class="text-base font-bold">🕹️ Los 61 Trucos de GTA VI (${m.cheatsDone}/${m.cheatsTotal} desbloqueados)</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold">🕹️ Los 61 Trucos de GTA VI (${m.cheatsDone}/${m.cheatsTotal} desbloqueados)</h2>
+                ${cheatsComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs text-[var(--muted-foreground)]">
                 Todos los códigos de cruceta confirmados (idénticos en PS5 y Xbox) + los 61 retos necesarios para desbloquear cada truco. Los vinculados a tu checklist (Historia, 50 Acrobacias, 25 Oros de Tiro, 50 Flamencos, Martha's Vamos) se marcan solos.
               </p>
@@ -8935,7 +9090,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
           </div>
 
-          ${progressBar(m.cheatsDone, m.cheatsTotal, m.cheatsDone >= m.cheatsTotal ? '--success' : '--primary')}
+          ${progressBar(m.cheatsDone, m.cheatsTotal, cheatsComplete ? '--success' : '--primary')}
 
           <!-- Category Filter Pills -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -8974,6 +9129,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                           <span class="font-semibold text-sm leading-snug ${st.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(c.name)}</span>
                           <div class="flex flex-wrap items-center gap-1">
+                            ${st.done ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
                             ${st.autoUnlocked ? `<span class="pill pill-boost">⚡ Auto · ${esc(st.reason)}</span>` : ''}
                             ${c.code ? `
                               <button type="button" data-copy-code="${esc(c.code)}" title="Copiar secuencia de cruceta"
@@ -8995,7 +9151,10 @@ window.GTAVI_DATA.PLAYLISTS = [
               }).join('')}
             </div>
           `;
-          return renderFold(`cheats.c${idx}`, `🕹️ ${esc(cat)}`, `${doneCat}/${allCat.length}`, body, { defaultOpen: idx === 0 || cheatFilter !== 'ALL' });
+          return renderFold(`cheats.c${idx}`, `🕹️ ${esc(cat)}`, `${doneCat}/${allCat.length}`, body, {
+            defaultOpen: idx === 0 || cheatFilter !== 'ALL',
+            completed: allCat.length > 0 && doneCat >= allCat.length
+          });
         }).join('')}
       `;
     }
@@ -9144,34 +9303,34 @@ window.GTAVI_DATA.PLAYLISTS = [
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-              <div class="flex items-center justify-between font-semibold">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.cardSetsDone >= 15 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold">
                 <span>🃏 Sets de Cartas (100% = 15/18)</span>
-                <span class="font-mono tabular-nums">${m.cardSetsDone}/15</span>
+                <span class="font-mono tabular-nums ${m.cardSetsDone >= 15 ? 'text-[var(--success)] font-bold' : ''}">${m.cardSetsDone >= 15 ? '✓ ' : ''}${m.cardSetsDone}/15</span>
               </div>
               ${progressBar(Math.min(15, m.cardSetsDone), 15, m.cardSetsDone >= 15 ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)]">
-                ${m.cardSetsDone >= 3 ? '✓ Logro Don\'t Touch My Deck (3/3) desbloqueado' : `Faltan ${3 - m.cardSetsDone} sets para Don't Touch My Deck (30G)`}
+              <div class="text-[11px] ${m.cardSetsDone >= 15 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                ${m.cardSetsDone >= 15 ? '✓ Completado · 15/18 sets para 100%' : (m.cardSetsDone >= 3 ? '✓ Logro Don\'t Touch My Deck (3/3) desbloqueado' : `Faltan ${3 - m.cardSetsDone} sets para Don't Touch My Deck (30G)`)}
               </div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-              <div class="flex items-center justify-between font-semibold">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.meditationsDone >= 18 ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold">
                 <span>🧘 Meditaciones (Jason + Lucía)</span>
-                <span class="font-mono tabular-nums">${m.meditationsDone}/18</span>
+                <span class="font-mono tabular-nums ${m.meditationsDone >= 18 ? 'text-[var(--success)] font-bold' : ''}">${m.meditationsDone >= 18 ? '✓ ' : ''}${m.meditationsDone}/18</span>
               </div>
               ${progressBar(m.meditationsDone, 18, m.meditationsDone >= 18 ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)]">
-                ${m.meditationsDone >= 18 ? '✓ Positive Mental Attitude (10G) desbloqueado' : '1 Tutorial + 8 sitios × 2 + 1 Cumbre Ascent'}
+              <div class="text-[11px] ${m.meditationsDone >= 18 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                ${m.meditationsDone >= 18 ? '✓ Completado · Positive Mental Attitude (10G)' : '1 Tutorial + 8 sitios × 2 + 1 Cumbre Ascent'}
               </div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-              <div class="flex items-center justify-between font-semibold">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'card-completed' : ''}">
+              <div class="flex items-center justify-between gap-1.5 font-semibold">
                 <span>🎵 Posters de Playlists Únicas</span>
-                <span class="font-mono tabular-nums">${m.playlistsDone}/${m.playlistsTotal}</span>
+                <span class="font-mono tabular-nums ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'text-[var(--success)] font-bold' : ''}">${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? '✓ ' : ''}${m.playlistsDone}/${m.playlistsTotal}</span>
               </div>
               ${progressBar(m.playlistsDone, m.playlistsTotal, m.playlistsDone >= m.playlistsTotal ? '--success' : '--primary')}
-              <div class="text-[11px] text-[var(--muted-foreground)]">
-                Escanea con WAiNK: 4 de La Perle + 3 de The Vault Radio
+              <div class="text-[11px] ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? '✓ Completado · 7/7 escaneos WAiNK' : 'Escanea con WAiNK: 4 de La Perle + 3 de The Vault Radio'}
               </div>
             </div>
           </div>
@@ -9179,13 +9338,15 @@ window.GTAVI_DATA.PLAYLISTS = [
 
         ${renderFoldControls('3 bloques de colecciones')}
 
-        ${renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15`, cardsBody, { defaultOpen: true })}
+        ${renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15`, cardsBody, { defaultOpen: true, completed: m.cardSetsDone >= 15 })}
         ${renderFold('col.meds', '🧘 Los 10 Puntos de Meditación — 18 Sesiones Totales (10G)', `${m.meditationsDone}/18`, medsBody, {
           defaultOpen: false,
+          completed: m.meditationsDone >= 18,
           subtitle: 'Completa los #2–#9 con Jason y con Lucía para desbloquear #10 Ascent en Mount Kalaga.'
         })}
         ${renderFold('col.playlists', '🎵 Posters de Playlists Únicas — 7 Escaneos WAiNK', `${m.playlistsDone}/${m.playlistsTotal}`, playlistsBody, {
           defaultOpen: false,
+          completed: m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal,
           subtitle: 'Escanea con WAiNK para desbloquear música exclusiva en el móvil y la radio.'
         })}
       `;
@@ -9196,6 +9357,9 @@ window.GTAVI_DATA.PLAYLISTS = [
       const moneyItems = (D.MONEY_METHODS || []).filter(mm => matchesFilters({ ...mm, done: isDone(mm.id, false), summary: mm.subzone }));
       const styleCats = [...new Set(styleItems.map(x => x.cat))];
       const moneyCats = [...new Set(moneyItems.map(x => x.cat))];
+      const smTotal = m.styleTotal + m.moneyTotal;
+      const smDone = m.styleDone + m.moneyDone;
+      const smComplete = smTotal > 0 && smDone >= smTotal;
 
       const moneyBody = `
         <div class="space-y-4">
@@ -9232,10 +9396,13 @@ window.GTAVI_DATA.PLAYLISTS = [
       `;
 
       return `
-        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 lg:p-5 space-y-2.5">
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 lg:p-5 space-y-2.5 ${smComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold">👕 Ropa, Máscaras Únicas (${m.styleDone}/${m.styleTotal}) y 💸 Dinero Rápido (${m.moneyDone}/${m.moneyTotal})</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold">👕 Ropa, Máscaras Únicas (${m.styleDone}/${m.styleTotal}) y 💸 Dinero Rápido (${m.moneyDone}/${m.moneyTotal})</h2>
+                ${smComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
+              </div>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
                 Conjuntos secretos de Easter Eggs, trajes tácticos, máscaras para reducir <strong>Appearance Heat</strong> + los mejores métodos de dinero (hasta <strong>205.000 $ / 5 min</strong>).
               </p>
@@ -9245,11 +9412,17 @@ window.GTAVI_DATA.PLAYLISTS = [
               🎯 Modo Copiloto Dinero
             </button>
           </div>
-          ${progressBar(m.styleDone + m.moneyDone, m.styleTotal + m.moneyTotal)}
+          ${progressBar(smDone, smTotal, smComplete ? '--success' : '--primary')}
         </section>
 
-        ${moneyItems.length > 0 ? renderFold('sm.money', '💸 Métodos de Dinero Rápido por Capítulo', `${m.moneyDone}/${m.moneyTotal}`, moneyBody, { defaultOpen: true }) : ''}
-        ${styleItems.length > 0 ? renderFold('sm.style', '👕 Trajes Secretos, Tácticos, Máscaras y Revistas', `${m.styleDone}/${m.styleTotal}`, styleBody, { defaultOpen: false }) : ''}
+        ${moneyItems.length > 0 ? renderFold('sm.money', '💸 Métodos de Dinero Rápido por Capítulo', `${m.moneyDone}/${m.moneyTotal}`, moneyBody, {
+          defaultOpen: true,
+          completed: m.moneyTotal > 0 && m.moneyDone >= m.moneyTotal
+        }) : ''}
+        ${styleItems.length > 0 ? renderFold('sm.style', '👕 Trajes Secretos, Tácticos, Máscaras y Revistas', `${m.styleDone}/${m.styleTotal}`, styleBody, {
+          defaultOpen: false,
+          completed: m.styleTotal > 0 && m.styleDone >= m.styleTotal
+        }) : ''}
       `;
     }
 
