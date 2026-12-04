@@ -6928,7 +6928,14 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     // 60 FPS Native Tile Engine for gtadb.org CC BY 4.0 real HD Leonida tiles
-    const HD_TILE_BASE = 'https://cdn.jsdelivr.net/gh/rolux/gtadb.org@master/maps/tiles/6/day';
+    // Multi-CDN failover: raw.githubusercontent.com primero (evita HTTP 403 de jsDelivr) + mirrors automáticos
+    const HD_TILE_BASES = [
+      'https://raw.githubusercontent.com/rolux/gtadb.org/master/maps/tiles/6/day',
+      'https://fastly.jsdelivr.net/gh/rolux/gtadb.org@master/maps/tiles/6/day',
+      'https://gcore.jsdelivr.net/gh/rolux/gtadb.org@master/maps/tiles/6/day',
+      'https://cdn.jsdelivr.net/gh/rolux/gtadb.org@master/maps/tiles/6/day'
+    ];
+    const HD_TILE_BASE = HD_TILE_BASES[0];
     const HD_JUMPS = {
       all: { cx: -2400, cy: 100, z: 0.95 },
       vc: { cx: -120, cy: 480, z: 2.35 },
@@ -7309,6 +7316,66 @@ window.GTAVI_DATA.PLAYLISTS = [
       });
     }
 
+    function getOrLoadHdTile(z, ty, tx) {
+      const key = `${z},${ty},${tx}`;
+      let img = hdTileCache.get(key);
+      const now = Date.now();
+      if (img) {
+        // Si falló hace > 8s (microcorte o rate limit), reintentar automáticamente
+        if (img._failedAt && (now - img._failedAt) > 8000) {
+          img._failedAt = 0;
+          img._mirrorIdx = 0;
+          img._loaded = false;
+          img.style.display = '';
+          img.style.visibility = 'hidden';
+          img.src = `${HD_TILE_BASES[0]}/${z}/${z},${ty},${tx}.jpg?r=${now}`;
+        }
+        return img;
+      }
+      img = document.createElement('img');
+      img.className = 'synced-hd-tile';
+      img.alt = '';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img._mirrorIdx = 0;
+      img._loaded = false;
+      img._failedAt = 0;
+      img.style.visibility = 'hidden';
+      img.onload = function() {
+        this._loaded = true;
+        this._failedAt = 0;
+        this.style.display = '';
+        this.style.visibility = 'visible';
+        scheduleHdDraw();
+      };
+      img.onerror = function() {
+        this._mirrorIdx = (this._mirrorIdx || 0) + 1;
+        if (this._mirrorIdx < HD_TILE_BASES.length) {
+          const nextBase = HD_TILE_BASES[this._mirrorIdx];
+          const delay = this._mirrorIdx * 180;
+          setTimeout(() => {
+            if (!this._loaded) {
+              this.src = `${nextBase}/${z}/${z},${ty},${tx}.jpg`;
+            }
+          }, delay);
+        } else {
+          this._failedAt = Date.now();
+          this.style.display = 'none';
+          scheduleHdDraw();
+        }
+      };
+      img.src = `${HD_TILE_BASES[0]}/${z}/${z},${ty},${tx}.jpg`;
+      hdTileCache.set(key, img);
+      return img;
+    }
+
+    window.addEventListener('online', () => {
+      for (const img of hdTileCache.values()) {
+        if (img._failedAt) img._failedAt = 1;
+      }
+      scheduleHdDraw();
+    });
+
     function drawSyncedHdMap() {
       const vp = document.getElementById('syncedHdMapViewport');
       const tilesEl = document.getElementById('syncedHdTiles');
@@ -7341,6 +7408,17 @@ window.GTAVI_DATA.PLAYLISTS = [
       const tyMax = Math.min(nTiles - 1, Math.floor((16384 - minGy) / tileWorldM));
 
       const activeKeys = new Set();
+      const placeTile = (img, gx0, gy0, worldM, zIndex) => {
+        const left = vw / 2 + (gx0 - hdCam.cx) * ppm;
+        const top = vh / 2 - (gy0 - hdCam.cy) * ppm;
+        const sz = Math.ceil(worldM * ppm + 1.0);
+        img.style.width = `${sz}px`;
+        img.style.height = `${sz}px`;
+        img.style.zIndex = String(zIndex);
+        img.style.transform = `translate3d(${Math.floor(left)}px, ${Math.floor(top)}px, 0)`;
+        if (!img.parentNode) tilesEl.appendChild(img);
+      };
+
       for (let ty = tyMin; ty <= tyMax; ty++) {
         const gy0 = 16384 - ty * tileWorldM;
         const gy1 = gy0 - tileWorldM;
@@ -7351,23 +7429,41 @@ window.GTAVI_DATA.PLAYLISTS = [
           if (gx1 < -12500 || gx0 > 6000) continue;
           const key = `${tz},${ty},${tx}`;
           activeKeys.add(key);
-          let img = hdTileCache.get(key);
-          if (!img) {
-            img = document.createElement('img');
-            img.className = 'synced-hd-tile';
-            img.alt = '';
-            img.decoding = 'async';
-            img.onerror = function() { this.style.display = 'none'; };
-            img.src = `${HD_TILE_BASE}/${tz}/${tz},${ty},${tx}.jpg`;
-            hdTileCache.set(key, img);
+          const img = getOrLoadHdTile(tz, ty, tx);
+          placeTile(img, gx0, gy0, tileWorldM, 2);
+
+          // Si la tesela actual aún está cargando o falló, dibujar la tesela padre (tz-1..0) debajo para evitar cuadrados azules
+          if (!img._loaded && tz > 0) {
+            let foundParent = false;
+            for (let pz = tz - 1; pz >= 0; pz--) {
+              const shift = tz - pz;
+              const ptx = tx >> shift;
+              const pty = ty >> shift;
+              const pKey = `${pz},${pty},${ptx}`;
+              const pImg = hdTileCache.get(pKey);
+              if (pImg && pImg._loaded) {
+                activeKeys.add(pKey);
+                const pWorldM = 32768 / Math.pow(2, pz + 2);
+                const pGx0 = -16384 + ptx * pWorldM;
+                const pGy0 = 16384 - pty * pWorldM;
+                placeTile(pImg, pGx0, pGy0, pWorldM, 1);
+                foundParent = true;
+                break;
+              }
+            }
+            if (!foundParent) {
+              const pz = tz - 1;
+              const ptx = tx >> 1;
+              const pty = ty >> 1;
+              const pKey = `${pz},${pty},${ptx}`;
+              activeKeys.add(pKey);
+              const pImg = getOrLoadHdTile(pz, pty, ptx);
+              const pWorldM = 32768 / Math.pow(2, pz + 2);
+              const pGx0 = -16384 + ptx * pWorldM;
+              const pGy0 = 16384 - pty * pWorldM;
+              placeTile(pImg, pGx0, pGy0, pWorldM, 1);
+            }
           }
-          const left = vw / 2 + (gx0 - hdCam.cx) * ppm;
-          const top = vh / 2 - (gy0 - hdCam.cy) * ppm;
-          const sz = Math.ceil(tileDrawPx + 0.8);
-          img.style.width = `${sz}px`;
-          img.style.height = `${sz}px`;
-          img.style.transform = `translate3d(${Math.floor(left)}px, ${Math.floor(top)}px, 0)`;
-          if (!img.parentNode) tilesEl.appendChild(img);
         }
       }
       // Detach off-screen / old-zoom tiles without destroying cache
