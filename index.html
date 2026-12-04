@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GTA VI — Panel Táctico 100%, Mapa 60 FPS, Armas, Trucos y Guías</title>
-  <meta name="description" content="Guía táctica interactiva 100% offline de GTA VI: mapa táctico 60 FPS de Leonida, checklist 100%, Lista de Randy, 18 garajes + 1010, bancos con códigos, 39 bandas, 23 armas únicas, Top 10 vehículos Standout + F&F, 27 Easter Eggs, 34 controles ocultos, 61 trucos y 55 logros." />
+  <meta name="description" content="Guía táctica interactiva 100% offline de GTA VI: mapa táctico 60 FPS de Leonida, checklist 100%, Lista de Randy, 21 garajes + 1010, bancos con códigos, 39 bandas, 26 armas únicas, Top 10 vehículos Standout + F&F, 32 Easter Eggs, 36 controles ocultos, 61 trucos y 55 logros." />
   <meta name="theme-color" content="#ec4899" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -303,6 +303,39 @@
       border-color: var(--border);
       color: var(--muted-foreground);
     }
+    .pill-accent {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 48%, transparent);
+      color: var(--primary);
+    }
+    .transition-colors {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .py-0\.2 {
+      padding-top: 0.05rem;
+      padding-bottom: 0.05rem;
+    }
+    .bg-\[var\(--background\)\]\/80 { background-color: color-mix(in srgb, var(--background) 80%, transparent); }
+    .bg-\[var\(--card\)\]\/50 { background-color: color-mix(in srgb, var(--card) 50%, transparent); }
+    .bg-\[var\(--primary\)\]\/15 { background-color: color-mix(in srgb, var(--primary) 15%, transparent); }
+    .bg-\[var\(--primary\)\]\/20 { background-color: color-mix(in srgb, var(--primary) 20%, transparent); }
+    .bg-\[var\(--success\)\]\/5 { background-color: color-mix(in srgb, var(--success) 5%, transparent); }
+    .bg-\[var\(--warning\)\]\/10 { background-color: color-mix(in srgb, var(--warning) 10%, transparent); }
+    .hover\:bg-\[var\(--secondary\)\]\/40:hover { background-color: color-mix(in srgb, var(--secondary) 40%, transparent); }
+    .border-\[var\(--card-border\)\]\/60 { border-color: color-mix(in srgb, var(--card-border) 60%, transparent); }
+    .border-\[var\(--card-border\)\]\/70 { border-color: color-mix(in srgb, var(--card-border) 70%, transparent); }
+    .border-\[var\(--primary\)\]\/50 { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+    .border-\[var\(--primary\)\]\/55 { border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
+    .border-\[var\(--primary\)\]\/60 { border-color: color-mix(in srgb, var(--primary) 60%, transparent); }
+    .border-\[var\(--primary\)\]\/70 { border-color: color-mix(in srgb, var(--primary) 70%, transparent); }
+    .border-\[var\(--success\)\]\/35 { border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+    .border-\[var\(--success\)\]\/50 { border-color: color-mix(in srgb, var(--success) 50%, transparent); }
+    .border-\[var\(--warning\)\]\/40 { border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+    .border-\[var\(--warning\)\]\/45 { border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+    .border-\[var\(--warning\)\]\/50 { border-color: color-mix(in srgb, var(--warning) 50%, transparent); }
+    .border-\[var\(--warning\)\]\/60 { border-color: color-mix(in srgb, var(--warning) 60%, transparent); }
 
     /* Quick filter toggle chips */
     .filter-chip {
@@ -1606,7 +1639,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     defaultCount: 0,
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
     summary: '15 de 18 meditaciones (repartidas en 10 lugares; cuenta +1 con Jason y +1 con Lucía en cada punto).',
-    guide: '¡OJO! Cada punto de meditación cuenta por separado para Jason y Lucía (hasta +2 por lugar). También sube tu atributo de Concentración.\n• Nota sobre logro "Positive Mental Attitude": requiere meditar en todos los puntos (el de la terraza de casa de Jason en Cap. 1 es perdible para el logro, aunque para el 100% solo necesitas 15 de 18).'
+    guide: 'Cada punto de meditación cuenta por separado para Jason y Lucía (hasta +2 por lugar) y sube tu atributo de Concentración.\n• ✅ Confirmado (PowerPyx): el tutorial de la terraza/muelle en casa de Jason (Cap. 1) NO es obligatorio para el logro "Positive Mental Attitude" ni es perdible para el 100% (tiene punto alternativo en Kelly County en Cap. 2, y para el 100% solo necesitas 15 de 18 sesiones).'
   },
   {
     id: 'c100.flamingos',
@@ -1675,6 +1708,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     zone: 'Port Gellhorn / Kelly County',
     type: 'linked_counter',
     linkTab: 'ranges_drones',
+    linkFold: 'rd.ranges',
     target: 42,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=shooting-range',
@@ -1736,6 +1770,7 @@ window.GTAVI_DATA.CHECKLIST_100 = [
     zone: 'Todo Leonida (Múltiples Zonas)',
     type: 'linked_counter',
     linkTab: 'ranges_drones',
+    linkFold: 'rd.drones',
     target: 42,
     defaultCount: 0,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=drone-race',
@@ -2151,12 +2186,12 @@ window.GTAVI_DATA.GARAGES = [
     category: 'Desbloqueables por Misión / Secreto',
     defaultDone: false,
     title: 'McClane Garage',
-    zone: 'Vice City — Balsero / Little Cuba',
+    zone: 'Grassrivers / Buckskin Swamp',
     spots: 1,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages',
-    unlock: 'Interactuar con la puerta en el mundo abierto',
-    summary: 'En East Hamlet, junto a Big Shots. Es el garaje de la misión de Brian en Cap. 1; incluye la Pistola 1922 de Brian.',
-    guide: '1. Dirígete a East Hamlet, justo al lado de Big Shots.\n2. Acércate a la puerta del garaje e interactúa directamente con ella para abrirlo y reclamarlo.\n3. ¡Extra!: Dentro encontrarás la pistola única "Brian\'s 1922 Pistol" (y es el sitio asociado al coche de Jason tras el Cap. 1).'
+    unlock: 'Post-historia (interactuar con la puerta en East Hamlet junto a Big Shots)',
+    summary: 'En East Hamlet (Palmetto Ave, junto a Big Shots). En post-historia recuperas el Vapid \'70 Ganado de Jason; también guarda la Pistola 1922 de Brian.',
+    guide: '1. Dirígete a East Hamlet (Grassrivers), en Palmetto Ave justo al lado de Big Shots Gun Store.\n2. En post-historia acércate a la puerta del garaje e interactúa directamente con ella para abrirlo, reclamar el garaje y recuperar el Vapid \'70 Ganado de Jason.\n3. ¡Extra!: Dentro encontrarás además la pistola única "Brian\'s 1922 Pistol".'
   },
   {
     id: 'garage.domestic_timbers',
@@ -2179,8 +2214,8 @@ window.GTAVI_DATA.GARAGES = [
     spots: 1,
     mapUrl: 'https://www.gtabase.com/gta-6/properties/southside-storage',
     unlock: 'Fotografiar los 5 Murales 1010 + Código 1010',
-    summary: 'En Salton (justo al norte de Slator Towing Inc). Introduce código 1010 tras los 5 murales. Incluye Grotti Cheetah \'95 (1010).',
-    guide: '1. Fotografía los 5 Murales 1010 en Vice City usando la CÁMARA del móvil (NO WAiNK) desde la marca exacta del suelo/azotea (tienes el checklist de los 5 murales aquí debajo).\n2. Al sacar la 5ª foto recibirás la pista de recompensa.\n3. Ve a Southside Storage en Salton (justo al norte de Slator Towing Inc).\n4. Introduce el código 1010 en el teclado: se abre el garaje y obtienes el exclusivo Grotti Cheetah \'95 edición 1010.'
+    summary: 'En Salton (justo al norte de Slator Towing Inc). Código 1010 tras los 5 murales. Incluye Grotti Cheetah \'95 (1010).',
+    guide: '1. Fotografía los 5 Murales 1010 en Vice City usando la CÁMARA normal del móvil (NO WAiNK) desde la marca exacta del suelo/azotea (tienes el checklist de los 5 murales aquí debajo).\n2. Al sacar la 5ª foto recibirás la pista que habilita la recompensa.\n3. Ve a Southside Storage en Salton (justo al norte de Slator Towing Inc).\n4. Introduce el código 1010 en el teclado: se abre el garaje y obtienes el exclusivo Grotti Cheetah \'95 edición 1010.'
   },
   {
     id: 'garage.del_rio',
@@ -2202,9 +2237,9 @@ window.GTAVI_DATA.GARAGES = [
     zone: 'Vice City — Rockridge / Crosstown / Stockyard',
     spots: 1,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=garages',
-    unlock: 'Desbloqueable en Vice City (explorar / completar evento local)',
-    summary: 'Garaje desbloqueable en Vice City (Diablo Roofing). Usa el mapa filtrado de Garajes para localizar la entrada exacta.',
-    guide: 'Abre el enlace directo al mapa de garajes de GTA Base para marcar su ubicación exacta en Vice City y revisar la puerta/interacción en el edificio de Diablo Roofing.'
+    unlock: 'Escanear con WAiNK todos los murales/arte callejero de Ahol',
+    summary: 'Se desbloquea al escanear con WAiNK todas las piezas de arte callejero de Ahol repartidas por Vice City (edificio Diablo Roofing).',
+    guide: '1. Abre WAiNK (mantén ↑) y escanea todos los grafitis y murales de arte callejero de Ahol repartidos por Vice City.\n2. Al completar los escaneos de Ahol desbloquearás este garaje gratuito junto a Diablo Roofing.\n3. Abre el enlace directo al mapa de garajes de GTA Base para marcar la puerta exacta en Vice City.'
   },
 
   // --- 8 COMPRABLES + 4 HISTORIA ---
@@ -3294,16 +3329,18 @@ window.GTAVI_DATA.EASTER_EGGS = [
   {
     id: 'egg.karkinos',
     cat: '🗝️ Misiones Secretas y Recompensas Únicas',
-    stat: 'SMG Única + Códigos + Animal',
-    time: '🕒 Cualquier hora',
-    prereq: 'Barco o 4x4 alto (caimanes) · Clave CLEAVES',
-    title: 'Karkinos — Cangrejo Mutante Gigante y Lab de Pelican Valley',
+    stat: 'SMG Única + Códigos + 10.000 $',
+    time: '🕒 Cualquier hora · Desde Cap. 1',
+    prereq: 'Barco o 4x4 alto (caimanes) · Códigos CLEAVES, 0072 y 0212',
+    safeCode: '0072',
+    title: '🦀 Karkinos — Cangrejo Mutante Gigante y Lab de Pelican Valley',
     zone: 'Grassrivers / Buckskin Swamp',
-    subzone: 'Isla de barro en Gullet Marsh / Pelican Valley Outpost (al SE de la torre de fracking) + isla de Wetman Bay',
+    subzone: 'Pelican Valley Outpost (Gullet Marsh, al SE de la torre de fracking) + isla de Wetman Bay',
     defaultDone: false,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
     altMapUrl: 'https://retrobroker.com/en-US/us/blog/giant-mutant-crab-easter-egg-gta-6-guide',
-    guide: '📍 CÓMO LLEGAR:\n• En Gullet Marsh (SO de la etiqueta Pelican Valley, SE de Watson Bay y NO de Key Lento), guíate por la gran torre de fracking y ve a la isla de barro justo al sureste con cabañas de madera, piscinas azules y jaulas de cangrejos (lleva barco o 4x4 alto por los caimanes).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde exploración libre. (Nota: un contenedor amarillo extra con adrenalina requiere la radial del Cap. 3 "Meet the Heders").\n\n📋 PASO A PASO:\n1. Luz: activa la caja de fusibles gris en la pared exterior de la cabaña principal (junto a las jaulas azules).\n2. Pista: dentro del dormitorio lateral inspecciona las tablas rotas del suelo (clave: CLEAVES).\n3. PC: inicia sesión en el ordenador junto a la caja fuerte con CLEAVES y lee los informes del Espécimen 0036 (Karkinos).\n4. Al alejarte del monitor salta la emboscada del cangrejo gigante — pulsa rápido el botón en pantalla para liberarte.\n5. Caja fuerte TITANVAULT: introduce 0072 ("DOUBLE SUCCESS" = 2×0036) para ~1.050 $ y la nota del muelle.\n6. Cobertizo del muelle: sigue la pasarela ensangrentada e introduce 0212 en el teclado.\n\n🎁 RECOMPENSA: SMG única "Crabshack VF5" + ~1.050 $. *(Extra fauna: también puedes cazar a Karkinos en la isla de Wetman Bay al norte de Key Lento y enviar foto Snapmatic a Bret).*'
+    videoUrl: 'https://www.youtube.com/watch?v=Ron13LaevGc',
+    guide: '📍 CÓMO LLEGAR:\n• En Gullet Marsh (SO de la etiqueta Pelican Valley, SE de Watson Bay y NO de Key Lento), guíate por la gran torre de fracking y ve a la isla de barro justo al sureste con cabañas de madera, piscinas azules y jaulas de cangrejos (lleva barco o 4x4 alto por los caimanes).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde exploración libre. (Nota: un contenedor amarillo extra con adrenalina requiere la radial del Cap. 3 "Meet the Heders").\n\n📋 PASO A PASO:\n1. Luz: activa la caja de fusibles gris en la pared exterior de la cabaña principal (junto a las jaulas azules).\n2. Pista: dentro del dormitorio lateral inspecciona las tablas rotas del suelo (clave: CLEAVES).\n3. PC: inicia sesión en el ordenador junto a la caja fuerte con CLEAVES y lee los informes del Espécimen 0036 (Karkinos).\n4. Al alejarte del monitor salta la emboscada del cangrejo gigante — pulsa rápido el botón en pantalla para liberarte (el portapapeles de al lado confirma espécimen 36 → el doble es 72).\n5. Caja fuerte TITANVAULT: introduce 0072 ("DOUBLE SUCCESS" = 2×0036) para efectivo (~1.050 $) y la nota del embarcadero.\n6. Cobertizo del muelle: sigue la pasarela ensangrentada e introduce 0212 en el teclado.\n\n🎁 RECOMPENSA: Subfusil Standout permanente Vom Feuer "Crabshack VF5 SMG" (acabado sangriento único) + bolsa con 8.000–10.000 $ en billetes marcados + moto de agua Seashark para escapar. *(Extra fauna: también puedes cazar a Karkinos en la isla de Wetman Bay al norte de Key Lento y enviar foto Snapmatic a Bret).*'
   },
   {
     id: 'egg.cool_dog',
@@ -3428,13 +3465,14 @@ window.GTAVI_DATA.EASTER_EGGS = [
     stat: 'Referencia TV (Dexter)',
     time: '🕒 Cualquier hora',
     prereq: 'Cap. 1+ · Subir a la azotea y mirar muelle',
-    title: 'Apartamento de Dexter Morgan (Trinity Apartments + Barco)',
+    title: '🩸 Apartamento de Dexter Morgan (Trinity Apartments + Barco Slice of Life)',
     zone: 'Vice City — Bayside / Vice Beach / Islas',
-    subzone: 'Washington Island (Vice Beach), Trinity Apartments junto a Top Fun Drones y Pay \'n\' Spray',
+    subzone: 'Trinity Apartments (Penmarch Isle / norte Washington Island) junto a Top Fun Drones y Pay \'n\' Spray',
     defaultDone: false,
     mapUrl: 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
     altMapUrl: 'https://www.redbull.com/int-en/gta-6-easter-eggs',
-    guide: '📍 CÓMO LLEGAR:\n• Washington Island (Vice Beach), edificio cilíndrico llamado "Trinity Apartments" junto al Pay \'n\' Spray y el punto de Top Fun Drones.\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde que puedas llegar a Vice City.\n\n📋 PASO A PASO:\n1. El piso del 2º no es accesible por dentro, pero sube hasta la AZOTEA para encontrar la caja de herramientas de Dexter (jeringa, cuchillo, cinta americana y cuerda).\n2. Baja al embarcadero frente al edificio para ver amarrada la réplica de su barco "Slice of Life".\n3. Bonus extra: en el sur de Key Lento existe además una habitación forrada de plástico estilo Dexter.\n\n🎁 RECOMPENSA: Homenaje completo a la serie Dexter.'
+    videoUrl: 'https://www.youtube.com/watch?v=kAhnEexWqjI',
+    guide: '📍 CÓMO LLEGAR:\n• Bloque cilíndrico "Trinity Apartments" en Washington Island / Penmarch Isle (Vice Beach), junto al Pay \'n\' Spray y el punto de Top Fun Drones (guiño al Asesino de la Trinidad).\n\n⏰ HORA Y REQUISITOS:\n• Cualquier hora desde que puedas llegar a Vice City.\n\n📋 PASO A PASO:\n1. Fíjate en las puertas azules icónicas y el aparato de aire acondicionado junto a la entrada (donde Dexter escondía las muestras de sangre).\n2. El piso del 2º no es accesible por dentro, pero sube hasta la AZOTEA para encontrar la caja/kit completo de Dexter (jeringuilla, cuchillo, bolsa de plástico, cinta americana y cuerda).\n3. Baja al embarcadero detrás del bloque para ver amarrada la lancha blanca Predator matrícula L35P (réplica del "Slice of Life"), robable y navegable.\n4. Bonus extra: en el sur de Key Lento existe además una habitación forrada de plástico estilo Dexter.\n\n🎁 RECOMPENSA: Homenaje completo a la serie Dexter + lancha Predator.'
   },
   {
     id: 'egg.arthur_hat',
@@ -3481,21 +3519,6 @@ window.GTAVI_DATA.EASTER_EGGS = [
 
   // --- 4. SECRETOS VIRALES Y BOTINES OCULTOS (CON VÍDEO GUÍA) ---
   {
-    id: 'egg.giant_crab',
-    cat: '🎬 Secretos Virales y Botines (con Vídeo)',
-    stat: 'Arma Standout + 10.000 $',
-    time: '🕒 Cualquier hora · Desde Cap. 1',
-    prereq: 'Sin requisitos · Códigos 0072 y 0212',
-    safeCode: '0072',
-    title: '🦀 Cangrejo Mutante Gigante + Crabshack VF5 SMG + 10.000 $',
-    zone: 'Capri / Watson Bay / Mariana County',
-    subzone: 'Pelican Valley Outpost (Gullet Marsh, Mariana County)',
-    defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
-    videoUrl: 'https://www.youtube.com/watch?v=Ron13LaevGc',
-    guide: '📍 CÓMO LLEGAR: Estación de investigación abandonada de Pelican Valley en los pantanos de Gullet Marsh (Mariana County). Accesible desde el principio en exploración libre.\n\n📋 PASO A PASO:\n1. Tras la escena del cangrejo gigante, entra al edificio contiguo y revisa el portapapeles (espécimen 36 → el doble es 72).\n2. Vuelve a la caja fuerte e introduce el código 0072 (efectivo + pista del embarcadero).\n3. Ve al embarcadero al final del muelle e introduce el código 0212 en el teclado.\n\n🎁 RECOMPENSA: Subfusil Standout permanente Vom Feuer Crabshack VF5 SMG (acabado sangriento único) + bolsa con 8.000–10.000 $ en billetes marcados + moto de agua Seashark para escapar.'
-  },
-  {
     id: 'egg.talking_parrot',
     cat: '🎬 Secretos Virales y Botines (con Vídeo)',
     stat: 'Botín +2.300 $ Cap. 1',
@@ -3505,23 +3528,9 @@ window.GTAVI_DATA.EASTER_EGGS = [
     zone: 'Key Lento / Leonida Keys',
     subzone: 'Three Sheets Liquor (Key Lento — parte trasera tras la valla)',
     defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     videoUrl: 'https://www.youtube.com/watch?v=5h3nWQkpZGk',
     guide: '📍 CÓMO LLEGAR: Licorería Three Sheets Liquor en Key Lento (la misma donde compras el ron para tu vecina Shirley).\n\n📋 PASO A PASO:\n1. NO entres por detrás del mostrador; rodea el edificio y salta la valla lateral al patio trasero.\n2. Derrota a los traficantes de animales exóticos y habla con el loro rojo en la jaula: te chivará el escondite junto al generador.\n3. Inspecciona la rejilla de la pared junto al generador (~1.300 $) y abre la caja fuerte de la oficina trasera (+1.000 $ y botín).\n\n🎁 RECOMPENSA: Más de 2.300 $ fáciles al principio del Capítulo 1.'
-  },
-  {
-    id: 'egg.dexter_apartment',
-    cat: '🎬 Secretos Virales y Botines (con Vídeo)',
-    stat: 'Referencia TV + Barco',
-    time: '🕒 Cualquier hora',
-    prereq: 'Sin requisitos (desde Cap. 1)',
-    title: '🩸 Apartamento de Dexter Morgan (Trinity Apartments + Barco Slice of Life)',
-    zone: 'Vice City — Bayside / Vice Beach / Islas',
-    subzone: 'Trinity Apartments (Penmarch Isle, norte de Washington Island)',
-    defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
-    videoUrl: 'https://www.youtube.com/watch?v=kAhnEexWqjI',
-    guide: '📍 CÓMO LLEGAR: Bloque residencial Trinity Apartments (guiño al Asesino de la Trinidad) en el norte de Washington Island / Penmarch Isle (Vice Beach).\n\n📋 QUÉ BUSCAR:\n• Puertas azules icónicas y el aparato de aire acondicionado junto a la puerta (donde Dexter escondía las muestras de sangre).\n• En la AZOTEA del edificio: kit completo de asesino (cuchillo, cinta, jeringuilla, bolsa de plástico y cuerda).\n• En el MUELLE detrás del bloque: lancha blanca Predator matrícula L35P (guiño al Slice of Life) que puedes robar y navegar.'
   },
   {
     id: 'egg.vercetti_estate',
@@ -3533,7 +3542,7 @@ window.GTAVI_DATA.EASTER_EGGS = [
     zone: 'Vice City — Bayside / Vice Beach / Islas',
     subzone: 'Starfish Island (entre Vice City continental y Ocean Beach)',
     defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     altMapUrl: 'https://retrobroker.com/en-US/us/blog/gta-4-vice-city-easter-eggs-gta-6',
     guide: '📍 CÓMO LLEGAR: Mansión frente al agua con columnas blancas y fuente central en Starfish Island que recrea la legendaria mansión de Ricardo Díaz / Tommy Vercetti.\n\n🎁 QUÉ HACER: Puedes caminar libremente por el jardín sin que salte la policía y robar el superdeportivo Big Cat Furia con estampado de leopardo aparcado en la entrada.'
   },
@@ -3547,7 +3556,7 @@ window.GTAVI_DATA.EASTER_EGGS = [
     zone: 'Key Lento / Leonida Keys',
     subzone: 'Goose Key / Southwind (extremo SO de los Cayos)',
     defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     videoUrl: 'https://www.youtube.com/watch?v=AlN-hMFPYZg',
     guide: '📍 CÓMO LLEGAR: Base militar en Goose Key (extremo suroeste, siguiendo Sunbelt Highway / Route 1 al oeste de Key Lento junto a Southwind).\n\n📋 PASO A PASO:\n1. Haz un guardado manual antes de entrar.\n2. Acércate a la entrada lateral con un coche rápido o moto y salta la valla por la rampa de tierra.\n3. Zona SUR: Tanques Hauners Rhino (robar uno desbloquea el logro "Challenging Tank").\n4. Zona NORTE (hangares/pista): Cazas supersónicos P-996 Lazer (llevan rastreador avanzado militar y consumen combustible rápido).'
   },
@@ -3561,7 +3570,7 @@ window.GTAVI_DATA.EASTER_EGGS = [
     zone: 'Vice City — Downtown',
     subzone: 'NINE1NINE (Downtown) · Jack of Hearts (Crosstown) · Delights Cabaret (Port Gellhorn)',
     defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     videoUrl: 'https://www.youtube.com/watch?v=HKyXtCYPoio',
     guide: '📍 LOS 3 CLUBS DEL JUEGO:\n1. NINE1NINE (Downtown Vice City, al norte del centro): club de lujo abierto desde el principio (~300 $ baile privado).\n2. Delights Cabaret (Port Gellhorn, I-404 al oeste): el más barato y abierto desde Cap. 1.\n3. Jack of Hearts (Norte de Crosstown, entre la autopista elevada y la bahía): el club hip-hop de Boobie Ike y Only Raw Records (cerrado hasta Cap. 3 "Welcome to Vice City").'
   },
@@ -3575,7 +3584,7 @@ window.GTAVI_DATA.EASTER_EGGS = [
     zone: 'Key Lento / Leonida Keys',
     subzone: 'Consola junto al televisor en el salón de la casa de Jason',
     defaultDone: false,
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     videoUrl: 'https://www.youtube.com/watch?v=Z21y9FaGpb4',
     guide: 'Shooter cenital de supervivencia zombi completo jugable dentro de GTA VI (~18 min).\n\n📋 ESTRATEGIA GANADORA:\n1. Recoge los 6 engranajes flotantes repartidos por contenedores/callejones antes de que acabe la cuenta atrás y sube al ascensor de la azotea para la extracción.\n2. Mejores perks al subir de nivel: elige "Blood Money" (más XP) pronto y "Gear" siempre que salga (te regala un engranaje directo).\n3. EVITA el perk "Vampire" (desactiva los botiquines del suelo el resto de la partida).\n\n🎁 RECOMPENSA: Completarlo desbloquea el logro/trofeo "Stick Fiddler" (10G) y cuenta para el 100%.'
   }
@@ -3648,6 +3657,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'This Was No Boat Accident',
     zone: 'Key Lento / Leonida Keys',
+    linkTab: 'diving', linkLabel: 'Ir a Buceo y Kenton →',
     summary: 'Completar la cadena de buceo de Kenton ("KR" en Key Lento) hasta terminar la misión final "Maritime Dispute".',
     checklistTarget: 3,
     checklist: [
@@ -3655,7 +3665,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
       { sid: 'ach.no_boat_accident::m2', label: '2. Check in with Kenton', detail: 'Regresa a la tienda KR de Kenton en Key Lento tras los primeros 3 sitios para entregar el botín y recibir más.' },
       { sid: 'ach.no_boat_accident::m3', label: '3. Maritime Dispute (Stop by Kenton\'s Shop)', detail: 'Misión final (disponible desde Cap. 3 y post-historia) — desbloquea el logro.' }
     ],
-    guide: 'Icono verde "KR" en Key Lento (disponible en post-historia aunque desaparezca temporalmente entre Cap. 1 y 2).\n• Si no te salta su aviso como Jason, llama a Brian o revisa tu pestaña "Buceo y Caza" para completar los sets de pecios de Kenton.\n• El logro salta al completar "Maritime Dispute".'
+    guide: 'Icono verde "KR" en Key Lento (disponible en post-historia aunque desaparezca temporalmente entre Cap. 1 y 2).\n• Si no te salta su aviso como Jason, llama a Brian o revisa tu pestaña "Buceo y Kenton" para completar los sets de pecios de Kenton.\n• El logro salta al completar "Maritime Dispute".'
   },
   {
     id: 'ach.lone_rider',
@@ -3682,16 +3692,17 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Supply & Demand',
     zone: 'Dalton Island / Bobcat Key / Belpoint',
+    linkTab: 'randy', linkLabel: 'Ir a Lista de Randy →',
     summary: 'Entregar los coches de la lista de Randy y completar sus 4 misiones especiales hasta "Delivery Day" (también te regala el Tempesta verde).',
     checklistTarget: 5,
     checklist: [
-      { sid: 'ach.supply_demand::m1', label: '1. Randy\'s Wish List (Lista de coches de lujo)', detail: 'Escanea deportivos con WAiNK y entrégalos en el garaje de Randy (mira los que te faltan en tu pestaña "Randy y Garajes").' },
+      { sid: 'ach.supply_demand::m1', label: '1. Randy\'s Wish List (Lista de coches de lujo)', detail: 'Escanea deportivos con WAiNK y entrégalos en el garaje de Randy (mira los que te faltan en tu pestaña "Lista de Randy").' },
       { sid: 'ach.supply_demand::m2', label: '2. Steal the Coquette D10', detail: '1ª misión especial de Randy.' },
       { sid: 'ach.supply_demand::m3', label: '3. Dale Mamba (Robar Declasse Mamba GT)', detail: '2ª misión especial de Randy.' },
       { sid: 'ach.supply_demand::m4', label: '4. Mansion Thrax (Robar Truffade Thrax)', detail: '3ª misión especial en Dalton Island (ferry desde Waxman Island).' },
       { sid: 'ach.supply_demand::m5', label: '5. Delivery Day (Meet Randy)', detail: 'Misión final — desbloquea el logro + Pegassi Tempesta verde gratis en Domestic Timbers.' }
     ],
-    guide: 'Revisa los coches exactos que te faltan en la pestaña "Randy y Garajes" (llevas 16/22 de base).\n• Recuerda usar WAiNK (mantén ↑) sobre deportivos para ver al instante si están en la lista de Randy.\n• Al terminar "Delivery Day" salta el logro.'
+    guide: 'Revisa los coches exactos que te faltan en la pestaña "Lista de Randy" (los 20 vehículos detallados).\n• Recuerda usar WAiNK (mantén ↑) sobre deportivos para ver al instante si están en la lista de Randy.\n• Al terminar "Delivery Day" salta el logro.'
   },
   {
     id: 'ach.spin_on_this',
@@ -3715,8 +3726,9 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Fair Game',
     zone: 'Dalton Island / Bobcat Key / Belpoint',
+    linkTab: 'hunting', linkFold: 'hunting.snapmatic', linkLabel: 'Ir a Caza y Animales →',
     summary: 'Solo con Jason: cazar 1 animal único para Bret Vogel (listas #13–#15 o cualquiera de los 9 animales únicos de Snapmatic) y avisarle.',
-    guide: '⚠️ Exclusivo de Jason (Lucía no recibe los mensajes de Bret Vogel).\n• Inicia "Veteran Hunted (Meet Bret)" en Lummox County (recibes el rifle Killtelligence SM-69).\n• Caza cualquiera de las presas únicas de las Listas #13, #14 o #15 (Pantera, Coyote o Zorro Blanco) O uno de los 9 Animales Únicos de Snapmatic (los tienes todos listados en tu pestaña "Buceo y Caza").\n• Hazle foto al cadáver con el móvil y llama a Bret para que lo recoja: el logro salta al terminar la llamada.'
+    guide: '⚠️ Exclusivo de Jason (Lucía no recibe los mensajes de Bret Vogel).\n• Inicia "Veteran Hunted (Meet Bret)" en Lummox County (recibes el rifle Killtelligence SM-69).\n• Caza cualquiera de las presas únicas de las Listas #13, #14 o #15 (Pantera, Coyote o Zorro Blanco) O uno de los 9 Animales Únicos de Snapmatic (los tienes todos listados en tu pestaña "Caza y Animales").\n• Hazle foto al cadáver con el móvil y llama a Bret para que lo recoja: el logro salta al terminar la llamada.'
   },
   {
     id: 'ach.baited_tackle',
@@ -3725,6 +3737,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Baited My Tackle',
     zone: 'Key Lento / Leonida Keys',
+    linkTab: 'garages', focusId: 'garage.scuttlebutt', linkLabel: 'Ver Garaje Scuttlebutt →',
     summary: 'Ganar a Cal en su desafío de pesca al oeste de Key Lento (también desbloquea el garaje gratis Scuttlebutt Drive).',
     guide: 'Tras Cap. 1 ("Feng Shui"), Cal te manda un SMS y aparece un icono morado de pesca al oeste de Key Lento.\n• Ve allí y véncelo en el reto de pesca (disponible también tras la historia).\n• Bonus: también desbloquea el garaje gratuito "Scuttlebutt Drive Garage".'
   },
@@ -3737,6 +3750,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Pest Control',
     zone: 'Todo Leonida (Múltiples Zonas)',
+    linkTab: 'gangs', linkLabel: 'Ir a Bandas →',
     summary: 'Completar al menos 1 Operación Ilegal de CADA una de las 9 facciones/bandas de Leonida (se sincroniza solo con tu pestaña Bandas y también puedes marcarlas aquí).',
     checklistTarget: 9,
     checklist: [
@@ -3789,6 +3803,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Maximum Withdrawal',
     zone: 'Vice City — Ocean Beach',
+    linkTab: 'robberies', linkFold: 'robberies.vaults', linkLabel: 'Ir a Cámaras Acorazadas →',
     summary: 'Atracar 5 de las 8 Cámaras Acorazadas de bancos grandes y escapar con éxito (para el 100% necesitas las 8/8).',
     guide: 'Tienes las 8 Cámaras Acorazadas con su ruta exacta y mapa en la pestaña "Atracos".\n• Lleva compañero, chaleco y arma potente; escapa siempre de las 4 estrellas para que cuente.\n• Te saltará automáticamente al marcar 5/8 en la pestaña Atracos.'
   },
@@ -3853,6 +3868,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'The Shootist',
     zone: 'Port Gellhorn / Kelly County',
+    linkTab: 'ranges_drones', linkFold: 'rd.ranges', linkLabel: 'Ir a Galerías de Tiro →',
     summary: 'Conseguir medalla de ORO en los 42 retos de Galerías de Tiro (12 sedes repartidas por Leonida; seguimiento individual en tu pestaña "Tiro y Drones").',
     guide: 'Tienes las 12 sedes y los 42 oros individuales para ir marcando en la pestaña "Tiro y Drones".\n• Consejo: sube Concentración y usa munición rápida/cargador ampliado en las armas que lo permitan.\n• Obligatorio también para el 100%.'
   },
@@ -3863,6 +3879,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Top Fun',
     zone: 'Todo Leonida (Múltiples Zonas)',
+    linkTab: 'ranges_drones', linkFold: 'rd.drones', linkLabel: 'Ir a Drones Top Fun →',
     summary: 'Ganar al menos 1 carrera de dron Top Fun en cada una de las 14 sedes (para el 100% necesitarás las 3 carreras de cada sede = 42/42).',
     guide: 'Tienes las 14 sedes con sus 3 rondas en la pestaña "Tiro y Drones".\n• Para este logro basta ganar 1 carrera por sede (14/14 sedes), pero para el 100% necesitarás las 42 carreras.\n• Se auto-desbloquea en el panel en cuanto marques 1 victoria en cada una de las 14 sedes.'
   },
@@ -3913,6 +3930,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Let\'s Go Bowling',
     zone: 'Port Gellhorn / Kelly County',
+    linkTab: 'gangs', focusId: 'gang.kingpin_bowling', linkLabel: 'Ver Kingpin Bowling en Bandas →',
     safeCode: '0300',
     summary: '⚠️ NO es jugar a los bolos: hay que saquear los 3 objetos clave de la Operación Ilegal "Kingpin Bowling" (Kolt & Associates, sur de Port Gellhorn) y escapar. Código caja fuerte: 0300.',
     guide: '• Ubicación: bolera Kingpin Bowling, justo detrás del taller de Moses en el sur de Port Gellhorn.\n• Qué hacer: limpia la operación ilegal de Kolt & Associates, recoge TODOS los 3 objetos clave del edificio y escapa del nivel de búsqueda.\n• 🔑 Código de la caja fuerte (oficina en la esquina noreste): 0300 (incluye el cero inicial).\n• También cuenta como operación de Kolt & Associates para el 39/39 y Pest Control.'
@@ -3936,6 +3954,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Positive Mental Attitude',
     zone: 'Todo Leonida (Múltiples Zonas)',
+    linkTab: 'collections', linkFold: 'col.meds', linkLabel: 'Ir a Meditaciones →',
     summary: 'Meditar en los 18 puntos de meditación de mundo abierto (10 ubicaciones con Jason y Lucía). ✅ Confirmado: la terraza tutorial de Cap. 1 NO hace falta.',
     guide: '• ✅ Buena noticia confirmada por guías (PowerPyx): el tutorial perdible del balcón de la casa de Jason en Cap. 1 NO es necesario para este logro.\n• Solo necesitas los 18 puntos marcados en morado en el mundo abierto (10 ubicaciones en las que meditan tanto Jason como Lucía — cada una suma +2 tareas opcionales).\n• Los tienes todos con checks separados Jason/Lucía y coordenadas exactas en tu pestaña "Colecciones".'
   },
@@ -3946,6 +3965,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'Don\'t Touch My Deck',
     zone: 'Todo Leonida (Múltiples Zonas)',
+    linkTab: 'collections', linkFold: 'col.cards', linkLabel: 'Ir a Cartas Coleccionables →',
     summary: 'Completar 3 colecciones enteras de Cartas Coleccionables (hay 18 sets; para el 100% necesitas 15 sets).',
     guide: 'Revisa la pestaña "Colecciones" donde tienes los 18 sets ordenados.\n• Los más rápidos para sacar este logro pronto: Backyard Wrestling (12 cartas) y Delights (18 cartas).'
   },
@@ -3996,6 +4016,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: true,
     title: 'Little Boxes',
     zone: 'Todo Leonida (Múltiples Zonas)',
+    linkTab: 'garages', linkLabel: 'Ir a Garajes →',
     summary: 'Comprar los 8 garajes de Vice City Real Estate (ya los compraste).',
     guide: 'Se desbloquea al comprar las 8 propiedades de garaje disponibles en el mapa.'
   },
@@ -4078,6 +4099,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     defaultDone: false,
     title: 'The Truth Is Out There',
     zone: 'Port Gellhorn / Kelly County',
+    linkTab: 'easter_eggs', focusId: 'egg.alien', linkLabel: 'Ver Guía OVNI en Easter Eggs →',
     summary: 'Ser abducido por un OVNI en Kelly County (carretera al NO del Starlet Motel, después de las 02:00 AM, SOLO sin compañero).',
     guide: 'Evento aleatorio nocturno (revisa también la pestaña Easter Eggs):\n1. Ve SOLO (sin tu compañero) después de las 02:00 AM a la carretera al noroeste del Starlet Motel (afueras de Port Gellhorn, Kelly County).\n2. Busca un coche parado con las luces parpadeando en el arcén (si no sale, aléjate y vuelve).\n3. Sigue el sendero hacia el bosque siguiendo el resplandor azul del OVNI.\n4. Habla con la mujer que soltó el OVNI y acepta ayudarla.\n5. Vuelve caminando hacia su coche en la carretera: el OVNI regresará y te abducirá, saltando el logro.'
   },
@@ -4093,7 +4115,7 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
   },
 
   // Completado Final (2)
-  { id: 'ach.a_long_road', cat: 'Completado (2)', g: 100, defaultDone: false, title: '★ A Long Road (100% Completado)', zone: 'Todo Leonida (Múltiples Zonas)', summary: 'Completar los 35 requisitos oficiales de Progreso > Estadísticas > 100% (Oro / 100G). Nada del 100% es perdible.', guide: 'Alcanzar el 100% en los 35 requisitos de Progreso > Estadísticas > 100%. (Oro / 100G). Todo se puede completar en exploración libre tras acabar la historia.' },
+  { id: 'ach.a_long_road', cat: 'Completado (2)', g: 100, defaultDone: false, title: '★ A Long Road (100% Completado)', zone: 'Todo Leonida (Múltiples Zonas)', linkTab: 'checklist100', linkLabel: 'Ir a Checklist 100% →', summary: 'Completar los 35 requisitos oficiales de Progreso > Estadísticas > 100% (Oro / 100G). Nada del 100% es perdible.', guide: 'Alcanzar el 100% en los 35 requisitos de Progreso > Estadísticas > 100%. (Oro / 100G). Todo se puede completar en exploración libre tras acabar la historia.' },
   { id: 'ach.vice_got_price', cat: 'Completado (2)', g: 0, defaultDone: false, title: '🏆 Vice Got a Price! (Platino / Mythic)', zone: 'Todo Leonida (Múltiples Zonas)', summary: 'Desbloquear los otros 54 logros/trofeos de Grand Theft Auto VI (0 logros online ni perdibles).', guide: 'Desbloquear los otros 54 logros/trofeos de Grand Theft Auto VI en modo un jugador.' }
 ];
 
@@ -4368,7 +4390,7 @@ window.GTAVI_DATA.WEAPONS = [
     subzone: 'Pelican Valley Outpost (Gullet Marsh) — Embarcadero código 0212',
     prereq: 'Desde Cap. 1 · Códigos 0072 → 0212',
     safeCode: '0212',
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     videoUrl: 'https://www.youtube.com/watch?v=Ron13LaevGc',
     guide: 'Subfusil militar automático legendario con cargador de 30 balas y acabado sangriento único.\n• En Pelican Valley Outpost (Gullet Marsh): abre la caja fuerte con 0072 y luego la puerta del embarcadero con 0212.\n• También te llevas 8.000–10.000 $ en billetes marcados y una moto de agua Seashark.'
   },
@@ -4380,7 +4402,7 @@ window.GTAVI_DATA.WEAPONS = [
     zone: 'Key Lento / Leonida Keys',
     subzone: 'Torre de radio junto al almacén/marina de Brian (Key Lento)',
     prereq: 'Accesible desde Cap. 1 · +2 paracaídas cerca',
-    mapUrl: 'https://gta6map.page/embed/?lang=es',
+    mapUrl: 'https://gta6map.page/?lang=es',
     guide: 'Consigue un rifle francotirador SM-69 gratis nada más empezar el juego.\n• Sube a la torre de radio junto al almacén de Brian en Key Lento (hay dos paracaídas cerca para bajar rápido).'
   },
   {
@@ -4411,10 +4433,10 @@ window.GTAVI_DATA.CHAPTER_MISSABLES = [
   {
     id: 'miss.c1_meditation',
     chapter: 'Capítulo 1 (Antes de "Tourist Trap")',
-    title: 'Meditar en la terraza de la casa de Jason (Logro Positive Mental Attitude)',
+    title: 'Meditar en el muelle/terraza de casa de Jason (Opcional — NO bloquea el logro)',
     zone: 'Key Lento / Leonida Keys',
-    deadline: 'Antes de perder el acceso en Cap. 1',
-    guide: 'Haz la sesión de meditación en la terraza de la casa de Jason en Key Lento al menos una vez antes de avanzar para evitar complicaciones tempranas.'
+    deadline: 'Antes de perder el acceso en Cap. 1 (Alternativa en Cap. 2)',
+    guide: 'Puedes hacer el tutorial de meditación en casa de Jason (Key Lento) antes de avanzar, pero ✅ confirmado por guías (PowerPyx): NO es obligatorio para el logro "Positive Mental Attitude" ni para el 100% (y en Cap. 2 sale un punto alternativo en Kelly County).'
   },
   {
     id: 'miss.c1_scooter',
@@ -4630,7 +4652,7 @@ window.GTAVI_DATA.CHEATS = [
 
   // --- FILTROS DE PANTALLA (16) ---
   { id: 'cht.flt_cataclysm', cat: 'Filtros de Pantalla (16)', name: 'Filtro Cataclysm', code: '↓ ↓ ↑ → → ↑ ← ← → →', unlock: 'Descubrir el Martha\'s Vamos (cobertizo sur de Bonanza, Lummox)', effect: 'Estética apocalíptica de contraste extremo.', autoKey: 'lyle_vamos' },
-  { id: 'cht.flt_videotape', cat: 'Filtros de Pantalla (16)', name: 'Filtro Videotape (VHS)', code: '↓ ↓ ↑ → → ↑ ← ← → →', unlock: 'Completar 50 actividades en pareja (Jason y Lucía)', effect: 'Efecto cinta VHS analógica retro.' },
+  { id: 'cht.flt_videotape', cat: 'Filtros de Pantalla (16)', name: 'Filtro Videotape (VHS)', code: '↓ ↓ ↑ → → ↑ ← ← → ↓', unlock: 'Completar 50 actividades en pareja (Jason y Lucía)', effect: 'Efecto cinta VHS analógica retro.' },
   { id: 'cht.flt_dark_mirror', cat: 'Filtros de Pantalla (16)', name: 'Filtro Dark Mirror', code: '↓ ↓ ↑ → → ↑ ← ← → ←', unlock: 'Ganar 500.000 $ vendiendo vehículos', effect: 'Tonos oscuros fríos de alto contraste.' },
   { id: 'cht.flt_dollhouse', cat: 'Filtros de Pantalla (16)', name: 'Filtro Dollhouse', code: '↓ ↓ ↑ → → ↑ ← ← ↓ →', unlock: 'Pasar 8 horas saliendo en pareja', effect: 'Colores pastel saturados estilo diorama.' },
   { id: 'cht.flt_faded_glory', cat: 'Filtros de Pantalla (16)', name: 'Filtro Faded Glory', code: '↓ ↓ ↑ → → ↑ ← ← ← →', unlock: 'Visitar 50 tiendas en pareja', effect: 'Paleta nostálgica desaturada de película antigua.' },
@@ -4677,9 +4699,9 @@ window.GTAVI_DATA.MEDITATIONS = [
     title: '#1 First Meditation (Tutorial)',
     zone: 'Key Lento / Leonida Keys',
     subzone: 'Muelle trasero de casa de Jason (Cap. 1) o zona boscosa Kelly County (Cap. 2)',
-    prereq: '⚠️ PERDIBLE en Cap. 1 (alternativa en Cap. 2)',
+    prereq: '✅ NO perdible para 100% ni logro (alternativa en Cap. 2)',
     mapUrl: 'https://mapgenie.io/grand-theft-auto-6/maps/leonida',
-    guide: 'Cuenta como 1 sesión (introducción). En el Capítulo 1 aparece en el muelle de madera detrás de la casa de Jason en Key Lento. Si avanzas sin hacerlo, aparece una sesión alternativa en la zona boscosa de Kelly County al principio del Capítulo 2.'
+    guide: 'Cuenta como 1 sesión (introducción). En el Capítulo 1 aparece en el muelle de madera detrás de la casa de Jason en Key Lento; si avanzas sin hacerlo, aparece una sesión alternativa en Kelly County al principio del Cap. 2.\n• ✅ Confirmado: este tutorial de Cap. 1 NO es obligatorio para el logro "Positive Mental Attitude" ni para el 100%.'
   },
   {
     id: 'med.smooth_sand', num: 2, sessions: 2,
@@ -4924,7 +4946,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.vercetti_shirt',
         cat: '🏆 Secretos y Easter Eggs',
         title: 'Camisa Hawaiana de Tommy Vercetti (Vice City 2002)',
-        zone: 'Vice City — Vice Beach',
+        zone: 'Vice City — Bayside / Vice Beach / Islas',
         subzone: 'Portal retro de Club Malibu / Vice City 2002',
         badge: 'Camisa Secreta',
         prereq: 'Easter Egg Portal VC',
@@ -4936,7 +4958,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.mario_luigi_hats',
         cat: '🏆 Secretos y Easter Eggs',
         title: 'Gorras Secretas de Mario y Luigi (Easter Egg)',
-        zone: 'Vice City — Vice Beach',
+        zone: 'Vice City — Bayside / Vice Beach / Islas',
         subzone: 'Easter Egg coleccionable para Jason y Lucía',
         badge: 'Sombrero Único',
         prereq: 'Exploración libre',
@@ -4948,7 +4970,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.luchador_mask',
         cat: '🎭 Máscaras Exclusivas y Atracos',
         title: 'Máscara de Luchador (The Gentrifier — Gratis)',
-        zone: 'Grassrivers / Hamlet',
+        zone: 'Grassrivers / Buckskin Swamp',
         subzone: 'Zona de Backyard Wrestling entre Hamlet y Boone Speedway',
         badge: 'Máscara Gratis',
         prereq: 'Jugar con Jason',
@@ -4972,7 +4994,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.first_mask_heat',
         cat: '🎭 Máscaras Exclusivas y Atracos',
         title: 'Primera Máscara en Cap. 1 (Reel Neck Gaiter · 35 $) + Truco Heat',
-        zone: 'Leonida Keys (Key Lento / Mile Zero)',
+        zone: 'Key Lento / Leonida Keys',
         subzone: "Chuck's Tackle & Shot (Key Lento) — Mostrador cabeza de caimán",
         badge: '35 $ · Cap. 1',
         prereq: 'Disponible desde Cap. 1',
@@ -4984,7 +5006,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.hockey_ski_masks',
         cat: '🎭 Máscaras Exclusivas y Atracos',
         title: 'Máscaras de Hockey, Bigness y Pasamontañas (Suburban / Quickscope)',
-        zone: 'Vice City — Downtown / Bayside',
+        zone: 'Vice City — Downtown',
         subzone: 'Suburban (VC), Quickscope, Aline\'s Thrift Store, Gellhorn Outfitters y Bargain World',
         badge: '19 $ – 120 $',
         prereq: 'Tiendas de estilo y armas',
@@ -4996,7 +5018,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.stock305_masks',
         cat: '🎭 Máscaras Exclusivas y Atracos',
         title: 'Tienda Exclusiva Stock 305 (8 Máscaras Marcus Blake / Tatiana Suarez)',
-        zone: 'Vice City — Crosstown / La Perle / Stockyard',
+        zone: 'Vice City — Rockridge / Crosstown / Stockyard',
         subzone: 'Stockyard (norte de Vice City) — Fachada con grafitis (Ultimate Edition)',
         badge: 'Ultimate Edition',
         prereq: 'Edición Ultimate',
@@ -5008,7 +5030,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.bigshots_tactical',
         cat: '🪖 Trajes Tácticos y Militares',
         title: 'Conjunto Táctico Big Shots Completo (96 $ — Cap. 1)',
-        zone: 'Grassrivers / Hamlet',
+        zone: 'Grassrivers / Buckskin Swamp',
         subzone: 'Big Shots Gun Store (este de Hamlet)',
         badge: '96 $ · Set Completo',
         prereq: 'Misión Unwanted Attention (Cap. 1)',
@@ -5020,7 +5042,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.black_tactical',
         cat: '🪖 Trajes Tácticos y Militares',
         title: 'Traje Táctico Negro "Spec-Ops" (Jason y Lucía a juego)',
-        zone: 'Vice City — Southside / Aeropuerto',
+        zone: 'Vice City — Salton / Southside',
         subzone: "Phil's Ammu-Nation (Southside) + Iron & Oak (Stockyard) + Dr. Froogal",
         badge: 'Set Spec-Ops',
         prereq: 'Jason y Lucía',
@@ -5032,7 +5054,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'style.john_wick',
         cat: '🎬 Cosplays y Looks Especiales',
         title: 'Look Cosplay "John Wick" para Jason (Traje + Pelo + Barba)',
-        zone: 'Ambrosía',
+        zone: 'Ambrosía / Grayson',
         subzone: "Ferruccio Tucci (traje) + Captain Starling's Barber Shop (Ambrosía)",
         badge: 'Cosplay Jason',
         prereq: 'Acceso a Ambrosía / VC',
@@ -5105,7 +5127,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'money.jewelry_smallbanks',
         cat: '🔥 Mejor Farmeo Capítulo 3',
         title: 'Joyerías (20), Bancos Pequeños (14) y Payday Loans (7)',
-        zone: 'Vice City — Downtown / Bayside',
+        zone: 'Vice City — Downtown',
         subzone: '10.000–25.000 $ en joyerías · 5.000–45.000 $ bancos pequeños · 2.000–25.000 $ préstamos',
         badge: '10k – 45k $',
         prereq: 'Capítulo 3',
@@ -5117,7 +5139,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'money.early_ops_kenton',
         cat: '🌱 Farmeo Temprano (Capítulos 1 y 2)',
         title: 'Cap. 1: Operaciones Ilegales, Bandas y Buceo con Kenton',
-        zone: 'Leonida Keys (Key Lento / Mile Zero)',
+        zone: 'Key Lento / Leonida Keys',
         subzone: '1.000–15.000 $ por operación/botín + tesoros submarinos sin estrellas',
         badge: 'Cap. 1 · 1k–15k $',
         prereq: 'Desde el inicio',
@@ -5141,7 +5163,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         id: 'money.derby_races',
         cat: '🌱 Farmeo Temprano (Capítulos 1 y 2)',
         title: 'Demolition Derby y Carreras Callejeras (3.800–6.300 $ / victoria)',
-        zone: 'Ambrosía',
+        zone: 'Ambrosía / Grayson',
         subzone: 'Ambrosia Raceway · Pago legal directo sin nivel de búsqueda',
         badge: '3.8k – 6.3k $',
         prereq: 'Al desbloquear circuito',
@@ -5171,7 +5193,6 @@ window.GTAVI_DATA.PLAYLISTS = [
         'egg.hell_circles': { url: 'https://www.youtube.com/watch?v=DSoTUzDpyHI', label: 'Pelea contra Satanás en el Inframundo', lang: 'ES' },
         'egg.skunk_ape': { url: 'https://www.youtube.com/watch?v=Yvi5l8BwKYk', label: 'Guía Completa Skunk Ape', lang: 'ES' },
         'egg.karkinos': { url: 'https://www.youtube.com/watch?v=Ron13LaevGc', label: 'Cómo Encontrar al Cangrejo Gigante', lang: 'ES' },
-        'egg.giant_crab': { url: 'https://www.youtube.com/watch?v=Ron13LaevGc', label: 'Cangrejo Gigante + Crabshack SMG', lang: 'ES' },
         'egg.mushrooms': { url: 'https://www.youtube.com/watch?v=MAgmlVziBNY', label: 'Seta Alucinógena / Backrooms (+Resistencia)', lang: 'ES' },
         'egg.shirley_rum': { url: 'https://www.youtube.com/watch?v=n-zO8Yv-2pU', label: 'Misión Completa: Consigue el Ron de Shirley', lang: 'ES' },
         'egg.marbelle_hotel': { url: 'https://www.youtube.com/shorts/SQ7QeWFuHOA', label: 'Hotel Embrujado Silent Hill (Marbelle)', lang: 'ES' },
@@ -5179,7 +5200,6 @@ window.GTAVI_DATA.PLAYLISTS = [
         'egg.mile_zero_base': { url: 'https://www.youtube.com/watch?v=AlN-hMFPYZg', label: 'Base Militar: Caza, Tanque y APC', lang: 'ES' },
         // Easter Eggs — Exact Verified EN (when no exact ES exists yet)
         'egg.dexter': { url: 'https://www.youtube.com/watch?v=kAhnEexWqjI', label: 'Apartamento de Dexter Morgan', lang: 'EN' },
-        'egg.dexter_apartment': { url: 'https://www.youtube.com/watch?v=kAhnEexWqjI', label: 'Apartamento de Dexter Morgan + Barco', lang: 'EN' },
         'egg.strip_clubs_3': { url: 'https://www.youtube.com/watch?v=HKyXtCYPoio', label: 'Los 3 Clubs de Striptease + Tarjetas', lang: 'EN' },
         'egg.zombie_minigame': { url: 'https://www.youtube.com/watch?v=Z21y9FaGpb4', label: 'Minijuego Completo Street Trash III (Zombis)', lang: 'EN' },
         // Garages & 1010 Murals — Verified ES
@@ -5301,26 +5321,26 @@ window.GTAVI_DATA.PLAYLISTS = [
       { id: 'xcode.black_eagle_door', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '789987', title: 'Black Eagle Warehouse — Puerta Oficina (6 dígitos)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Almacén Ammu-Nation en Balsero · Da acceso a la caja fuerte 031462' },
       { id: 'xcode.black_eagle_safe', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '031462', title: 'Black Eagle Warehouse — Caja Fuerte Oficina (6 dígitos, 0 inicial)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Pistola única Black Eagle Import Kalinga .50 + ~5.112 $' },
       { id: 'xcode.red_apple_orchard', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '360782', title: 'Red Apple Orchard — Garaje Granja (6 dígitos)', zone: 'Port Gellhorn / Kelly County', subzone: 'Oeste de Manifest Canyon · Pickup única Declasse Applesauce Bobcat' },
-      { id: 'xcode.west_ambrosia_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '120113', title: 'Garaje Oeste de Ambrosía (Pista Túnel Prisión)', zone: 'Ambrosía', subzone: 'Coche único Lavieja · Tarjeta en túnel minero al norte de la Prisión de Leonida' },
-      { id: 'xcode.party_house_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '092319', title: 'Party House Garage (6 dígitos, 0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Sureste de Key Lento · Invetero Spiderweb Coquette (pista en cuadro interior)' },
-      { id: 'xcode.vamos_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '2727', title: "Garaje Declasse '74 Vamos (Encargo Moses)", zone: 'Mount Kalaga / Lummox County', subzone: 'Grayson / Oeste de Moreau · Placas 2727 en la casa contigua' },
-      { id: 'xcode.moreau_crawler', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '6156', title: "Garaje Caravana Moreau (Canis Nancy's Crawler)", zone: 'Mount Kalaga / Lummox County', subzone: 'Moreau · Todoterreno único Canis Nancy\'s Crawler + efectivo (pista en torre Manifest Canyon)' },
-      { id: 'xcode.kalaga_firewatch', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '69185', displayCode: '69185 / 691865', title: 'Mount Kalaga Firewatch Tower — Caseta (Stone Hills)', zone: 'Mount Kalaga / Lummox County', subzone: 'Diario del guardia Area 69 · Post-it morado arriba en la torre' },
-      { id: 'xcode.brians_lockup', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '7700', title: "Brian's Lockup — Puerta Almacén (Perista Cap. 1)", zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Trawls Deep, Key Lento · Caja fuerte para vender bolsas de droga y billetes marcados' },
+      { id: 'xcode.west_ambrosia_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '120113', title: 'Garaje Oeste de Ambrosía (Pista Túnel Prisión)', zone: 'Ambrosía / Grayson', subzone: 'Coche único Lavieja · Tarjeta en túnel minero al norte de la Prisión de Leonida' },
+      { id: 'xcode.party_house_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '092319', title: 'Party House Garage (6 dígitos, 0 inicial)', zone: 'Key Lento / Leonida Keys', subzone: 'Sureste de Key Lento · Invetero Spiderweb Coquette (pista en cuadro interior)' },
+      { id: 'xcode.vamos_garage', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '2727', title: "Garaje Declasse '74 Vamos (Encargo Moses)", zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Grayson / Oeste de Moreau · Placas 2727 en la casa contigua' },
+      { id: 'xcode.moreau_crawler', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '6156', title: "Garaje Caravana Moreau (Canis Nancy's Crawler)", zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Moreau · Todoterreno único Canis Nancy\'s Crawler + efectivo (pista en torre Manifest Canyon)' },
+      { id: 'xcode.kalaga_firewatch', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '69185', displayCode: '69185 / 691865', title: 'Mount Kalaga Firewatch Tower — Caseta (Stone Hills)', zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Diario del guardia Area 69 · Post-it morado arriba en la torre' },
+      { id: 'xcode.brians_lockup', catGroup: 'Puertas y Garajes', kind: 'fixed', code: '7700', title: "Brian's Lockup — Puerta Almacén (Perista Cap. 1)", zone: 'Key Lento / Leonida Keys', subzone: 'Trawls Deep, Key Lento · Caja fuerte para vender bolsas de droga y billetes marcados' },
       { id: 'xcode.moonstone_acid', catGroup: 'Misiones Historia', kind: 'mission', code: '0420', title: 'Moonstone Boutique — Puerta Lab de Ácido (Cap. 1 Lab Fees)', zone: 'Port Gellhorn / Kelly County', subzone: 'Puerta trasera al laboratorio de ácido (0 inicial obligatorio)' },
       { id: 'xcode.savannah_lockup', catGroup: 'Misiones Historia', kind: 'mission', code: '2404', title: 'Savannah Lockup — Persiana (Misión First Impressions)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Waxman Island · Schafter V12 negro de Raúl' },
       { id: 'xcode.kitty_litter_lab', catGroup: 'Misiones Historia', kind: 'mission', code: '1999', title: 'Kitty Litter Lab Garage (Take Out Kitty Litter)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Norte de Balsero · Garaje laboratorio + ~2.500 $' },
-      { id: 'xcode.tallaloko_cabin', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '7304', title: 'Tallaloko Resort — Puerta Evergreen Cabin', zone: 'Mount Kalaga / Lummox County', subzone: 'Planta alta · Cuchillo único Tallaloko Knife + caja de joyas' },
+      { id: 'xcode.tallaloko_cabin', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '7304', title: 'Tallaloko Resort — Puerta Evergreen Cabin', zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Planta alta · Cuchillo único Tallaloko Knife + caja de joyas' },
 
       // === 🏛️ BÚNKERES, BARCOS HUNDIDOS Y SECRETOS ===
-      { id: 'xcode.presidential_door', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '010317', title: 'Presidential Bunker — Puerta de Acero (6 dígitos, 0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Sharktooth Island / Richard Barebone · Túnel del Búnker Presidencial' },
-      { id: 'xcode.presidential_safe', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '2975', title: 'Presidential Bunker — Caja Fuerte Reforzada Interior', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Interior del búnker de Richard Barebone · Pistola única' },
+      { id: 'xcode.presidential_door', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '010317', title: 'Presidential Bunker — Puerta de Acero (6 dígitos, 0 inicial)', zone: 'Key Lento / Leonida Keys', subzone: 'Sharktooth Island / Richard Barebone · Túnel del Búnker Presidencial' },
+      { id: 'xcode.presidential_safe', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '2975', title: 'Presidential Bunker — Caja Fuerte Reforzada Interior', zone: 'Key Lento / Leonida Keys', subzone: 'Interior del búnker de Richard Barebone · Pistola única' },
       { id: 'xcode.iaa_black_site', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '085355', title: 'IAA Black Site — Escotilla Subterránea (6 dígitos, 0 inicial)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Norte de Mariana County (poste junto a árbol al sur de Ammu-Nation)' },
-      { id: 'xcode.frampton_bunker', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '3612', title: 'Frampton Islands Bunker — Puerta Colina', zone: 'Mount Kalaga / Lummox County', subzone: 'Costa NO de Frampton Islands ("Water Analysis and Testing")' },
-      { id: 'xcode.gabriella_ship', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '0521', title: 'Barco Hundido Gabriella — Caja Titanvault Puente (0 inicial)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Última misión de Kenton · Brazalete de Bancroft + cash (inmune a C4)' },
+      { id: 'xcode.frampton_bunker', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '3612', title: 'Frampton Islands Bunker — Puerta Colina', zone: 'Mount Kalaga / Lummox County / Emerald Springs', subzone: 'Costa NO de Frampton Islands ("Water Analysis and Testing")' },
+      { id: 'xcode.gabriella_ship', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '0521', title: 'Barco Hundido Gabriella — Caja Titanvault Puente (0 inicial)', zone: 'Key Lento / Leonida Keys', subzone: 'Última misión de Kenton · Brazalete de Bancroft + cash (inmune a C4)' },
       { id: 'xcode.belpoint_shipwreck', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '731997', title: 'Yate Hundido Belpoint Shipwreck (6 dígitos)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Belpoint · Caja fuerte submarina (escrito en pared izquierda interior)' },
-      { id: 'xcode.marbelle_hotel', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '955214', title: 'Hotel Embrujado Marbelle — Caja Fuerte (Silent Hill, 6 dígitos)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Crosstown · Reloj Crowex Ambassador "Breakfast" + cash (nota en azotea)' },
-      { id: 'xcode.ufo_bunker', catGroup: 'Búnkeres y Secretos', kind: 'random', code: '2314', displayCode: '1-2-3-4 (Aleatorio)', title: 'Base Alienígena / Búnker OVNI (South Point Airfield)', zone: 'Grassrivers / Hamlet', subzone: 'Cambia por partida (ej. 2314 o 1324) · Cuenta las rayas sobre el teclado en el sueño' },
+      { id: 'xcode.marbelle_hotel', catGroup: 'Búnkeres y Secretos', kind: 'fixed', code: '955214', title: 'Hotel Embrujado Marbelle — Caja Fuerte (Silent Hill, 6 dígitos)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Crosstown · Reloj Crowex Ambassador "Breakfast" + cash (nota en azotea)' },
+      { id: 'xcode.ufo_bunker', catGroup: 'Búnkeres y Secretos', kind: 'random', code: '2314', displayCode: '1-2-3-4 (Aleatorio)', title: 'Base Alienígena / Búnker OVNI (South Point Airfield)', zone: 'Grassrivers / Buckskin Swamp', subzone: 'Cambia por partida (ej. 2314 o 1324) · Cuenta las rayas sobre el teclado en el sueño' },
 
       // === 💍 JOYERÍAS DE YASMANI Y MISIONES ===
       { id: 'xcode.yasmani_empeno', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '1680', title: 'Casa de Empeño (Encargo Yasmani — Cadena Buffalo Skull)', zone: 'Vice City — Ocean Beach', subzone: 'Oficina trasera cerrada · En atracos libres posteriores el código cambia' },
@@ -5328,19 +5348,19 @@ window.GTAVI_DATA.PLAYLISTS = [
       { id: 'xcode.yasmani_richardson', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '6815', title: 'Richardson Jewelry (Encargo Yasmani — Anillo Diamante)', zone: 'Vice City — Downtown', subzone: 'Trastienda tras puerta Staff Only · En atracos libres cambia' },
       { id: 'xcode.yasmani_icegem', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '2532', title: 'ICEGEM (Encargo Yasmani — Collar Fuego Necklace)', zone: 'Vice City — Downtown', subzone: 'Oficina cerrada en Downtown · Nota verde en mesa de trabajo trasera' },
       { id: 'xcode.yasmani_rococo', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '5853', title: 'Rococo Rich (Encargo Yasmani — Reloj Novak Watch)', zone: 'Vice City — Ocean Beach', subzone: 'Oficina trasera tras puerta Staff Only en Ocean Beach' },
-      { id: 'xcode.crowex_blanc', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '1632', title: 'Blanc & Giroux (Steal the Crowex Watch)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Oficina trasera' },
-      { id: 'xcode.crowex_covgari', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '0502', title: 'Covgari (Steal the Crowex Watch, 0 inicial)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Trastienda' },
-      { id: 'xcode.crowex_roval', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '7256', title: 'Roval Jewelry (Steal the Crowex Watch)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Vice Decor District · Reloj Crowex en oficina trasera' },
+      { id: 'xcode.crowex_blanc', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '1632', title: 'Blanc & Giroux (Steal the Crowex Watch)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Vice Decor District · Oficina trasera' },
+      { id: 'xcode.crowex_covgari', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '0502', title: 'Covgari (Steal the Crowex Watch, 0 inicial)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Vice Decor District · Trastienda' },
+      { id: 'xcode.crowex_roval', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '7256', title: 'Roval Jewelry (Steal the Crowex Watch)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Vice Decor District · Reloj Crowex en oficina trasera' },
       { id: 'xcode.mall_rats_jewelry', catGroup: 'Joyerías y Misiones', kind: 'mission', code: '4207', title: 'Legendary Custom Jewelry (Misión Mall Rats)', zone: 'Vice City — Ocean Beach', subzone: 'Centro comercial de Ocean Beach · Billetes marcados en trastienda' },
       { id: 'xcode.marshals_jewelry', catGroup: 'Joyerías y Misiones', kind: 'fixed', code: '4688', title: "Marshal's Jewelry (Joyería Ocean Beach)", zone: 'Vice City — Ocean Beach', subzone: 'Junto a Lombank y Slinger en Ocean Beach' },
       { id: 'xcode.delights_club', catGroup: 'Misiones Historia', kind: 'mission', code: '2008', title: 'Delights Cabaret (Misión Afternoon Delight)', zone: 'Port Gellhorn / Kelly County', subzone: 'Oficina del gerente · Billetes marcados (SMS de Vicki)' },
       { id: 'xcode.sundown_pete', catGroup: 'Misiones Historia', kind: 'mission', code: '3718', title: "Sundown Private Airfield Hangar 3 (Recover Pete's Plane)", zone: 'Belville / Waning Sands / Leonard County', subzone: "Oficina puerta roja · Cocaína + 3.600 $ + rifle Pete's KZ-59" },
 
       // === 🔐 CAJAS FUERTES DE EXPLORACIÓN (CARTAS, DINERO Y OBJETOS) ===
-      { id: 'xcode.cottonmouth_trailer', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '44017', title: 'Caravana Abandonada Cottonmouth Lake (5 dígitos)', zone: 'Grassrivers / Hamlet', subzone: 'Bajo el microondas · Carta Los Santos Pounders (Laki Maivia) + cash' },
+      { id: 'xcode.cottonmouth_trailer', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '44017', title: 'Caravana Abandonada Cottonmouth Lake (5 dígitos)', zone: 'Grassrivers / Buckskin Swamp', subzone: 'Bajo el microondas · Carta Los Santos Pounders (Laki Maivia) + cash' },
       { id: 'xcode.deserted_emerald', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '23554', title: 'Deserted Home — Emerald Springs (5 dígitos)', zone: 'Port Gellhorn / Kelly County', subzone: 'Carta Los Santos Panic (Oro) + 500–600 $ · Código en tejado de la letrina' },
       { id: 'xcode.belville_laundromat', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '62412', title: 'Lavandería Abandonada Belville (5 dígitos)', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Caja reforzada de pared · Código escrito bajo carta coleccionable' },
-      { id: 'xcode.riquezas_meteor', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '80085', title: 'Riquezas Keys — Caja Reforzada (5 dígitos)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Contiene Meteorito raro' },
+      { id: 'xcode.riquezas_meteor', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '80085', title: 'Riquezas Keys — Caja Reforzada (5 dígitos)', zone: 'Key Lento / Leonida Keys', subzone: 'Contiene Meteorito raro' },
       { id: 'xcode.dalton_card_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '02605', title: 'Dalton Island — Caja Teclado (5 dígitos, 0 inicial)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Carta Vice City Manatees (Oro) + ~1.050 $' },
       { id: 'xcode.jacksons_tire', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '4242', title: "Jackson's Tire Co. — Caja Reforzada", zone: 'Vice City — Downtown', subzone: 'Carta Los Santos Panic (Plata) + efectivo' },
       { id: 'xcode.fast_cash_lc', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '3916', title: 'Fast Cash — Little Cuba (Oficina Superior)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Junto a Trouble & Strife en Little Cuba' },
@@ -5349,19 +5369,19 @@ window.GTAVI_DATA.PLAYLISTS = [
       { id: 'xcode.waning_sands_2', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '2407', title: 'Waning Sands — Caja Fuerte Grande #2', zone: 'Belville / Waning Sands / Leonard County', subzone: 'Segunda caja grande en Waning Sands' },
       { id: 'xcode.ob_manatees_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '1739', title: 'Ocean Beach — Caja Mediana Reforzada', zone: 'Vice City — Ocean Beach', subzone: 'Carta Vice City Manatees (Bronce) + efectivo' },
       { id: 'xcode.ob_medium_safe', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '0161', title: 'Ocean Beach — Caja Mediana Teclado (0 inicial)', zone: 'Vice City — Ocean Beach', subzone: 'Ocean Beach' },
-      { id: 'xcode.ambrosia_safe_1', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '6241', title: 'Ambrosía — Caja Reforzada Pequeña (Cocaína x2 + Cash)', zone: 'Ambrosía', subzone: 'Ambrosía' },
-      { id: 'xcode.ambrosia_safe_2', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '7468', title: 'Ambrosía — Caja Mediana Teclado', zone: 'Ambrosía', subzone: 'Ambrosía' },
+      { id: 'xcode.ambrosia_safe_1', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '6241', title: 'Ambrosía — Caja Reforzada Pequeña (Cocaína x2 + Cash)', zone: 'Ambrosía / Grayson', subzone: 'Ambrosía' },
+      { id: 'xcode.ambrosia_safe_2', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '7468', title: 'Ambrosía — Caja Mediana Teclado', zone: 'Ambrosía / Grayson', subzone: 'Ambrosía' },
       { id: 'xcode.downtown_med', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '3101', title: 'Downtown — Caja Mediana Teclado', zone: 'Vice City — Downtown', subzone: 'Downtown Vice City' },
       { id: 'xcode.salton_small', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '5721', title: 'Salton — Caja Pequeña / Pawn City (3562)', zone: 'Vice City — Balsero / Little Cuba', subzone: 'Salton · Pawn City reportado: 3562 (~1.000 $ + joyas)' },
       { id: 'xcode.stormy_backroom', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '7869', title: 'Stormy Back Room (Bayside / Vice City)', zone: 'Vice City — Bayside / Vice Beach / Islas', subzone: 'Trastienda de Stormy (reportado)' },
-      { id: 'xcode.stockyard_top', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '2217', title: 'Top-Floor Office — Stockyard', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Post-it en escritorio de la sala contigua' },
+      { id: 'xcode.stockyard_top', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '2217', title: 'Top-Floor Office — Stockyard', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Post-it en escritorio de la sala contigua' },
       { id: 'xcode.pg_trailer', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '5710', title: 'Port Gellhorn Trailer (Mesa de Trabajo)', zone: 'Port Gellhorn / Kelly County', subzone: 'Nota verde en mesa de trabajo' },
       { id: 'xcode.watson_small', catGroup: 'Cajas de Exploración', kind: 'fixed', code: '0135', title: 'Watson Bay — Caja Pequeña Teclado (0 inicial)', zone: 'Capri / Watson Bay / Mariana County', subzone: 'Carta Vice City Narcos (Bronce) + cash' },
-      { id: 'xcode.slum_rock_hamlet', catGroup: 'Cajas de Exploración', kind: 'random', code: '5454', displayCode: '5454 / 1046 / 9790', title: 'Cajas Grandes Reportadas (Rockridge / Hamlet / Slum House)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Rockridge: 5454 · Hamlet: 1046 · Slum House VC: 9790 (reportados)' },
+      { id: 'xcode.slum_rock_hamlet', catGroup: 'Cajas de Exploración', kind: 'random', code: '5454', displayCode: '5454 / 1046 / 9790', title: 'Cajas Grandes Reportadas (Rockridge / Hamlet / Slum House)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Rockridge: 5454 · Hamlet: 1046 · Slum House VC: 9790 (reportados)' },
 
       // === 💻 CONTRASEÑAS DE ORDENADORES ===
-      { id: 'xcode.pw_vanessa_laptop', catGroup: 'Contraseñas PC', kind: 'password', code: 'MuffinsQueen15', title: 'Portátil Apartamento Cap. 3 (Vanessa — ¡Perdible!)', zone: 'Vice City — Crosstown / La Perle / Stockyard', subzone: 'Muffins + Queen + 15 · Te da el código 92665 del garaje Del Rio Blvd (Growler rosa)' },
-      { id: 'xcode.pw_pelican_pc', catGroup: 'Contraseñas PC', kind: 'password', code: 'CLEAVES', title: 'Ordenador Lab Pelican Valley (Cangrejo Gigante)', zone: 'Leonida Keys (Key Lento / Mile Zero)', subzone: 'Tallado en las tablas del suelo · Da la pista para 0072 y puerta 0212 (Crabshack SMG)' }
+      { id: 'xcode.pw_vanessa_laptop', catGroup: 'Contraseñas PC', kind: 'password', code: 'MuffinsQueen15', title: 'Portátil Apartamento Cap. 3 (Vanessa — ¡Perdible!)', zone: 'Vice City — Rockridge / Crosstown / Stockyard', subzone: 'Muffins + Queen + 15 · Te da el código 92665 del garaje Del Rio Blvd (Growler rosa)' },
+      { id: 'xcode.pw_pelican_pc', catGroup: 'Contraseñas PC', kind: 'password', code: 'CLEAVES', title: 'Ordenador Lab Pelican Valley (Cangrejo Gigante)', zone: 'Key Lento / Leonida Keys', subzone: 'Tallado en las tablas del suelo · Da la pista para 0072 y puerta 0212 (Crabshack SMG)' }
     ];
 
     const D = window.GTAVI_DATA;
@@ -5404,6 +5424,30 @@ window.GTAVI_DATA.PLAYLISTS = [
       base.subChecks = (raw.subChecks && typeof raw.subChecks === 'object') ? { ...raw.subChecks } : {};
       base.counters = (raw.counters && typeof raw.counters === 'object') ? { ...raw.counters } : {};
       base.notes = (raw.notes && typeof raw.notes === 'object') ? { ...raw.notes } : {};
+      // Silent migration for deduplicated Easter Egg IDs and legacy Card Set subChecks so existing progress is preserved 100%
+      [
+        ['egg.giant_crab', 'egg.karkinos'],
+        ['egg.dexter_apartment', 'egg.dexter']
+      ].forEach(([oldId, newId]) => {
+        if (base.checks[oldId] === true && base.checks[newId] === undefined) {
+          base.checks[newId] = true;
+        }
+        delete base.checks[oldId];
+        if (typeof base.notes[oldId] === 'string' && base.notes[oldId].trim()) {
+          if (!base.notes[newId]) base.notes[newId] = base.notes[oldId];
+          else if (!base.notes[newId].includes(base.notes[oldId])) base.notes[newId] += '\n' + base.notes[oldId];
+        }
+        delete base.notes[oldId];
+      });
+      [
+        ['c100.cards::set1', 'card.backyard_wrestling'],
+        ['c100.cards::set2', 'card.delights']
+      ].forEach(([oldSid, newCardId]) => {
+        if (base.subChecks[oldSid] === true && base.checks[newCardId] === undefined) {
+          base.checks[newCardId] = true;
+        }
+        delete base.subChecks[oldSid];
+      });
       base.customTasks = Array.isArray(raw.customTasks) ? raw.customTasks : [];
       base.customPins = Array.isArray(raw.customPins) ? raw.customPins.filter(p => p && typeof p.gx === 'number' && typeof p.gy === 'number') : [];
       base.lastSaved = raw.lastSaved || null;
@@ -5740,7 +5784,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       'garage.southside_storage': '1010',
       'egg.rumba': '010317',
       'veh.thrax_node': '8554013',
-      'egg.giant_crab': '0072'
+      'egg.karkinos': '0072'
     };
 
     function isItemNight(item) {
@@ -5774,6 +5818,15 @@ window.GTAVI_DATA.PLAYLISTS = [
       const sc = String(item.safeCode || '');
       const m = sc.match(/\b(\d{4,7})\b/);
       return m ? m[1] : '';
+    }
+
+    function canFocusItemOnMap(item) {
+      if (!item || item.hideOnMap || item.tab === 'achievements') return false;
+      if (item.isCustomPin || (typeof item.gx === 'number' && typeof item.gy === 'number')) return true;
+      const id = String(item.id || '');
+      if (!id || id.startsWith('c100.') || id.startsWith('ach.') || id.startsWith('cht.') || id.startsWith('miss.') || id.startsWith('ctrl.') || id.startsWith('card.') || id.startsWith('xcode.')) return false;
+      if (!item.zone || item.zone === 'Todo Leonida (Múltiples Zonas)') return false;
+      return !!resolveItemCoords(item);
     }
 
     function classifyPill(text, isPrimary = false) {
@@ -5850,12 +5903,15 @@ window.GTAVI_DATA.PLAYLISTS = [
       const kentonSetsDone = D.KENTON_WRECKS.filter(w => w.countsForSet && sDone(w.id, false)).length;
       const underwaterCount = sCounter('c100.underwater', 1);
 
-      // Bret Target Decks (15)
+      // Bret Target Decks (15) & Bret Unique Snapmatic Animals (9 + 2 secrets)
       const bretDone = D.BRET_DECKS.filter(b => sDone(b.id, false)).length;
-      const bretUniqueDone = sDone('bret.13', false) || sDone('bret.14', false) || sDone('bret.15', false);
+      const bretUniqueDone = (D.SNAPMATIC_ANIMALS || [])
+        .filter(sa => !(sa.typeTag || '').startsWith('Secreto'))
+        .some(sa => sDone(sa.id, false))
+        || sDone('bret.13', false) || sDone('bret.14', false) || sDone('bret.15', false);
       const animalsCount = sCounter('c100.animals', 23);
 
-      // Collections: 18 Card Sets (15 for 100%, 3 for Don't Touch My Deck), 10 Meditation Spots (18 sessions), 7 Unique Playlist Posters
+      // Collections: 18 Card Sets (15 for 100%, 3 for Don't Touch My Deck), 10 Meditation Spots (18 sessions), 7 Unique Playlist Posters (2 groups)
       const cardSetsChecked = (D.CARD_SETS || []).filter(cs => sDone(cs.id, false)).length;
       const legacyCardSets = ['c100.cards::set1', 'c100.cards::set2', 'c100.cards::set3']
         .filter(sid => sSubDone(sid, false)).length;
@@ -5877,6 +5933,12 @@ window.GTAVI_DATA.PLAYLISTS = [
       });
       const playlistsDone = (D.PLAYLISTS || []).filter(p => sDone(p.id, false)).length;
       const playlistsTotal = (D.PLAYLISTS || []).length;
+      const playlistGroups = [...new Set((D.PLAYLISTS || []).map(p => p.playlist))];
+      const uniquePlaylistsDone = playlistGroups.filter(grp => {
+        const grpItems = (D.PLAYLISTS || []).filter(p => p.playlist === grp);
+        return grpItems.length > 0 && grpItems.every(p => sDone(p.id, false));
+      }).length;
+      const uniquePlaylistsTotal = playlistGroups.length;
 
       // Vehicles & Easter Eggs
       const ffCars = D.VEHICLES.filter(v => v.category.startsWith('Fast'));
@@ -5928,6 +5990,9 @@ window.GTAVI_DATA.PLAYLISTS = [
           done = cur >= item.target;
         } else if (item.id === 'c100.meditation') {
           cur = Math.min(item.target, Math.max(sCounter(item.id, item.defaultCount), meditationsDone));
+          done = cur >= item.target;
+        } else if (item.id === 'c100.playlists') {
+          cur = Math.min(item.target, Math.max(sCounter(item.id, item.defaultCount), uniquePlaylistsDone));
           done = cur >= item.target;
         } else {
           cur = sCounter(item.id, item.defaultCount);
@@ -5986,7 +6051,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         'ach.lone_rider': { unlocked: sSubDone('ach.lone_rider::m5', false) || !!achChecklistMap['ach.lone_rider']?.complete, reason: 'Misión Hometown Heroes (Billy)' },
         'ach.supply_demand': { unlocked: sDone('randy.truffade_thrax', false) || randyDone >= randyTotal || sSubDone('ach.supply_demand::m5', false), reason: 'Delivery Day / Randy' },
         'ach.spin_on_this': { unlocked: sSubDone('ach.spin_on_this::m2', false) || !!achChecklistMap['ach.spin_on_this']?.complete, reason: 'Misión Spin On This (Tyrone)' },
-        'ach.fair_game': { unlocked: bretUniqueDone, reason: 'Animal Único de Bret (#13–15)' },
+        'ach.fair_game': { unlocked: bretUniqueDone, reason: 'Animal Único de Bret (Snapmatic/#13–15)' },
         'ach.baited_tackle': { unlocked: sDone('garage.scuttlebutt', false), reason: 'Garaje Scuttlebutt (Pesca Cal)' },
         'ach.max_withdrawal': { unlocked: vaultsDone >= 5, reason: '5/8 Cámaras Acorazadas' },
         'ach.pest_control': { unlocked: allGangsHitOnce || pestChecklistDone || gangEffective >= 39, reason: '1+ Op. en cada banda (9/9)' },
@@ -6092,6 +6157,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         bretDone, animalsCount,
         cardSetsDone, cardSetsTotal: (D.CARD_SETS || []).length,
         meditationsDone, medSpotsComplete, playlistsDone, playlistsTotal,
+        uniquePlaylistsDone, uniquePlaylistsTotal,
         ffDone, ffTotal: ffCars.length, vehDone, vehTotal,
         weaponsDone, weaponsTotal,
         styleDone, styleTotal, moneyDone, moneyTotal,
@@ -6332,6 +6398,51 @@ window.GTAVI_DATA.PLAYLISTS = [
           done: !!stA?.done, mapUrl: D.MAPS.leonida_mapgenie, guide: a.guide, summary: a.summary || a.guide
         });
       });
+      (D.CHECKLIST_100 || []).forEach(ci => {
+        const stC = (metrics.c100Map && metrics.c100Map[ci.id]) || { cur: 0, target: ci.target, done: false };
+        list.push({
+          id: ci.id, section: '100% Oficial', tab: 'checklist100',
+          title: ci.title, zone: ci.zone, subzone: ci.group,
+          badge: stC.done ? '✓ Completo' : `${stC.cur}/${ci.target}`,
+          isMulti: ci.type !== 'check', linkFold: ci.linkFold || '', hideOnMap: true,
+          done: !!stC.done, mapUrl: ci.mapUrl || D.MAPS.leonida_mapgenie, summary: ci.summary, guide: ci.guide
+        });
+      });
+      (D.CARD_SETS || []).forEach(cs => {
+        list.push({
+          id: cs.id, section: 'Cartas Coleccionables', tab: 'collections', linkFold: 'col.cards',
+          title: `${cs.title} (${cs.cards} cartas)`, zone: 'Todo Leonida (Múltiples Zonas)', subzone: cs.tier,
+          badge: cs.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)', hideOnMap: true,
+          done: sDone(cs.id, false), mapUrl: D.MAPS.leonida_mapgenie, summary: cs.tier, guide: cs.guide
+        });
+      });
+      (D.CHAPTER_MISSABLES || []).forEach(cm => {
+        list.push({
+          id: cm.id, section: 'Guía Anti-Perdibles', tab: 'guides',
+          title: cm.title, zone: cm.zone, subzone: `Límite: ${cm.deadline}`,
+          badge: '⚠️ Perdible', prereq: cm.deadline, hideOnMap: true,
+          done: sDone(cm.id, false), mapUrl: D.MAPS.leonida_gtabase, summary: cm.chapter, guide: cm.guide
+        });
+      });
+      (D.CHEATS || []).forEach(c => {
+        const stC = metrics.cheatsAutoMap && metrics.cheatsAutoMap[c.id];
+        list.push({
+          id: c.id, section: `Trucos (${(D.CHEATS || []).length})`, tab: 'cheats',
+          title: c.name, zone: 'Todo Leonida (Múltiples Zonas)', subzone: c.unlock,
+          badge: c.cat, safeCode: c.code || '', hideOnMap: true,
+          done: !!(stC && stC.done), mapUrl: D.MAPS.leonida_mapgenie, summary: c.unlock,
+          guide: `Desbloqueo: ${c.unlock}\n${c.effect}`
+        });
+      });
+      (D.CONTROLS_GUIDE || []).forEach((ctrl, idx) => {
+        list.push({
+          id: `ctrl.${idx}`, section: 'Controles Ocultos', tab: 'guides', linkFold: 'guides.controls',
+          title: ctrl.title, zone: 'Todo Leonida (Múltiples Zonas)',
+          subzone: `PS5: ${ctrl.ps5} · Xbox: ${ctrl.xbox}`,
+          badge: ctrl.cat, isMulti: true, hideOnMap: true,
+          done: false, mapUrl: D.MAPS.leonida_mapgenie, summary: ctrl.cat, guide: ctrl.desc
+        });
+      });
       (st.customTasks || []).forEach(ct => {
         list.push({
           id: ct.id, section: 'Mis Objetivos', tab: 'resumen',
@@ -6526,14 +6637,15 @@ window.GTAVI_DATA.PLAYLISTS = [
         id, title, zone, subzone = '', badge = '', extraBadges = [],
         done = false, mapUrl = D.MAPS.leonida_mapgenie, altMapUrl = '', videoUrl = '',
         summary = '', guide = '', hideCheckbox = false, customControlsHtml = '',
-        isCustom = false, safeCode = '', time = '', prereq = '', cat = '', tab = ''
+        isCustom = false, isCustomPin = false, hideOnMap = false, gx = undefined, gy = undefined,
+        safeCode = '', time = '', prereq = '', cat = '', tab = ''
       } = opts;
       const note = getNote(id);
       const isOpen = expandAllGuides ? !collapsedCards.has(id) : expandedCards.has(id);
       const zoneShort = zone ? zone.replace('Vice City — ', 'VC · ') : '';
       const copyCode = extractCopyCode({ id, safeCode });
       const spoilerMasked = isItemSpoiler({ id, cat, prereq });
-      const canFocusMap = zone && zone !== 'Todo Leonida (Múltiples Zonas)' && !id.startsWith('c100.') && !id.startsWith('ach.') && !id.startsWith('cht.') && !id.startsWith('miss.');
+      const canFocusMap = canFocusItemOnMap({ id, zone, cat, tab, hideOnMap, isCustomPin, gx, gy });
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
 
       const allExtra = extraBadges.filter(Boolean);
@@ -6899,6 +7011,11 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div class="cards-grid">
               ${all.map(item => renderItemCard({
                 id: item.id,
+                tab: item.tab,
+                hideOnMap: !!item.hideOnMap,
+                isCustomPin: !!item.isCustomPin,
+                gx: item.gx,
+                gy: item.gy,
                 title: item.title,
                 zone: item.zone,
                 subzone: item.subzone,
@@ -6915,9 +7032,9 @@ window.GTAVI_DATA.PLAYLISTS = [
                 videoUrl: item.videoUrl || '',
                 summary: item.summary,
                 guide: item.guide,
-                customControlsHtml: item.isMulti ? `
-                  <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
-                    Ir a ${esc(item.section)} para marcar medallas/carreras →
+                customControlsHtml: (item.isMulti || item.hideOnMap || item.tab === 'achievements') ? `
+                  <button type="button" data-jump-tab="${esc(item.tab)}"${item.linkFold ? ` data-jump-fold="${esc(item.linkFold)}"` : ''} class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
+                    Abrir en ${esc(item.section)} →
                   </button>
                 ` : ''
               })).join('')}
@@ -6928,7 +7045,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     function buildSessionPlan(m, mode = sessionPlanMode) {
-      const all = buildUnifiedItems(m).filter(it => !it.done && it.tab !== 'achievements' && it.tab !== 'custom_pin');
+      const all = buildUnifiedItems(m).filter(it => !it.done && !it.hideOnMap && it.tab !== 'achievements' && it.tab !== 'custom_pin');
       let pool = [];
       let subtitle = '';
       if (mode === 'stats') {
@@ -6989,13 +7106,14 @@ window.GTAVI_DATA.PLAYLISTS = [
         { tab: 'randy', title: 'Lista de Randy', val: `${m.randyDone} / ${m.randyTotal}`, cur: m.randyDone, max: m.randyTotal, note: randyLeft === 0 ? '¡Lista completada! (Delivery Day)' : `${randyLeft} restante${randyLeft === 1 ? '' : 's'} (todos detallados)` },
         { tab: 'garages', title: 'Garajes Desbloqueables', val: `${m.garagesDone} / 18`, cur: m.garagesDone, max: 18, note: `Murales 1010: ${m.muralsDone}/5 · Comprables: ${m.purchasableGaragesDone}/8` },
         { tab: 'robberies', title: 'Cámaras y Bancos', val: `${m.vaultsDone}/8 · ${m.banksDone}/22 · ${m.loansDone}/7`, cur: m.vaultsDone + m.banksDone + m.loansDone, max: 37, note: 'Incluye códigos copiables en 1 clic' },
-        { tab: 'gangs', title: 'Operaciones de Banda', val: `${m.gangEffective} / 39`, cur: m.gangEffective, max: 39, note: '7 bandas + códigos confirmados' },
+        { tab: 'gangs', title: 'Operaciones de Banda', val: `${m.gangEffective} / 39`, cur: m.gangEffective, max: 39, note: '9 bandas + códigos confirmados' },
         { tab: 'ranges_drones', title: 'Tiro (Oro) + Drones', val: `${m.rangeGoldsDone}/42 · ${m.dronesDone}/42`, cur: m.rangeGoldsDone + m.dronesDone, max: 84, note: `Sedes dron ganadas: ${m.droneVenuesWon}/14` },
         { tab: 'diving', title: 'Kenton + Submarinos', val: `${m.kentonSetsDone}/5 · ${m.underwaterCount}/33`, cur: m.kentonSetsDone + m.underwaterCount, max: 38, note: '8 pecios, 45 reliquias y arpón' },
         { tab: 'hunting', title: 'Bret + Animales', val: `${m.bretDone}/15 · ${m.animalsCount}/100`, cur: m.bretDone + m.animalsCount, max: 115, note: animalsLeft === 0 ? '100 animales estudiados ✓' : `Faltan ${animalsLeft} animales · Bret (Jason)` },
-        { tab: 'collections', title: 'Cartas · Medit. · Posters', val: `${m.cardSetsDone}/15 · ${m.meditationsDone}/18 · ${m.playlistsDone}/7`, cur: Math.min(15, m.cardSetsDone) + m.meditationsDone + m.playlistsDone, max: 40, note: '18 sets cartas + 10 meditaciones + 2 playlists' },
+        { tab: 'collections', title: 'Cartas · Medit. · Playlists', val: `${m.cardSetsDone}/15 · ${m.meditationsDone}/18 · ${m.uniquePlaylistsDone}/2`, cur: Math.min(15, m.cardSetsDone) + m.meditationsDone + m.playlistsDone, max: 40, note: '18 sets cartas + 10 meditaciones + 2 playlists' },
         { tab: 'vehicles', title: 'Coches Top y F&F', val: `${m.vehDone} / ${m.vehTotal}`, cur: m.vehDone, max: m.vehTotal, note: `Top 10 Standout + ${m.ffDone}/${m.ffTotal} Fast & Furious` },
-        { tab: 'weapons', title: 'Armas Únicas Standout', val: `${m.weaponsDone} / ${m.weaponsTotal}`, cur: m.weaponsDone, max: m.weaponsTotal, note: '15 perdibles/secretas + 8 de tiendas' },
+        { tab: 'weapons', title: 'Armas Únicas Standout', val: `${m.weaponsDone} / ${m.weaponsTotal}`, cur: m.weaponsDone, max: m.weaponsTotal, note: '15 perdibles/secretas + 8 tiendas + 3 virales' },
+        { tab: 'easter_eggs', title: '🥚 Easter Eggs y Secretos', val: `${m.eggsDone} / ${m.eggsTotal}`, cur: m.eggsDone, max: m.eggsTotal, note: 'Mejoras permanentes + secretos' },
         { tab: 'style_money', title: 'Ropa, Máscaras y Dinero', val: `${m.styleDone}/${m.styleTotal} · ${m.moneyDone}/${m.moneyTotal}`, cur: m.styleDone + m.moneyDone, max: m.styleTotal + m.moneyTotal, note: 'Trajes tácticos, máscaras y farmeo 205k $' },
         { tab: 'cheats', title: '61 Trucos + Controles', val: `${m.cheatsDone} / ${m.cheatsTotal}`, cur: m.cheatsDone, max: m.cheatsTotal, note: `21 códigos D-Pad + ${m.missablesDone}/${m.missablesTotal} anti-perdibles` },
         { tab: 'achievements', title: 'Logros / Gamerscore', val: `${m.achDone}/55 (${m.achG}G)`, cur: m.achDone, max: 55, note: `${m.achAutoCount} auto-desbloqueados · ${m.achG}/1000G` }
@@ -7124,8 +7242,8 @@ window.GTAVI_DATA.PLAYLISTS = [
             <h4 class="text-xs sm:text-sm font-bold">⚠️ Mecánicas Clave y Recordatorios Anti-Error</h4>
             <ul class="text-xs xl:text-sm leading-relaxed space-y-1.5 list-disc pl-4 text-[var(--foreground)]">
               <li><strong>Trucos:</strong> Deshabilitan logros y guardado en la ranura activa. Crea SIEMPRE una ranura manual aparte antes de usarlos.</li>
-              <li><strong>Perdibles de Cap. 1:</strong> recoge el <em>Ron de Shirley</em> (salud permanente) y medita en la terraza de la casa de Jason antes de avanzar de capítulo.</li>
-              <li><strong>Logros auto-vinculados (32/55):</strong> marcar Historia, 5 Cámaras, 8 Garajes comprables, 42 Oros de Tiro, 14 Drones, Mansion Thrax, Bret, Abducción o el 100% los desbloquea solos.</li>
+              <li><strong>Perdibles de Cap. 1:</strong> recoge el <em>Ron de Shirley</em> (salud permanente) antes de avanzar de capítulo. <em>(La meditación tutorial de casa de Jason NO es obligatoria para Positive Mental Attitude ni bloquea el 100%).</em></li>
+              <li><strong>Logros auto-vinculados (39/55):</strong> marcar Historia, 5 Cámaras, 8 Garajes comprables, 42 Oros de Tiro, 14 Drones, Mansion Thrax, Bret, Abducción o el 100% los desbloquea solos.</li>
               <li><strong>Traje de buceo y Arpón:</strong> El traje se quita al pisar tierra firme. Arpón permanente con Jimmy el Borracho (02:00–04:00 AM, ≥ 5 $).</li>
               <li><strong>Bret Vogel es exclusivo de Jason:</strong> Cambia a Jason para recibir y entregar sus 15 listas de caza.</li>
             </ul>
@@ -7162,7 +7280,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           <div class="pt-1 flex flex-wrap items-center gap-1.5">
             <button type="button" data-jump-tab="zonas" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">🗺️ Mapa Real HD</button>
             <button type="button" data-open-copilot="route" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--secondary)] font-semibold cursor-pointer">🎯 Modo Copiloto</button>
-            <button type="button" data-open-codes="1" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] font-medium cursor-pointer">🔑 85 Códigos</button>
+            <button type="button" data-open-codes="1" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] font-medium cursor-pointer">🔑 ${collectAllCodes(m).length} Códigos</button>
             <button type="button" data-jump-tab="style_money" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] font-medium cursor-pointer">👕 Ropa y Dinero</button>
           </div>
         </section>
@@ -7275,6 +7393,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       'garage.domestic_timbers':      [-2502, 763],
       'garage.scuttlebutt':           [-3836, -5911],
       'garage.paradise_ue':           [-4088, -2424],
+      'garage.mcclane':               [-2535, -3300],
+      'garage.southside_storage':     [-1510, -1315],
 
       // === MURALES 1010 (5/5 EXACTOS) ===
       'mural.privatized':             [1386, 1373],
@@ -7429,6 +7549,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       'veh.beer_monster':             [-3855, 4978],
       'veh.raul_tempesta':            [-2502, 763],
       'veh.vanessa_growler':          [-943, 1486],
+      'veh.cheetah_1010':             [-1510, -1315],
 
       // === ARMAS ÚNICAS Y TIENDAS (22/26 EXACTOS) ===
       'wpn.donnie_revolver':          [-2658, -5881],
@@ -7479,9 +7600,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       'egg.arthur_hat':               [-6535, 3782],
       'egg.belville_sa':              [-1480, 2935],
       'egg.horse_monument':           [-4990, 5127],
-      'egg.giant_crab':               [-3736, -3098],
       'egg.talking_parrot':           [-2479, -5968],
-      'egg.dexter_apartment':         [1424, 2198],
       'egg.vercetti_estate':          [906, 661],
       'egg.mile_zero_base':           [-6957, -7104],
       'egg.strip_clubs_3':            [-671, 468],
@@ -7854,16 +7973,17 @@ window.GTAVI_DATA.PLAYLISTS = [
                 ${lMedDone ? '✓ Lucía' : '○ Lucía'}
               </button>
             ` : (item.id.startsWith('vault.') ? (() => {
+              const pm = computeMetrics();
               const bigBankId = 'bank.big_' + item.id.slice(6);
               const bigBankDone = isDone(bigBankId, false);
               return `
                 <button type="button" id="btnHdPopupToggle"
                   class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${item.done ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
-                  ${item.done ? '✓ Cámara (0/8)' : '○ Cámara (0/8)'}
+                  ${item.done ? `✓ Cámara (${pm.vaultsDone}/8)` : `○ Cámara (${pm.vaultsDone}/8)`}
                 </button>
                 <button type="button" id="btnHdPopupBankToggle" data-bank-id="${esc(bigBankId)}"
                   class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
-                  ${bigBankDone ? '✓ Banco (0/22)' : '○ Banco (0/22)'}
+                  ${bigBankDone ? `✓ Banco (${pm.banksDone}/22)` : `○ Banco (${pm.banksDone}/22)`}
                 </button>
               `;
             })() : (item.isMulti ? `
@@ -7975,6 +8095,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       const jumpBtn = pop.querySelector('[data-popup-jump]');
       if (jumpBtn) jumpBtn.addEventListener('click', () => {
         activeTab = jumpBtn.dataset.popupJump;
+        ensureTabGroupOpen(activeTab);
+        if (item.linkFold) setFoldOpen(item.linkFold, true);
         safeSet('gtavi_panel_active_tab', activeTab);
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8690,7 +8812,8 @@ window.GTAVI_DATA.PLAYLISTS = [
               </button>
             </div>
           ` : ''}
-          <!-- Category Filter Chips -->
+          ${realMapEngine !== 'synced_hd' ? `
+          <!-- Category Filter Chips (only when external iframe engine is active) -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${LEONIDA_MAP_CATS.map(c => {
               const on = mapCatFilter === c.id;
@@ -8707,6 +8830,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               `;
             }).join('')}
           </div>
+          ` : ''}
 
           <!-- Compact Zone Selector Grid -->
           <div class="zones-grid">
@@ -8794,11 +8918,6 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     function renderChecklist100(m) {
       const groups = ['Historia y Tareas', 'Exploración y Actividades', 'Descubrimiento'];
-      const cardSets = [
-        { sid: 'c100.cards::set1', label: 'Set 1: Backyard Wrestling (12)' },
-        { sid: 'c100.cards::set2', label: 'Set 2: Delights (18)' },
-        { sid: 'c100.cards::set3', label: 'Set 3: 3ª Colección completa' }
-      ];
       const c100Complete = m.c100Total > 0 && m.c100Completed >= m.c100Total;
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 ${c100Complete ? 'card-completed' : ''}">
@@ -8842,22 +8961,24 @@ window.GTAVI_DATA.PLAYLISTS = [
                 if (item.type === 'counter') {
                   ctrl = renderCounterControl(item.id, st.cur, item.target, item.step || 1, item.id.includes('fenced') ? ' $' : '');
                   if (item.id === 'c100.cards') {
+                    const cardShortcuts = [
+                      { attr: 'data-toggle-id="card.backyard_wrestling"', chk: isDone('card.backyard_wrestling', false), label: 'Set 1: Backyard Wrestling (12)' },
+                      { attr: 'data-toggle-id="card.delights"', chk: isDone('card.delights', false), label: 'Set 2: Delights (18)' },
+                      { attr: 'data-subtoggle-id="c100.cards::set3"', chk: isSubDone('c100.cards::set3', false) || m.cardSetsDone >= 3, label: 'Set 3: 3ª Colección completa' }
+                    ];
                     ctrl += `
                       <div class="mt-2.5 pt-2 border-t border-[var(--card-border)] space-y-1.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <div class="text-[11px] text-[var(--muted-foreground)] font-medium">Sets completos (<em>Don't Touch My Deck</em> 30G = 3 sets · 100% = 15/18): <strong>${m.cardSetsDone}/15</strong></div>
-                          <button type="button" data-jump-tab="collections" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">🃏 Ver los 18 sets →</button>
+                          <button type="button" data-jump-tab="collections" data-jump-fold="col.cards" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">🃏 Ver los 18 sets →</button>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
-                          ${cardSets.map(cs => {
-                            const chk = isSubDone(cs.sid, false);
-                            return `
-                              <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] cursor-pointer select-none">
-                                <input type="checkbox" data-subtoggle-id="${esc(cs.sid)}" ${chk ? 'checked' : ''} class="w-3.5 h-3.5" />
-                                <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(cs.label)}</span>
-                              </label>
-                            `;
-                          }).join('')}
+                          ${cardShortcuts.map(cs => `
+                            <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] cursor-pointer select-none">
+                              <input type="checkbox" ${cs.attr} ${cs.chk ? 'checked' : ''} class="w-3.5 h-3.5" />
+                              <span class="${cs.chk ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(cs.label)}</span>
+                            </label>
+                          `).join('')}
                         </div>
                       </div>
                     `;
@@ -8865,7 +8986,28 @@ window.GTAVI_DATA.PLAYLISTS = [
                     ctrl += `
                       <div class="mt-2 pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] text-[var(--muted-foreground)]">Sesiones detalladas (Jason + Lucía): <strong>${m.meditationsDone}/18</strong></span>
-                        <button type="button" data-jump-tab="collections" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">🧘 Abrir los 10 puntos →</button>
+                        <button type="button" data-jump-tab="collections" data-jump-fold="col.meds" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">🧘 Abrir los 10 puntos →</button>
+                      </div>
+                    `;
+                  } else if (item.id === 'c100.playlists') {
+                    ctrl += `
+                      <div class="mt-2 pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-[var(--muted-foreground)]">Playlists detalladas: <strong>${m.uniquePlaylistsDone}/${m.uniquePlaylistsTotal} playlists · ${m.playlistsDone}/${m.playlistsTotal} pósters</strong></span>
+                        <button type="button" data-jump-tab="collections" data-jump-fold="col.playlists" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">🎵 Ver pósters WAiNK →</button>
+                      </div>
+                    `;
+                  } else if (item.id === 'c100.styles') {
+                    ctrl += `
+                      <div class="mt-2 pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-[var(--muted-foreground)]">Trajes secretos, máscaras y looks: <strong>${m.styleDone}/${m.styleTotal}</strong></span>
+                        <button type="button" data-jump-tab="style_money" data-jump-fold="sm.style" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">👕 Ver guía Estilo →</button>
+                      </div>
+                    `;
+                  } else if (item.id === 'c100.vehicles_fenced') {
+                    ctrl += `
+                      <div class="mt-2 pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-[var(--muted-foreground)]">Guía Moses (Cap. 2), Pay 'n' Spray y Lista Randy</span>
+                        <button type="button" data-jump-tab="style_money" data-jump-fold="sm.money" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer font-semibold">💸 Ver guía Peristas →</button>
                       </div>
                     `;
                   }
@@ -9041,7 +9183,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <strong class="text-[var(--foreground)]">💰 Potencial total:</strong>
             <span>8 Cámaras: <strong class="text-[var(--success)]">1.230.000 $</strong></span>
             <span>· 14 Bancos peq.: <strong class="text-[var(--success)]">355.000 $</strong></span>
-            <span>· 35 Smash 'n' Grab: <strong class="text-[var(--success)]">582.000 $</strong></span>
+            <span>· 35 Smash 'n' Grab (34 para 100%): <strong class="text-[var(--success)]">582.000 $</strong></span>
             <span>· 10 Alijos: <strong class="text-[var(--success)]">49.685 $</strong></span>
           </div>
         </div>
@@ -9096,7 +9238,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-open-codes="1"
                 class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">
-                🔑 85 Códigos
+                🔑 ${collectAllCodes(m).length} Códigos
               </button>
               <a href="${D.MAPS.banks_guide}" target="_blank" rel="noopener noreferrer"
                 class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:underline font-medium">
@@ -9349,6 +9491,8 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         </section>
 
+        ${(ranges.length > 0 || drones.length > 0) ? renderFoldControls('2 bloques de tiro y drones') : ''}
+
         ${ranges.length > 0 ? renderFold('rd.ranges', '🔫 Galerías de Tiro — Griffin (18 Oros) y Rodgers Ranch (24 Oros)', `${m.rangeGoldsDone}/42`, rangesBody, {
           defaultOpen: true,
           completed: m.rangeGoldsDone >= 42,
@@ -9401,6 +9545,8 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         </section>
 
+        ${(wrecks.length > 0 || guides.length > 0) ? renderFoldControls('2 bloques de buceo y Kenton') : ''}
+
         ${wrecks.length > 0 ? renderFold(
           'diving.wrecks',
           '🏴‍☠️ Los 8 Naufragios y sus 45 Reliquias',
@@ -9439,6 +9585,66 @@ window.GTAVI_DATA.PLAYLISTS = [
       const snapDone = snapList.filter(sa => isDone(sa.id, false)).length;
       const snapFiltered = snapList.filter(sa => matchesFilters({ ...sa, done: isDone(sa.id, false) }));
       const decks = D.BRET_DECKS.filter(b => matchesFilters({ ...b, done: isDone(b.id, false) }));
+      const regularDecks = decks.filter(b => b.num <= 12);
+      const uniqueDecks = decks.filter(b => b.num >= 13);
+
+      const snapBody = `
+        <div class="cards-grid">
+          ${snapFiltered.map(sa => renderItemCard({
+            id: sa.id,
+            title: sa.title,
+            zone: sa.zone,
+            subzone: sa.subzone,
+            badge: sa.typeTag,
+            extraBadges: [sa.payout, sa.delivery],
+            done: isDone(sa.id, false),
+            mapUrl: sa.mapUrl,
+            guide: sa.guide
+          })).join('')}
+        </div>
+      `;
+
+      const decksBody = `
+        <div class="space-y-3">
+          ${regularDecks.length > 0 ? `
+            <div class="cards-grid">
+              ${regularDecks.map(b => renderItemCard({
+                id: b.id, title: b.title, zone: b.zone,
+                subzone: `Objetivos: ${b.animals}`,
+                badge: `Lista ${b.num}/15`,
+                done: isDone(b.id, false),
+                mapUrl: b.mapUrl, guide: b.guide
+              })).join('')}
+            </div>
+          ` : ''}
+          ${uniqueDecks.length > 0 ? `
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold">★ Listas #13–#15 (Animales Únicos — sincronizados con el bloque Snapmatic arriba)</span>
+                <button type="button" data-open-fold="hunting.snapmatic"
+                  class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--link)] hover:opacity-90 font-semibold cursor-pointer">
+                  Ver ficha arriba ↑
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                ${uniqueDecks.map(b => {
+                  const done = isDone(b.id, false);
+                  return `
+                    <label class="flex items-start gap-2 p-2 rounded-lg border ${done ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)] bg-[var(--card)]/50 hover:bg-[var(--secondary)]/40'} text-xs cursor-pointer transition-colors">
+                      <input type="checkbox" data-toggle-id="${esc(b.id)}" ${done ? 'checked' : ''} class="mt-0.5 w-3.5 h-3.5 shrink-0 rounded" />
+                      <span class="min-w-0 flex-1 leading-snug">
+                        <span class="font-semibold block ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(b.title)}</span>
+                        <span class="text-[11px] text-[var(--muted-foreground)]">${esc(b.animals)}</span>
+                      </span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -9463,48 +9669,36 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         </section>
 
-        ${snapFiltered.length > 0 ? `
-          <section class="space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div>
-                <h3 class="text-sm font-bold">🐾 Los 11 Animales Únicos Snapmatic y Secretos (${snapDone}/${snapList.length} · hasta ~192.000 $)</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">
-                  Solo <strong>Pantera (#13), Coyote (#14) y Zorro Blanco (#15)</strong> son obligatorios para el 100 %. Los otros 6 de Bret + 2 secretos (Karkinos y Pantera con Collar) son opcionales, pero completan el desafío <em>Legendary Hunter</em> (8 únicos), suman a 100 Animales y pagan una fortuna. <strong>No aparecen si llueve</strong> y los 9 de Bret requieren su pista por SMS.
-                </p>
-              </div>
-              ${snapDone >= snapList.length ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado · ${snapDone}/${snapList.length}</span>` : ''}
-            </div>
-            <div class="cards-grid">
-              ${snapFiltered.map(sa => renderItemCard({
-                id: sa.id,
-                title: sa.title,
-                zone: sa.zone,
-                subzone: sa.subzone,
-                badge: sa.typeTag,
-                extraBadges: [sa.payout, sa.delivery],
-                done: isDone(sa.id, false),
-                mapUrl: sa.mapUrl,
-                guide: sa.guide
-              })).join('')}
-            </div>
-          </section>
-        ` : ''}
+        ${(snapFiltered.length > 0 || decks.length > 0) ? renderFoldControls('2 bloques de caza') : ''}
 
-        <section class="space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <h3 class="text-sm font-bold">🎯 Las 15 Target Decks de Bret Vogel (12 Multi-Animal + 3 Únicos)</h3>
-            ${m.bretDone >= 15 ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado · 15/15</span>` : ''}
+        ${snapFiltered.length > 0 ? renderFold(
+          'hunting.snapmatic',
+          `🐾 Los 11 Animales Únicos Snapmatic y Secretos (hasta ~192.000 $)`,
+          `${snapDone}/${snapList.length}`,
+          snapBody,
+          {
+            defaultOpen: true,
+            completed: snapDone >= snapList.length,
+            subtitle: 'Solo Pantera (#13), Coyote (#14) y Zorro Blanco (#15) son obligatorios para el 100 %. No salen si llueve.'
+          }
+        ) : ''}
+
+        ${decks.length > 0 ? renderFold(
+          'hunting.decks',
+          '🎯 Las 15 Target Decks de Bret Vogel (12 Multi-Animal + 3 Únicos)',
+          `${m.bretDone}/15`,
+          decksBody,
+          {
+            defaultOpen: false,
+            completed: m.bretDone >= 15
+          }
+        ) : ''}
+
+        ${snapFiltered.length === 0 && decks.length === 0 ? `
+          <div class="p-6 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            No se encontraron animales ni listas de caza que coincidan con los filtros actuales.
           </div>
-          <div class="cards-grid">
-            ${decks.map(b => renderItemCard({
-              id: b.id, title: b.title, zone: b.zone,
-              subzone: `Objetivos: ${b.animals}`,
-              badge: b.num >= 13 ? '★ Animal Único (Fair Game)' : `Lista ${b.num}/15`,
-              done: isDone(b.id, false),
-              mapUrl: b.mapUrl, guide: b.guide
-            })).join('')}
-          </div>
-        </section>
+        ` : ''}
       `;
     }
 
@@ -9720,6 +9914,14 @@ window.GTAVI_DATA.PLAYLISTS = [
                 if (chkInfo && !st.done) extra.push(`📋 ${chkInfo.doneCount}/${chkInfo.target}`);
                 if (st.autoUnlocked) extra.push(`⚡ Auto · ${st.autoReason}`);
                 else if (st.autoReason) extra.push(`🔗 Auto: ${st.autoReason}`);
+                const linkBtn = a.linkTab ? `
+                  <div class="pt-1">
+                    <button type="button" data-jump-tab="${esc(a.linkTab)}"${a.linkFold ? ` data-jump-fold="${esc(a.linkFold)}"` : ''}${a.focusId ? ` data-jump-focus="${esc(a.focusId)}"` : ''}
+                      class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--link)] hover:opacity-90 font-semibold cursor-pointer">
+                      ${esc(a.linkLabel || 'Ir a sección relacionada →')}
+                    </button>
+                  </div>
+                ` : '';
                 return renderItemCard({
                   id: a.id, title: a.title, zone: a.zone, cat: a.cat,
                   badge: `${a.g}G`,
@@ -9729,7 +9931,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                   mapUrl: D.MAPS.leonida_mapgenie,
                   summary: a.summary || a.guide,
                   guide: a.guide,
-                  customControlsHtml: renderAchChecklist(a)
+                  customControlsHtml: renderAchChecklist(a) + linkBtn
                 });
               }).join('')}
             </div>
@@ -9803,11 +10005,18 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     function renderGuides(m) {
       const chapters = [...new Set((D.CHAPTER_MISSABLES || []).map(c => c.chapter))];
-      const ctrlCats = [...new Set((D.CONTROLS_GUIDE || []).map(c => c.cat))];
+      const q = searchQuery.trim().toLowerCase();
+      const visibleControls = (D.CONTROLS_GUIDE || []).filter(c => {
+        if (!q) return true;
+        return `${c.title} ${c.cat} ${c.ps5} ${c.xbox} ${c.desc}`.toLowerCase().includes(q);
+      });
+      const ctrlCats = [...new Set(visibleControls.map(c => c.cat))];
+      const totalCtrls = (D.CONTROLS_GUIDE || []).length;
+
       const controlsBody = `
         <div class="space-y-4">
           ${ctrlCats.map(cat => {
-            const list = D.CONTROLS_GUIDE.filter(c => c.cat === cat);
+            const list = visibleControls.filter(c => c.cat === cat);
             return `
               <div class="space-y-2">
                 <h4 class="text-xs sm:text-sm font-bold px-0.5 text-[var(--primary)]">${esc(cat)}</h4>
@@ -9828,6 +10037,45 @@ window.GTAVI_DATA.PLAYLISTS = [
           }).join('')}
         </div>
       `;
+
+      const chaptersHtml = chapters.map((ch, idx) => {
+        const allInCh = D.CHAPTER_MISSABLES.filter(c => c.chapter === ch);
+        const doneInCh = allInCh.filter(c => isDone(c.id, false)).length;
+        const filteredInCh = allInCh.filter(c => matchesFilters({ ...c, done: isDone(c.id, false) }));
+        if (filteredInCh.length === 0) return '';
+        const body = `
+          <div class="cards-grid">
+            ${filteredInCh.map(cm => renderItemCard({
+              id: cm.id,
+              title: cm.title,
+              zone: cm.zone,
+              subzone: `Límite: ${cm.deadline}`,
+              badge: '⚠️ Perdible',
+              extraBadges: [cm.deadline],
+              prereq: cm.deadline,
+              done: isDone(cm.id, false),
+              mapUrl: D.MAPS.leonida_gtabase,
+              guide: cm.guide
+            })).join('')}
+          </div>
+        `;
+        return renderFold(`guides.ch${idx}`, `📖 ${esc(ch)}`, `${doneInCh}/${allInCh.length}`, body, {
+          defaultOpen: idx === 0,
+          completed: allInCh.length > 0 && doneInCh >= allInCh.length
+        });
+      }).join('');
+
+      const controlsHtml = visibleControls.length > 0 ? renderFold(
+        'guides.controls',
+        `🎮 Los ${totalCtrls} Controles Ocultos y Mecánicas Secretas de GTA VI`,
+        `${visibleControls.length} mecánicas`,
+        controlsBody,
+        {
+          defaultOpen: !!q,
+          subtitle: 'Piloto automático cinematográfico, radio a pie con auriculares, dejar motor encendido, empujar coches y más.'
+        }
+      ) : '';
+
       const missablesComplete = m.missablesTotal > 0 && m.missablesDone >= m.missablesTotal;
       return `
         <!-- BLOCK 1: CHAPTER-BY-CHAPTER ANTI-MISSABLE CHECKLIST -->
@@ -9835,7 +10083,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-base font-bold">⚠️ Guía Anti-Perdibles por Capítulos (${m.missablesDone}/${m.missablesTotal}) + 34 Controles Ocultos</h2>
+                <h2 class="text-base font-bold">⚠️ Guía Anti-Perdibles por Capítulos (${m.missablesDone}/${m.missablesTotal}) + ${totalCtrls} Controles Ocultos</h2>
                 ${missablesComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
               <p class="text-xs text-[var(--muted-foreground)]">
@@ -9850,38 +10098,18 @@ window.GTAVI_DATA.PLAYLISTS = [
           ${progressBar(m.missablesDone, m.missablesTotal, missablesComplete ? '--success' : '--warning')}
         </section>
 
-        ${renderFoldControls(`${chapters.length} capítulos + 34 controles ocultos`)}
+        ${renderFoldControls(`${chapters.length} capítulos + ${totalCtrls} controles ocultos`)}
 
-        ${chapters.map((ch, idx) => {
-          const allInCh = D.CHAPTER_MISSABLES.filter(c => c.chapter === ch);
-          const doneInCh = allInCh.filter(c => isDone(c.id, false)).length;
-          const body = `
-            <div class="cards-grid">
-              ${allInCh.map(cm => renderItemCard({
-                id: cm.id,
-                title: cm.title,
-                zone: cm.zone,
-                subzone: `Límite: ${cm.deadline}`,
-                badge: '⚠️ Perdible',
-                extraBadges: [cm.deadline],
-                prereq: cm.deadline,
-                done: isDone(cm.id, false),
-                mapUrl: D.MAPS.leonida_gtabase,
-                guide: cm.guide
-              })).join('')}
-            </div>
-          `;
-          return renderFold(`guides.ch${idx}`, `📖 ${esc(ch)}`, `${doneInCh}/${allInCh.length}`, body, {
-            defaultOpen: idx === 0,
-            completed: allInCh.length > 0 && doneInCh >= allInCh.length
-          });
-        }).join('')}
+        ${chaptersHtml}
 
-        <!-- BLOCK 2: 34 HIDDEN CONTROLS & SECRET MECHANICS -->
-        ${renderFold('guides.controls', '🎮 Los 34 Controles Ocultos y Mecánicas Secretas de GTA VI', '34 mecánicas', controlsBody, {
-          defaultOpen: false,
-          subtitle: 'Piloto automático cinematográfico, radio a pie con auriculares, dejar motor encendido, empujar coches y más.'
-        })}
+        <!-- BLOCK 2: HIDDEN CONTROLS & SECRET MECHANICS -->
+        ${controlsHtml}
+
+        ${!chaptersHtml && !controlsHtml ? `
+          <div class="p-6 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            No se encontraron guías anti-perdibles ni controles ocultos con los filtros actuales.
+          </div>
+        ` : ''}
       `;
     }
 
@@ -10019,14 +10247,24 @@ window.GTAVI_DATA.PLAYLISTS = [
         const done = isDone(c.id, false);
         if (colCardFilter === 'REC' && !c.recommended) return false;
         if (colCardFilter === 'PENDING' && done) return false;
-        return true;
+        return matchesFilters({ ...c, zone: 'Todo Leonida (Múltiples Zonas)', subzone: c.tier, done });
       });
       const totalCardsRec = recSets.reduce((s, c) => s + c.cards, 0);
       const totalCardsAll = cardSets.reduce((s, c) => s + c.cards, 0);
 
       const meds = D.MEDITATIONS || [];
+      const visibleMeds = meds.filter(md => {
+        const isDual = md.sessions === 2;
+        const jDone = isDual && isSubDone(`${md.id}::jason`, false);
+        const lDone = isDual && isSubDone(`${md.id}::lucia`, false);
+        const done = isDual ? (jDone && lDone) : isDone(md.id, false);
+        return matchesFilters({ ...md, done });
+      });
+
       const playlists = D.PLAYLISTS || [];
-      const plGroups = [...new Set(playlists.map(p => p.playlist))];
+      const visiblePlaylists = playlists.filter(pl => matchesFilters({ ...pl, done: isDone(pl.id, false) }));
+      const plGroups = [...new Set(visiblePlaylists.map(p => p.playlist))];
+      const allColEmpty = visibleCards.length === 0 && visibleMeds.length === 0 && visiblePlaylists.length === 0;
 
       const cardsBody = `
         <div class="space-y-3">
@@ -10054,29 +10292,39 @@ window.GTAVI_DATA.PLAYLISTS = [
               }).join('')}
             </div>
           </div>
-          <div class="cards-grid">
-            ${visibleCards.map(cs => {
-              const done = isDone(cs.id, false);
-              return renderItemCard({
-                id: cs.id,
-                title: `${cs.title} (${cs.cards} cartas)`,
-                zone: 'Todo Leonida (Múltiples Zonas)',
-                subzone: cs.tier,
-                badge: cs.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)',
-                extraBadges: [`${cs.cards} cartas`],
-                done,
-                mapUrl: D.MAPS.leonida_mapgenie,
-                summary: cs.tier,
-                guide: cs.guide
-              });
-            }).join('')}
-          </div>
+          ${visibleCards.length === 0 ? `
+            <div class="p-4 text-center rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+              No hay sets de cartas que coincidan con los filtros actuales.
+            </div>
+          ` : `
+            <div class="cards-grid">
+              ${visibleCards.map(cs => {
+                const done = isDone(cs.id, false);
+                return renderItemCard({
+                  id: cs.id,
+                  title: `${cs.title} (${cs.cards} cartas)`,
+                  zone: 'Todo Leonida (Múltiples Zonas)',
+                  subzone: cs.tier,
+                  badge: cs.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)',
+                  extraBadges: [`${cs.cards} cartas`],
+                  done,
+                  mapUrl: D.MAPS.leonida_mapgenie,
+                  summary: cs.tier,
+                  guide: cs.guide
+                });
+              }).join('')}
+            </div>
+          `}
         </div>
       `;
 
-      const medsBody = `
+      const medsBody = visibleMeds.length === 0 ? `
+        <div class="p-4 text-center rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+          No hay puntos de meditación que coincidan con los filtros actuales.
+        </div>
+      ` : `
         <div class="cards-grid">
-          ${meds.map(md => {
+          ${visibleMeds.map(md => {
             const isDual = md.sessions === 2;
             const jDone = isDual && isSubDone(`${md.id}::jason`, false);
             const lDone = isDual && isSubDone(`${md.id}::lucia`, false);
@@ -10099,7 +10347,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               title: md.title,
               zone: md.zone,
               subzone: md.subzone,
-              badge: isDual ? `${(jDone ? 1 : 0) + (lDone ? 1 : 0)}/2 sesiones` : (md.num === 10 ? '★ Cumbre Final' : '⚠️ Cap. 1 / Tutorial'),
+              badge: isDual ? `${(jDone ? 1 : 0) + (lDone ? 1 : 0)}/2 sesiones` : (md.num === 10 ? '★ Cumbre Final' : '✅ Cap. 1 / Tutorial'),
               extraBadges: [md.prereq],
               done,
               hideCheckbox: isDual,
@@ -10113,14 +10361,19 @@ window.GTAVI_DATA.PLAYLISTS = [
         </div>
       `;
 
-      const playlistsBody = `
+      const playlistsBody = plGroups.length === 0 ? `
+        <div class="p-4 text-center rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+          No hay pósters de playlists que coincidan con los filtros actuales.
+        </div>
+      ` : `
         <div class="space-y-4">
           ${plGroups.map(grp => {
-            const grpItems = playlists.filter(p => p.playlist === grp);
-            const grpDone = grpItems.filter(p => isDone(p.id, false)).length;
+            const allGrpItems = playlists.filter(p => p.playlist === grp);
+            const grpItems = visiblePlaylists.filter(p => p.playlist === grp);
+            const grpDone = allGrpItems.filter(p => isDone(p.id, false)).length;
             return `
               <div class="space-y-2">
-                <h4 class="text-xs sm:text-sm font-bold px-0.5">🎶 ${esc(grp)} · ${grpDone}/${grpItems.length}</h4>
+                <h4 class="text-xs sm:text-sm font-bold px-0.5">🎶 ${esc(grp)} · ${grpDone}/${allGrpItems.length}</h4>
                 <div class="cards-grid">
                   ${grpItems.map(pl => renderItemCard({
                     id: pl.id,
@@ -10176,32 +10429,38 @@ window.GTAVI_DATA.PLAYLISTS = [
                 ${m.meditationsDone >= 18 ? '✓ Completado · Positive Mental Attitude (10G)' : '1 Tutorial + 8 sitios × 2 + 1 Cumbre Ascent'}
               </div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'card-completed' : ''}">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? 'card-completed' : ''}">
               <div class="flex items-center justify-between gap-1.5 font-semibold">
-                <span>🎵 Posters de Playlists Únicas</span>
-                <span class="font-mono tabular-nums ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'text-[var(--success)] font-bold' : ''}">${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? '✓ ' : ''}${m.playlistsDone}/${m.playlistsTotal}</span>
+                <span>🎵 Playlists Únicas (100% = 2/2)</span>
+                <span class="font-mono tabular-nums ${m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? 'text-[var(--success)] font-bold' : ''}">${m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? '✓ ' : ''}${m.uniquePlaylistsDone}/${m.uniquePlaylistsTotal} (${m.playlistsDone}/${m.playlistsTotal})</span>
               </div>
-              ${progressBar(m.playlistsDone, m.playlistsTotal, m.playlistsDone >= m.playlistsTotal ? '--success' : '--primary')}
-              <div class="text-[11px] ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
-                ${m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal ? '✓ Completado · 7/7 escaneos WAiNK' : 'Escanea con WAiNK: 4 de La Perle + 3 de The Vault Radio'}
+              ${progressBar(m.playlistsDone, m.playlistsTotal, m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? '--success' : '--primary')}
+              <div class="text-[11px] ${m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                ${m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal ? '✓ Completado · 2/2 playlists (7/7 pósters)' : `${m.uniquePlaylistsDone}/${m.uniquePlaylistsTotal} playlists · ${m.playlistsDone}/${m.playlistsTotal} pósters WAiNK`}
               </div>
             </div>
           </div>
         </section>
 
+        ${allColEmpty ? `
+          <div class="p-6 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            No se encontraron colecciones con los filtros actuales.
+          </div>
+        ` : ''}
+
         ${renderFoldControls('3 bloques de colecciones')}
 
-        ${renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15`, cardsBody, { defaultOpen: true, completed: m.cardSetsDone >= 15 })}
-        ${renderFold('col.meds', '🧘 Los 10 Puntos de Meditación — 18 Sesiones Totales (10G)', `${m.meditationsDone}/18`, medsBody, {
+        ${(visibleCards.length > 0 || colCardFilter !== 'ALL') ? renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15`, cardsBody, { defaultOpen: true, completed: m.cardSetsDone >= 15 }) : ''}
+        ${visibleMeds.length > 0 ? renderFold('col.meds', '🧘 Los 10 Puntos de Meditación — 18 Sesiones Totales (10G)', `${m.meditationsDone}/18`, medsBody, {
           defaultOpen: false,
           completed: m.meditationsDone >= 18,
           subtitle: 'Completa los #2–#9 con Jason y con Lucía para desbloquear #10 Ascent en Mount Kalaga.'
-        })}
-        ${renderFold('col.playlists', '🎵 Posters de Playlists Únicas — 7 Escaneos WAiNK', `${m.playlistsDone}/${m.playlistsTotal}`, playlistsBody, {
+        }) : ''}
+        ${visiblePlaylists.length > 0 ? renderFold('col.playlists', '🎵 Posters de Playlists Únicas — 2 Playlists / 7 Pósters WAiNK', `${m.uniquePlaylistsDone}/${m.uniquePlaylistsTotal} · ${m.playlistsDone}/${m.playlistsTotal}`, playlistsBody, {
           defaultOpen: false,
-          completed: m.playlistsTotal > 0 && m.playlistsDone >= m.playlistsTotal,
-          subtitle: 'Escanea con WAiNK para desbloquear música exclusiva en el móvil y la radio.'
-        })}
+          completed: m.uniquePlaylistsTotal > 0 && m.uniquePlaylistsDone >= m.uniquePlaylistsTotal,
+          subtitle: 'Escanea con WAiNK para desbloquear ambas playlists únicas en el móvil y la radio.'
+        }) : ''}
       `;
     }
 
@@ -10267,6 +10526,8 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
           ${progressBar(smDone, smTotal, smComplete ? '--success' : '--primary')}
         </section>
+
+        ${(moneyItems.length > 0 || styleItems.length > 0) ? renderFoldControls('2 bloques de dinero y estilo') : ''}
 
         ${moneyItems.length > 0 ? renderFold('sm.money', '💸 Métodos de Dinero Rápido por Capítulo', `${m.moneyDone}/${m.moneyTotal}`, moneyBody, {
           defaultOpen: true,
@@ -10362,6 +10623,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         el.addEventListener('click', () => {
           const target = el.dataset.jumpTab;
           const jumpFold = el.dataset.jumpFold || '';
+          const jumpFocus = el.dataset.jumpFocus || '';
           if (target === 'zonas' && activeTab !== 'zonas') lastTabBeforeMap = activeTab;
           else if (target !== 'zonas') lastTabBeforeMap = null;
           activeTab = target;
@@ -10369,13 +10631,36 @@ window.GTAVI_DATA.PLAYLISTS = [
           safeSet('gtavi_panel_active_tab', activeTab);
           clearSearchInputs();
           if (jumpFold) {
-            if (target === 'robberies') {
-              ['robberies.vaults', 'robberies.banks22', 'robberies.loans'].forEach(k => setFoldOpen(k, k === jumpFold));
+            const exclusiveFolds = {
+              robberies: ['robberies.vaults', 'robberies.banks22', 'robberies.loans'],
+              collections: ['col.cards', 'col.meds', 'col.playlists'],
+              ranges_drones: ['rd.ranges', 'rd.drones'],
+              hunting: ['hunting.snapmatic', 'hunting.decks'],
+              style_money: ['sm.money', 'sm.style']
+            }[target];
+            if (exclusiveFolds) {
+              exclusiveFolds.forEach(k => setFoldOpen(k, k === jumpFold));
             } else {
               setFoldOpen(jumpFold, true);
             }
           }
           render();
+          if (jumpFocus) {
+            const cardEl = document.querySelector(`#appMain [data-card-id="${CSS.escape(jumpFocus)}"]`);
+            if (cardEl) {
+              const parentDet = cardEl.closest('details[data-fold-key]');
+              if (parentDet && !parentDet.open) {
+                parentDet.open = true;
+                parentDet._prevOpen = true;
+                if (parentDet.dataset.foldKey) setFoldOpen(parentDet.dataset.foldKey, true);
+              }
+              cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              cardEl.style.transition = 'box-shadow 0.25s ease';
+              cardEl.style.boxShadow = '0 0 0 2px var(--primary), 0 0 18px color-mix(in srgb, var(--primary) 45%, transparent)';
+              setTimeout(() => { cardEl.style.boxShadow = ''; }, 1800);
+              return;
+            }
+          }
           if (jumpFold) {
             const det = document.querySelector(`#appMain details[data-fold-key="${CSS.escape(jumpFold)}"]`);
             if (det) { det.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -10845,7 +11130,13 @@ window.GTAVI_DATA.PLAYLISTS = [
         return;
       }
       if (e.key === 'Escape') {
-        if (codesModal && !codesModal.classList.contains('hidden')) {
+        const vm = document.getElementById('videoModal');
+        const cm = document.getElementById('copilotModal');
+        if (vm && !vm.classList.contains('hidden')) {
+          closeVideoModal();
+        } else if (cm && !cm.classList.contains('hidden')) {
+          closeCopilotModal();
+        } else if (codesModal && !codesModal.classList.contains('hidden')) {
           codesModal.classList.add('hidden');
         } else if (customPinModal && !customPinModal.classList.contains('hidden')) {
           customPinModal.classList.add('hidden');
@@ -11186,17 +11477,17 @@ window.GTAVI_DATA.PLAYLISTS = [
     const codesModal = document.getElementById('codesModal');
     const codesSearchInput = document.getElementById('codesSearch');
 
-    function collectAllCodes() {
-      const m = computeMetrics();
-      const all = buildUnifiedItems(m);
+    function collectAllCodes(m = null) {
+      const metrics = m || computeMetrics();
+      const all = buildUnifiedItems(metrics);
       const out = [];
       const seen = new Set();
       all.forEach(item => {
-        if (seen.has(item.id)) return;
+        if (item.tab === 'achievements' || item.hideOnMap || seen.has(item.id)) return;
         const copyCode = extractCopyCode(item);
         if (!copyCode) return;
         seen.add(item.id);
-        const displayCode = item.id === 'egg.giant_crab'
+        const displayCode = item.id === 'egg.karkinos'
           ? '0072 / 0212'
           : (item.safeCode && /\d{4,7}/.test(item.safeCode) && item.safeCode.length <= 28 ? item.safeCode : copyCode);
         let catGroup = 'Secretos y Coches';
@@ -11216,7 +11507,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           displayCode,
           done: !!item.done,
           isCustomPin: !!item.isCustomPin,
-          hasMapPin: true,
+          hasMapPin: canFocusItemOnMap(item),
           subzone: item.subzone || ''
         });
       });
@@ -11690,7 +11981,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                       <div class="font-semibold truncate">${esc(item.title)}</div>
                       <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(item.section)} · ${esc(item.zone)}</div>
                     </div>
-                    ${item.tab !== 'achievements' ? `
+                    ${canFocusItemOnMap(item) ? `
                       <button type="button" data-cmp-focus="${esc(item.id)}" class="shrink-0 px-2 py-1 rounded bg-[var(--secondary)] text-[11px] font-medium hover:opacity-85 cursor-pointer">
                         🎯 Mapa
                       </button>
@@ -11908,7 +12199,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           return it && !it.done;
         });
       }
-      let pool = all.filter(it => !it.done && it.tab !== 'achievements' && it.tab !== 'custom_pin');
+      let pool = all.filter(it => !it.done && !it.hideOnMap && it.tab !== 'achievements' && it.tab !== 'custom_pin');
       if (mode === 'stats') {
         pool = pool.filter(it => it.id.startsWith('egg.') && (it.cat || '').includes('Mejoras Permanentes'));
       } else if (mode === 'night') {
@@ -11988,7 +12279,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const nextItem = copilotQueueIds.length > 1 ? all.find(x => x.id === copilotQueueIds[(copilotIdx + 1) % copilotQueueIds.length]) : null;
       const vid = resolveItemVideo(item);
       const copyCode = extractCopyCode(item);
-      const canMap = item.zone && item.zone !== 'Todo Leonida (Múltiples Zonas)' && !item.id.startsWith('c100.');
+      const canMap = canFocusItemOnMap(item);
 
       if (pill) pill.textContent = `Parada ${copilotIdx + 1} / ${copilotQueueIds.length}`;
 
@@ -12071,12 +12362,23 @@ window.GTAVI_DATA.PLAYLISTS = [
         if (item.isMulti) {
           closeCopilotModal();
           activeTab = item.tab;
+          ensureTabGroupOpen(activeTab);
+          if (item.linkFold) setFoldOpen(item.linkFold, true);
           safeSet('gtavi_panel_active_tab', activeTab);
           render();
           showToast('👉 Marca sus sub-pasos en esta sección');
           return;
         }
-        setDone(item.id, true);
+        if (item.isCustom) {
+          const idx = userState.customTasks.findIndex(x => x.id === item.id);
+          if (idx >= 0) {
+            pushUndo();
+            userState.customTasks[idx].done = true;
+            persistState('✓ Objetivo completado', { allowUndo: true });
+          }
+        } else {
+          setDone(item.id, true);
+        }
         render();
         renderCopilotModal();
       });
@@ -12132,16 +12434,6 @@ window.GTAVI_DATA.PLAYLISTS = [
         copilotQueueIds = buildCopilotQueue(copilotMode);
         renderCopilotModal();
       });
-    });
-
-    // Global Escape key closes Video / Copilot modals cleanly
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const vm = document.getElementById('videoModal');
-        if (vm && !vm.classList.contains('hidden')) { closeVideoModal(); return; }
-        const cm = document.getElementById('copilotModal');
-        if (cm && !cm.classList.contains('hidden')) { closeCopilotModal(); return; }
-      }
     });
 
     // Boot
