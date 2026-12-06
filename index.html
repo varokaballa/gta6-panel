@@ -616,6 +616,9 @@
       left: 12px;
       right: 12px;
       max-width: 440px;
+      max-height: calc(100% - 76px);
+      overflow-y: auto;
+      scrollbar-width: thin;
       z-index: 30;
       border-radius: 12px;
       background: rgba(15, 22, 33, 0.96);
@@ -623,7 +626,70 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(10px);
       color: #eef2f7;
-      padding: 13px 15px;
+      padding: 11px 13px;
+    }
+    .hd-popup.is-floating {
+      right: auto;
+      bottom: auto;
+      width: 384px;
+      max-width: calc(100% - 28px);
+    }
+    .hd-popup-hero-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 118px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(2, 6, 23, 0.85);
+      cursor: zoom-in;
+      padding: 0;
+    }
+    .hd-popup-hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .hd-popup-hero-btn:hover .hd-popup-hero {
+      transform: scale(1.03);
+    }
+    .hd-popup-hero-zoom {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(13, 17, 23, 0.82);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    @media (max-width: 639px) {
+      .hd-popup {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        max-height: calc(100% - 94px);
+        padding: 10px 12px;
+      }
+      .hd-popup-hero-btn {
+        height: 100px;
+      }
+    }
+    .mf-stat-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .mf-stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ec4899, #38bdf8);
     }
     .synced-hd-mf-canvas {
       position: absolute;
@@ -640,8 +706,11 @@
       position: absolute;
       z-index: 25;
       pointer-events: none;
-      max-width: 250px;
-      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 280px;
+      padding: 6px 8px;
       border-radius: 8px;
       background: rgba(13, 17, 23, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.38);
@@ -650,9 +719,80 @@
       line-height: 1.25;
       backdrop-filter: blur(6px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .hd-hover-tip.hidden {
+      display: none !important;
+    }
+    .hd-hover-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .card-thumb-wrap {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(10, 15, 28, 0.72);
+      padding: 0;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card-thumb-wrap:hover {
+      border-color: var(--primary);
+    }
+    .card-thumb-wrap.is-wide,
+    .card-thumb-wrap.is-photo {
+      width: 68px;
+      height: 46px;
+    }
+    .card-thumb-wrap.is-wide .card-thumb,
+    .card-thumb-wrap.is-photo .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-thumb-wrap.is-square {
+      width: 46px;
+      height: 46px;
+    }
+    .card-thumb-wrap.is-square .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+      display: block;
+    }
+    .card-thumb-wrap.is-blip {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .card-thumb-wrap.is-blip .card-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .card-thumb-wrap.is-compact {
+      width: 36px;
+      height: 36px;
+    }
+    .card-thumb-wrap.is-compact .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .mf-layer-drawer {
       max-height: 340px;
@@ -1406,6 +1546,29 @@
 
       <!-- Active Stop Content -->
       <div id="copilotBody" class="flex-1 overflow-y-auto thin-scroll p-4 sm:p-5 space-y-4">
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX MODAL (FULL-SIZE METAFORGE ARTWORK VIEWER) -->
+  <div id="imgLightboxModal" class="hidden fixed inset-0 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm" style="z-index: 65;">
+    <div id="imgLightboxDialog" class="relative bg-[var(--card)] border border-[var(--primary)]/60 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--sidebar)]">
+        <div id="imgLightboxCaption" class="text-sm font-bold text-[var(--foreground)] truncate">Vista previa</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="imgLightboxExt" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
+            📸 Abrir ficha en MetaForge ↗
+          </a>
+          <button id="btnCloseImgLightbox" type="button" aria-label="Cerrar imagen"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 bg-black/90 flex items-center justify-center">
+        <img id="imgLightboxImg" src="" alt="" crossorigin="anonymous" referrerpolicy="no-referrer"
+          class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-lg" />
       </div>
     </div>
   </div>
@@ -4918,6 +5081,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 </script>
 
   <script src="./metaforge-pins.js"></script>
+  <script src="./metaforge-media.js"></script>
   <script>
   (function() {
     'use strict';
@@ -6723,6 +6887,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       const canFocusMap = canFocusItemOnMap({ id, zone, cat, tab, hideOnMap, isCustomPin, gx, gy });
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
       const mfHex = (!isCustom && !isCustomPin) ? getPanelMfHex(id) : '';
+      const itemMedia = (!isCustom && !isCustomPin) ? getPanelItemVisual(id) : null;
+      const mfUrl = mfHex ? getMfMarkerUrl(mfHex) : '';
 
       const allExtra = extraBadges.filter(Boolean);
       const hasDoneBadge = /complet/i.test(badge || '');
@@ -6741,15 +6907,25 @@ window.GTAVI_DATA.PLAYLISTS = [
                 data-toggle-id="${esc(id)}" ${isCustom ? 'data-is-custom="1"' : ''} ${done ? 'checked' : ''} />
             `}
             <div class="flex-1 min-w-0 space-y-2">
-              <!-- Band 1: Clickable Title + Semantic Status Pills -->
+              <!-- Band 1: Clickable Thumbnail + Title + Semantic Status Pills -->
               <div class="min-w-0">
                 <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0 flex-1 ${spoilerMasked ? 'spoiler-blur' : ''}"
-                    ${spoilerMasked ? `data-reveal-spoiler="${esc(id)}" title="Pulsa para revelar spoiler"` : `data-toggle-guide="${esc(id)}" style="cursor:pointer;"`}>
-                    <h3 class="text-sm font-semibold leading-snug ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">
-                      ${esc(title)}
-                    </h3>
-                    ${subzone ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${esc(subzone)}</p>` : ''}
+                  <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                    ${itemMedia && itemMedia.imgUrl ? `
+                      <button type="button" class="card-thumb-wrap is-${esc(itemMedia.shape)} ${spoilerMasked ? 'spoiler-blur' : ''}"
+                        ${spoilerMasked
+                          ? `data-reveal-spoiler="${esc(id)}" title="Pulsa para revelar spoiler"`
+                          : `data-zoom-img="${esc(itemMedia.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen"`}>
+                        <img src="${esc(itemMedia.imgUrl)}" alt="${esc(title)}" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                      </button>
+                    ` : ''}
+                    <div class="min-w-0 flex-1 ${spoilerMasked ? 'spoiler-blur' : ''}"
+                      ${spoilerMasked ? `data-reveal-spoiler="${esc(id)}" title="Pulsa para revelar spoiler"` : `data-toggle-guide="${esc(id)}" style="cursor:pointer;"`}>
+                      <h3 class="text-sm font-semibold leading-snug ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">
+                        ${esc(title)}
+                      </h3>
+                      ${subzone ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${esc(subzone)}</p>` : ''}
+                    </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${done ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
@@ -8002,6 +8178,300 @@ window.GTAVI_DATA.PLAYLISTS = [
       return '';
     }
 
+    // ------------------------------------------------------------------------
+    // METAFORGE VISUAL MEDIA LAYER (CDN Images, Stats, Safe Codes, Blip Icons)
+    // ------------------------------------------------------------------------
+    const MF_MEDIA = (typeof window !== 'undefined' && window.GTAVI_MF_MEDIA) ? window.GTAVI_MF_MEDIA : null;
+    const MF_IMG_BASE = (MF_MEDIA && MF_MEDIA.imgBase) ? MF_MEDIA.imgBase : 'https://static.metaforge.app/gta-6/';
+    const MF_SUB_ART = (MF_MEDIA && MF_MEDIA.subArt) ? MF_MEDIA.subArt : {};
+    const MF_ENTITIES = (MF_MEDIA && MF_MEDIA.entities) ? MF_MEDIA.entities : [];
+    const MF_PIN_ENTITY = (MF_MEDIA && MF_MEDIA.pinEntity) ? MF_MEDIA.pinEntity : {};
+    const MF_PIN_CODES = (MF_MEDIA && MF_MEDIA.pinCodes) ? MF_MEDIA.pinCodes : {};
+    const MF_PANEL_MEDIA = (MF_MEDIA && MF_MEDIA.panelMedia) ? MF_MEDIA.panelMedia : {};
+    const MF_BLIP_IMGS = new Map();
+
+    function getMfImgUrl(rel) {
+      if (!rel || typeof rel !== 'string') return '';
+      return rel.startsWith('http') ? rel : (MF_IMG_BASE + rel.replace(/^\/+/, ''));
+    }
+
+    function getOrLoadMfBlip(url) {
+      if (!url) return null;
+      let rec = MF_BLIP_IMGS.get(url);
+      if (rec) return rec;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => { scheduleHdDraw(); };
+      img.onerror = () => {};
+      img.src = url;
+      MF_BLIP_IMGS.set(url, img);
+      return img;
+    }
+
+    function getMfSubArtEntry(subIdx) {
+      if (subIdx === undefined || subIdx < 0 || !MF_SUBS[subIdx]) return null;
+      const fullKey = MF_SUBS[subIdx][1] || '';
+      const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+      const entry = MF_SUB_ART[fullKey] || MF_SUB_ART[shortKey];
+      if (!entry || !entry[0]) return null;
+      return { imgUrl: getMfImgUrl(entry[0]), shape: entry[1] || 'blip', kind: '', desc: '', meta: {} };
+    }
+
+    function getMfCanvasBlipUrl(hex32, subIdx) {
+      const entIdx = MF_PIN_ENTITY[hex32];
+      if (entIdx !== undefined && MF_ENTITIES[entIdx]) {
+        const ent = MF_ENTITIES[entIdx];
+        if (ent[1] === 'g' && ent[0]) return getMfImgUrl(ent[0]);
+      }
+      const sa = getMfSubArtEntry(subIdx);
+      if (sa && sa.imgUrl) return sa.imgUrl;
+      if (entIdx !== undefined && MF_ENTITIES[entIdx] && MF_ENTITIES[entIdx][0]) {
+        return getMfImgUrl(MF_ENTITIES[entIdx][0]);
+      }
+      return '';
+    }
+
+    function getMfHoverThumbUrl(hex32, subIdx) {
+      const entIdx = MF_PIN_ENTITY[hex32];
+      if (entIdx !== undefined && MF_ENTITIES[entIdx] && MF_ENTITIES[entIdx][0]) {
+        return getMfImgUrl(MF_ENTITIES[entIdx][0]);
+      }
+      const pid = MF_TO_PANEL[hex32];
+      if (pid) {
+        const pv = getPanelItemVisual(pid);
+        if (pv && pv.imgUrl) return pv.imgUrl;
+      }
+      const sa = getMfSubArtEntry(subIdx);
+      return sa ? sa.imgUrl : '';
+    }
+
+    function getPanelItemVisual(itemId) {
+      if (!itemId || !MF_MEDIA) return null;
+      let entry = MF_PANEL_MEDIA[itemId];
+      if (!entry && itemId.startsWith('bank.big_')) entry = MF_PANEL_MEDIA['vault.' + itemId.slice(9)];
+      if (!entry && itemId.startsWith('vault.')) entry = MF_PANEL_MEDIA['bank.big_' + itemId.slice(6)];
+      if (!entry) return null;
+      const rel = entry[0] || '';
+      const shape = entry[1] || 'wide';
+      const entIdx = entry[2];
+      const ent = (typeof entIdx === 'number' && entIdx >= 0 && MF_ENTITIES[entIdx]) ? MF_ENTITIES[entIdx] : null;
+      return {
+        imgUrl: getMfImgUrl(rel || (ent ? ent[0] : '')),
+        shape,
+        kind: ent ? (ent[1] || '') : '',
+        desc: ent ? (ent[2] || '') : '',
+        meta: ent ? (ent[3] || {}) : {}
+      };
+    }
+
+    function getMfPinRichVisual(hex32, subIdx) {
+      const sa = getMfSubArtEntry(subIdx);
+      const entIdx = MF_PIN_ENTITY[hex32];
+      if (entIdx !== undefined && MF_ENTITIES[entIdx]) {
+        const ent = MF_ENTITIES[entIdx];
+        const shape = ent[0] ? (ent[1] === 'g' ? 'square' : 'wide') : (sa ? sa.shape : 'blip');
+        return {
+          imgUrl: getMfImgUrl(ent[0]) || (sa ? sa.imgUrl : ''),
+          shape,
+          kind: ent[1] || '',
+          desc: ent[2] || '',
+          meta: ent[3] || {}
+        };
+      }
+      const pid = MF_TO_PANEL[hex32];
+      if (pid) {
+        const pv = getPanelItemVisual(pid);
+        if (pv) return pv;
+      }
+      return sa;
+    }
+
+    function renderStatBarHtml(label, val, max = 10) {
+      const n = Number(val);
+      if (!isFinite(n)) return '';
+      const pct = Math.max(0, Math.min(100, Math.round((n / max) * 100)));
+      return `
+        <div>
+          <div class="flex items-center justify-between text-[10px] leading-none mb-1">
+            <span class="text-slate-300">${esc(label)}</span>
+            <span class="font-mono font-semibold text-white">${esc(Number.isInteger(n) ? String(n) : n.toFixed(1))}</span>
+          </div>
+          <div class="mf-stat-bar"><div class="mf-stat-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }
+
+    function renderPopupRichHtml(vis, codeInfo, title, mfUrl, opts = {}) {
+      const parts = [];
+      if (vis && vis.imgUrl && (vis.shape === 'wide' || vis.shape === 'photo')) {
+        parts.push(`
+          <button type="button" class="hd-popup-hero-btn" data-zoom-img="${esc(vis.imgUrl)}"
+            data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl || '')}" title="Pulsa para ampliar imagen">
+            <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" class="hd-popup-hero" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+            <span class="hd-popup-hero-zoom">🔍 Ampliar</span>
+          </button>
+        `);
+      }
+
+      if (codeInfo && codeInfo[0]) {
+        const rawCode = String(codeInfo[0]);
+        const noteTxt = String(codeInfo[1] || '');
+        const locTxt = String(codeInfo[2] || '');
+        const directCopy = /^[0-9#*]{3,12}$/.test(rawCode) ? rawCode : '';
+        const noteDigits = !directCopy ? ((noteTxt.match(/\b\d{4,6}\b/) || [])[0] || '') : '';
+        const copyVal = directCopy || noteDigits;
+        parts.push(`
+          <div class="p-2 rounded-lg border border-amber-400/50 bg-amber-950/35 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-mono font-bold text-amber-300">🔑 Código: ${esc(rawCode)}</div>
+              ${copyVal ? `
+                <button type="button" data-copy-code="${esc(copyVal)}"
+                  class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 hover:bg-amber-500/35 font-mono text-[11px] font-semibold cursor-pointer">
+                  📋 Copiar ${esc(copyVal)}
+                </button>
+              ` : ''}
+            </div>
+            ${(noteTxt || locTxt) ? `<div class="text-[11px] text-amber-100/85 leading-snug">${esc(locTxt ? (noteTxt ? `${locTxt} — ${noteTxt}` : locTxt) : noteTxt)}</div>` : ''}
+          </div>
+        `);
+      }
+
+      const meta = (vis && vis.meta) ? vis.meta : {};
+      const kind = (vis && vis.kind) ? vis.kind : '';
+      if (!opts.omitDesc && vis && vis.desc) {
+        parts.push(`<p class="text-xs text-slate-300 leading-relaxed">${esc(vis.desc)}</p>`);
+      }
+
+      if (kind === 'v') {
+        const bars = [
+          renderStatBarHtml('Velocidad', meta.spd),
+          renderStatBarHtml('Aceleración', meta.acc),
+          renderStatBarHtml('Manejo', meta.hnd),
+          renderStatBarHtml('Resistencia', meta.str)
+        ].filter(Boolean).join('');
+        if (bars) parts.push(`<div class="grid grid-cols-2 gap-x-3 gap-y-1.5 p-2 rounded-lg bg-slate-900/75 border border-slate-700/70">${bars}</div>`);
+        const tags = [];
+        if (meta.cat) tags.push(`🏎️ ${meta.cat}`);
+        if (meta.sell) tags.push(`💵 Venta: $${Number(meta.sell).toLocaleString('es-ES')}`);
+        if (meta.reg) tags.push(`🧾 Reg: $${Number(meta.reg).toLocaleString('es-ES')}`);
+        if (meta.trk) tags.push(`📡 Tracker: ${meta.trk}`);
+        if (meta.sec) tags.push(`🔐 Seg: ${meta.sec}`);
+        if (meta.access) tags.push(`🚪 ${meta.access}`);
+        if (meta.loc && !opts.omitDesc) tags.push(`📍 ${meta.loc}`);
+        if (tags.length) {
+          parts.push(`<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>`);
+        }
+      } else if (kind === 'w') {
+        const bars = [
+          renderStatBarHtml('Daño', meta.dmg),
+          renderStatBarHtml('Precisión', meta.acc),
+          renderStatBarHtml('Manejo', meta.hnd),
+          renderStatBarHtml('Alcance', meta.rng)
+        ].filter(Boolean).join('');
+        if (bars) parts.push(`<div class="grid grid-cols-2 gap-x-3 gap-y-1.5 p-2 rounded-lg bg-slate-900/75 border border-slate-700/70">${bars}</div>`);
+        const tags = [];
+        if (meta.cls) tags.push(`🔫 ${meta.cls}`);
+        if (meta.cal) tags.push(`• ${meta.cal}`);
+        if (meta.loc && !opts.omitDesc) tags.push(`📍 ${meta.loc}`);
+        if (tags.length) {
+          parts.push(`<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>`);
+        }
+      } else if (kind === 'g') {
+        const tags = [];
+        if (meta.gang) tags.push(`⚔️ ${meta.gang}`);
+        if (meta.sec) tags.push(`🛡️ Seg: ${meta.sec}`);
+        if (meta.take) tags.push(`💰 Botín: ${meta.take}`);
+        if (tags.length) {
+          parts.push(`<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>`);
+        }
+        if (Array.isArray(meta.vals) && meta.vals.length) {
+          parts.push(`
+            <div class="flex flex-wrap items-center gap-1 pt-0.5">
+              <span class="text-[10px] font-semibold text-slate-400">🗝️ Botín clave:</span>
+              ${meta.vals.map(v => `<span class="pill" style="border-color:rgba(244,114,182,0.5);color:#f9a8d4;background:rgba(236,72,153,0.14);">${esc(v)}</span>`).join('')}
+            </div>
+          `);
+        }
+      } else if (kind === 'r') {
+        const tags = [];
+        if (meta.take) tags.push(`💰 Botín: ${meta.take}`);
+        if (meta.sec) tags.push(`🛡️ Seg: ${meta.sec}`);
+        if (Array.isArray(meta.feats)) meta.feats.forEach(f => tags.push(`⚡ ${f}`));
+        if (meta.loot) tags.push(`💎 ${meta.loot}`);
+        if (tags.length) {
+          parts.push(`<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>`);
+        }
+      } else if (kind === 'a') {
+        const tags = [];
+        if (meta.hab) tags.push(`🌿 ${meta.hab}`);
+        if (meta.wpn) tags.push(`🎯 Arma: ${meta.wpn}`);
+        if (tags.length) {
+          parts.push(`<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>`);
+        }
+      } else if (kind === 'c' && meta.set) {
+        parts.push(`<div class="flex flex-wrap gap-1"><span class="pill pill-muted">🃏 Set: ${esc(meta.set)}</span></div>`);
+      } else if (kind === 'p' && meta.cat) {
+        parts.push(`<div class="flex flex-wrap gap-1"><span class="pill pill-muted">🏷️ ${esc(meta.cat)}</span></div>`);
+      }
+
+      if (parts.length === 0 && opts.showFallbackHint) {
+        parts.push(`
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Pulsa <strong>Ficha MetaForge</strong> para ver capturas de pantalla, pistas exactas y ubicación interior de este pin.
+          </p>
+        `);
+      }
+      return parts.join('');
+    }
+
+    function positionHdPopup(gx, gy) {
+      const pop = document.getElementById('syncedHdPopup');
+      const vp = document.getElementById('syncedHdMapViewport');
+      if (!pop || !vp || pop.classList.contains('hidden')) return;
+      const vw = vp.clientWidth;
+      const vh = vp.clientHeight;
+      if (vw < 700 || typeof gx !== 'number' || typeof gy !== 'number' || isNaN(gx) || isNaN(gy)) {
+        pop.classList.remove('is-floating');
+        pop.style.left = '';
+        pop.style.top = '';
+        return;
+      }
+      pop.classList.add('is-floating');
+      const ppm = Math.pow(2, hdCam.z - 5);
+      const sx = vw / 2 + (gx - hdCam.cx) * ppm;
+      const sy = vh / 2 - (gy - hdCam.cy) * ppm;
+      const popW = pop.offsetWidth || 384;
+      const popH = pop.offsetHeight || 260;
+
+      let left;
+      if (sx + 24 + popW <= vw - 14) {
+        left = sx + 24;
+      } else if (sx - popW - 24 >= 14) {
+        left = sx - popW - 24;
+      } else {
+        left = Math.max(14, Math.min(vw - popW - 14, sx - popW / 2));
+      }
+      const minTop = 56;
+      const maxTop = Math.max(minTop, vh - popH - 18);
+      const top = Math.max(minTop, Math.min(maxTop, sy - Math.min(90, popH * 0.35)));
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+
+    function positionSelectedHdPopup() {
+      if (!hdSelectedPinId) return;
+      if (hdSelectedPinId.startsWith('mf.')) {
+        const idx = MF_PIN_BY_HEX.get(hdSelectedPinId.slice(3));
+        if (idx !== undefined && MF_PINS[idx]) {
+          positionHdPopup(MF_PINS[idx][1], MF_PINS[idx][2]);
+        }
+        return;
+      }
+      const item = hdPinsData.find(p => p.id === hdSelectedPinId);
+      if (item) positionHdPopup(item.gx, item.gy);
+    }
+
     const hdCoreDoneLookup = new Map();
     function isMfPinDone(hex32) {
       const pid = MF_TO_PANEL[hex32];
@@ -8479,6 +8949,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (!pop) return;
       if (!hdSelectedPinId) {
         pop.classList.add('hidden');
+        pop.classList.remove('is-floating');
         return;
       }
 
@@ -8498,24 +8969,32 @@ window.GTAVI_DATA.PLAYLISTS = [
         const nearZone = estimateZoneForCoords(gx, gy);
         const mfUrl = getMfMarkerUrl(pHex);
         const linkedPanelId = MF_TO_PANEL[pHex];
+        const vis = getMfPinRichVisual(pHex, subIdx);
+        const codeInfo = MF_PIN_CODES[pHex] || null;
+        const richHtml = renderPopupRichHtml(vis, codeInfo, title, mfUrl, { showFallbackHint: true });
 
         pop.innerHTML = `
           <div class="space-y-2">
             <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span class="pill" style="border-color:${subMeta[4]};color:#fff;background:${subMeta[4]}33;">${subMeta[3]} ${esc(subMeta[2])}</span>
-                  ${done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
-                  <span class="pill pill-muted">✨ MetaForge</span>
+              <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                ${vis && (vis.shape === 'blip' || vis.shape === 'square') ? `
+                  <button type="button" class="card-thumb-wrap is-${esc(vis.shape)} shrink-0"
+                    data-zoom-img="${esc(vis.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen">
+                    <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                  </button>
+                ` : ''}
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                    <span class="pill" style="border-color:${subMeta[4]};color:#fff;background:${subMeta[4]}33;">${subMeta[3]} ${esc(subMeta[2])}</span>
+                    ${done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                  </div>
+                  <div class="text-sm font-bold leading-snug text-white">${esc(title)}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">📍 ${esc(nearZone)} · ${esc(catMeta[1])}</div>
                 </div>
-                <div class="text-sm font-bold leading-snug text-white">${esc(title)}</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">📍 Cerca de ${esc(nearZone)} · ${esc(catMeta[1])} · (${gx}, ${gy} m)</div>
               </div>
-              <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer">✕</button>
+              <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0">✕</button>
             </div>
-            <p class="text-[11px] text-slate-300 leading-relaxed">
-              Pulsa <strong>Ver foto y ficha en MetaForge</strong> para ver las capturas de pantalla, pistas exactas y ubicación interior de este pin.
-            </p>
+            ${richHtml}
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
               <button type="button" id="btnHdMfPopupToggle"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
@@ -8525,7 +9004,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </button>
               <a href="${esc(mfUrl)}" target="_blank" rel="noopener noreferrer"
                 class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
-                📸 Ver foto y ficha en MetaForge ↗
+                📸 Ficha MetaForge ↗
               </a>
               ${linkedPanelId ? `
                 <button type="button" id="btnHdMfOpenPanel" data-panel-id="${esc(linkedPanelId)}"
@@ -8541,6 +9020,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         `;
         pop.classList.remove('hidden');
+        positionHdPopup(gx, gy);
 
         const closeBtn = document.getElementById('btnCloseHdPopup');
         if (closeBtn) closeBtn.addEventListener('click', () => { hdSelectedPinId = null; renderHdPopup(); scheduleHdDraw(); });
@@ -8561,6 +9041,14 @@ window.GTAVI_DATA.PLAYLISTS = [
             scheduleHdDraw();
           }
         });
+
+        pop.querySelectorAll('[data-copy-code]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const code = btn.dataset.copyCode;
+            try { await navigator.clipboard.writeText(code); showToast(`📋 Código ${code} copiado`); }
+            catch (_) { showToast(`📋 Código: ${code}`); }
+          });
+        });
         return;
       }
 
@@ -8571,11 +9059,19 @@ window.GTAVI_DATA.PLAYLISTS = [
         return;
       }
       const copyCode = extractCopyCode(item);
-      const excerpt = (item.guide || item.summary || '').replace(/\s+/g, ' ').slice(0, 175);
+      const fullGuide = (item.guide || item.summary || '').replace(/\s+/g, ' ').trim();
       const catMeta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
       const jMedDone = item.isMeditationDual && isSubDone(`${item.id}::jason`, false);
       const lMedDone = item.isMeditationDual && isSubDone(`${item.id}::lucia`, false);
       const mfHex = !item.isCustomPin ? getPanelMfHex(item.id) : '';
+      const mfUrl = mfHex ? getMfMarkerUrl(mfHex) : '';
+      const coreVis = !item.isCustomPin
+        ? (getPanelItemVisual(item.id) || (mfHex ? getMfPinRichVisual(mfHex, -1) : null))
+        : null;
+      const coreCodeInfo = mfHex ? (MF_PIN_CODES[mfHex] || null) : null;
+      const coreRichHtml = renderPopupRichHtml(coreVis, coreCodeInfo, item.title, mfUrl, { showFallbackHint: false, omitDesc: Boolean(fullGuide) });
+      const maxEx = coreRichHtml ? 115 : 175;
+      const excerpt = fullGuide.slice(0, maxEx);
       const precBadge = item.isCustomPin
         ? '<span class="pill pill-muted">📌 Pin propio</span>'
         : (item.exactCoord
@@ -8585,18 +9081,27 @@ window.GTAVI_DATA.PLAYLISTS = [
       pop.innerHTML = `
         <div class="space-y-2">
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                <span class="pill" style="border-color:${catMeta.color};color:#fff;background:${catMeta.color}33;">${catMeta.icon} ${esc(item.section)}</span>
-                ${item.done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
-                ${precBadge}
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              ${coreVis && (coreVis.shape === 'blip' || coreVis.shape === 'square') ? `
+                <button type="button" class="card-thumb-wrap is-${esc(coreVis.shape)} shrink-0"
+                  data-zoom-img="${esc(coreVis.imgUrl)}" data-zoom-title="${esc(item.title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen">
+                  <img src="${esc(coreVis.imgUrl)}" alt="${esc(item.title)}" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                </button>
+              ` : ''}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="pill" style="border-color:${catMeta.color};color:#fff;background:${catMeta.color}33;">${catMeta.icon} ${esc(item.section)}</span>
+                  ${item.done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                  ${precBadge}
+                </div>
+                <div class="text-sm font-bold leading-snug text-white">${esc(item.title)}</div>
+                ${item.subzone ? `<div class="text-[11px] text-slate-300 mt-0.5">${esc(item.subzone)}</div>` : ''}
               </div>
-              <div class="text-sm font-bold leading-snug text-white">${esc(item.title)}</div>
-              ${item.subzone ? `<div class="text-[11px] text-slate-300 mt-0.5">${esc(item.subzone)}</div>` : ''}
             </div>
-            <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer">✕</button>
+            <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0">✕</button>
           </div>
-          ${excerpt ? `<p class="text-xs text-slate-300 leading-relaxed">${esc(excerpt)}${(item.guide || '').length > 175 ? '…' : ''}</p>` : ''}
+          ${coreRichHtml}
+          ${excerpt ? `<p class="text-xs text-slate-300 leading-relaxed">${esc(excerpt)}${fullGuide.length > maxEx ? '…' : ''}</p>` : ''}
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             ${item.isMeditationDual ? `
               <button type="button" data-popup-sub="${esc(item.id)}::jason"
@@ -8642,16 +9147,16 @@ window.GTAVI_DATA.PLAYLISTS = [
                 🗑️ Eliminar pin
               </button>
             ` : ''}
-            ${copyCode ? `
+            ${copyCode && !coreCodeInfo ? `
               <button type="button" data-copy-code="${esc(copyCode)}"
                 class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 border border-slate-600 text-sky-300 hover:bg-slate-700 cursor-pointer">
                 📋 ${esc(copyCode)}
               </button>
             ` : ''}
             ${mfHex ? `
-              <a href="${esc(getMfMarkerUrl(mfHex))}" target="_blank" rel="noopener noreferrer"
+              <a href="${esc(mfUrl)}" target="_blank" rel="noopener noreferrer"
                 class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
-                📸 MetaForge (foto) ↗
+                📸 MetaForge ↗
               </a>
             ` : ''}
             ${(() => {
@@ -8681,6 +9186,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         </div>
       `;
       pop.classList.remove('hidden');
+      positionHdPopup(item.gx, item.gy);
 
       const closeBtn = document.getElementById('btnCloseHdPopup');
       if (closeBtn) closeBtn.addEventListener('click', () => { hdSelectedPinId = null; renderHdPopup(); scheduleHdDraw(); });
@@ -9014,11 +9520,13 @@ window.GTAVI_DATA.PLAYLISTS = [
             }
             const strokeW = baseR >= 5 ? 1.5 : 1.0;
             const selectedMfHex = (hdSelectedPinId && hdSelectedPinId.startsWith('mf.')) ? hdSelectedPinId.slice(3) : null;
+            const wantVisual = hdCam.z >= 2.05;
+            const visualPr = Math.max(10, Math.min(14.5, baseR * 1.9));
             let selectedDraw = null;
             let hoverDraw = null;
             const pendingByColor = new Map();
             const donePts = [];
-            const highZoomIcons = [];
+            const highZoomVisuals = [];
 
             for (let i = 0; i < MF_PINS.length; i++) {
               const pin = MF_PINS[i];
@@ -9045,11 +9553,12 @@ window.GTAVI_DATA.PLAYLISTS = [
               const isSel = hex === selectedMfHex;
               const isHov = hex === hdMfHoverHex;
               const r = (isSel || isHov) ? (baseR + 2.2) : baseR;
+              const hasCode = !!(typeof MF_PIN_CODES !== 'undefined' && MF_PIN_CODES[hex]);
 
               if (isSel) {
-                selectedDraw = { i, hex, sx, sy, r: r + 1.5, color, done, subMeta, gx, gy };
+                selectedDraw = { i, hex, sx, sy, r: r + 1.5, color, done, subMeta, subIdx, hasCode, gx, gy };
               } else if (isHov) {
-                hoverDraw = { i, hex, sx, sy, r, color, done, subMeta };
+                hoverDraw = { i, hex, sx, sy, r, color, done, subMeta, subIdx, hasCode };
               } else {
                 if (done) {
                   donePts.push(sx, sy);
@@ -9058,90 +9567,174 @@ window.GTAVI_DATA.PLAYLISTS = [
                   if (!arr) { arr = []; pendingByColor.set(color, arr); }
                   arr.push(sx, sy);
                 }
-                if (hdCam.z >= 3.1 && highZoomIcons.length < 220) {
-                  highZoomIcons.push({ sx, sy, done, icon: subMeta ? subMeta[3] : '' });
-                }
               }
 
-              hdDrawnMfPins.push({ idx: i, hex, sx, sy, r, done });
+              if (wantVisual && highZoomVisuals.length <= 451) {
+                highZoomVisuals.push({ i, hex, sx, sy, color, done, subMeta, subIdx, hasCode, isSel, isHov });
+              }
+
+              hdDrawnMfPins.push({ idx: i, hex, sx, sy, r: wantVisual ? Math.max(r, visualPr) : r, done });
               if (!done && hdRouteActive && mfVisiblePending.length < 180) {
                 mfVisiblePending.push({ id: 'mf.' + hex, gx, gy });
               }
             }
 
-            const drawBatch = (pts, r, fill, stroke, alpha) => {
-              if (!pts.length) return;
-              ctx.globalAlpha = alpha;
-              ctx.fillStyle = fill;
-              ctx.beginPath();
-              for (let k = 0; k < pts.length; k += 2) {
-                const px = pts[k], py = pts[k + 1];
-                ctx.moveTo(px + r, py);
-                ctx.arc(px, py, r, 0, Math.PI * 2);
+            const drawVisualMfPin = (it, pr, isHov, isSel) => {
+              if (isSel || isHov) {
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(it.sx, it.sy, pr + (isSel ? 5 : 3.5), 0, Math.PI * 2);
+                ctx.fillStyle = isSel ? 'rgba(236, 72, 153, 0.36)' : 'rgba(255, 255, 255, 0.22)';
+                ctx.fill();
               }
+
+              ctx.globalAlpha = it.done ? 0.78 : 0.96;
+              ctx.beginPath();
+              ctx.arc(it.sx, it.sy, pr, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(13, 19, 32, 0.94)';
               ctx.fill();
-              if (stroke) {
-                ctx.strokeStyle = stroke;
+              ctx.lineWidth = (isSel || isHov) ? 2.4 : 1.75;
+              ctx.strokeStyle = isSel ? '#ffffff' : (isHov ? '#f8fafc' : (it.done ? '#22c55e' : it.color));
+              ctx.stroke();
+
+              const blipUrl = getMfCanvasBlipUrl(it.hex, it.subIdx);
+              const blipImg = blipUrl ? getOrLoadMfBlip(blipUrl) : null;
+              let drewImg = false;
+              if (blipImg && blipImg.complete && blipImg.naturalWidth > 0) {
+                try {
+                  const innerR = Math.max(4, pr - 2.4);
+                  ctx.save();
+                  ctx.beginPath();
+                  ctx.arc(it.sx, it.sy, innerR, 0, Math.PI * 2);
+                  ctx.clip();
+                  ctx.globalAlpha = it.done ? 0.55 : 0.98;
+                  ctx.drawImage(blipImg, it.sx - innerR, it.sy - innerR, innerR * 2, innerR * 2);
+                  ctx.restore();
+                  drewImg = true;
+                } catch (_) {
+                  try { ctx.restore(); } catch (__) {}
+                }
+              }
+
+              if (!drewImg && it.subMeta && it.subMeta[3]) {
+                ctx.globalAlpha = it.done ? 0.55 : 1;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = `${Math.round(pr * 0.98)}px sans-serif`;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(it.subMeta[3], it.sx, it.sy + 0.5);
+              }
+
+              if (it.done) {
+                const bx = it.sx + pr * 0.68;
+                const by = it.sy - pr * 0.68;
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(bx, by, 4.8, 0, Math.PI * 2);
+                ctx.fillStyle = '#16a34a';
+                ctx.fill();
+                ctx.lineWidth = 1.1;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'bold 7.5px sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText('✓', bx, by + 0.4);
+              } else if (it.hasCode) {
+                const bx = it.sx + pr * 0.68;
+                const by = it.sy + pr * 0.68;
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#facc15';
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#0f172a';
                 ctx.stroke();
               }
             };
 
-            const doBatchStroke = baseR >= 3.0 || hdDrawnMfPins.length <= 2500;
-            ctx.lineWidth = strokeW;
-            drawBatch(donePts, baseR, '#16a34a', doBatchStroke ? '#86efac' : '', 0.62);
-            const batchStroke = doBatchStroke ? 'rgba(10, 15, 28, 0.92)' : '';
-            for (const [col, pts] of pendingByColor.entries()) {
-              drawBatch(pts, baseR, col, batchStroke, 0.94);
-            }
-
-            if (hoverDraw) {
-              ctx.globalAlpha = hoverDraw.done ? 0.85 : 1;
-              ctx.beginPath();
-              ctx.arc(hoverDraw.sx, hoverDraw.sy, hoverDraw.r, 0, Math.PI * 2);
-              ctx.fillStyle = hoverDraw.done ? '#16a34a' : hoverDraw.color;
-              ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = 2;
-              ctx.fill();
-              ctx.stroke();
-            }
-
-            if (hdCam.z >= 3.1 && highZoomIcons.length > 0 && hdDrawnMfPins.length <= 220) {
-              ctx.globalAlpha = 1;
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.font = '10px sans-serif';
-              for (let k = 0; k < highZoomIcons.length; k++) {
-                const ic = highZoomIcons[k];
-                if (ic.done) {
-                  ctx.fillStyle = '#ffffff';
-                  ctx.fillText('✓', ic.sx, ic.sy + 0.5);
-                } else if (ic.icon) {
-                  ctx.fillText(ic.icon, ic.sx, ic.sy + 0.5);
+            if (wantVisual && highZoomVisuals.length > 0 && highZoomVisuals.length <= 450) {
+              for (let k = 0; k < highZoomVisuals.length; k++) {
+                const it = highZoomVisuals[k];
+                if (!it.isSel && !it.isHov && it.done) drawVisualMfPin(it, visualPr, false, false);
+              }
+              for (let k = 0; k < highZoomVisuals.length; k++) {
+                const it = highZoomVisuals[k];
+                if (!it.isSel && !it.isHov && !it.done) drawVisualMfPin(it, visualPr, false, false);
+              }
+              if (hoverDraw && !selectedDraw?.hex || (hoverDraw && hoverDraw.hex !== selectedDraw?.hex)) {
+                drawVisualMfPin(hoverDraw, visualPr + 2, true, false);
+              }
+              if (selectedDraw) {
+                drawVisualMfPin(selectedDraw, visualPr + 3, false, true);
+              }
+            } else {
+              // Adjust hit-test radius back to compact baseR when falling back to overview batch mode
+              if (wantVisual) {
+                for (let k = 0; k < hdDrawnMfPins.length; k++) {
+                  hdDrawnMfPins[k].r = baseR + 2;
                 }
               }
-            }
+              const drawBatch = (pts, r, fill, stroke, alpha) => {
+                if (!pts.length) return;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = fill;
+                ctx.beginPath();
+                for (let k = 0; k < pts.length; k += 2) {
+                  const px = pts[k], py = pts[k + 1];
+                  ctx.moveTo(px + r, py);
+                  ctx.arc(px, py, r, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                if (stroke) {
+                  ctx.strokeStyle = stroke;
+                  ctx.stroke();
+                }
+              };
 
-            if (selectedDraw) {
-              ctx.globalAlpha = 1;
-              ctx.beginPath();
-              ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r + 4.5, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(236, 72, 153, 0.35)';
-              ctx.fill();
+              const doBatchStroke = baseR >= 3.0 || hdDrawnMfPins.length <= 2500;
+              ctx.lineWidth = strokeW;
+              drawBatch(donePts, baseR, '#16a34a', doBatchStroke ? '#86efac' : '', 0.62);
+              const batchStroke = doBatchStroke ? 'rgba(10, 15, 28, 0.92)' : '';
+              for (const [col, pts] of pendingByColor.entries()) {
+                drawBatch(pts, baseR, col, batchStroke, 0.94);
+              }
 
-              ctx.beginPath();
-              ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r, 0, Math.PI * 2);
-              ctx.fillStyle = selectedDraw.done ? '#16a34a' : selectedDraw.color;
-              ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = 2.4;
-              ctx.fill();
-              ctx.stroke();
+              if (hoverDraw) {
+                ctx.globalAlpha = hoverDraw.done ? 0.85 : 1;
+                ctx.beginPath();
+                ctx.arc(hoverDraw.sx, hoverDraw.sy, hoverDraw.r, 0, Math.PI * 2);
+                ctx.fillStyle = hoverDraw.done ? '#16a34a' : hoverDraw.color;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.fill();
+                ctx.stroke();
+              }
 
-              if (selectedDraw.subMeta && (selectedDraw.done || selectedDraw.r >= 6.5)) {
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.font = '11px sans-serif';
-                ctx.fillStyle = '#ffffff';
-                ctx.fillText(selectedDraw.done ? '✓' : selectedDraw.subMeta[3], selectedDraw.sx, selectedDraw.sy + 0.5);
+              if (selectedDraw) {
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r + 4.5, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(236, 72, 153, 0.35)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r, 0, Math.PI * 2);
+                ctx.fillStyle = selectedDraw.done ? '#16a34a' : selectedDraw.color;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.4;
+                ctx.fill();
+                ctx.stroke();
+
+                if (selectedDraw.subMeta && (selectedDraw.done || selectedDraw.r >= 6.5)) {
+                  ctx.textAlign = 'center';
+                  ctx.textBaseline = 'middle';
+                  ctx.font = '11px sans-serif';
+                  ctx.fillStyle = '#ffffff';
+                  ctx.fillText(selectedDraw.done ? '✓' : selectedDraw.subMeta[3], selectedDraw.sx, selectedDraw.sy + 0.5);
+                }
               }
             }
             ctx.globalAlpha = 1;
@@ -9198,6 +9791,10 @@ window.GTAVI_DATA.PLAYLISTS = [
           : '';
         statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${routeTxt}`;
       }
+
+      if (hdSelectedPinId && typeof positionSelectedHdPopup === 'function') {
+        positionSelectedHdPopup();
+      }
     }
 
     function bindSyncedHdMapOnce() {
@@ -9252,12 +9849,24 @@ window.GTAVI_DATA.PLAYLISTS = [
             const hit = hitTestMfCanvas(sx, sy);
             if (hit) {
               const p = MF_PINS[hit.idx];
-              const sub = p ? MF_SUBS[p[3]] : null;
+              const subIdx = p ? p[3] : 0;
+              const sub = p ? MF_SUBS[subIdx] : null;
               const lbl = p ? (p[4] || (sub ? sub[2] : 'Marcador')) : '';
               if (hoverTip && sub) {
-                hoverTip.textContent = `${hit.done ? '✓ ' : ''}${sub[3]} ${lbl} · ${sub[2]}`;
-                const tipLeft = Math.min(Math.max(8, sx + 12), Math.max(8, rect.width - 258));
-                const tipTop = Math.max(8, sy - 32);
+                const thumb = getMfHoverThumbUrl(hit.hex, subIdx);
+                const codeArr = MF_PIN_CODES[hit.hex];
+                const codeChip = codeArr && codeArr[0]
+                  ? `<span style="color:#facc15;font-family:monospace;font-weight:700;margin-left:4px;">🔑 ${esc(codeArr[0])}</span>`
+                  : '';
+                hoverTip.innerHTML = `
+                  ${thumb ? `<img src="${esc(thumb)}" alt="" class="hd-hover-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />` : `<span class="text-base shrink-0 leading-none">${sub[3]}</span>`}
+                  <div class="min-w-0 flex-1">
+                    <div class="font-semibold text-[11px] leading-tight text-white truncate">${hit.done ? '✓ ' : ''}${esc(lbl)}${codeChip}</div>
+                    <div class="text-[10px] text-slate-300 truncate">${esc(sub[2])}</div>
+                  </div>
+                `;
+                const tipLeft = Math.min(Math.max(8, sx + 14), Math.max(8, rect.width - 288));
+                const tipTop = Math.max(8, Math.min(sy - 38, rect.height - 58));
                 hoverTip.style.left = `${tipLeft.toFixed(0)}px`;
                 hoverTip.style.top = `${tipTop.toFixed(0)}px`;
                 hoverTip.classList.remove('hidden');
@@ -11154,6 +11763,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div class="cards-grid">
               ${items.map(c => {
                 const st = m.cheatsAutoMap[c.id] || { done: false, autoUnlocked: false, reason: '' };
+                const cVis = getPanelItemVisual(c.id);
                 return `
                   <article class="item-card ${st.done ? 'is-done' : ''} rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
                     <div class="flex items-start gap-2.5">
@@ -11161,7 +11771,15 @@ window.GTAVI_DATA.PLAYLISTS = [
                         class="mt-1 w-4 h-4 shrink-0 rounded" aria-label="${esc(c.name)}" />
                       <div class="min-w-0 flex-1 space-y-1.5">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
-                          <span class="font-semibold text-sm leading-snug ${st.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(c.name)}</span>
+                          <div class="flex items-center gap-2 min-w-0">
+                            ${cVis ? `
+                              <button type="button" class="card-thumb-wrap is-${esc(cVis.shape)} is-compact"
+                                data-zoom-img="${esc(cVis.imgUrl)}" data-zoom-title="${esc(c.name)}" title="Ampliar imagen">
+                                <img src="${esc(cVis.imgUrl)}" alt="${esc(c.name)}" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                              </button>
+                            ` : ''}
+                            <span class="font-semibold text-sm leading-snug ${st.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(c.name)}</span>
+                          </div>
                           <div class="flex flex-wrap items-center gap-1">
                             ${st.done ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
                             ${st.autoUnlocked ? `<span class="pill pill-boost">⚡ Auto · ${esc(st.reason)}</span>` : ''}
@@ -12083,9 +12701,12 @@ window.GTAVI_DATA.PLAYLISTS = [
         return;
       }
       if (e.key === 'Escape') {
+        const lbm = document.getElementById('imgLightboxModal');
         const vm = document.getElementById('videoModal');
         const cm = document.getElementById('copilotModal');
-        if (vm && !vm.classList.contains('hidden')) {
+        if (lbm && !lbm.classList.contains('hidden')) {
+          closeImgLightbox();
+        } else if (vm && !vm.classList.contains('hidden')) {
           closeVideoModal();
         } else if (cm && !cm.classList.contains('hidden')) {
           closeCopilotModal();
@@ -13387,6 +14008,56 @@ window.GTAVI_DATA.PLAYLISTS = [
         copilotQueueIds = buildCopilotQueue(copilotMode);
         renderCopilotModal();
       });
+    });
+
+    // Image Lightbox Modal (MetaForge full-size artwork viewer)
+    function openImgLightbox(url, title = 'Vista previa', mfUrl = '') {
+      const modal = document.getElementById('imgLightboxModal');
+      const img = document.getElementById('imgLightboxImg');
+      const cap = document.getElementById('imgLightboxCaption');
+      const ext = document.getElementById('imgLightboxExt');
+      if (!modal || !img || !url) return;
+      img.src = url;
+      img.alt = title || 'Imagen';
+      if (cap) cap.textContent = title || 'Vista previa';
+      if (ext) {
+        if (mfUrl) {
+          ext.href = mfUrl;
+          ext.classList.remove('hidden');
+        } else {
+          ext.href = url;
+          ext.classList.remove('hidden');
+        }
+        ext.textContent = mfUrl ? '📸 Abrir ficha en MetaForge ↗' : 'Abrir imagen ↗';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeImgLightbox() {
+      const modal = document.getElementById('imgLightboxModal');
+      const img = document.getElementById('imgLightboxImg');
+      if (modal) modal.classList.add('hidden');
+      if (img) img.removeAttribute('src');
+    }
+
+    const btnCloseLb = document.getElementById('btnCloseImgLightbox');
+    if (btnCloseLb) btnCloseLb.addEventListener('click', closeImgLightbox);
+    const lbModalEl = document.getElementById('imgLightboxModal');
+    if (lbModalEl) lbModalEl.addEventListener('click', (e) => {
+      if (e.target === lbModalEl) closeImgLightbox();
+    });
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-zoom-img]');
+      if (!trigger) return;
+      e.stopPropagation();
+      const url = trigger.getAttribute('data-zoom-img');
+      if (!url) return;
+      openImgLightbox(
+        url,
+        trigger.getAttribute('data-zoom-title') || 'Imagen de MetaForge',
+        trigger.getAttribute('data-zoom-mf') || ''
+      );
     });
 
     // Boot
