@@ -625,6 +625,68 @@
       color: #eef2f7;
       padding: 13px 15px;
     }
+    .synced-hd-mf-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .synced-hd-viewport.is-mf-hover {
+      cursor: pointer;
+    }
+    .hd-hover-tip {
+      position: absolute;
+      z-index: 25;
+      pointer-events: none;
+      max-width: 250px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(13, 17, 23, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      color: #f8fafc;
+      font-size: calc(0.75rem * var(--font-mult));
+      line-height: 1.25;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mf-layer-drawer {
+      max-height: 340px;
+      overflow-y: auto;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+    .mf-sub-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+    .mf-sub-chip:hover {
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+    .mf-sub-chip.is-on {
+      border-color: var(--primary);
+      background: rgba(236, 72, 153, 0.14);
+      color: var(--foreground);
+      font-weight: 600;
+    }
     .dpad-key {
       display: inline-flex;
       align-items: center;
@@ -888,6 +950,11 @@
               class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]">
               🎯 MapGenie
             </button>
+            <a href="https://metaforge.app/gta-6/map/leonida" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition bg-[var(--background)] text-[var(--primary)] border-[var(--primary)]/50 hover:bg-[var(--secondary)] inline-flex items-center gap-1"
+              title="Abrir mapa completo de MetaForge con fotos y detalles de cada pin en nueva pestaña">
+              🔥 MetaForge ↗
+            </a>
             <button type="button" id="btnMapExpand"
               class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer"
               title="Ampliar o reducir altura del mapa">
@@ -896,12 +963,12 @@
           </div>
         </div>
 
-        <!-- In-Map Quick Search (Places, Districts & Synced Pins — MapGenie style) -->
+        <!-- In-Map Quick Search (Places, Districts & All 9,660 MetaForge + Panel Pins) -->
         <div id="hdMapSearchWrap" class="relative">
           <div class="relative flex items-center gap-2">
             <div class="relative flex-1">
               <input id="hdMapSearchInput" type="search" autocomplete="off"
-                placeholder="🔎 Volar a un barrio, isla o pin (ej: Ocean Beach, Starlet Motel, Abducción, Banco, 1010...)"
+                placeholder="🔎 Buscar entre los 9.660 pines, barrios o guías (ej: Vespucci Mansion, Cursed Knife, Doubloon, Safe, 1010...)"
                 class="w-full pl-3 pr-8 py-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
               <button id="btnClearHdMapSearch" type="button" aria-label="Limpiar búsqueda de mapa"
                 class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
@@ -920,10 +987,14 @@
         <!-- Category Filter Chips (syncs pins on Mi Mapa HD AND list below!) -->
         <div id="syncedMapCatBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
+        <!-- MetaForge 9,660-Pin Presets & 162-Subcategory Collapsible Layer Drawer -->
+        <div id="mfLayerControls" class="space-y-2"></div>
+
         <div id="realMapFrameWrap" class="real-map-frame-wrap">
           <!-- ENGINE 1: NATIVE SYNCED HD MAP (gtadb.org CC BY 4.0 real tiles) -->
           <div id="syncedHdMapViewport" class="synced-hd-viewport">
             <div id="syncedHdTiles" class="synced-hd-tiles"></div>
+            <canvas id="syncedHdMfCanvas" class="synced-hd-mf-canvas"></canvas>
             <div id="syncedHdLabels" class="synced-hd-labels"></div>
             <svg id="syncedHdRouteSvg" class="synced-hd-route"></svg>
             <div id="syncedHdPins" class="synced-hd-pins"></div>
@@ -961,6 +1032,9 @@
               Cargando pines...
             </div>
 
+            <!-- Lightweight Canvas Pin Hover Tooltip (desktop pointer) -->
+            <div id="syncedHdHoverTip" class="hd-hover-tip hidden"></div>
+
             <!-- Interactive Pin Popup Card -->
             <div id="syncedHdPopup" class="hd-popup hidden"></div>
           </div>
@@ -971,7 +1045,7 @@
         </div>
 
         <div id="realMapCredit" class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-          <span>Tiles HD reales: <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gtadb.org</a> y colaboradores (CC BY 4.0) · Sincronizado al 100% con tus casillas, logros y enlace de móvil.</span>
+          <span>Tiles HD: <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gtadb.org</a> (CC BY 4.0) · 9.660 pines y fichas/fotos: <a href="https://metaforge.app/gta-6/map/leonida" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline font-semibold">MetaForge</a> · Sincronizado 100% con tu progreso.</span>
         </div>
       </section>
 
@@ -4843,6 +4917,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 
 </script>
 
+  <script src="./metaforge-pins.js"></script>
   <script>
   (function() {
     'use strict';
@@ -6647,6 +6722,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const spoilerMasked = isItemSpoiler({ id, cat, prereq });
       const canFocusMap = canFocusItemOnMap({ id, zone, cat, tab, hideOnMap, isCustomPin, gx, gy });
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
+      const mfHex = (!isCustom && !isCustomPin) ? getPanelMfHex(id) : '';
 
       const allExtra = extraBadges.filter(Boolean);
       const hasDoneBadge = /complet/i.test(badge || '');
@@ -6718,6 +6794,13 @@ window.GTAVI_DATA.PLAYLISTS = [
                       class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--warning)]/50 text-[var(--warning)] hover:bg-[var(--secondary)] cursor-pointer inline-flex items-center gap-1 font-semibold">
                       ▶️ Vídeo ${esc(resolvedVid.lang || 'ES')}
                     </button>
+                  ` : ''}
+                  ${mfHex ? `
+                    <a href="${esc(getMfMarkerUrl(mfHex))}" target="_blank" rel="noopener noreferrer"
+                      title="Ver foto real y ficha detallada en MetaForge"
+                      class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--primary)]/40 text-[var(--primary)] hover:bg-[var(--secondary)] inline-flex items-center gap-1 font-semibold">
+                      📸 MetaForge ↗
+                    </a>
                   ` : ''}
                   ${mapUrl ? `
                     <a href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer"
@@ -7339,7 +7422,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       resumen: { icon: '📌', color: '#ec4899' }
     };
 
-    // 234 Verified exact in-game meter coordinates (gx, gy) on gtadb.org CC BY 4.0 projection
+    // 267 Verified exact in-game meter coordinates (gx, gy) on gtadb.org + MetaForge projection
     const EXACT_ITEM_COORDS = {
       // === CÁMARAS ACORAZADAS / VAULTS (8/8 EXACTOS) ===
       'vault.fleeca_vcia':            [-1727, -488],
@@ -7389,12 +7472,12 @@ window.GTAVI_DATA.PLAYLISTS = [
       'garage.thompson':              [1652, 444],
       'garage.ne_15th':               [-345, 1712],
       'garage.pegassi_residences':    [-5, -1001],
-      'garage.del_rio':               [-943, 1486],
-      'garage.domestic_timbers':      [-2502, 763],
-      'garage.scuttlebutt':           [-3836, -5911],
-      'garage.paradise_ue':           [-4088, -2424],
-      'garage.mcclane':               [-2535, -3300],
-      'garage.southside_storage':     [-1510, -1315],
+      'garage.del_rio':               [-978, 1385],
+      'garage.domestic_timbers':      [-1820, 445],
+      'garage.scuttlebutt':           [-2326, -5699],
+      'garage.paradise_ue':           [-4044, -2728],
+      'garage.mcclane':               [-2346, -3425],
+      'garage.southside_storage':     [-1410, -1279],
 
       // === MURALES 1010 (5/5 EXACTOS) ===
       'mural.privatized':             [1386, 1373],
@@ -7404,125 +7487,125 @@ window.GTAVI_DATA.PLAYLISTS = [
       'mural.compliance':             [-498, -472],
 
       // === OPERACIONES DE BANDA (40/40 EXACTOS) ===
-      'gang.fishing_shacks':          [-4576, -4311],
-      'gang.sunrise_rv':              [-3343, -4452],
-      'gang.manatee_motel':           [-2977, -4072],
+      'gang.fishing_shacks':          [-4504, -4434],
+      'gang.sunrise_rv':              [-3480, -4487],
+      'gang.manatee_motel':           [-3014, -4115],
       'gang.sound4sound':             [-415, 1921],
       'gang.la_perle_trap':           [-779, 1714],
       'gang.illegal_sneaker':         [-1011, 1495],
-      'gang.janjaks_garage':          [-1345, 1168],
-      'gang.parlor_apts':             [-1404, 659],
-      'gang.kingpin_bowling':         [-6353, 3277],
-      'gang.june_warehouse':          [-6493, 3644],
-      'gang.la_cascara':              [-6868, 3985],
-      'gang.brooks_boatworks':        [-6580, 4301],
-      'gang.stash_house':             [-6259, 4269],
-      'gang.kamar_devon':             [-1778, -1995],
-      'gang.southside_trap':          [-1746, -2182],
-      'gang.illegal_goods_ue':        [-1671, -1621],
+      'gang.janjaks_garage':          [-1270, 1203],
+      'gang.parlor_apts':             [-1340, 700],
+      'gang.kingpin_bowling':         [-6387, 3213],
+      'gang.june_warehouse':          [-6499, 3555],
+      'gang.la_cascara':              [-6860, 3956],
+      'gang.brooks_boatworks':        [-6555, 4336],
+      'gang.stash_house':             [-6363, 4322],
+      'gang.kamar_devon':             [-1687, -1968],
+      'gang.southside_trap':          [-1719, -2158],
+      'gang.illegal_goods_ue':        [-1710, -1814],
       'gang.m7_compound':             [-2487, -3407],
-      'gang.weed_grow_m7':            [-1470, 7127],
-      'gang.saber_yard':              [-1445, 318],
-      'gang.casa_guardia':            [-1077, 310],
-      'gang.saber_facility':          [-1737, 628],
+      'gang.weed_grow_m7':            [-1363, 7113],
+      'gang.saber_yard':              [-1424, 182],
+      'gang.casa_guardia':            [-1134, 390],
+      'gang.saber_facility':          [-1543, 580],
       'gang.palmer_fishing':          [-5359, -3129],
-      'gang.watson_safehouse':        [-4442, -2928],
-      'gang.exotic_animals':          [-2451, -5817],
-      'gang.slator_towing':           [-1510, -1382],
-      'gang.chatfield_storage':       [74, 362],
-      'gang.leonida_carrier':         [-2275, 624],
+      'gang.watson_safehouse':        [-4576, -2936],
+      'gang.exotic_animals':          [-2459, -5980],
+      'gang.slator_towing':           [-1433, -1343],
+      'gang.chatfield_storage':       [119, 361],
+      'gang.leonida_carrier':         [-2347, 693],
       'gang.cigar_import':            [-1071, 1259],
-      'gang.gas_station_meth':        [-3420, 2675],
-      'gang.backroom_weed':           [-6177, 3344],
+      'gang.gas_station_meth':        [-3382, 2821],
+      'gang.backroom_weed':           [-6336, 3283],
       'gang.carter_mining':           [-3893, 8594],
-      'gang.mill_station':            [-4964, -2520],
-      'gang.industrial_weed':         [-5336, -1092],
-      'gang.ocean_beach_lab':         [1758, 638],
-      'gang.vespucci_mansion':        [540, 1392],
-      'gang.walker_farm':             [-4664, 4226],
-      'gang.farm_fix':                [-1267, 3777],
-      'gang.biker_hideout':           [-2097, 4024],
+      'gang.mill_station':            [-4948, -2546],
+      'gang.industrial_weed':         [-5341, -1168],
+      'gang.ocean_beach_lab':         [1808, 605],
+      'gang.vespucci_mansion':        [489, 1215],
+      'gang.walker_farm':             [-4717, 4150],
+      'gang.farm_fix':                [-1204, 3722],
+      'gang.biker_hideout':           [-2019, 3916],
       'gang.irons_building':          [-3026, 3968],
-      'gang.hog_stars':               [-2831, 3905],
+      'gang.hog_stars':               [-2770, 4062],
 
       // === GALERÍAS DE TIRO (12/12 EXACTOS) ===
-      'range.griffin_3point':         [-2345, 1242],
-      'range.griffin_hook':           [-2310, 1246],
-      'range.griffin_loop':           [-2335, 1393],
-      'range.griffin_maze':           [-2249, 1328],
-      'range.griffin_compound':       [-2503, 1291],
-      'range.griffin_freefire':       [-2354, 1402],
-      'range.rodgers_market':         [-5988, 4503],
-      'range.rodgers_zombie':         [-5946, 4495],
-      'range.rodgers_hunting':        [-6031, 4421],
-      'range.rodgers_saloon':         [-5924, 4580],
-      'range.rodgers_cops':           [-5891, 4627],
-      'range.rodgers_alien':          [-5910, 4566],
+      'range.griffin_3point':         [-2338, 1288],
+      'range.griffin_hook':           [-2332, 1331],
+      'range.griffin_loop':           [-2355, 1344],
+      'range.griffin_maze':           [-2387, 1366],
+      'range.griffin_compound':       [-2434, 1408],
+      'range.griffin_freefire':       [-2301, 1244],
+      'range.rodgers_market':         [-5996, 4558],
+      'range.rodgers_zombie':         [-5948, 4528],
+      'range.rodgers_hunting':        [-5963, 4505],
+      'range.rodgers_saloon':         [-5984, 4482],
+      'range.rodgers_cops':           [-5934, 4556],
+      'range.rodgers_alien':          [-5943, 4608],
 
       // === DRONES TOP FUN (14/14 EXACTOS) ===
       'drone.hamlet':                 [-2225, -3204],
-      'drone.watson_bay':             [-4038, -2827],
-      'drone.capri':                  [-6442, 592],
-      'drone.buckskin':               [-4046, 995],
+      'drone.watson_bay':             [-4039, -2922],
+      'drone.capri':                  [-6465, 488],
+      'drone.buckskin':               [-4219, 922],
       'drone.balsero':                [-2852, 888],
       'drone.downtown':               [112, 290],
       'drone.dalton':                 [1729, -805],
       'drone.vice_beach':             [1314, 2344],
       'drone.waning_sands':           [-310, 3582],
       'drone.ambrosia':               [-2728, 3373],
-      'drone.port_gellhorn':          [-5700, 5173],
-      'drone.draper':                 [-7378, 5105],
+      'drone.port_gellhorn':          [-5607, 5043],
+      'drone.draper':                 [-7417, 5066],
       'drone.moreau':                 [-3568, 7594],
-      'drone.millport':               [-705, 6223],
+      'drone.millport':               [-736, 6162],
 
       // === MEDITACIONES (10/10 EXACTOS) ===
-      'med.tutorial':                 [-2351, -5536],
+      'med.tutorial':                 [-2347, -5514],
       'med.smooth_sand':              [-8691, 1087],
       'med.swamp':                    [-3803, 1640],
       'med.worn_stone':               [-4354, 1980],
       'med.red_rocks':                [-5181, 5090],
       'med.seaside':                  [401, 4888],
       'med.water_wheel':              [-4054, 7406],
-      'med.jutting_cliff':            [-3073, 7173],
+      'med.jutting_cliff':            [-3059, 7144],
       'med.waterfall':                [-2273, 7636],
       'med.ascent':                   [-3409, 6321],
 
       // === POSTERS DE PLAYLISTS ÚNICAS (7/7 EXACTOS) ===
       'pl.sniper_1':                  [-938, 1295],
       'pl.sniper_2':                  [-1063, 1389],
-      'pl.sniper_3':                  [-1069, 1642],
-      'pl.sniper_4':                  [-1011, 1498],
+      'pl.sniper_3':                  [-1010, 1494],
+      'pl.sniper_4':                  [-684, 1202],
       'pl.vault_1':                   [-786, 490],
-      'pl.vault_2':                   [-823, 502],
+      'pl.vault_2':                   [-789, 475],
       'pl.vault_3':                   [-756, 488],
 
       // === LISTA DE RANDY (20/20 EXACTOS) ===
-      'randy.pegassi_vitello':        [600, 3759],
+      'randy.pegassi_vitello':        [649, 3773],
       'randy.pegassi_infernus':       [-850, 804],
-      'randy.windsor_drop':           [-546, 1467],
-      'randy.pegassi_toros':          [-68, -938],
-      'randy.pegassi_tempesta':       [-631, 182],
+      'randy.windsor_drop':           [-533, 1441],
+      'randy.pegassi_toros':          [-17, -948],
+      'randy.pegassi_tempesta':       [-1974, 7040],
       'randy.grotti_itali_rsx':       [-530, 1455],
-      'randy.pfister_growler':        [1803, 754],
+      'randy.pfister_growler':        [1971, 648],
       'randy.gauntlet_hellfire':      [-2492, -3407],
-      'randy.piccia_furia':           [-1128, -2793],
+      'randy.piccia_furia':           [-1099, -2777],
       'randy.benefactor_dubsta':      [-560, 1472],
-      'randy.coquette_d10':           [248, 494],
+      'randy.coquette_d10':           [103, 334],
       'randy.pfister_neon':           [-1123, -1838],
       'randy.mamba_gt':               [379, 2451],
-      'randy.ascot_paragon':          [1941, 496],
-      'randy.baller_std':             [-3378, 5357],
+      'randy.ascot_paragon':          [-1629, 3502],
+      'randy.baller_std':             [531, 1285],
       'randy.ocelot_jugular':         [-1274, 2682],
       'randy.buckingham_jubilee':     [795, 465],
       'randy.bravado_banshee':        [-1635, -1798],
-      'randy.truffade_thrax':         [1819, -918],
-      'randy.zorrusso':               [1971, 111],
+      'randy.truffade_thrax':         [1624, -1515],
+      'randy.zorrusso':               [2015, 119],
 
       // === BUCEO Y NAUFRAGIOS DE KENTON ===
       'dive.gear':                    [-2012, -5710],
       'dive.harpoon':                 [-2270, -5265],
       'dive.maritime_dispute':        [-2012, -5710],
-      'kenton.ocio':                  [-519, -5390],
+      'kenton.ocio':                  [-495, -5275],
       'kenton.noche':                 [-2449, -5870],
       'kenton.bobcat':                [-6484, -1528],
       'kenton.belpoint':              [-7997, -482],
@@ -7532,36 +7615,36 @@ window.GTAVI_DATA.PLAYLISTS = [
       'veh.thrax_node':               [818, 434],
       'veh.black_widow_emerus':       [501, 1217],
       'veh.status_rsx':               [-6564, 2056],
-      'veh.dante_vitello':            [762, 479],
-      'veh.dragon_gate_furia':        [1958, 1591],
-      'veh.gold_rope_infernus':       [-2724, 4589],
-      'veh.burnished_alvino':         [795, 465],
+      'veh.dante_vitello':            [599, 376],
+      'veh.dragon_gate_furia':        [2023, 1579],
+      'veh.gold_rope_infernus':       [-2742, 4554],
+      'veh.burnished_alvino':         [833, 469],
       'veh.emilio_lectro':            [-1101, 724],
       'veh.atlantic_volatus':         [-1865, 7261],
       'veh.utility_trunks':           [-6653, 42],
-      'veh.coquette_olvido':          [-943, 1486],
+      'veh.coquette_olvido':          [-1005, 1338],
       'veh.ff_penumbra':              [528, 1282],
       'veh.ff_charger_rt':            [-5554, 6828],
-      'veh.ff_skyline':               [-6774, 2551],
+      'veh.ff_skyline':               [-6739, 2497],
       'veh.ff_daytona':               [-2579, 4239],
-      'veh.ff_challenger':            [-2745, 4022],
+      'veh.ff_challenger':            [-2777, 4065],
       'veh.ff_vamos':                 [-6873, 273],
       'veh.beer_monster':             [-3855, 4978],
       'veh.raul_tempesta':            [-2502, 763],
-      'veh.vanessa_growler':          [-943, 1486],
-      'veh.cheetah_1010':             [-1510, -1315],
+      'veh.vanessa_growler':          [-986, 1377],
+      'veh.cheetah_1010':             [-1410, -1274],
 
       // === ARMAS ÚNICAS Y TIENDAS (22/26 EXACTOS) ===
-      'wpn.donnie_revolver':          [-2658, -5881],
+      'wpn.donnie_revolver':          [-2676, -6059],
       'wpn.francisco_lmg':            [-2383, -775],
-      'wpn.cpd_moreland':             [-7042, 193],
-      'wpn.mangrove_rifle':           [-3960, -3880],
+      'wpn.cpd_moreland':             [-6935, 195],
+      'wpn.mangrove_rifle':           [-3295, -5102],
       'wpn.cold_war_556':             [-5706, -1624],
-      'wpn.explorers_knife':          [-4533, 2695],
+      'wpn.explorers_knife':          [-4571, 2724],
       'wpn.low_point_nipper':         [-1299, 442],
-      'wpn.cursed_knife':             [674, 6342],
-      'wpn.killtelligence':           [-2788, 7372],
-      'wpn.martha_1922':              [-4012, 8299],
+      'wpn.cursed_knife':             [897, 6339],
+      'wpn.killtelligence':           [-2801, 7395],
+      'wpn.martha_1922':              [-3559, 8157],
       'wpn.lyle_revolver':            [-4012, 8299],
       'wpn.store_backdoor_hobo':      [-1131, 1334],
       'wpn.store_spangled_vatra':     [-1717, 437],
@@ -7571,9 +7654,9 @@ window.GTAVI_DATA.PLAYLISTS = [
       'wpn.store_dazzler_dq9':        [-269, 1860],
       'wpn.store_honky_tonk':         [-1793, -2456],
       'wpn.store_firebreak_sm69':     [-3171, 6975],
-      'wpn.crabshack_smg':            [-3736, -3098],
-      'wpn.sm69_radio_tower':         [-2555, -5860],
-      'wpn.conspiracist_type9':       [-2330, 1250],
+      'wpn.crabshack_smg':            [-3974, -4081],
+      'wpn.sm69_radio_tower':         [-2651, -6034],
+      'wpn.conspiracist_type9':       [-2408, 1185],
 
       // === EASTER EGGS Y SECRETOS (31/34 EXACTOS) ===
       'egg.alien':                    [-5630, 3602],
@@ -7583,22 +7666,22 @@ window.GTAVI_DATA.PLAYLISTS = [
       'egg.kyle_strawberry':          [-5339, 3508],
       'egg.rumba':                    [207, 5281],
       'egg.shirley_rum':              [-2298, -5534],
-      'egg.vc_portal':                [-1548, -3619],
+      'egg.vc_portal':                [-1584, -3589],
       'egg.skunk_ape':                [-2965, -3786],
       'egg.hyde_island':              [-2756, 8831],
       'egg.hurricane':                [-3078, -4000],
       'egg.scarface':                 [1926, 414],
-      'egg.karkinos':                 [-3736, -3098],
-      'egg.cool_dog':                 [-3180, -5560],
+      'egg.karkinos':                 [-3973, -4094],
+      'egg.cool_dog':                 [-3085, -5778],
       'egg.lighthouse_ghost':         [674, 6342],
       'egg.marbelle_hotel':           [-651, 698],
-      'egg.ghost_lady':               [-2789, 7371],
+      'egg.ghost_lady':               [-2794, 7657],
       'egg.vault_radio':              [-786, 490],
-      'egg.fountain_youth':           [-6820, -38],
+      'egg.fountain_youth':           [-6836, -65],
       'egg.radio_egg':                [-2540, -2350],
       'egg.dexter':                   [1424, 2198],
       'egg.arthur_hat':               [-6535, 3782],
-      'egg.belville_sa':              [-1480, 2935],
+      'egg.belville_sa':              [-1502, 2974],
       'egg.horse_monument':           [-4990, 5127],
       'egg.talking_parrot':           [-2479, -5968],
       'egg.vercetti_estate':          [906, 661],
@@ -7607,17 +7690,40 @@ window.GTAVI_DATA.PLAYLISTS = [
       'egg.zombie_minigame':          [-2354, -5532],
 
       // === LOS 11 ANIMALES ÚNICOS SNAPMATIC Y SECRETOS ===
-      'snap_animal.crocodile':        [-3650, -4320],
+      'snap_animal.crocodile':        [-3821, -4769],
       'snap_animal.golf_gator':       [745, 2480],
-      'snap_animal.wild_boar':        [-7420, 3890],
-      'bret.15':                      [-4180, 2460],
-      'bret.14':                      [-1320, 3380],
-      'bret.13':                      [-8264, -929],
-      'snap_animal.swamp_gator':      [-4080, 1180],
-      'snap_animal.black_bear':       [-2610, -3780],
-      'snap_animal.buck':             [-5250, 7280],
-      'snap_animal.karkinos':         [-3520, -4580],
-      'snap_animal.gang_panther':     [-1620, 7790]
+      'snap_animal.wild_boar':        [-7525, 3399],
+      'bret.15':                      [-4648, 2747],
+      'bret.14':                      [-1559, 3729],
+      'bret.13':                      [-8523, -398],
+      'snap_animal.swamp_gator':      [-3827, 1401],
+      'snap_animal.black_bear':       [-3019, -3640],
+      'snap_animal.buck':             [-4721, 7385],
+      'snap_animal.karkinos':         [-4451, -4569],
+      'snap_animal.gang_panther':     [-1620, 7790],
+
+      // === COORDENADAS EXACTAS AÑADIDAS DESDE METAFORGE ===
+      'bank.big_lombank_downtown':   [-585, -310],
+      'bank.big_lombank_ob_high':    [1409, 357],
+      'bank.big_fleeca_vcia':        [-1729, -485],
+      'bank.big_fleeca_downtown':    [-725, -173],
+      'bank.big_shorefront_ob':      [1767, 1149],
+      'bank.big_fleeca_ob':          [1685, 54],
+      'bank.big_lombank_ob_med':     [1651, 34],
+      'bank.big_fleeca_tequesta':    [-944, -1100],
+      'garage.diablo_roofing':       [-1364, -375],
+      'garage.shore_court_pre':      [1952, 865],
+      'garage.crosstown_gtaplus':    [-670, 1388],
+      'kenton.cinco_torres':         [-2576, -6807],
+      'kenton.lujuriosa':            [-2780, -6902],
+      'kenton.santa_sierra':         [-1873, -7016],
+      'veh.yago_elegy':              [-1145, 1365],
+      'wpn.monty_1922':              [422, 1438],
+      'wpn.gil_kalinga':             [-345, 1670],
+      'wpn.furry_smg':               [775, 1376],
+      'wpn.raul_1922':               [-336, 1675],
+      'egg.iguanas':                 [-6026, 3785],
+      'egg.merman':                  [-3934, -5459]
     };
 
     const SUBZONE_COORDS = [
@@ -7848,6 +7954,448 @@ window.GTAVI_DATA.PLAYLISTS = [
     let hdEventsBound = false;
     let hdRafPending = false;
 
+    // ------------------------------------------------------------------------
+    // METAFORGE 9,660-PIN STATIC INTEGRATION (60 FPS Canvas + 162 Subcategories)
+    // ------------------------------------------------------------------------
+    const MF_DATA = (typeof window !== 'undefined' && window.GTAVI_MF_DATA) ? window.GTAVI_MF_DATA : null;
+    const MF_CATS = MF_DATA ? MF_DATA.cats : [];
+    const MF_SUBS = MF_DATA ? MF_DATA.subs : [];
+    const MF_PINS = MF_DATA ? MF_DATA.pins : [];
+    const MF_PANEL_TO_MF = MF_DATA ? (MF_DATA.panelToMf || {}) : {};
+    const MF_TO_PANEL = {};
+    const MF_PIN_BY_HEX = new Map();
+    const MF_SUB_BY_KEY = new Map();
+    const MF_SUB_BY_SHORT = new Map();
+
+    if (MF_DATA) {
+      for (const [panelId, hex] of Object.entries(MF_PANEL_TO_MF)) {
+        if (hex && !MF_TO_PANEL[hex]) MF_TO_PANEL[hex] = panelId;
+      }
+      for (let i = 0; i < MF_PINS.length; i++) {
+        MF_PIN_BY_HEX.set(MF_PINS[i][0], i);
+      }
+      for (let i = 0; i < MF_SUBS.length; i++) {
+        const subKey = MF_SUBS[i][1];
+        MF_SUB_BY_KEY.set(subKey, i);
+        const shortKey = subKey.includes('|') ? subKey.split('|')[1] : subKey;
+        if (!MF_SUB_BY_SHORT.has(shortKey)) MF_SUB_BY_SHORT.set(shortKey, []);
+        MF_SUB_BY_SHORT.get(shortKey).push(i);
+      }
+    }
+
+    function fmtMfUuid(hex32) {
+      if (!hex32 || hex32.length !== 32 || hex32.includes('-')) return hex32 || '';
+      return `${hex32.slice(0, 8)}-${hex32.slice(8, 12)}-${hex32.slice(12, 16)}-${hex32.slice(16, 20)}-${hex32.slice(20)}`;
+    }
+    function getMfMarkerUrl(hex32) {
+      return `https://metaforge.app/gta-6/map/leonida?markerID=${encodeURIComponent(fmtMfUuid(hex32))}`;
+    }
+    function getPanelMfHex(itemId) {
+      if (!itemId) return '';
+      if (MF_PANEL_TO_MF[itemId]) return MF_PANEL_TO_MF[itemId];
+      if (itemId.startsWith('bank.big_') && MF_PANEL_TO_MF['vault.' + itemId.slice(9)]) {
+        return MF_PANEL_TO_MF['vault.' + itemId.slice(9)];
+      }
+      if (itemId.startsWith('vault.') && MF_PANEL_TO_MF['bank.big_' + itemId.slice(6)]) {
+        return MF_PANEL_TO_MF['bank.big_' + itemId.slice(6)];
+      }
+      return '';
+    }
+
+    const hdCoreDoneLookup = new Map();
+    function isMfPinDone(hex32) {
+      const pid = MF_TO_PANEL[hex32];
+      if (pid) {
+        if (hdCoreDoneLookup.has(pid)) return !!hdCoreDoneLookup.get(pid);
+        return isDone(pid, false);
+      }
+      return !!userState.checks['mf.' + hex32];
+    }
+    function toggleMfPinDone(hex32) {
+      const pid = MF_TO_PANEL[hex32];
+      const cur = isMfPinDone(hex32);
+      if (pid) {
+        setDone(pid, !cur);
+      } else {
+        setDone('mf.' + hex32, !cur, !cur ? '✓ Pin de MetaForge completado' : 'Pin marcado como pendiente');
+      }
+      return !cur;
+    }
+
+    function estimateZoneForCoords(gx, gy) {
+      let bestName = 'Leonida';
+      let bestD = Infinity;
+      for (let i = 0; i < HD_MAP_LABELS.length; i++) {
+        const lbl = HD_MAP_LABELS[i];
+        if (lbl[3] === 'water') continue;
+        const d = Math.hypot(lbl[1] - gx, lbl[2] - gy);
+        if (d < bestD) { bestD = d; bestName = lbl[0]; }
+      }
+      return bestName;
+    }
+
+    const MF_PRESET_WEAPONS_CARS_SHORTS = new Set([
+      'unique-weapon', 'standout-vehicle', 'randy-vehicle', 'moses-vehicle',
+      'wymans-car', 'easter-egg', 'legendary-animal'
+    ]);
+    const MF_PRESET_COLLECTIBLES_100_ACT_SHORTS = new Set([
+      'stunt-jump', 'under-the-bridge', 'knife-flight', 'basketball',
+      'drone-race', 'legendary-animal', 'shooting-range'
+    ]);
+    const MF_PRESET_HEIST_STORE_SHORTS = new Set([
+      'big-bank', 'bank', 'payday-loans', 'jewelry-store', 'jewelry-store-high-end', 'pawn-shop'
+    ]);
+
+    function buildPresetSubSet(presetId) {
+      const set = new Set();
+      if (!MF_DATA) return set;
+      if (presetId === 'only_panel') return set;
+      for (let i = 0; i < MF_SUBS.length; i++) {
+        const [catIdx, fullKey] = MF_SUBS[i];
+        const catKey = MF_CATS[catIdx] ? MF_CATS[catIdx][0] : '';
+        const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+        if (presetId === 'all') {
+          set.add(i);
+        } else if (presetId === 'weapons_cars') {
+          if (MF_PRESET_WEAPONS_CARS_SHORTS.has(shortKey)) set.add(i);
+        } else if (presetId === 'collectibles') {
+          if (catKey === 'collectibles' || MF_PRESET_COLLECTIBLES_100_ACT_SHORTS.has(shortKey)) set.add(i);
+        } else if (presetId === 'heists') {
+          if (catKey === 'illegal-operations' || MF_PRESET_HEIST_STORE_SHORTS.has(shortKey)) set.add(i);
+        }
+      }
+      return set;
+    }
+
+    let mfActivePreset = safeGet('gtavi_panel_mf_preset', 'weapons_cars');
+    let mfActiveSubs = new Set();
+    let mfDrawerOpen = false;
+    let mfDrawerQuery = '';
+    let mfOpenCatKeys = new Set(['collectibles', 'unique-finds', 'illegal-operations']);
+    let hdShowCorePins = safeGet('gtavi_panel_hd_core_pins', '1') !== '0';
+    let hdDrawnMfPins = [];
+    let hdMfHoverHex = null;
+    let hdLastCanvasW = 0;
+    let hdLastCanvasH = 0;
+    let hdLastCanvasDpr = 0;
+
+    if (MF_DATA) {
+      try {
+        const savedRaw = safeGet('gtavi_panel_mf_subs', null);
+        if (savedRaw !== null) {
+          const arr = JSON.parse(savedRaw);
+          if (Array.isArray(arr)) {
+            arr.forEach(k => {
+              if (MF_SUB_BY_KEY.has(k)) mfActiveSubs.add(MF_SUB_BY_KEY.get(k));
+            });
+          }
+        } else {
+          mfActiveSubs = buildPresetSubSet('weapons_cars');
+          mfActivePreset = 'weapons_cars';
+        }
+      } catch (_) {
+        mfActiveSubs = buildPresetSubSet('weapons_cars');
+        mfActivePreset = 'weapons_cars';
+      }
+    }
+
+    function saveMfActiveSubs(presetName = 'custom') {
+      mfActivePreset = presetName;
+      const keys = [];
+      mfActiveSubs.forEach(idx => {
+        if (MF_SUBS[idx]) keys.push(MF_SUBS[idx][1]);
+      });
+      safeSet('gtavi_panel_mf_subs', JSON.stringify(keys));
+      safeSet('gtavi_panel_mf_preset', mfActivePreset);
+    }
+
+    function countActiveMfPins() {
+      let total = 0;
+      mfActiveSubs.forEach(idx => {
+        if (MF_SUBS[idx]) total += (MF_SUBS[idx][5] || 0);
+      });
+      return total;
+    }
+
+    function buildMfSubStatsMap() {
+      const doneCounts = new Int32Array(MF_SUBS.length);
+      for (let i = 0; i < MF_PINS.length; i++) {
+        const p = MF_PINS[i];
+        if (mfActiveSubs.has(p[3]) && isMfPinDone(p[0])) {
+          doneCounts[p[3]]++;
+        }
+      }
+      return doneCounts;
+    }
+
+    function renderMfDrawerBody() {
+      const listHost = document.getElementById('mfDrawerList');
+      if (!listHost || !MF_DATA) return;
+      const q = mfDrawerQuery.trim().toLowerCase();
+      const doneCounts = buildMfSubStatsMap();
+      const parts = [];
+
+      for (let cIdx = 0; cIdx < MF_CATS.length; cIdx++) {
+        const [catKey, catLabel, catIcon, catColor] = MF_CATS[cIdx];
+        const catSubs = [];
+        let catActive = 0;
+        let catTotalPins = 0;
+        let catActivePins = 0;
+
+        for (let sIdx = 0; sIdx < MF_SUBS.length; sIdx++) {
+          const s = MF_SUBS[sIdx];
+          if (s[0] !== cIdx) continue;
+          const fullKey = s[1];
+          const label = s[2];
+          const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+          const isOn = mfActiveSubs.has(sIdx);
+          catTotalPins += s[5];
+          if (isOn) { catActive++; catActivePins += s[5]; }
+          if (q && !label.toLowerCase().includes(q) && !shortKey.toLowerCase().includes(q)) {
+            continue;
+          }
+          catSubs.push({ sIdx, s, isOn, done: doneCounts[sIdx] });
+        }
+        if (q && catSubs.length === 0) continue;
+
+        const catCountForHeader = MF_SUBS.filter(s => s[0] === cIdx).length;
+        const isOpen = q ? true : mfOpenCatKeys.has(catKey);
+        parts.push(`
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)]/60 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 bg-[var(--background)]/70">
+              <button type="button" data-mf-cat-fold="${esc(catKey)}"
+                class="flex-1 min-w-0 text-left flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                <span>${isOpen ? '▾' : '▸'}</span>
+                <span style="width:8px;height:8px;border-radius:999px;background:${catColor};display:inline-block;flex-shrink:0;"></span>
+                <span class="truncate">${catIcon} ${esc(catLabel)}</span>
+                <span class="text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${catActive}/${catCountForHeader} · ${catActivePins.toLocaleString('es-ES')}/${catTotalPins.toLocaleString('es-ES')})</span>
+              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-mf-cat-all="${cIdx}"
+                  class="px-2 py-0.5 rounded text-[10px] font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Todo</button>
+                <button type="button" data-mf-cat-none="${cIdx}"
+                  class="px-2 py-0.5 rounded text-[10px] border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Nada</button>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+                ${catSubs.map(({ sIdx, s, isOn, done }) => `
+                  <button type="button" data-mf-sub="${sIdx}" class="mf-sub-chip ${isOn ? 'is-on' : ''}">
+                    <span class="flex items-center gap-1.5 min-w-0 truncate">
+                      <span style="width:7px;height:7px;border-radius:999px;background:${s[4]};display:inline-block;flex-shrink:0;"></span>
+                      <span class="shrink-0">${s[3]}</span>
+                      <span class="truncate">${esc(s[2])}</span>
+                    </span>
+                    <span class="text-[10px] font-mono shrink-0 ${isOn ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${done > 0 ? `${done}/` : ''}${s[5]}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `);
+      }
+
+      if (!parts.length) {
+        listHost.innerHTML = `<div class="p-3 text-xs text-[var(--muted-foreground)] text-center">Sin capas que coincidan con "${esc(mfDrawerQuery.trim())}".</div>`;
+        return;
+      }
+      listHost.innerHTML = `<div class="space-y-2">${parts.join('')}</div>`;
+    }
+
+    function renderMfLayerControls() {
+      const host = document.getElementById('mfLayerControls');
+      if (!host) return;
+      if (!MF_DATA) {
+        host.innerHTML = '';
+        return;
+      }
+      const activeSubCount = mfActiveSubs.size;
+      const activePinCount = countActiveMfPins();
+      const presets = [
+        { id: 'only_panel',   label: '🎯 Solo Mi Panel',           title: 'Mostrar solo tus pines sincronizados del panel' },
+        { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
+        { id: 'collectibles', label: '🏆 Coleccionables 100%',     title: 'Todos los coleccionables, cartas, saltos, puentes, drones y baloncesto' },
+        { id: 'heists',       label: '🏦 Atracos (Cajas/CCTV)',    title: 'Todas las cajas fuertes, cámaras CCTV, alarmas, botín, bancos y bandas' },
+        { id: 'all',          label: '🌍 Todos (9.660)',           title: 'Activar las 162 subcategorías y los 9.660 pines de Leonida en GPU Canvas' }
+      ];
+
+      host.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${presets.map(pr => {
+            const on = mfActivePreset === pr.id;
+            return `
+              <button type="button" data-mf-preset="${pr.id}" title="${esc(pr.title)}"
+                class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
+                  on
+                    ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
+                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                }">${pr.label}</button>
+            `;
+          }).join('')}
+          <button type="button" id="btnToggleMfDrawer"
+            class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition ${
+              mfDrawerOpen
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'
+            }"
+            title="Abrir o cerrar selector detallado de las 162 subcategorías">
+            🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}
+          </button>
+        </div>
+        ${mfDrawerOpen ? `
+          <div id="mfLayerDrawer" class="mf-layer-drawer thin-scroll space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="relative flex-1 min-w-[200px]">
+                <input id="mfDrawerSearch" type="search" autocomplete="off" value="${esc(mfDrawerQuery)}"
+                  placeholder="Filtrar entre 162 capas (ej: cajas, cctv, cartas, armas, doblones, saltos...)"
+                  class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label class="inline-flex items-center gap-1.5 text-[11px] px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer select-none">
+                  <input id="chkHdCorePins" type="checkbox" class="w-3.5 h-3.5" ${hdShowCorePins ? 'checked' : ''} />
+                  <span>Pines Mi Panel</span>
+                </label>
+                <button type="button" id="btnMfEnableAll"
+                  class="text-[11px] px-2.5 py-1 rounded-lg border border-[var(--primary)]/50 bg-[var(--card)] text-[var(--primary)] hover:bg-[var(--secondary)] font-semibold cursor-pointer">
+                  ✓ Los 9.660
+                </button>
+                <button type="button" id="btnMfDisableAll"
+                  class="text-[11px] px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  ✕ Ocultar extras
+                </button>
+              </div>
+            </div>
+            <div id="mfDrawerList"></div>
+          </div>
+        ` : ''}
+      `;
+
+      host.querySelectorAll('[data-mf-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pId = btn.dataset.mfPreset;
+          mfActiveSubs = buildPresetSubSet(pId);
+          saveMfActiveSubs(pId);
+          if (pId !== 'only_panel' && realMapEngine !== 'synced_hd') {
+            realMapEngine = 'synced_hd';
+          }
+          renderMfLayerControls();
+          scheduleHdDraw();
+          const cnt = countActiveMfPins();
+          showToast(pId === 'all'
+            ? '🌍 Los 9.660 pines de Leonida activados'
+            : (cnt > 0
+              ? `🗺️ Capa activa: ${btn.textContent.trim()} (${cnt.toLocaleString('es-ES')} pines)`
+              : '🎯 Mostrando solo pines principales de Mi Panel'));
+        });
+      });
+
+      const togDrawer = document.getElementById('btnToggleMfDrawer');
+      if (togDrawer) {
+        togDrawer.addEventListener('click', () => {
+          mfDrawerOpen = !mfDrawerOpen;
+          renderMfLayerControls();
+        });
+      }
+
+      if (mfDrawerOpen) {
+        renderMfDrawerBody();
+        const dIn = document.getElementById('mfDrawerSearch');
+        if (dIn) {
+          dIn.addEventListener('input', () => {
+            mfDrawerQuery = dIn.value;
+            renderMfDrawerBody();
+          });
+        }
+        const chkCore = document.getElementById('chkHdCorePins');
+        if (chkCore) {
+          chkCore.addEventListener('change', () => {
+            hdShowCorePins = !!chkCore.checked;
+            safeSet('gtavi_panel_hd_core_pins', hdShowCorePins ? '1' : '0');
+            scheduleHdDraw();
+          });
+        }
+        const btnAll = document.getElementById('btnMfEnableAll');
+        if (btnAll) {
+          btnAll.addEventListener('click', () => {
+            mfActiveSubs = buildPresetSubSet('all');
+            saveMfActiveSubs('all');
+            renderMfLayerControls();
+            scheduleHdDraw();
+            showToast('🌍 Los 9.660 pines de Leonida activados');
+          });
+        }
+        const btnNone = document.getElementById('btnMfDisableAll');
+        if (btnNone) {
+          btnNone.addEventListener('click', () => {
+            mfActiveSubs = new Set();
+            saveMfActiveSubs('only_panel');
+            renderMfLayerControls();
+            scheduleHdDraw();
+            showToast('🧹 Capas extra ocultas');
+          });
+        }
+        const listEl = document.getElementById('mfDrawerList');
+        if (listEl) {
+          listEl.addEventListener('click', (e) => {
+            const foldBtn = e.target.closest('[data-mf-cat-fold]');
+            if (foldBtn) {
+              const k = foldBtn.dataset.mfCatFold;
+              if (mfOpenCatKeys.has(k)) mfOpenCatKeys.delete(k);
+              else mfOpenCatKeys.add(k);
+              renderMfDrawerBody();
+              return;
+            }
+            const catAllBtn = e.target.closest('[data-mf-cat-all]');
+            if (catAllBtn) {
+              const cIdx = Number(catAllBtn.dataset.mfCatAll);
+              for (let i = 0; i < MF_SUBS.length; i++) if (MF_SUBS[i][0] === cIdx) mfActiveSubs.add(i);
+              saveMfActiveSubs('custom');
+              renderMfLayerControls();
+              scheduleHdDraw();
+              return;
+            }
+            const catNoneBtn = e.target.closest('[data-mf-cat-none]');
+            if (catNoneBtn) {
+              const cIdx = Number(catNoneBtn.dataset.mfCatNone);
+              for (let i = 0; i < MF_SUBS.length; i++) if (MF_SUBS[i][0] === cIdx) mfActiveSubs.delete(i);
+              saveMfActiveSubs(mfActiveSubs.size === 0 ? 'only_panel' : 'custom');
+              renderMfLayerControls();
+              scheduleHdDraw();
+              return;
+            }
+            const subBtn = e.target.closest('[data-mf-sub]');
+            if (subBtn) {
+              const sIdx = Number(subBtn.dataset.mfSub);
+              if (mfActiveSubs.has(sIdx)) mfActiveSubs.delete(sIdx);
+              else mfActiveSubs.add(sIdx);
+              saveMfActiveSubs(mfActiveSubs.size === 0 ? 'only_panel' : 'custom');
+              renderMfLayerControls();
+              scheduleHdDraw();
+            }
+          });
+        }
+      }
+    }
+
+    function hitTestMfCanvas(sx, sy) {
+      let best = null;
+      let bestScore = Infinity;
+      for (let i = hdDrawnMfPins.length - 1; i >= 0; i--) {
+        const p = hdDrawnMfPins[i];
+        const hitR = Math.max(11, p.r + 6);
+        const dist = Math.hypot(sx - p.sx, sy - p.sy);
+        if (dist <= hitR) {
+          // Slightly favor pending pins and selected pin over background done pins
+          const score = dist + (p.done ? 3.5 : 0);
+          if (score < bestScore) {
+            bestScore = score;
+            best = p;
+          }
+        }
+      }
+      return best;
+    }
+
     function scheduleHdDraw() {
       if (hdRafPending) return;
       hdRafPending = true;
@@ -7861,8 +8409,10 @@ window.GTAVI_DATA.PLAYLISTS = [
       const m = computeMetrics();
       const all = buildUnifiedItems(m);
       hdPinsData = [];
+      hdCoreDoneLookup.clear();
       const bucketCount = new Map();
       all.forEach(item => {
+        hdCoreDoneLookup.set(item.id, !!item.done);
         if (item.tab === 'achievements' || item.hideOnMap) return;
         if (typeof item.gx === 'number' && typeof item.gy === 'number') {
           hdPinsData.push({ ...item, gx: item.gx, gy: item.gy, exactCoord: true });
@@ -7931,6 +8481,90 @@ window.GTAVI_DATA.PLAYLISTS = [
         pop.classList.add('hidden');
         return;
       }
+
+      // Case A: Canvas pin from MetaForge 9,660 dataset ("mf.<hex32>")
+      if (hdSelectedPinId.startsWith('mf.')) {
+        const hex = hdSelectedPinId.slice(3);
+        const pIdx = MF_PIN_BY_HEX.get(hex);
+        if (pIdx === undefined || !MF_PINS[pIdx]) {
+          pop.classList.add('hidden');
+          return;
+        }
+        const [pHex, gx, gy, subIdx, rawName] = MF_PINS[pIdx];
+        const subMeta = MF_SUBS[subIdx] || [0, '', 'Marcador', '📍', '#ec4899', 0];
+        const catMeta = MF_CATS[subMeta[0]] || ['', 'MetaForge', '📍', '#ec4899'];
+        const done = isMfPinDone(pHex);
+        const title = rawName || subMeta[2];
+        const nearZone = estimateZoneForCoords(gx, gy);
+        const mfUrl = getMfMarkerUrl(pHex);
+        const linkedPanelId = MF_TO_PANEL[pHex];
+
+        pop.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="pill" style="border-color:${subMeta[4]};color:#fff;background:${subMeta[4]}33;">${subMeta[3]} ${esc(subMeta[2])}</span>
+                  ${done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                  <span class="pill pill-muted">✨ MetaForge</span>
+                </div>
+                <div class="text-sm font-bold leading-snug text-white">${esc(title)}</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">📍 Cerca de ${esc(nearZone)} · ${esc(catMeta[1])} · (${gx}, ${gy} m)</div>
+              </div>
+              <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer">✕</button>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Pulsa <strong>Ver foto y ficha en MetaForge</strong> para ver las capturas de pantalla, pistas exactas y ubicación interior de este pin.
+            </p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" id="btnHdMfPopupToggle"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                  done ? 'bg-slate-700 text-slate-100 hover:bg-slate-600' : 'bg-[#16a34a] text-white hover:opacity-90'
+                }">
+                ${done ? '↩️ Marcar pendiente' : '✓ Marcar hecho'}
+              </button>
+              <a href="${esc(mfUrl)}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
+                📸 Ver foto y ficha en MetaForge ↗
+              </a>
+              ${linkedPanelId ? `
+                <button type="button" id="btnHdMfOpenPanel" data-panel-id="${esc(linkedPanelId)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-600 text-sky-300 hover:bg-slate-700 cursor-pointer">
+                  📋 Guía panel →
+                </button>
+              ` : ''}
+              <a href="${esc(youtubeSearchUrl(title))}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700">
+                🔎 YouTube ES ↗
+              </a>
+            </div>
+          </div>
+        `;
+        pop.classList.remove('hidden');
+
+        const closeBtn = document.getElementById('btnCloseHdPopup');
+        if (closeBtn) closeBtn.addEventListener('click', () => { hdSelectedPinId = null; renderHdPopup(); scheduleHdDraw(); });
+
+        const togMfBtn = document.getElementById('btnHdMfPopupToggle');
+        if (togMfBtn) togMfBtn.addEventListener('click', () => {
+          toggleMfPinDone(pHex);
+          render();
+          renderMfLayerControls();
+        });
+
+        const openPanelBtn = document.getElementById('btnHdMfOpenPanel');
+        if (openPanelBtn) openPanelBtn.addEventListener('click', () => {
+          const targetCore = hdPinsData.find(p => p.id === linkedPanelId);
+          if (targetCore) {
+            hdSelectedPinId = targetCore.id;
+            renderHdPopup();
+            scheduleHdDraw();
+          }
+        });
+        return;
+      }
+
+      // Case B: Panel Core / Custom Pin
       const item = hdPinsData.find(p => p.id === hdSelectedPinId);
       if (!item) {
         pop.classList.add('hidden');
@@ -7941,6 +8575,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const catMeta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
       const jMedDone = item.isMeditationDual && isSubDone(`${item.id}::jason`, false);
       const lMedDone = item.isMeditationDual && isSubDone(`${item.id}::lucia`, false);
+      const mfHex = !item.isCustomPin ? getPanelMfHex(item.id) : '';
       const precBadge = item.isCustomPin
         ? '<span class="pill pill-muted">📌 Pin propio</span>'
         : (item.exactCoord
@@ -8012,6 +8647,12 @@ window.GTAVI_DATA.PLAYLISTS = [
                 class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 border border-slate-600 text-sky-300 hover:bg-slate-700 cursor-pointer">
                 📋 ${esc(copyCode)}
               </button>
+            ` : ''}
+            ${mfHex ? `
+              <a href="${esc(getMfMarkerUrl(mfHex))}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
+                📸 MetaForge (foto) ↗
+              </a>
             ` : ''}
             ${(() => {
               const pVid = resolveItemVideo(item);
@@ -8309,32 +8950,212 @@ window.GTAVI_DATA.PLAYLISTS = [
         }
       }
 
-      // Filter & draw synced pins + optional Auto-Route
+      // Filter & draw synced pins + 60 FPS MetaForge Canvas + optional Auto-Route
       const visiblePins = [];
       const matchingPending = [];
       const visiblePending = [];
+      const visibleCoreIds = new Set();
       let totalMatching = 0;
       let doneMatching = 0;
-      for (const item of hdPinsData) {
-        if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
-        if (zoneFilter !== 'ALL' && item.zone !== zoneFilter) continue;
-        if (nightOnly && !isItemNight(item)) continue;
-        if (missableOnly && !isItemMissable(item)) continue;
-        totalMatching++;
-        if (item.done) doneMatching++;
-        else matchingPending.push(item);
-        if ((hdHideDone || statusFilter === 'pending') && item.done) continue;
-        if (statusFilter === 'done' && !item.done) continue;
-        const sx = vw / 2 + (item.gx - hdCam.cx) * ppm;
-        const sy = vh / 2 - (item.gy - hdCam.cy) * ppm;
-        if (sx < -28 || sx > vw + 28 || sy < -28 || sy > vh + 28) continue;
-        visiblePins.push({ item, sx, sy });
-        if (!item.done) visiblePending.push(item);
+      if (hdShowCorePins) {
+        for (const item of hdPinsData) {
+          if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
+          if (zoneFilter !== 'ALL' && item.zone !== zoneFilter) continue;
+          if (nightOnly && !isItemNight(item)) continue;
+          if (missableOnly && !isItemMissable(item)) continue;
+          totalMatching++;
+          if (item.done) doneMatching++;
+          else matchingPending.push(item);
+          if ((hdHideDone || statusFilter === 'pending') && item.done) continue;
+          if (statusFilter === 'done' && !item.done) continue;
+          const sx = vw / 2 + (item.gx - hdCam.cx) * ppm;
+          const sy = vh / 2 - (item.gy - hdCam.cy) * ppm;
+          if (sx < -28 || sx > vw + 28 || sy < -28 || sy > vh + 28) continue;
+          visiblePins.push({ item, sx, sy });
+          visibleCoreIds.add(item.id);
+          if (!item.done) visiblePending.push(item);
+        }
+      }
+
+      // Render active MetaForge 9,660-pin layers on GPU-backed 2D Canvas (60 FPS)
+      const canvas = document.getElementById('syncedHdMfCanvas');
+      hdDrawnMfPins = [];
+      let mfTotalMatching = 0;
+      let mfDoneMatching = 0;
+      const mfVisiblePending = [];
+
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.max(1, Math.round(vw * dpr));
+        const targetH = Math.max(1, Math.round(vh * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH || hdLastCanvasDpr !== dpr || hdLastCanvasW !== vw || hdLastCanvasH !== vh) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+          hdLastCanvasW = vw;
+          hdLastCanvasH = vh;
+          hdLastCanvasDpr = dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, vw, vh);
+
+          if (MF_DATA && mfActiveSubs.size > 0) {
+            const padM = 20 / ppm;
+            const cMinGx = hdCam.cx - (vw / 2) / ppm - padM;
+            const cMaxGx = hdCam.cx + (vw / 2) / ppm + padM;
+            const cMinGy = hdCam.cy - (vh / 2) / ppm - padM;
+            const cMaxGy = hdCam.cy + (vh / 2) / ppm + padM;
+
+            let baseR = hdCam.z < 1.25 ? 3.0 : (hdCam.z < 2.2 ? 4.4 : (hdCam.z < 3.15 ? 5.8 : 7.6));
+            const activeEst = countActiveMfPins();
+            if (activeEst > 3500 && hdCam.z < 1.65) {
+              baseR = Math.max(2.3, baseR - 0.8);
+            }
+            const strokeW = baseR >= 5 ? 1.5 : 1.0;
+            const selectedMfHex = (hdSelectedPinId && hdSelectedPinId.startsWith('mf.')) ? hdSelectedPinId.slice(3) : null;
+            let selectedDraw = null;
+            let hoverDraw = null;
+            const pendingByColor = new Map();
+            const donePts = [];
+            const highZoomIcons = [];
+
+            for (let i = 0; i < MF_PINS.length; i++) {
+              const pin = MF_PINS[i];
+              const subIdx = pin[3];
+              if (!mfActiveSubs.has(subIdx)) continue;
+              const hex = pin[0];
+              const linkedPanelId = MF_TO_PANEL[hex];
+              if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId)) continue;
+
+              const done = isMfPinDone(hex);
+              mfTotalMatching++;
+              if (done) mfDoneMatching++;
+              if ((hdHideDone || statusFilter === 'pending') && done) continue;
+              if (statusFilter === 'done' && !done) continue;
+
+              const gx = pin[1];
+              const gy = pin[2];
+              if (gx < cMinGx || gx > cMaxGx || gy < cMinGy || gy > cMaxGy) continue;
+
+              const sx = vw / 2 + (gx - hdCam.cx) * ppm;
+              const sy = vh / 2 - (gy - hdCam.cy) * ppm;
+              const subMeta = MF_SUBS[subIdx];
+              const color = subMeta ? subMeta[4] : '#ec4899';
+              const isSel = hex === selectedMfHex;
+              const isHov = hex === hdMfHoverHex;
+              const r = (isSel || isHov) ? (baseR + 2.2) : baseR;
+
+              if (isSel) {
+                selectedDraw = { i, hex, sx, sy, r: r + 1.5, color, done, subMeta, gx, gy };
+              } else if (isHov) {
+                hoverDraw = { i, hex, sx, sy, r, color, done, subMeta };
+              } else {
+                if (done) {
+                  donePts.push(sx, sy);
+                } else {
+                  let arr = pendingByColor.get(color);
+                  if (!arr) { arr = []; pendingByColor.set(color, arr); }
+                  arr.push(sx, sy);
+                }
+                if (hdCam.z >= 3.1 && highZoomIcons.length < 220) {
+                  highZoomIcons.push({ sx, sy, done, icon: subMeta ? subMeta[3] : '' });
+                }
+              }
+
+              hdDrawnMfPins.push({ idx: i, hex, sx, sy, r, done });
+              if (!done && hdRouteActive && mfVisiblePending.length < 180) {
+                mfVisiblePending.push({ id: 'mf.' + hex, gx, gy });
+              }
+            }
+
+            const drawBatch = (pts, r, fill, stroke, alpha) => {
+              if (!pts.length) return;
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = fill;
+              ctx.beginPath();
+              for (let k = 0; k < pts.length; k += 2) {
+                const px = pts[k], py = pts[k + 1];
+                ctx.moveTo(px + r, py);
+                ctx.arc(px, py, r, 0, Math.PI * 2);
+              }
+              ctx.fill();
+              if (stroke) {
+                ctx.strokeStyle = stroke;
+                ctx.stroke();
+              }
+            };
+
+            const doBatchStroke = baseR >= 3.0 || hdDrawnMfPins.length <= 2500;
+            ctx.lineWidth = strokeW;
+            drawBatch(donePts, baseR, '#16a34a', doBatchStroke ? '#86efac' : '', 0.62);
+            const batchStroke = doBatchStroke ? 'rgba(10, 15, 28, 0.92)' : '';
+            for (const [col, pts] of pendingByColor.entries()) {
+              drawBatch(pts, baseR, col, batchStroke, 0.94);
+            }
+
+            if (hoverDraw) {
+              ctx.globalAlpha = hoverDraw.done ? 0.85 : 1;
+              ctx.beginPath();
+              ctx.arc(hoverDraw.sx, hoverDraw.sy, hoverDraw.r, 0, Math.PI * 2);
+              ctx.fillStyle = hoverDraw.done ? '#16a34a' : hoverDraw.color;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2;
+              ctx.fill();
+              ctx.stroke();
+            }
+
+            if (hdCam.z >= 3.1 && highZoomIcons.length > 0 && hdDrawnMfPins.length <= 220) {
+              ctx.globalAlpha = 1;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.font = '10px sans-serif';
+              for (let k = 0; k < highZoomIcons.length; k++) {
+                const ic = highZoomIcons[k];
+                if (ic.done) {
+                  ctx.fillStyle = '#ffffff';
+                  ctx.fillText('✓', ic.sx, ic.sy + 0.5);
+                } else if (ic.icon) {
+                  ctx.fillText(ic.icon, ic.sx, ic.sy + 0.5);
+                }
+              }
+            }
+
+            if (selectedDraw) {
+              ctx.globalAlpha = 1;
+              ctx.beginPath();
+              ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r + 4.5, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(236, 72, 153, 0.35)';
+              ctx.fill();
+
+              ctx.beginPath();
+              ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r, 0, Math.PI * 2);
+              ctx.fillStyle = selectedDraw.done ? '#16a34a' : selectedDraw.color;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2.4;
+              ctx.fill();
+              ctx.stroke();
+
+              if (selectedDraw.subMeta && (selectedDraw.done || selectedDraw.r >= 6.5)) {
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '11px sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(selectedDraw.done ? '✓' : selectedDraw.subMeta[3], selectedDraw.sx, selectedDraw.sy + 0.5);
+              }
+            }
+            ctx.globalAlpha = 1;
+          }
+        }
       }
 
       let routeInfo = { ordered: [], totalMeters: 0, stepMap: new Map() };
       if (hdRouteActive) {
-        routeInfo = computeHdRoute(matchingPending, visiblePending);
+        if (hdShowCorePins && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
+          routeInfo = computeHdRoute(matchingPending, visiblePending);
+        } else if (mfVisiblePending.length >= 2) {
+          routeInfo = computeHdRoute(mfVisiblePending, mfVisiblePending);
+        }
       }
       if (routeSvg) {
         if (hdRouteActive && routeInfo.ordered.length >= 2) {
@@ -8353,7 +9174,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         }
       }
 
-      pinsEl.innerHTML = visiblePins.map(({ item, sx, sy }) => {
+      pinsEl.innerHTML = hdShowCorePins ? visiblePins.map(({ item, sx, sy }) => {
         const meta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
         const active = item.id === hdSelectedPinId;
         const step = routeInfo.stepMap.get(item.id);
@@ -8363,13 +9184,19 @@ window.GTAVI_DATA.PLAYLISTS = [
           ${item.done ? '✓' : (item.id.startsWith('pl.') ? '🎵' : meta.icon)}
           ${step ? `<span class="hd-pin-step">${step}</span>` : ''}
         </button>`;
-      }).join('');
+      }).join('') : '';
 
       if (statusEl) {
         const routeTxt = hdRouteActive && routeInfo.ordered.length >= 2
           ? ` · 🧭 Ruta: ${routeInfo.ordered.length} (${(routeInfo.totalMeters / 1000).toFixed(1)} km)`
           : '';
-        statusEl.textContent = `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} hechos · Z${hdCam.z.toFixed(1)}${routeTxt}`;
+        const coreTxt = hdShowCorePins
+          ? `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} panel`
+          : 'Solo capas MetaForge';
+        const mfTxt = mfTotalMatching > 0
+          ? ` · +${mfTotalMatching.toLocaleString('es-ES')} MetaForge (${mfDoneMatching} ✓)`
+          : '';
+        statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${routeTxt}`;
       }
     }
 
@@ -8377,6 +9204,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (hdEventsBound) return;
       const vp = document.getElementById('syncedHdMapViewport');
       const pinsEl = document.getElementById('syncedHdPins');
+      const hoverTip = document.getElementById('syncedHdHoverTip');
       if (!vp || !pinsEl) return;
       hdEventsBound = true;
 
@@ -8385,8 +9213,18 @@ window.GTAVI_DATA.PLAYLISTS = [
       let startX = 0, startY = 0, baseCx = 0, baseCy = 0, moved = 0;
       let pinchDist = 0, pinchZ = 1;
 
+      const hideHoverTip = () => {
+        if (hoverTip && !hoverTip.classList.contains('hidden')) hoverTip.classList.add('hidden');
+        vp.classList.remove('is-mf-hover');
+        if (hdMfHoverHex !== null) {
+          hdMfHoverHex = null;
+          scheduleHdDraw();
+        }
+      };
+
       vp.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button, a, .hd-popup')) return;
+        hideHoverTip();
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 1) {
           dragging = true;
@@ -8405,7 +9243,38 @@ window.GTAVI_DATA.PLAYLISTS = [
       });
 
       vp.addEventListener('pointermove', (e) => {
-        if (!pointers.has(e.pointerId)) return;
+        if (!pointers.has(e.pointerId)) {
+          // Lightweight canvas hover tooltip on desktop mouse
+          if (!dragging && !hdDropPinMode && e.pointerType === 'mouse' && pointers.size === 0 && hdDrawnMfPins.length > 0 && !e.target.closest('button, a, .hd-popup')) {
+            const rect = vp.getBoundingClientRect();
+            const sx = e.clientX - rect.left;
+            const sy = e.clientY - rect.top;
+            const hit = hitTestMfCanvas(sx, sy);
+            if (hit) {
+              const p = MF_PINS[hit.idx];
+              const sub = p ? MF_SUBS[p[3]] : null;
+              const lbl = p ? (p[4] || (sub ? sub[2] : 'Marcador')) : '';
+              if (hoverTip && sub) {
+                hoverTip.textContent = `${hit.done ? '✓ ' : ''}${sub[3]} ${lbl} · ${sub[2]}`;
+                const tipLeft = Math.min(Math.max(8, sx + 12), Math.max(8, rect.width - 258));
+                const tipTop = Math.max(8, sy - 32);
+                hoverTip.style.left = `${tipLeft.toFixed(0)}px`;
+                hoverTip.style.top = `${tipTop.toFixed(0)}px`;
+                hoverTip.classList.remove('hidden');
+              }
+              vp.classList.add('is-mf-hover');
+              if (hdMfHoverHex !== hit.hex) {
+                hdMfHoverHex = hit.hex;
+                scheduleHdDraw();
+              }
+            } else {
+              hideHoverTip();
+            }
+          } else {
+            hideHoverTip();
+          }
+          return;
+        }
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 2) {
           const pts = [...pointers.values()];
@@ -8434,15 +9303,18 @@ window.GTAVI_DATA.PLAYLISTS = [
       };
       vp.addEventListener('pointerup', endPtr);
       vp.addEventListener('pointercancel', endPtr);
-      vp.addEventListener('pointerleave', endPtr);
+      vp.addEventListener('pointerleave', (e) => {
+        endPtr(e);
+        hideHoverTip();
+      });
 
       vp.addEventListener('click', (e) => {
         if (moved > 6) return;
         if (e.target.closest('button, a, .hd-popup')) return;
+        const rect = vp.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
         if (hdDropPinMode) {
-          const rect = vp.getBoundingClientRect();
-          const sx = e.clientX - rect.left;
-          const sy = e.clientY - rect.top;
           const vw = rect.width || 900;
           const vh = rect.height || 540;
           const ppm = Math.pow(2, hdCam.z - 5);
@@ -8450,6 +9322,15 @@ window.GTAVI_DATA.PLAYLISTS = [
           const gy = Math.round(hdCam.cy - (sy - vh / 2) / ppm);
           openCustomPinModal(gx, gy);
           return;
+        }
+        if (hdDrawnMfPins.length > 0) {
+          const hit = hitTestMfCanvas(sx, sy);
+          if (hit) {
+            hdSelectedPinId = 'mf.' + hit.hex;
+            renderHdPopup();
+            scheduleHdDraw();
+            return;
+          }
         }
         if (hdSelectedPinId) {
           hdSelectedPinId = null;
@@ -8462,6 +9343,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       vp.addEventListener('wheel', (e) => {
         if (e.target.closest('.hd-popup')) return;
         e.preventDefault();
+        hideHoverTip();
         const rect = vp.getBoundingClientRect();
         const sx = e.clientX - rect.left;
         const sy = e.clientY - rect.top;
@@ -8542,7 +9424,8 @@ window.GTAVI_DATA.PLAYLISTS = [
         bHide.classList.toggle('is-on', hdHideDone);
         scheduleHdDraw();
       });
-      // Instant In-Map Search (82 Places/Districts + 266+ Synced Pins)
+
+      // Instant In-Map Search (Places/Districts + Panel Pins + All 9,660 MetaForge Pins)
       const msIn = document.getElementById('hdMapSearchInput');
       const msClear = document.getElementById('btnClearHdMapSearch');
       const msRes = document.getElementById('hdMapSearchResults');
@@ -8554,11 +9437,38 @@ window.GTAVI_DATA.PLAYLISTS = [
         if (!q) { closeMapSearch(); return; }
         const placeHits = HD_MAP_LABELS
           .filter(l => l[0].toLowerCase().includes(q))
-          .slice(0, 6);
+          .slice(0, 4);
         const pinHits = hdPinsData
           .filter(p => `${p.title} ${p.zone || ''} ${p.subzone || ''} ${p.safeCode || ''}`.toLowerCase().includes(q))
-          .slice(0, 10);
-        if (!placeHits.length && !pinHits.length) {
+          .slice(0, 8);
+        const shownPanelIds = new Set(pinHits.map(p => p.id));
+
+        const mfHits = [];
+        if (MF_DATA && q.length >= 2) {
+          const exactStarts = [];
+          const partials = [];
+          for (let i = 0; i < MF_PINS.length; i++) {
+            const p = MF_PINS[i];
+            const linkedPid = MF_TO_PANEL[p[0]];
+            if (linkedPid && shownPanelIds.has(linkedPid)) continue;
+            const sub = MF_SUBS[p[3]];
+            const nameLow = (p[4] || '').toLowerCase();
+            const subLow = sub ? sub[2].toLowerCase() : '';
+            const shortKeyLow = (sub && sub[1].includes('|')) ? sub[1].split('|')[1] : '';
+            if (nameLow.includes(q) || subLow.includes(q) || shortKeyLow.includes(q)) {
+              const hitObj = { idx: i, p, sub, name: p[4] || (sub ? sub[2] : 'Pin') };
+              if (nameLow.startsWith(q)) {
+                exactStarts.push(hitObj);
+                if (exactStarts.length >= 12) break;
+              } else if (partials.length < 12) {
+                partials.push(hitObj);
+              }
+            }
+          }
+          mfHits.push(...exactStarts, ...partials.slice(0, Math.max(0, 12 - exactStarts.length)));
+        }
+
+        if (!placeHits.length && !pinHits.length && !mfHits.length) {
           msRes.innerHTML = `<div class="p-3 text-xs text-[var(--muted-foreground)]">Sin resultados en el mapa para "${esc(msIn.value.trim())}".</div>`;
           msRes.classList.remove('hidden');
           return;
@@ -8585,6 +9495,21 @@ window.GTAVI_DATA.PLAYLISTS = [
                 <span class="text-[11px] text-[var(--muted-foreground)] ml-1">· ${esc((p.zone || '').replace('Vice City — ', 'VC · '))}</span>
               </span>
               <span class="text-[11px] text-[var(--primary)] font-semibold shrink-0">Ir →</span>
+            </button>
+          `);
+        });
+        mfHits.forEach(({ p, sub, name }) => {
+          const done = isMfPinDone(p[0]);
+          const zoneEst = estimateZoneForCoords(p[1], p[2]);
+          rows.push(`
+            <button type="button" data-fly-mf="${esc(p[0])}"
+              class="w-full text-left px-3 py-2 hover:bg-[var(--secondary)] cursor-pointer flex items-center justify-between gap-2 text-xs">
+              <span class="min-w-0 truncate">
+                <span>${done ? '✅' : (sub ? sub[3] : '📍')}</span>
+                <strong class="ml-1 ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(name)}</strong>
+                <span class="text-[11px] text-[var(--muted-foreground)] ml-1">· ${esc(sub ? sub[2] : '')} · ${esc(zoneEst)}</span>
+              </span>
+              <span class="text-[11px] text-[var(--primary)] font-semibold shrink-0">MetaForge →</span>
             </button>
           `);
         });
@@ -8620,6 +9545,29 @@ window.GTAVI_DATA.PLAYLISTS = [
               hdSelectedPinId = target.id;
               render();
               closeMapSearch();
+            }
+            return;
+          }
+          const mfBtn = e.target.closest('[data-fly-mf]');
+          if (mfBtn) {
+            const hex = mfBtn.dataset.flyMf;
+            const pIdx = MF_PIN_BY_HEX.get(hex);
+            if (pIdx !== undefined && MF_PINS[pIdx]) {
+              const p = MF_PINS[pIdx];
+              const sub = MF_SUBS[p[3]];
+              realMapEngine = 'synced_hd';
+              safeSet('gtavi_panel_map_engine', 'synced_hd');
+              if (!mfActiveSubs.has(p[3])) {
+                mfActiveSubs.add(p[3]);
+                saveMfActiveSubs('custom');
+              }
+              hdCam.cx = p[1];
+              hdCam.cy = p[2];
+              hdCam.z = 3.4;
+              hdSelectedPinId = 'mf.' + p[0];
+              render();
+              closeMapSearch();
+              showToast(`📍 ${p[4] || (sub ? sub[2] : 'Pin')} (capa activada)`);
             }
           }
         });
@@ -8675,7 +9623,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     const REAL_MAP_ENGINES = {
       synced_hd: {
         native: true,
-        credit: 'Tiles HD reales: <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gtadb.org</a> y colaboradores (CC BY 4.0) · <strong>Sincronizado 100% con tu panel</strong>: marcar un pin actualiza tus logros, contador y enlace móvil al instante.'
+        credit: 'Tiles HD: <a href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">gtadb.org</a> (CC BY 4.0) · 9.660 pines y fichas/fotos: <a href="https://metaforge.app/gta-6/map/leonida" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline font-semibold">MetaForge</a> · <strong>Sincronizado 100% con tu progreso</strong>.'
       },
       leonida_hd: {
         src: 'https://gta6map.page/embed/?lang=es',
@@ -8719,6 +9667,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const wrap = document.getElementById('realMapFrameWrap');
       const credit = document.getElementById('realMapCredit');
       const catBar = document.getElementById('syncedMapCatBar');
+      const mfControls = document.getElementById('mfLayerControls');
       if (!sec || !iframe || !nativeVp) return;
 
       sec.classList.toggle('hidden', !showMap);
@@ -8733,6 +9682,10 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (catBar) {
         catBar.classList.toggle('hidden', !isNative);
         if (isNative) renderSyncedMapCatBar();
+      }
+      if (mfControls) {
+        mfControls.classList.toggle('hidden', !isNative);
+        if (isNative) renderMfLayerControls();
       }
 
       if (isNative) {
