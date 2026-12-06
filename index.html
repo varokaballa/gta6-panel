@@ -996,6 +996,8 @@
     .focus\:border-pink-400:focus { border-color: #f472b6; }
     .hover\:bg-slate-800:hover { background-color: #1e293b; }
     .bg-\[var\(--background\)\]\/60 { background-color: var(--background); }
+    .bg-\[var\(--background\)\]\/70 { background-color: var(--background); }
+    .bg-\[var\(--card\)\]\/60 { background-color: var(--card); }
     .hover\:border-\[var\(--primary\)\]\/70:hover { border-color: var(--primary); }
     .mf-layer-drawer {
       max-height: 340px;
@@ -5929,7 +5931,6 @@ window.GTAVI_DATA.PLAYLISTS = [
     let realMapEngine = safeGet('gtavi_panel_map_engine', 'synced_hd');
     let realMapLoadedEngine = null;
     let realMapExpanded = false;
-    let hdHideDone = false;
     let hdNightMode = false;
     let hdShowLabels = safeGet('gtavi_panel_hd_labels', '1') !== '0';
     let hdSelectedPinId = null;
@@ -7293,6 +7294,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       };
       setCls('btnQuickPending', 'filter-chip', pendingOn, 'is-on');
       setCls('btnQuickPendingMobile', 'filter-chip', pendingOn, 'is-on');
+      const bHudPend = document.getElementById('btnHdHideDone');
+      if (bHudPend) bHudPend.classList.toggle('is-on', pendingOn);
       setCls('btnQuickNight', 'filter-chip', nightOnly, 'is-on-night');
       setCls('btnQuickNightMobile', 'filter-chip', nightOnly, 'is-on-night');
       setCls('btnQuickMissable', 'filter-chip', missableOnly, 'is-on-warn');
@@ -8807,6 +8810,44 @@ window.GTAVI_DATA.PLAYLISTS = [
       'big-bank', 'bank', 'payday-loans', 'jewelry-store', 'jewelry-store-high-end', 'pawn-shop'
     ]);
 
+    const MF_ZONE_NAMES = Object.keys(ZONE_COORDS);
+    const MF_ZONE_TO_IDX = new Map(MF_ZONE_NAMES.map((z, i) => [z, i]));
+    const MF_PIN_ZONE_IDX = new Uint8Array(MF_DATA ? MF_PINS.length : 0);
+    if (MF_DATA && MF_ZONE_NAMES.length > 0) {
+      const zCentroids = MF_ZONE_NAMES.map(z => ZONE_COORDS[z]);
+      for (let i = 0; i < MF_PINS.length; i++) {
+        const px = MF_PINS[i][1];
+        const py = MF_PINS[i][2];
+        let bestIdx = 0;
+        let bestD = Infinity;
+        for (let zi = 0; zi < zCentroids.length; zi++) {
+          const dx = px - zCentroids[zi][0];
+          const dy = py - zCentroids[zi][1];
+          const d2 = dx * dx + dy * dy;
+          if (d2 < bestD) { bestD = d2; bestIdx = zi; }
+        }
+        MF_PIN_ZONE_IDX[i] = bestIdx;
+      }
+    }
+
+    const MF_PANEL_CAT_SUB_SHORTS = {
+      randy: ['randy-vehicle', 'moses-vehicle', 'wymans-car'],
+      garages: ['garage', 'purchasable-garage', 'mural', 'safehouse', 'pay-n-spray'],
+      robberies: ['big-bank', 'bank', 'payday-loans', 'safe', 'safe-other', 'jewelry-store', 'jewelry-store-high-end', 'pawn-shop', 'convenience-store', 'liquor-store', 'atm', 'towable-atm'],
+      gangs: ['gang-criminals', 'gang-kolt-associates', 'gang-san4san', 'gang-final-chapter', 'gang-guardia-brothers', 'gang-kingfishers', 'gang-ptt-youngins', 'gang-la-polilla-negra', 'gang-m7', 'kitty-litter-lab'],
+      ranges_drones: ['shooting-range', 'drone-race', 'stunt-jump', 'under-the-bridge', 'knife-flight'],
+      diving: ['underwater-discovery', 'treasure-chest', 'doubloon', 'message-bottle'],
+      hunting: ['hunting', 'hunting-area', 'legendary-animal', 'fishing'],
+      collections: ['meditation', 'playlist', 'magazine', 'tattoo-magazine', 'book-swap', 'watch', 'sculpture', 'landmark', 'curiosity', 'ahol-street-art', 'cocaine-flamingo', 'meteorite', 'no-flusher-tag'],
+      vehicles: ['standout-vehicle', 'vehicle-spawn', 'randy-vehicle', 'moses-vehicle', 'wymans-car'],
+      weapons: ['unique-weapon', 'weapon-pickup', 'ammu-nation'],
+      easter_eggs: ['easter-egg', 'vice-city-portal', 'peewees-billboard', 'curiosity', 'no-flusher-tag', 'hidden-stash', 'scoop-container'],
+      style_money: ['clothing-casual', 'clothing-sportswear', 'clothing-formal', 'footwear', 'souvenir-swimwear', 'thrift', 'tattoo', 'hair-beauty', 'barber', 'fence', 'hidden-stash'],
+      custom_pin: []
+    };
+    const MF_CAT_SUB_CACHE = new Map();
+    const MF_EMPTY_SET = new Set();
+
     function buildPresetSubSet(presetId) {
       const set = new Set();
       if (!MF_DATA) return set;
@@ -8860,6 +8901,62 @@ window.GTAVI_DATA.PLAYLISTS = [
       }
     }
 
+    function getEffectiveMfSubSet() {
+      if (!MF_DATA) return MF_EMPTY_SET;
+      if (nightOnly || missableOnly || statusFilter === 'noted') return MF_EMPTY_SET;
+      if (mapCatFilter === 'ALL') return mfActiveSubs;
+      if (mfActivePreset === 'only_panel' || mapCatFilter === 'custom_pin') return MF_EMPTY_SET;
+      if (!MF_CAT_SUB_CACHE.has(mapCatFilter)) {
+        const allowList = MF_PANEL_CAT_SUB_SHORTS[mapCatFilter] || [];
+        const allowSet = new Set(allowList);
+        const s = new Set();
+        for (let i = 0; i < MF_SUBS.length; i++) {
+          const fullKey = MF_SUBS[i][1] || '';
+          const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+          if (allowSet.has(shortKey) || (mapCatFilter === 'collections' && shortKey.startsWith('cards-'))) {
+            s.add(i);
+          }
+        }
+        MF_CAT_SUB_CACHE.set(mapCatFilter, s);
+      }
+      return MF_CAT_SUB_CACHE.get(mapCatFilter);
+    }
+
+    function pruneHiddenSelectedHdPin() {
+      if (!hdSelectedPinId) return;
+      let keep = false;
+      if (hdSelectedPinId.startsWith('mf.')) {
+        const hex = hdSelectedPinId.slice(3);
+        const pIdx = MF_PIN_BY_HEX.get(hex);
+        if (pIdx !== undefined && MF_PINS[pIdx]) {
+          const pin = MF_PINS[pIdx];
+          const effSubs = getEffectiveMfSubSet();
+          const tzIdx = (zoneFilter !== 'ALL' && MF_ZONE_TO_IDX.has(zoneFilter)) ? MF_ZONE_TO_IDX.get(zoneFilter) : -1;
+          const done = isMfPinDone(hex);
+          keep = effSubs.has(pin[3])
+            && (tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
+            && !(statusFilter === 'pending' && done)
+            && !(statusFilter === 'done' && !done);
+        }
+      } else if (hdShowCorePins) {
+        if (hdPinsData.length === 0) refreshHdPinsData();
+        const item = hdPinsData.find(p => p.id === hdSelectedPinId);
+        if (item) {
+          keep = (mapCatFilter === 'ALL' || item.tab === mapCatFilter)
+            && (zoneFilter === 'ALL' || item.zone === zoneFilter)
+            && (!nightOnly || isItemNight(item))
+            && (!missableOnly || isItemMissable(item))
+            && !(statusFilter === 'pending' && item.done)
+            && !(statusFilter === 'done' && !item.done)
+            && !(statusFilter === 'noted' && !(getNote(item.id) || '').trim());
+        }
+      }
+      if (!keep) {
+        hdSelectedPinId = null;
+        renderHdPopup();
+      }
+    }
+
     function saveMfActiveSubs(presetName = 'custom') {
       mfActivePreset = presetName;
       const keys = [];
@@ -8870,19 +8967,21 @@ window.GTAVI_DATA.PLAYLISTS = [
       safeSet('gtavi_panel_mf_preset', mfActivePreset);
     }
 
-    function countActiveMfPins() {
+    function countActiveMfPins(subSet = null) {
+      const target = subSet || getEffectiveMfSubSet();
       let total = 0;
-      mfActiveSubs.forEach(idx => {
+      target.forEach(idx => {
         if (MF_SUBS[idx]) total += (MF_SUBS[idx][5] || 0);
       });
       return total;
     }
 
-    function buildMfSubStatsMap() {
+    function buildMfSubStatsMap(subSet = null) {
+      const target = subSet || getEffectiveMfSubSet();
       const doneCounts = new Int32Array(MF_SUBS.length);
       for (let i = 0; i < MF_PINS.length; i++) {
         const p = MF_PINS[i];
-        if (mfActiveSubs.has(p[3]) && isMfPinDone(p[0])) {
+        if (target.has(p[3]) && isMfPinDone(p[0])) {
           doneCounts[p[3]]++;
         }
       }
@@ -8892,8 +8991,9 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderMfDrawerBody() {
       const listHost = document.getElementById('mfDrawerList');
       if (!listHost || !MF_DATA) return;
+      const effSubs = getEffectiveMfSubSet();
       const q = mfDrawerQuery.trim().toLowerCase();
-      const doneCounts = buildMfSubStatsMap();
+      const doneCounts = buildMfSubStatsMap(effSubs);
       const parts = [];
 
       for (let cIdx = 0; cIdx < MF_CATS.length; cIdx++) {
@@ -8909,7 +9009,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           const fullKey = s[1];
           const label = s[2];
           const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
-          const isOn = mfActiveSubs.has(sIdx);
+          const isOn = effSubs.has(sIdx);
           catTotalPins += s[5];
           if (isOn) { catActive++; catActivePins += s[5]; }
           if (q && !label.toLowerCase().includes(q) && !shortKey.toLowerCase().includes(q)) {
@@ -8963,6 +9063,37 @@ window.GTAVI_DATA.PLAYLISTS = [
       listHost.innerHTML = `<div class="space-y-2">${parts.join('')}</div>`;
     }
 
+    function updateMfDrawerInPlace() {
+      const host = document.getElementById('mfLayerControls');
+      if (!host || !MF_DATA) return;
+      const drawer = document.getElementById('mfLayerDrawer');
+      const prevScroll = drawer ? drawer.scrollTop : 0;
+      const effSubs = getEffectiveMfSubSet();
+      const activeSubCount = effSubs.size;
+      const activePinCount = countActiveMfPins(effSubs);
+
+      const togBtn = document.getElementById('btnToggleMfDrawer');
+      if (togBtn) {
+        togBtn.textContent = `🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}`;
+      }
+      host.querySelectorAll('[data-mf-preset]').forEach(btn => {
+        const pId = btn.dataset.mfPreset;
+        const on = (mfActivePreset === pId) && (mapCatFilter === 'ALL' || mfActivePreset === 'only_panel');
+        btn.className = `shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
+          on
+            ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
+            : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+      });
+      const chkCore = document.getElementById('chkHdCorePins');
+      if (chkCore) chkCore.checked = hdShowCorePins;
+      const clrBtn = document.getElementById('btnClearMapCatFilter');
+      if (clrBtn) clrBtn.classList.toggle('hidden', mapCatFilter === 'ALL');
+
+      renderMfDrawerBody();
+      if (drawer) drawer.scrollTop = prevScroll;
+    }
+
     function renderMfLayerControls() {
       const host = document.getElementById('mfLayerControls');
       if (!host) return;
@@ -8970,8 +9101,10 @@ window.GTAVI_DATA.PLAYLISTS = [
         host.innerHTML = '';
         return;
       }
-      const activeSubCount = mfActiveSubs.size;
-      const activePinCount = countActiveMfPins();
+      const effSubs = getEffectiveMfSubSet();
+      const activeSubCount = effSubs.size;
+      const activePinCount = countActiveMfPins(effSubs);
+      const activeCatMeta = mapCatFilter !== 'ALL' ? LEONIDA_MAP_CATS.find(c => c.id === mapCatFilter) : null;
       const presets = [
         { id: 'only_panel',   label: '🎯 Solo Mi Panel',           title: 'Mostrar solo tus pines sincronizados del panel' },
         { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
@@ -8983,7 +9116,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       host.innerHTML = `
         <div class="flex flex-wrap items-center gap-1.5">
           ${presets.map(pr => {
-            const on = mfActivePreset === pr.id;
+            const on = (mfActivePreset === pr.id) && (mapCatFilter === 'ALL' || mfActivePreset === 'only_panel');
             return `
               <button type="button" data-mf-preset="${pr.id}" title="${esc(pr.title)}"
                 class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
@@ -9002,6 +9135,12 @@ window.GTAVI_DATA.PLAYLISTS = [
             title="Abrir o cerrar selector detallado de las 162 subcategorías">
             🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}
           </button>
+          ${activeCatMeta ? `
+            <button type="button" id="btnClearMapCatFilter" title="Quitar filtro de categoría de arriba para usar tus capas libres"
+              class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--primary)]/60 bg-[var(--primary)]/20 text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+              🎯 Filtro categoría: ${esc(activeCatMeta.label)} ✕
+            </button>
+          ` : ''}
         </div>
         ${mfDrawerOpen ? `
           <div id="mfLayerDrawer" class="mf-layer-drawer thin-scroll space-y-2.5">
@@ -9031,16 +9170,30 @@ window.GTAVI_DATA.PLAYLISTS = [
         ` : ''}
       `;
 
+      const clrCatBtn = document.getElementById('btnClearMapCatFilter');
+      if (clrCatBtn) {
+        clrCatBtn.addEventListener('click', () => {
+          mapCatFilter = 'ALL';
+          pruneHiddenSelectedHdPin();
+          render();
+        });
+      }
+
       host.querySelectorAll('[data-mf-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
           const pId = btn.dataset.mfPreset;
+          mapCatFilter = 'ALL';
+          if (pId === 'only_panel') {
+            hdShowCorePins = true;
+            safeSet('gtavi_panel_hd_core_pins', '1');
+          }
           mfActiveSubs = buildPresetSubSet(pId);
           saveMfActiveSubs(pId);
           if (pId !== 'only_panel' && realMapEngine !== 'synced_hd') {
             realMapEngine = 'synced_hd';
           }
-          renderMfLayerControls();
-          scheduleHdDraw();
+          pruneHiddenSelectedHdPin();
+          render();
           const cnt = countActiveMfPins();
           showToast(pId === 'all'
             ? '🌍 Los 9.660 pines de Leonida activados'
@@ -9072,15 +9225,24 @@ window.GTAVI_DATA.PLAYLISTS = [
           chkCore.addEventListener('change', () => {
             hdShowCorePins = !!chkCore.checked;
             safeSet('gtavi_panel_hd_core_pins', hdShowCorePins ? '1' : '0');
+            pruneHiddenSelectedHdPin();
             scheduleHdDraw();
           });
         }
+        const resetCatForDrawerEdit = () => {
+          if (mapCatFilter !== 'ALL') {
+            mapCatFilter = 'ALL';
+            renderSyncedMapCatBar();
+          }
+        };
         const btnAll = document.getElementById('btnMfEnableAll');
         if (btnAll) {
           btnAll.addEventListener('click', () => {
+            resetCatForDrawerEdit();
             mfActiveSubs = buildPresetSubSet('all');
             saveMfActiveSubs('all');
-            renderMfLayerControls();
+            updateMfDrawerInPlace();
+            pruneHiddenSelectedHdPin();
             scheduleHdDraw();
             showToast('🌍 Los 9.660 pines de Leonida activados');
           });
@@ -9088,9 +9250,13 @@ window.GTAVI_DATA.PLAYLISTS = [
         const btnNone = document.getElementById('btnMfDisableAll');
         if (btnNone) {
           btnNone.addEventListener('click', () => {
+            resetCatForDrawerEdit();
+            hdShowCorePins = true;
+            safeSet('gtavi_panel_hd_core_pins', '1');
             mfActiveSubs = new Set();
             saveMfActiveSubs('only_panel');
-            renderMfLayerControls();
+            updateMfDrawerInPlace();
+            pruneHiddenSelectedHdPin();
             scheduleHdDraw();
             showToast('🧹 Capas extra ocultas');
           });
@@ -9100,37 +9266,54 @@ window.GTAVI_DATA.PLAYLISTS = [
           listEl.addEventListener('click', (e) => {
             const foldBtn = e.target.closest('[data-mf-cat-fold]');
             if (foldBtn) {
+              const drawer = document.getElementById('mfLayerDrawer');
+              const sc = drawer ? drawer.scrollTop : 0;
               const k = foldBtn.dataset.mfCatFold;
               if (mfOpenCatKeys.has(k)) mfOpenCatKeys.delete(k);
               else mfOpenCatKeys.add(k);
               renderMfDrawerBody();
+              if (drawer) drawer.scrollTop = sc;
               return;
             }
             const catAllBtn = e.target.closest('[data-mf-cat-all]');
             if (catAllBtn) {
+              resetCatForDrawerEdit();
               const cIdx = Number(catAllBtn.dataset.mfCatAll);
               for (let i = 0; i < MF_SUBS.length; i++) if (MF_SUBS[i][0] === cIdx) mfActiveSubs.add(i);
               saveMfActiveSubs('custom');
-              renderMfLayerControls();
+              updateMfDrawerInPlace();
+              pruneHiddenSelectedHdPin();
               scheduleHdDraw();
               return;
             }
             const catNoneBtn = e.target.closest('[data-mf-cat-none]');
             if (catNoneBtn) {
+              resetCatForDrawerEdit();
               const cIdx = Number(catNoneBtn.dataset.mfCatNone);
               for (let i = 0; i < MF_SUBS.length; i++) if (MF_SUBS[i][0] === cIdx) mfActiveSubs.delete(i);
+              if (mfActiveSubs.size === 0) {
+                hdShowCorePins = true;
+                safeSet('gtavi_panel_hd_core_pins', '1');
+              }
               saveMfActiveSubs(mfActiveSubs.size === 0 ? 'only_panel' : 'custom');
-              renderMfLayerControls();
+              updateMfDrawerInPlace();
+              pruneHiddenSelectedHdPin();
               scheduleHdDraw();
               return;
             }
             const subBtn = e.target.closest('[data-mf-sub]');
             if (subBtn) {
+              resetCatForDrawerEdit();
               const sIdx = Number(subBtn.dataset.mfSub);
               if (mfActiveSubs.has(sIdx)) mfActiveSubs.delete(sIdx);
               else mfActiveSubs.add(sIdx);
+              if (mfActiveSubs.size === 0) {
+                hdShowCorePins = true;
+                safeSet('gtavi_panel_hd_core_pins', '1');
+              }
               saveMfActiveSubs(mfActiveSubs.size === 0 ? 'only_panel' : 'custom');
-              renderMfLayerControls();
+              updateMfDrawerInPlace();
+              pruneHiddenSelectedHdPin();
               scheduleHdDraw();
             }
           });
@@ -9763,8 +9946,9 @@ window.GTAVI_DATA.PLAYLISTS = [
           totalMatching++;
           if (item.done) doneMatching++;
           else matchingPending.push(item);
-          if ((hdHideDone || statusFilter === 'pending') && item.done) continue;
+          if (statusFilter === 'pending' && item.done) continue;
           if (statusFilter === 'done' && !item.done) continue;
+          if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) continue;
           const sx = vw / 2 + (item.gx - hdCam.cx) * ppm;
           const sy = vh / 2 - (item.gy - hdCam.cy) * ppm;
           if (sx < -28 || sx > vw + 28 || sy < -28 || sy > vh + 28) continue;
@@ -9780,6 +9964,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       let mfTotalMatching = 0;
       let mfDoneMatching = 0;
       const mfVisiblePending = [];
+      const effMfSubs = getEffectiveMfSubSet();
+      const targetZoneIdx = (zoneFilter !== 'ALL' && MF_ZONE_TO_IDX.has(zoneFilter)) ? MF_ZONE_TO_IDX.get(zoneFilter) : -1;
 
       if (canvas) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -9797,7 +9983,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, vw, vh);
 
-          if (MF_DATA && mfActiveSubs.size > 0) {
+          if (MF_DATA && effMfSubs.size > 0) {
             const padM = 20 / ppm;
             const cMinGx = hdCam.cx - (vw / 2) / ppm - padM;
             const cMaxGx = hdCam.cx + (vw / 2) / ppm + padM;
@@ -9805,7 +9991,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             const cMaxGy = hdCam.cy + (vh / 2) / ppm + padM;
 
             let baseR = hdCam.z < 1.25 ? 3.0 : (hdCam.z < 2.2 ? 4.4 : (hdCam.z < 3.15 ? 5.8 : 7.6));
-            const activeEst = countActiveMfPins();
+            const activeEst = countActiveMfPins(effMfSubs);
             if (activeEst > 3500 && hdCam.z < 1.65) {
               baseR = Math.max(2.3, baseR - 0.8);
             }
@@ -9822,7 +10008,8 @@ window.GTAVI_DATA.PLAYLISTS = [
             for (let i = 0; i < MF_PINS.length; i++) {
               const pin = MF_PINS[i];
               const subIdx = pin[3];
-              if (!mfActiveSubs.has(subIdx)) continue;
+              if (!effMfSubs.has(subIdx)) continue;
+              if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[i] !== targetZoneIdx) continue;
               const hex = pin[0];
               const linkedPanelId = MF_TO_PANEL[hex];
               if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId)) continue;
@@ -9830,7 +10017,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               const done = isMfPinDone(hex);
               mfTotalMatching++;
               if (done) mfDoneMatching++;
-              if ((hdHideDone || statusFilter === 'pending') && done) continue;
+              if (statusFilter === 'pending' && done) continue;
               if (statusFilter === 'done' && !done) continue;
 
               const gx = pin[1];
@@ -10080,7 +10267,14 @@ window.GTAVI_DATA.PLAYLISTS = [
         const mfTxt = mfTotalMatching > 0
           ? ` · +${mfTotalMatching.toLocaleString('es-ES')} MetaForge (${mfDoneMatching} ✓)`
           : '';
-        statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${routeTxt}`;
+        const fTags = [];
+        if (zoneFilter !== 'ALL') fTags.push('📍 ' + zoneFilter.replace('Vice City — ', 'VC · ').split('/')[0].trim());
+        if (nightOnly) fTags.push('🌙 Noche');
+        if (missableOnly) fTags.push('⚠️ Perd.');
+        if (statusFilter === 'noted') fTags.push('📝 Notas');
+        else if (statusFilter === 'done') fTags.push('✓ Hechos');
+        const filterTxt = fTags.length ? ` · ${fTags.join(' · ')}` : '';
+        statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
       }
 
       if (hdSelectedPinId && typeof positionSelectedHdPopup === 'function') {
@@ -10319,11 +10513,15 @@ window.GTAVI_DATA.PLAYLISTS = [
         bNight.classList.toggle('is-on', hdNightMode);
         bNight.textContent = hdNightMode ? '☀️' : '🌙';
       });
-      if (bHide) bHide.addEventListener('click', () => {
-        hdHideDone = !hdHideDone;
-        bHide.classList.toggle('is-on', hdHideDone);
-        scheduleHdDraw();
-      });
+      if (bHide) {
+        bHide.classList.toggle('is-on', statusFilter === 'pending');
+        bHide.addEventListener('click', () => {
+          statusFilter = (statusFilter === 'pending') ? 'all' : 'pending';
+          pruneHiddenSelectedHdPin();
+          render();
+          showToast(statusFilter === 'pending' ? '👁️ Mostrando solo pines pendientes' : '👁️ Mostrando pines pendientes y completados');
+        });
+      }
 
       // Instant In-Map Search (Places/Districts + Panel Pins + All 9,660 MetaForge Pins)
       const msIn = document.getElementById('hdMapSearchInput');
@@ -10580,7 +10778,13 @@ window.GTAVI_DATA.PLAYLISTS = [
       }).join('');
       bar.querySelectorAll('[data-map-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
-          mapCatFilter = btn.dataset.mapCat;
+          const cid = btn.dataset.mapCat;
+          mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
+          if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
+            hdShowCorePins = true;
+            safeSet('gtavi_panel_hd_core_pins', '1');
+          }
+          pruneHiddenSelectedHdPin();
           render();
         });
       });
@@ -10616,6 +10820,8 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       if (isNative) {
         bindSyncedHdMapOnce();
+        const bHideEl = document.getElementById('btnHdHideDone');
+        if (bHideEl) bHideEl.classList.toggle('is-on', statusFilter === 'pending');
         refreshHdPinsData();
         renderHdPopup();
         scheduleHdDraw();
@@ -13218,6 +13424,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             ensureTabGroupOpen('zonas');
             safeSet('gtavi_panel_active_tab', activeTab);
           }
+          pruneHiddenSelectedHdPin();
           render();
         });
       });
@@ -13232,7 +13439,13 @@ window.GTAVI_DATA.PLAYLISTS = [
       // Interactive Leonida Map category layer chips (inside main)
       document.querySelectorAll('#appMain [data-map-cat]').forEach(el => {
         el.addEventListener('click', () => {
-          mapCatFilter = el.dataset.mapCat;
+          const cid = el.dataset.mapCat;
+          mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
+          if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
+            hdShowCorePins = true;
+            safeSet('gtavi_panel_hd_core_pins', '1');
+          }
+          pruneHiddenSelectedHdPin();
           render();
         });
       });
@@ -13491,8 +13704,21 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     // Zone & Status Selects (Desktop + Mobile)
-    const onZoneChange = (val) => { zoneFilter = val; render(); };
-    const onStatusChange = (val) => { statusFilter = val; render(); };
+    const onZoneChange = (val) => {
+      zoneFilter = val;
+      if (val === 'ALL') {
+        hdCam.cx = HD_JUMPS.all.cx;
+        hdCam.cy = HD_JUMPS.all.cy;
+        hdCam.z = HD_JUMPS.all.z;
+      } else if (ZONE_COORDS[val]) {
+        hdCam.cx = ZONE_COORDS[val][0];
+        hdCam.cy = ZONE_COORDS[val][1];
+        hdCam.z = val.startsWith('Vice City') ? 2.6 : 2.1;
+      }
+      pruneHiddenSelectedHdPin();
+      render();
+    };
+    const onStatusChange = (val) => { statusFilter = val; pruneHiddenSelectedHdPin(); render(); };
     const gzEl = document.getElementById('globalZoneFilter');
     const mzEl = document.getElementById('mobileZoneFilter');
     const gsEl = document.getElementById('globalStatusFilter');
@@ -13505,15 +13731,18 @@ window.GTAVI_DATA.PLAYLISTS = [
     // Tactical Quick Toggles (Desktop + Mobile)
     const togglePending = () => {
       statusFilter = (statusFilter === 'pending') ? 'all' : 'pending';
+      pruneHiddenSelectedHdPin();
       render();
     };
     const toggleNight = () => {
       nightOnly = !nightOnly;
+      pruneHiddenSelectedHdPin();
       render();
       showToast(nightOnly ? '🌙 Mostrando solo eventos y objetivos nocturnos' : 'Filtro nocturno desactivado');
     };
     const toggleMissable = () => {
       missableOnly = !missableOnly;
+      pruneHiddenSelectedHdPin();
       render();
       showToast(missableOnly ? '⚠️ Mostrando solo perdibles y eventos de 1 intento' : 'Filtro de perdibles desactivado');
     };
