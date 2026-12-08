@@ -1056,6 +1056,48 @@
       font-size: 0.75rem;
       border-bottom-color: transparent;
     }
+    .ach-map-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: color-mix(in srgb, var(--warning) 12%, var(--background));
+      border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent);
+    }
+    .ach-popup-box {
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.6rem;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+    }
+    .hd-pin.is-ach-pin {
+      box-shadow: 0 0 0 2.5px #f59e0b, 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .hd-pin-ach {
+      position: absolute;
+      bottom: -5px;
+      left: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #0b111c;
+      border: 1.5px solid #0b111c;
+      font-size: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+    .pill-ach {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 48%, transparent);
+      color: var(--warning);
+    }
     .mf-layer-drawer {
       max-height: 340px;
       overflow-y: auto;
@@ -1406,6 +1448,9 @@
 
         <!-- MetaForge 9,660-Pin Presets & 162-Subcategory Collapsible Layer Drawer -->
         <div id="mfLayerControls" class="space-y-2"></div>
+
+        <!-- Active Achievement Spotlight Banner on Mi Mapa HD -->
+        <div id="hdAchBanner" class="hidden ach-map-banner"></div>
 
         <div id="realMapFrameWrap" class="real-map-frame-wrap">
           <!-- ENGINE 1: NATIVE SYNCED HD MAP (gtadb.org CC BY 4.0 real tiles) -->
@@ -7160,17 +7205,24 @@ window.GTAVI_DATA.PLAYLISTS = [
       const zoneShort = zone ? zone.replace('Vice City — ', 'VC · ') : '';
       const copyCode = extractCopyCode({ id, safeCode });
       const spoilerMasked = isItemSpoiler({ id, cat, prereq });
+      const isAchCard = id.startsWith('ach.');
+      const achTarget = isAchCard ? (ACHIEVEMENT_MAP_TARGETS[id] || null) : null;
+      const achPinCnt = achTarget ? getAchMapPinCount(id) : 0;
       const canFocusMap = canFocusItemOnMap({ id, zone, cat, tab, hideOnMap, isCustomPin, gx, gy });
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
       const mfHex = (!isCustom && !isCustomPin) ? getPanelMfHex(id) : '';
+      const effMfHex = mfHex || (achTarget && achTarget.pinHex && !spoilerMasked ? achTarget.pinHex : '');
       const itemMedia = (!isCustom && !isCustomPin) ? getPanelItemVisual(id) : null;
-      const mfUrl = mfHex ? getMfMarkerUrl(mfHex) : '';
+      const effMfUrl = effMfHex ? getMfMarkerUrl(effMfHex) : '';
+      const linkedAchs = (!isAchCard && !isCustom && !isCustomPin) ? (ACH_BY_PANEL_ID.get(id) || []) : [];
+      const visibleLinkedAchs = linkedAchs.filter(e => !isItemSpoiler(e.ach));
 
       const allExtra = extraBadges.filter(Boolean);
       const hasDoneBadge = /complet/i.test(badge || '');
       const badgeHtml = [
         badge && !(done && hasDoneBadge) ? `<span class="${classifyPill(badge, true)}">${esc(badge)}</span>` : '',
         ...allExtra.map(b => `<span class="${classifyPill(b, false)}">${esc(b)}</span>`),
+        ...visibleLinkedAchs.map(e => `<span class="pill pill-ach" title="Completa aquí el logro ${esc(e.ach.title)} (${e.ach.g}G)">🏅 Logro: ${esc(e.ach.title)}</span>`),
         note ? `<span class="pill pill-warn" title="Tienes una nota guardada">📝 Nota</span>` : ''
       ].filter(Boolean).join('');
 
@@ -7191,7 +7243,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                       <button type="button" class="card-thumb-wrap is-${esc(itemMedia.shape)} ${spoilerMasked ? 'spoiler-blur' : ''}"
                         ${spoilerMasked
                           ? `data-reveal-spoiler="${esc(id)}" title="Pulsa para revelar spoiler"`
-                          : `data-zoom-img="${esc(itemMedia.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen"`}>
+                          : `data-zoom-img="${esc(itemMedia.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(effMfUrl)}" title="Ampliar imagen"`}>
                         <img src="${esc(itemMedia.imgUrl)}" alt="${esc(title)}" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
                       </button>
                     ` : ''}
@@ -7240,6 +7292,12 @@ window.GTAVI_DATA.PLAYLISTS = [
                       🎯 Ver en mapa
                     </button>
                   ` : ''}
+                  ${achTarget && achPinCnt > 0 ? `
+                    <button type="button" data-focus-ach="${esc(id)}" title="Ubicar en Mi Mapa HD: ${esc(achTarget.label)}"
+                      class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer font-semibold">
+                      🎯 Ver en mapa${achPinCnt > 1 ? ` (${achPinCnt})` : ''}
+                    </button>
+                  ` : ''}
                   ${resolvedVid ? `
                     <button type="button" data-open-video="${esc(resolvedVid.url)}" data-video-title="${esc(title)}" data-video-badge="${esc(`Vídeo exacto (${resolvedVid.lang || 'ES'})`)}"
                       title="${esc(resolvedVid.label || 'Ver guía en vídeo aquí mismo (pantalla completa)')}"
@@ -7247,8 +7305,8 @@ window.GTAVI_DATA.PLAYLISTS = [
                       ▶️ Vídeo ${esc(resolvedVid.lang || 'ES')}
                     </button>
                   ` : ''}
-                  ${mfHex ? `
-                    <a href="${esc(getMfMarkerUrl(mfHex))}" target="_blank" rel="noopener noreferrer"
+                  ${effMfHex ? `
+                    <a href="${esc(effMfUrl)}" target="_blank" rel="noopener noreferrer"
                       title="Ver foto real y ficha detallada en MetaForge"
                       class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--primary)]/40 text-[var(--primary)] hover:bg-[var(--secondary)] inline-flex items-center gap-1 font-semibold">
                       📸 MetaForge ↗
@@ -8958,10 +9016,320 @@ window.GTAVI_DATA.PLAYLISTS = [
     const MF_CAT_SUB_CACHE = new Map();
     const MF_EMPTY_SET = new Set();
 
+    const ACHIEVEMENT_MAP_TARGETS = {
+      // 13 exact single-spot achievements (featured on the dedicated "🏅 Logros" map layer)
+      'ach.bad_luck':         { pinHex: 'dcdc400ad879275cfa1146a247fb0932', panelId: 'loan.little_cuba', label: 'Payday Loans — Little Cuba', tip: 'SOLO con Lucía (sin Jason) + Dye Pack Jammer · atracar la tienda y escapar A PIE' },
+      'ach.in_the_beginning': { pinHex: 'c68479d6847a1bbc9c5425cf30ce078b', extraHexes: ['4945d921dc988888252cd49d0d2f64fb'], label: 'Ocean View Rooftop Bar (Azotea)', tip: 'Subir al bar de la AZOTEA (no piscina), pedir cóctel y beber mirando al mar' },
+      'ach.capital_offense':  { pinHex: 'afe4f1408c60ffee54f45a684f65d7b8', extraHexes: ['d95f8222ebbe6ab792422c51c6536a5c'], panelId: 'randy.bravado_banshee', label: 'Sunrise Premium Autos (Banshee azul)', tip: 'Con Key Cloner: robar el Bravado Banshee azul del escaparate y atravesar la cristalera' },
+      'ach.challenging_tank': { pinHex: '9d322c8c4bf5f9413bc038aa1237fcc3', extraHexes: ['5c1d654385e379e35e106ae6aa26953d'], label: 'Tanque Rhino (Mile Zero Air Station)', tip: 'Zona sur de Mile Zero Air Station · subirse al tanque Rhino y disparar a enemigos' },
+      'ach.catch_me':         { pinHex: '5dd787f577ba34e119a2fd483de91f6f', label: 'Aeropuerto VCIA (Puertas E3/E4)', tip: 'Subir a un avión grande acoplado a pasarela (finger), dar marcha atrás y volar >1 km' },
+      'ach.truth_out_there':  { pinHex: '64b7e9946c6dac4556bef122c5d26b1e', extraHexes: ['3e7e1aee11014d3f8f07adec20d91432'], panelId: 'egg.alien', label: 'Abducción OVNI (NO de Starlet Motel)', tip: 'Ir SOLO (sin pareja) tras las 02:00 AM · buscar coche con luces parpadeando en el arcén' },
+      'ach.bowling':          { pinHex: '6c6062da5a26a570679d70a4209e40e7', panelId: 'gang.kingpin_bowling', label: 'Kingpin Bowling (Op. Kolt · Cód. 0300)', tip: 'Saquear los 3 objetos de Kingpin Bowling + caja fuerte (0300) y escapar (no es jugar bolos)' },
+      'ach.gunslinger':       { pinHex: '791675f366c43e4f805460f1905ab90b', panelId: 'gang.irons_building', label: 'Irons Building Supply (mejor zona)', tip: 'Abatir 5 enemigos en 1 uso de Concentración (L3+R3) con escopeta + Adrenalina' },
+      'ach.baited_tackle':    { pinHex: '1374bc0e7c9252e8b1be39cddca3233b', panelId: 'garage.scuttlebutt', label: 'Desafío de pesca de Cal (Key Lento)', tip: 'Oeste de Key Lento junto a Scuttlebutt Drive · ganar a Cal desbloquea el garaje gratis' },
+      'ach.ten_pin':          { pinHex: '8b77de5240ba40e162261b15fb7fbf88', label: 'Arena de Vice Beach / Muscle Sands', tip: 'En bici o moto ligera por la arena: patada cuerpo a cuerpo (□/X) a 10 peatones en <60s' },
+      'ach.retail_therapy':   { pinHex: 'a7bfd9dea4cf0dd53447f0281233c523', extraHexes: ['06d6c32b9428f9ee72320bf1eb8d71dd', '8de8722b5934da0009e618948e46855f'], subShorts: ['jewelry-store-high-end', 'jewelry-store'], zoom: 2.8, label: '3 Joyerías seguidas (Roval · Covgari · Blanc)', tip: 'CON compañero · atracar 3 tiendas seguidas sin perder el nivel de búsqueda' },
+      'ach.no_boat_accident': { pinHex: 'f41779216b1bff0dc40b58264c73a364', subShorts: ['underwater-discovery'], zoom: 2.2, label: 'Kenton ("KR" en Key Lento) + Pecios', tip: 'Completar la cadena de buceo de Kenton hasta "Maritime Dispute"' },
+      'ach.lone_rider':       { pinHex: 'bacf7cbedc96581722716eeeac19c281', label: 'Thrillbilly Mud Club (Billy)', tip: 'Completar las 5 misiones de Billy en el Mud Club hasta "Hometown Heroes"' },
+      // 19 multi-pin / layer achievements
+      'ach.sneakthief':       { subShorts: ['jewelry-store-high-end', 'jewelry-store'], label: 'Joyerías de Leonida', tip: 'Entrar por puerta trasera de noche + Snap Gun de Yasmani sin ser detectado' },
+      'ach.spin_on_this':     { subShorts: ['kitty-litter-lab'], extraHexes: ['f19abefe357a256c09b8661931f1b458'], label: 'Laboratorios Kitty Litter + Tyrone', tip: 'SOLO con Jason: destruir los laboratorios sintéticos morados y terminar "Spin On This"' },
+      'ach.personal_best':    { subShorts: ['gym'], label: 'Gimnasios de Leonida', tip: 'Llevar a Jason y Lucía juntos al gimnasio hasta subir Fuerza al nivel 4 en ambos' },
+      'ach.supply_demand':    { subShorts: ['randy-vehicle'], extraHexes: ['fc64da8138f38acfa17d0a396e428fb6'], label: 'Coches lista de Randy + Contacto Randy', tip: 'Entregar coches de la lista y completar sus 4 misiones hasta "Delivery Day"' },
+      'ach.fair_game':        { subShorts: ['legendary-animal'], label: 'Animales Únicos / Legendarios', tip: 'SOLO con Jason: cazar 1 animal único para Bret Vogel (listas #13–#15) y avisarle' },
+      'ach.pest_control':     { subShorts: ['gang-criminals', 'gang-kolt-associates', 'gang-san4san', 'gang-final-chapter', 'gang-guardia-brothers', 'gang-kingfishers', 'gang-ptt-youngins', 'gang-la-polilla-negra', 'gang-m7'], label: 'Operaciones de las 9 Bandas', tip: 'Completar al menos 1 Operación Ilegal de cada una de las 9 facciones de Leonida' },
+      'ach.max_withdrawal':   { subShorts: ['big-bank'], label: '8 Cámaras Acorazadas de Grandes Bancos', tip: 'Atracar 5 de los 8 grandes bancos y escapar con éxito (8/8 para el 100%)' },
+      'ach.shootist':         { subShorts: ['shooting-range'], label: 'Galerías de Tiro (12 sedes)', tip: 'Conseguir medalla de ORO en los 42 retos de Galerías de Tiro' },
+      'ach.top_fun':          { subShorts: ['drone-race'], label: 'Carreras de Drones Top Fun (14 sedes)', tip: 'Ganar al menos 1 carrera de dron en cada una de las 14 sedes' },
+      'ach.earn_cash':        { subShorts: ['racing', 'race-gellhorn-raceway', 'race-hit-n-run-vc', 'race-animal-crackers', 'race-thrillbilly-mud-club', 'race-ambrosia-raceway', 'race-hamlet-boone-speedway'], label: 'Carreras de Leonida', tip: 'Ganar 20 carreras únicas distintas (de 40 disponibles)' },
+      'ach.cunning_stunts':   { subShorts: ['stunt-jump', 'under-the-bridge', 'knife-flight', 'base-jump'], label: 'Acrobacias (Saltos, Puentes, Vuelos, Base)', tip: 'Completar 250 acrobacias de cualquier tipo (300 para el 100%)' },
+      'ach.master_none':      { subShorts: ['fishing', 'hunting', 'golf', 'mini-golf', 'shooting-range', 'pool-table', 'basketball', 'arcade', 'racing', 'stunt-jump'], label: 'Las 9 Actividades Secundarias', tip: 'Probar los 9 tipos exactos de actividad secundaria al menos 1 vez' },
+      'ach.stick_fiddler':    { subShorts: ['arcade', 'safehouse'], label: 'Recreativas Arcade y Pisos Francos (TV)', tip: 'Completar todos los niveles de 1 videojuego entero en casa o recreativas' },
+      'ach.positive_mental':  { subShorts: ['meditation'], label: 'Puntos de Meditación', tip: 'Meditar en los 18 puntos con Jason y Lucía (la terraza del tutorial no cuenta)' },
+      'ach.dont_touch_deck':  { subPrefix: 'cards-', label: 'Colecciones de Cartas Coleccionables', tip: 'Completar 3 colecciones enteras de cartas (hay 18; 15 para el 100%)' },
+      'ach.you_wainker':      { subShorts: ['landmark', 'curiosity', 'sculpture', 'watch', 'ahol-street-art'], label: 'Puntos escaneables WAiNK', tip: 'Escanear 100 puntos de interés del entorno con la app WAiNK (mantén ↑ + R1/RB)' },
+      'ach.little_boxes':     { subShorts: ['purchasable-garage'], label: '8 Garajes Comprables', tip: 'Comprar las 8 propiedades de garaje disponibles de Vice City Real Estate' },
+      'ach.on_the_spot':      { subShorts: ['pay-n-spray', 'garage', 'purchasable-garage'], label: 'Garajes y Talleres Pay \'n\' Spray', tip: 'Registrar 10 vehículos propios en la app Scooter Bros' },
+      'ach.dime_dollar':      { subShorts: ['fence'], label: 'Receptadores / Lavado (Fence)', tip: 'Ganar 250.000 $ lavando Billetes Marcados' }
+    };
+
+    const ACH_BY_ID = new Map((D.ACHIEVEMENTS || []).map(a => [a.id, a]));
+    const ACH_BY_MF_HEX = new Map();
+    const ACH_BY_PANEL_ID = new Map();
+    const ACH_EXACT_PRIMARY_HEXES = [];
+    const ACH_EXACT_HEX_SET = new Set();
+
+    if (MF_DATA) {
+      const addMapArr = (map, key, val) => {
+        if (!key) return;
+        let arr = map.get(key);
+        if (!arr) { arr = []; map.set(key, arr); }
+        if (!arr.some(x => x.achId === val.achId)) arr.push(val);
+      };
+      for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
+        const ach = ACH_BY_ID.get(achId);
+        if (!ach) continue;
+        const entry = { achId, ach, target };
+        if (target.pinHex && MF_PIN_BY_HEX.has(target.pinHex)) {
+          addMapArr(ACH_BY_MF_HEX, target.pinHex, entry);
+          if (!ACH_EXACT_HEX_SET.has(target.pinHex)) {
+            ACH_EXACT_HEX_SET.add(target.pinHex);
+            ACH_EXACT_PRIMARY_HEXES.push({
+              hex: target.pinHex,
+              pIdx: MF_PIN_BY_HEX.get(target.pinHex),
+              entries: ACH_BY_MF_HEX.get(target.pinHex)
+            });
+          }
+        }
+        if (Array.isArray(target.extraHexes)) {
+          target.extraHexes.forEach(h => {
+            if (MF_PIN_BY_HEX.has(h)) addMapArr(ACH_BY_MF_HEX, h, entry);
+          });
+        }
+        if (target.panelId) {
+          addMapArr(ACH_BY_PANEL_ID, target.panelId, entry);
+        }
+      }
+    }
+
+    let hdActiveAchievementId = null;
+
+    function resolveAchSubSet(target) {
+      const set = new Set();
+      if (!MF_DATA || !target) return set;
+      const allowShorts = Array.isArray(target.subShorts) ? new Set(target.subShorts) : null;
+      const prefix = target.subPrefix || '';
+      for (let i = 0; i < MF_SUBS.length; i++) {
+        const fullKey = MF_SUBS[i][1] || '';
+        const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+        if ((allowShorts && allowShorts.has(shortKey)) || (prefix && shortKey.startsWith(prefix))) {
+          set.add(i);
+        }
+      }
+      return set;
+    }
+
+    function getAchMapPinCount(achId) {
+      if (!MF_DATA) return 0;
+      const t = ACHIEVEMENT_MAP_TARGETS[achId];
+      if (!t) return 0;
+      if (!t.subShorts && !t.subPrefix) {
+        return (t.pinHex && MF_PIN_BY_HEX.has(t.pinHex)) ? 1 : 0;
+      }
+      const s = resolveAchSubSet(t);
+      let cnt = 0;
+      s.forEach(idx => { if (MF_SUBS[idx]) cnt += (MF_SUBS[idx][5] || 0); });
+      if (t.pinHex && MF_PIN_BY_HEX.has(t.pinHex)) {
+        const p = MF_PINS[MF_PIN_BY_HEX.get(t.pinHex)];
+        if (p && !s.has(p[3])) cnt++;
+      }
+      if (Array.isArray(t.extraHexes)) {
+        t.extraHexes.forEach(h => {
+          if (h !== t.pinHex && MF_PIN_BY_HEX.has(h)) {
+            const p = MF_PINS[MF_PIN_BY_HEX.get(h)];
+            if (p && !s.has(p[3])) cnt++;
+          }
+        });
+      }
+      return cnt;
+    }
+
+    function isAchEffectivelyDone(achId, metricsObj = null) {
+      const m = metricsObj || computeMetrics();
+      return !!(m.achEffectiveMap && m.achEffectiveMap[achId] && m.achEffectiveMap[achId].done);
+    }
+
+    function areAllLinkedAchsDone(entries, metricsObj = null) {
+      if (!entries || !entries.length) return false;
+      const m = metricsObj || computeMetrics();
+      return entries.every(e => !!(m.achEffectiveMap && m.achEffectiveMap[e.achId] && m.achEffectiveMap[e.achId].done));
+    }
+
+    function renderAchPopupSection(entries) {
+      if (!entries || !entries.length) return '';
+      const m = computeMetrics();
+      return entries.map(e => {
+        const aDone = !!(m.achEffectiveMap && m.achEffectiveMap[e.achId] && m.achEffectiveMap[e.achId].done);
+        if (isItemSpoiler(e.ach)) {
+          return `
+            <div class="ach-popup-box flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold" style="color:#fbbf24;">🏅 Logro secreto asociado (${e.ach.g}G) · ${aDone ? '✓ Desbloqueado' : '⏳ Pendiente'}</div>
+              <button type="button" data-reveal-spoiler="${esc(e.achId)}"
+                class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 border border-slate-600 cursor-pointer" style="color:#fbbf24;">
+                👁️ Revelar spoiler
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="ach-popup-box space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-xs font-bold" style="color:#fbbf24;">🏅 Logro: ${esc(e.ach.title)} (${e.ach.g}G)</span>
+              <span class="pill ${aDone ? 'pill-boost' : 'pill-warn'}">${aDone ? '✓ Desbloqueado' : '⏳ Pendiente'}</span>
+            </div>
+            <div class="text-[11px] text-slate-200 leading-snug">${esc(e.target.tip)}</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-toggle-ach="${esc(e.achId)}"
+                class="px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${aDone ? 'bg-slate-700 text-slate-100 hover:bg-slate-600' : ''}"
+                style="${aDone ? '' : 'background:#f59e0b;color:#0b111c;'}">
+                ${aDone ? '↩️ Marcar logro pendiente' : '✓ Marcar logro hecho'}
+              </button>
+              <button type="button" data-jump-ach="${esc(e.achId)}"
+                class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-800 border border-slate-600 hover:bg-slate-700 cursor-pointer"
+                style="color:#fbbf24;">
+                🏅 Ver en Logros →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHdAchBanner() {
+      const banner = document.getElementById('hdAchBanner');
+      if (!banner) return;
+      const achModeSummary = !hdActiveAchievementId && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL';
+      if (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] && ACH_BY_ID.has(hdActiveAchievementId)) {
+        const achId = hdActiveAchievementId;
+        const ach = ACH_BY_ID.get(achId);
+        const t = ACHIEVEMENT_MAP_TARGETS[achId];
+        const m = computeMetrics();
+        const aDone = !!(m.achEffectiveMap && m.achEffectiveMap[achId] && m.achEffectiveMap[achId].done);
+        const pinCnt = getAchMapPinCount(achId);
+        banner.classList.remove('hidden');
+        if (isItemSpoiler(ach)) {
+          banner.innerHTML = `
+            <div class="min-w-0 flex-1 text-xs font-semibold text-[var(--foreground)]">
+              🏅 <strong>Logro secreto en el mapa (${ach.g}G)</strong> · Ubicación enfocada (${pinCnt} ${pinCnt === 1 ? 'pin' : 'pines'}).
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" data-reveal-spoiler="${esc(achId)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">👁️ Revelar</button>
+              <button type="button" id="btnClearHdAchBanner" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕ Salir</button>
+            </div>
+          `;
+          return;
+        }
+        banner.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+              <span>🏅 Logro en el mapa: ${esc(ach.title)} (${ach.g}G)</span>
+              <span class="pill ${aDone ? 'pill-done' : 'pill-ach'}">${aDone ? '✓ Desbloqueado' : '⏳ Pendiente'}</span>
+              ${pinCnt > 1 ? `<span class="pill pill-muted">${pinCnt} ubicaciones activas</span>` : ''}
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(t.tip)}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" data-toggle-ach="${esc(achId)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${aDone ? 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]' : ''}"
+              style="${aDone ? '' : 'background:#f59e0b;color:#0b111c;'}">
+              ${aDone ? '↩️ Pendiente' : '✓ Marcar logro'}
+            </button>
+            <button type="button" data-jump-ach="${esc(achId)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              ← Ver en Logros
+            </button>
+            <button type="button" id="btnClearHdAchBanner" title="Salir del foco de logro"
+              class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              ✕
+            </button>
+          </div>
+        `;
+        return;
+      }
+      if (achModeSummary) {
+        const m = computeMetrics();
+        const doneCnt = ACH_EXACT_PRIMARY_HEXES.filter(rec => areAllLinkedAchsDone(rec.entries, m)).length;
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="min-w-0 flex-1 text-xs text-[var(--foreground)] leading-snug">
+            <strong>🏅 Modo Logros del Mapa (${doneCnt}/${ACH_EXACT_PRIMARY_HEXES.length} ubicaciones exactas hechas)</strong> · Mostrando los pines exactos de logros secretos y de zona. Pulsa cualquiera para ver cómo sacarlo y marcarlo.
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" data-jump-tab="achievements"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              🏅 Ir a Logros →
+            </button>
+            <button type="button" id="btnClearHdAchBanner"
+              class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              ✕ Salir
+            </button>
+          </div>
+        `;
+        return;
+      }
+      banner.classList.add('hidden');
+      banner.innerHTML = '';
+    }
+
+    function focusAchievementOnMap(achId) {
+      const target = ACHIEVEMENT_MAP_TARGETS[achId];
+      if (!target || !MF_DATA) return;
+      if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+      activeTab = 'zonas';
+      ensureTabGroupOpen('zonas');
+      safeSet('gtavi_panel_active_tab', 'zonas');
+      realMapEngine = 'synced_hd';
+      safeSet('gtavi_panel_map_engine', 'synced_hd');
+      mapCatFilter = 'ALL';
+      zoneFilter = 'ALL';
+      nightOnly = false;
+      missableOnly = false;
+      clearSearchInputs();
+      const achDone = isAchEffectivelyDone(achId);
+      if (statusFilter === 'noted' || (statusFilter === 'pending' && achDone) || (statusFilter === 'done' && !achDone)) {
+        statusFilter = 'all';
+      }
+      hdActiveAchievementId = achId;
+
+      if (target.subShorts || target.subPrefix) {
+        const subSet = resolveAchSubSet(target);
+        if (target.pinHex && MF_PIN_BY_HEX.has(target.pinHex)) {
+          const p = MF_PINS[MF_PIN_BY_HEX.get(target.pinHex)];
+          if (p) subSet.add(p[3]);
+          mfActiveSubs = subSet;
+          saveMfActiveSubs('custom');
+          hdCam.cx = p[1];
+          hdCam.cy = p[2];
+          hdCam.z = target.zoom || 2.8;
+          hdSelectedPinId = 'mf.' + target.pinHex;
+        } else {
+          mfActiveSubs = subSet;
+          saveMfActiveSubs('custom');
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (let i = 0; i < MF_PINS.length; i++) {
+            const p = MF_PINS[i];
+            if (subSet.has(p[3]) || (Array.isArray(target.extraHexes) && target.extraHexes.includes(p[0]))) {
+              if (p[1] < minX) minX = p[1];
+              if (p[1] > maxX) maxX = p[1];
+              if (p[2] < minY) minY = p[2];
+              if (p[2] > maxY) maxY = p[2];
+            }
+          }
+          if (minX < Infinity) {
+            hdCam.cx = Math.round((minX + maxX) / 2);
+            hdCam.cy = Math.round((minY + maxY) / 2);
+            const span = Math.max(2200, maxX - minX, maxY - minY);
+            hdCam.z = Math.max(0.85, Math.min(2.4, 5 - Math.log2(span / 460)));
+          }
+          hdSelectedPinId = null;
+        }
+      } else if (target.pinHex && MF_PIN_BY_HEX.has(target.pinHex)) {
+        const p = MF_PINS[MF_PIN_BY_HEX.get(target.pinHex)];
+        mfActiveSubs = new Set();
+        saveMfActiveSubs('achievements');
+        hdCam.cx = p[1];
+        hdCam.cy = p[2];
+        hdCam.z = target.zoom || 3.4;
+        hdSelectedPinId = 'mf.' + target.pinHex;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function buildPresetSubSet(presetId) {
       const set = new Set();
       if (!MF_DATA) return set;
-      if (presetId === 'only_panel') return set;
+      if (presetId === 'only_panel' || presetId === 'achievements') return set;
       for (let i = 0; i < MF_SUBS.length; i++) {
         const [catIdx, fullKey] = MF_SUBS[i];
         const catKey = MF_CATS[catIdx] ? MF_CATS[catIdx][0] : '';
@@ -9040,13 +9408,23 @@ window.GTAVI_DATA.PLAYLISTS = [
         const pIdx = MF_PIN_BY_HEX.get(hex);
         if (pIdx !== undefined && MF_PINS[pIdx]) {
           const pin = MF_PINS[pIdx];
-          const effSubs = getEffectiveMfSubSet();
           const tzIdx = (zoneFilter !== 'ALL' && MF_ZONE_TO_IDX.has(zoneFilter)) ? MF_ZONE_TO_IDX.get(zoneFilter) : -1;
-          const done = isMfPinDone(hex);
-          keep = effSubs.has(pin[3])
-            && (tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
-            && !(statusFilter === 'pending' && done)
-            && !(statusFilter === 'done' && !done);
+          const achModeActive = mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && statusFilter !== 'noted';
+          if (achModeActive && ACH_EXACT_HEX_SET.has(hex)) {
+            const entries = ACH_BY_MF_HEX.get(hex) || [];
+            const achDone = areAllLinkedAchsDone(entries);
+            const isSpotlight = Boolean(hdActiveAchievementId && entries.some(e => e.achId === hdActiveAchievementId));
+            keep = (tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
+              && (isSpotlight || (!(statusFilter === 'pending' && achDone) && !(statusFilter === 'done' && !achDone)));
+          } else {
+            const effSubs = getEffectiveMfSubSet();
+            const actT = hdActiveAchievementId ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
+            const inSpot = Boolean(actT && (actT.pinHex === hex || (actT.extraHexes && actT.extraHexes.includes(hex))));
+            const done = isMfPinDone(hex);
+            keep = (effSubs.has(pin[3]) || inSpot)
+              && (inSpot || tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
+              && (inSpot || (!(statusFilter === 'pending' && done) && !(statusFilter === 'done' && !done)));
+          }
         }
       } else if (hdShowCorePins) {
         if (hdPinsData.length === 0) refreshHdPinsData();
@@ -9181,10 +9559,13 @@ window.GTAVI_DATA.PLAYLISTS = [
       const effSubs = getEffectiveMfSubSet();
       const activeSubCount = effSubs.size;
       const activePinCount = countActiveMfPins(effSubs);
+      const isAchPreset = (mfActivePreset === 'achievements') && (mapCatFilter === 'ALL');
 
       const togBtn = document.getElementById('btnToggleMfDrawer');
       if (togBtn) {
-        togBtn.textContent = `🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}`;
+        togBtn.textContent = isAchPreset
+          ? `🎛️ Capas (🏅 ${ACH_EXACT_PRIMARY_HEXES.length} logros) ${mfDrawerOpen ? '▴' : '▾'}`
+          : `🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}`;
       }
       host.querySelectorAll('[data-mf-preset]').forEach(btn => {
         const pId = btn.dataset.mfPreset;
@@ -9201,6 +9582,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (clrBtn) clrBtn.classList.toggle('hidden', mapCatFilter === 'ALL');
 
       renderMfDrawerBody();
+      renderHdAchBanner();
       if (drawer) drawer.scrollTop = prevScroll;
     }
 
@@ -9214,12 +9596,14 @@ window.GTAVI_DATA.PLAYLISTS = [
       const effSubs = getEffectiveMfSubSet();
       const activeSubCount = effSubs.size;
       const activePinCount = countActiveMfPins(effSubs);
+      const isAchPreset = (mfActivePreset === 'achievements') && (mapCatFilter === 'ALL');
       const activeCatMeta = mapCatFilter !== 'ALL' ? LEONIDA_MAP_CATS.find(c => c.id === mapCatFilter) : null;
       const presets = [
         { id: 'only_panel',   label: '🎯 Solo Mi Panel',           title: 'Mostrar solo tus pines sincronizados del panel' },
         { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
         { id: 'collectibles', label: '🏆 Coleccionables 100%',     title: 'Todos los coleccionables, cartas, saltos, puentes, drones y baloncesto' },
         { id: 'heists',       label: '🏦 Atracos (Cajas/CCTV)',    title: 'Todas las cajas fuertes, cámaras CCTV, alarmas, botín, bancos y bandas' },
+        { id: 'achievements', label: `🏅 Logros (${ACH_EXACT_PRIMARY_HEXES.length})`, title: 'Mostrar las ubicaciones exactas de logros secretos y de mapa (Bad Luck I Guess, Ocean View, Tanque Rhino...)' },
         { id: 'all',          label: '🌍 Todos (9.660)',           title: 'Activar las 162 subcategorías y los 9.660 pines de Leonida en GPU Canvas' }
       ];
 
@@ -9243,7 +9627,9 @@ window.GTAVI_DATA.PLAYLISTS = [
                 : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'
             }"
             title="Abrir o cerrar selector detallado de las 162 subcategorías">
-            🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}
+            ${isAchPreset
+              ? `🎛️ Capas (🏅 ${ACH_EXACT_PRIMARY_HEXES.length} logros) ${mfDrawerOpen ? '▴' : '▾'}`
+              : `🎛️ Capas (${activeSubCount}/${MF_SUBS.length} · ${activePinCount.toLocaleString('es-ES')}) ${mfDrawerOpen ? '▴' : '▾'}`}
           </button>
           ${activeCatMeta ? `
             <button type="button" id="btnClearMapCatFilter" title="Quitar filtro de categoría de arriba para usar tus capas libres"
@@ -9283,6 +9669,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const clrCatBtn = document.getElementById('btnClearMapCatFilter');
       if (clrCatBtn) {
         clrCatBtn.addEventListener('click', () => {
+          hdActiveAchievementId = null;
           mapCatFilter = 'ALL';
           pruneHiddenSelectedHdPin();
           render();
@@ -9292,6 +9679,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       host.querySelectorAll('[data-mf-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
           const pId = btn.dataset.mfPreset;
+          hdActiveAchievementId = null;
           mapCatFilter = 'ALL';
           if (pId === 'only_panel') {
             hdShowCorePins = true;
@@ -9305,11 +9693,15 @@ window.GTAVI_DATA.PLAYLISTS = [
           pruneHiddenSelectedHdPin();
           render();
           const cnt = countActiveMfPins();
-          showToast(pId === 'all'
-            ? '🌍 Los 9.660 pines de Leonida activados'
-            : (cnt > 0
-              ? `🗺️ Capa activa: ${btn.textContent.trim()} (${cnt.toLocaleString('es-ES')} pines)`
-              : '🎯 Mostrando solo pines principales de Mi Panel'));
+          if (pId === 'achievements') {
+            showToast(`🏅 Mostrando ${ACH_EXACT_PRIMARY_HEXES.length} ubicaciones exactas de logros (pulsa cualquiera para ver cómo sacarlo)`);
+          } else {
+            showToast(pId === 'all'
+              ? '🌍 Los 9.660 pines de Leonida activados'
+              : (cnt > 0
+                ? `🗺️ Capa activa: ${btn.textContent.trim()} (${cnt.toLocaleString('es-ES')} pines)`
+                : '🎯 Mostrando solo pines principales de Mi Panel'));
+          }
         });
       });
 
@@ -9340,6 +9732,10 @@ window.GTAVI_DATA.PLAYLISTS = [
           });
         }
         const resetCatForDrawerEdit = () => {
+          if (hdActiveAchievementId) {
+            hdActiveAchievementId = null;
+            renderHdAchBanner();
+          }
           if (mapCatFilter !== 'ALL') {
             mapCatFilter = 'ALL';
             renderSyncedMapCatBar();
@@ -9556,6 +9952,23 @@ window.GTAVI_DATA.PLAYLISTS = [
         const vis = getMfPinRichVisual(pHex, subIdx);
         const codeInfo = MF_PIN_CODES[pHex] || null;
         const richHtml = renderPopupRichHtml(vis, codeInfo, title, mfUrl, { showFallbackHint: true });
+        const achEntries = [];
+        const seenAch = new Set();
+        const pushAch = (e) => { if (e && !seenAch.has(e.achId)) { seenAch.add(e.achId); achEntries.push(e); } };
+        (ACH_BY_MF_HEX.get(pHex) || []).forEach(pushAch);
+        if (linkedPanelId) (ACH_BY_PANEL_ID.get(linkedPanelId) || []).forEach(pushAch);
+        if (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] && !seenAch.has(hdActiveAchievementId)) {
+          const actT = ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId];
+          const actObj = ACH_BY_ID.get(hdActiveAchievementId);
+          const subFull = subMeta[1] || '';
+          const subShort = subFull.includes('|') ? subFull.split('|')[1] : subFull;
+          const matchAct = actT.pinHex === pHex
+            || (actT.extraHexes && actT.extraHexes.includes(pHex))
+            || (actT.subShorts && actT.subShorts.includes(subShort))
+            || (actT.subPrefix && subShort.startsWith(actT.subPrefix));
+          if (actObj && matchAct) pushAch({ achId: hdActiveAchievementId, ach: actObj, target: actT });
+        }
+        const achHtml = renderAchPopupSection(achEntries);
 
         pop.innerHTML = `
           <div class="space-y-2">
@@ -9579,6 +9992,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0">✕</button>
             </div>
             ${richHtml}
+            ${achHtml}
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
               <button type="button" id="btnHdMfPopupToggle"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
@@ -9654,7 +10068,15 @@ window.GTAVI_DATA.PLAYLISTS = [
         : null;
       const coreCodeInfo = mfHex ? (MF_PIN_CODES[mfHex] || null) : null;
       const coreRichHtml = renderPopupRichHtml(coreVis, coreCodeInfo, item.title, mfUrl, { showFallbackHint: false, omitDesc: Boolean(fullGuide) });
-      const maxEx = coreRichHtml ? 115 : 175;
+      const coreAchEntries = [];
+      const seenCoreAch = new Set();
+      const pushCoreAch = (e) => { if (e && !seenCoreAch.has(e.achId)) { seenCoreAch.add(e.achId); coreAchEntries.push(e); } };
+      if (!item.isCustomPin) {
+        (ACH_BY_PANEL_ID.get(item.id) || []).forEach(pushCoreAch);
+        if (mfHex) (ACH_BY_MF_HEX.get(mfHex) || []).forEach(pushCoreAch);
+      }
+      const coreAchHtml = renderAchPopupSection(coreAchEntries);
+      const maxEx = (coreRichHtml || coreAchHtml) ? 115 : 175;
       const excerpt = fullGuide.slice(0, maxEx);
       const precBadge = item.isCustomPin
         ? '<span class="pill pill-muted">📌 Pin propio</span>'
@@ -9685,6 +10107,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <button type="button" id="btnCloseHdPopup" class="text-xs px-2 py-1 rounded-lg border border-slate-600 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0">✕</button>
           </div>
           ${coreRichHtml}
+          ${coreAchHtml}
           ${excerpt ? `<p class="text-xs text-slate-300 leading-relaxed">${esc(excerpt)}${fullGuide.length > maxEx ? '…' : ''}</p>` : ''}
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             ${item.isMeditationDual ? `
@@ -10041,13 +10464,22 @@ window.GTAVI_DATA.PLAYLISTS = [
       }
 
       // Filter & draw synced pins + 60 FPS MetaForge Canvas + optional Auto-Route
+      const achModeActive = Boolean(MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && statusFilter !== 'noted');
+      const achMetrics = (achModeActive || hdActiveAchievementId || ACH_BY_PANEL_ID.size > 0 || ACH_BY_MF_HEX.size > 0) ? computeMetrics() : null;
+      const activeAchTarget = (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
+      const activeAchSpotlightHexes = new Set();
+      if (activeAchTarget) {
+        if (activeAchTarget.pinHex) activeAchSpotlightHexes.add(activeAchTarget.pinHex);
+        if (Array.isArray(activeAchTarget.extraHexes)) activeAchTarget.extraHexes.forEach(h => activeAchSpotlightHexes.add(h));
+      }
+
       const visiblePins = [];
       const matchingPending = [];
       const visiblePending = [];
       const visibleCoreIds = new Set();
       let totalMatching = 0;
       let doneMatching = 0;
-      if (hdShowCorePins) {
+      if (hdShowCorePins && !achModeActive) {
         for (const item of hdPinsData) {
           if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
           if (zoneFilter !== 'ALL' && item.zone !== zoneFilter) continue;
@@ -10093,7 +10525,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, vw, vh);
 
-          if (MF_DATA && effMfSubs.size > 0) {
+          if (MF_DATA && (achModeActive || effMfSubs.size > 0 || activeAchSpotlightHexes.size > 0)) {
             const padM = 20 / ppm;
             const cMinGx = hdCam.cx - (vw / 2) / ppm - padM;
             const cMaxGx = hdCam.cx + (vw / 2) / ppm + padM;
@@ -10101,78 +10533,36 @@ window.GTAVI_DATA.PLAYLISTS = [
             const cMaxGy = hdCam.cy + (vh / 2) / ppm + padM;
 
             let baseR = hdCam.z < 1.25 ? 3.0 : (hdCam.z < 2.2 ? 4.4 : (hdCam.z < 3.15 ? 5.8 : 7.6));
-            const activeEst = countActiveMfPins(effMfSubs);
+            const activeEst = achModeActive ? ACH_EXACT_PRIMARY_HEXES.length : countActiveMfPins(effMfSubs);
             if (activeEst > 3500 && hdCam.z < 1.65) {
               baseR = Math.max(2.3, baseR - 0.8);
             }
             const strokeW = baseR >= 5 ? 1.5 : 1.0;
             const selectedMfHex = (hdSelectedPinId && hdSelectedPinId.startsWith('mf.')) ? hdSelectedPinId.slice(3) : null;
-            const wantVisual = hdCam.z >= 2.05;
-            const visualPr = Math.max(10, Math.min(14.5, baseR * 1.9));
+            const wantVisual = achModeActive || hdCam.z >= 2.05;
+            const visualPr = achModeActive
+              ? Math.max(12, Math.min(16, baseR * 2.1 + 4))
+              : Math.max(10, Math.min(14.5, baseR * 1.9));
             let selectedDraw = null;
             let hoverDraw = null;
             const pendingByColor = new Map();
             const donePts = [];
             const highZoomVisuals = [];
-
-            for (let i = 0; i < MF_PINS.length; i++) {
-              const pin = MF_PINS[i];
-              const subIdx = pin[3];
-              if (!effMfSubs.has(subIdx)) continue;
-              if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[i] !== targetZoneIdx) continue;
-              const hex = pin[0];
-              const linkedPanelId = MF_TO_PANEL[hex];
-              if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId)) continue;
-
-              const done = isMfPinDone(hex);
-              mfTotalMatching++;
-              if (done) mfDoneMatching++;
-              if (statusFilter === 'pending' && done) continue;
-              if (statusFilter === 'done' && !done) continue;
-
-              const gx = pin[1];
-              const gy = pin[2];
-              if (gx < cMinGx || gx > cMaxGx || gy < cMinGy || gy > cMaxGy) continue;
-
-              const sx = vw / 2 + (gx - hdCam.cx) * ppm;
-              const sy = vh / 2 - (gy - hdCam.cy) * ppm;
-              const subMeta = MF_SUBS[subIdx];
-              const color = subMeta ? subMeta[4] : '#ec4899';
-              const isSel = hex === selectedMfHex;
-              const isHov = hex === hdMfHoverHex;
-              const r = (isSel || isHov) ? (baseR + 2.2) : baseR;
-              const hasCode = !!(typeof MF_PIN_CODES !== 'undefined' && MF_PIN_CODES[hex]);
-
-              if (isSel) {
-                selectedDraw = { i, hex, sx, sy, r: r + 1.5, color, done, subMeta, subIdx, hasCode, gx, gy };
-              } else if (isHov) {
-                hoverDraw = { i, hex, sx, sy, r, color, done, subMeta, subIdx, hasCode };
-              } else {
-                if (done) {
-                  donePts.push(sx, sy);
-                } else {
-                  let arr = pendingByColor.get(color);
-                  if (!arr) { arr = []; pendingByColor.set(color, arr); }
-                  arr.push(sx, sy);
-                }
-              }
-
-              if (wantVisual && highZoomVisuals.length <= 451) {
-                highZoomVisuals.push({ i, hex, sx, sy, color, done, subMeta, subIdx, hasCode, isSel, isHov });
-              }
-
-              hdDrawnMfPins.push({ idx: i, hex, sx, sy, r: wantVisual ? Math.max(r, visualPr) : r, done });
-              if (!done && hdRouteActive && mfVisiblePending.length < 180) {
-                mfVisiblePending.push({ id: 'mf.' + hex, gx, gy });
-              }
-            }
+            const achOverviewPins = [];
 
             const drawVisualMfPin = (it, pr, isHov, isSel) => {
+              if (it.isAch && (it.achPending || it.achSpotlight) && !isSel && !isHov) {
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(it.sx, it.sy, pr + 4, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+                ctx.fill();
+              }
               if (isSel || isHov) {
                 ctx.globalAlpha = 1;
                 ctx.beginPath();
-                ctx.arc(it.sx, it.sy, pr + (isSel ? 5 : 3.5), 0, Math.PI * 2);
-                ctx.fillStyle = isSel ? 'rgba(236, 72, 153, 0.36)' : 'rgba(255, 255, 255, 0.22)';
+                ctx.arc(it.sx, it.sy, pr + (isSel ? 5.5 : 3.5), 0, Math.PI * 2);
+                ctx.fillStyle = isSel ? (it.isAch ? 'rgba(245, 158, 11, 0.4)' : 'rgba(236, 72, 153, 0.36)') : 'rgba(255, 255, 255, 0.22)';
                 ctx.fill();
               }
 
@@ -10181,8 +10571,8 @@ window.GTAVI_DATA.PLAYLISTS = [
               ctx.arc(it.sx, it.sy, pr, 0, Math.PI * 2);
               ctx.fillStyle = 'rgba(13, 19, 32, 0.94)';
               ctx.fill();
-              ctx.lineWidth = (isSel || isHov) ? 2.4 : 1.75;
-              ctx.strokeStyle = isSel ? '#ffffff' : (isHov ? '#f8fafc' : (it.done ? '#22c55e' : it.color));
+              ctx.lineWidth = (isSel || isHov || it.achSpotlight) ? 2.5 : (it.isAch ? 2.1 : 1.75);
+              ctx.strokeStyle = isSel ? '#ffffff' : (isHov ? '#f8fafc' : (it.done ? '#22c55e' : (it.isAch ? '#f59e0b' : it.color)));
               ctx.stroke();
 
               const blipUrl = getMfCanvasBlipUrl(it.hex, it.subIdx);
@@ -10229,7 +10619,24 @@ window.GTAVI_DATA.PLAYLISTS = [
                 ctx.font = 'bold 7.5px sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('✓', bx, by + 0.4);
-              } else if (it.hasCode) {
+              } else if (it.isAch) {
+                const bx = it.sx - pr * 0.68;
+                const by = it.sy - pr * 0.68;
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(bx, by, 5.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fill();
+                ctx.lineWidth = 1.1;
+                ctx.strokeStyle = '#0b111c';
+                ctx.stroke();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'bold 7.5px sans-serif';
+                ctx.fillStyle = '#0b111c';
+                ctx.fillText('★', bx, by + 0.4);
+              }
+              if (!it.done && it.hasCode) {
                 const bx = it.sx + pr * 0.68;
                 const by = it.sy + pr * 0.68;
                 ctx.globalAlpha = 1;
@@ -10243,6 +10650,108 @@ window.GTAVI_DATA.PLAYLISTS = [
               }
             };
 
+            if (achModeActive) {
+              for (let k = 0; k < ACH_EXACT_PRIMARY_HEXES.length; k++) {
+                const rec = ACH_EXACT_PRIMARY_HEXES[k];
+                const pIdx = rec.pIdx;
+                const pin = MF_PINS[pIdx];
+                if (!pin) continue;
+                if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[pIdx] !== targetZoneIdx) continue;
+                const done = areAllLinkedAchsDone(rec.entries, achMetrics);
+                const isSpotlightPin = Boolean(hdActiveAchievementId && rec.entries.some(e => e.achId === hdActiveAchievementId));
+                mfTotalMatching++;
+                if (done) mfDoneMatching++;
+                if (!isSpotlightPin) {
+                  if (statusFilter === 'pending' && done) continue;
+                  if (statusFilter === 'done' && !done) continue;
+                }
+                const gx = pin[1];
+                const gy = pin[2];
+                if (gx < cMinGx || gx > cMaxGx || gy < cMinGy || gy > cMaxGy) continue;
+                const sx = vw / 2 + (gx - hdCam.cx) * ppm;
+                const sy = vh / 2 - (gy - hdCam.cy) * ppm;
+                const subIdx = pin[3];
+                const subMeta = MF_SUBS[subIdx];
+                const isSel = rec.hex === selectedMfHex;
+                const isHov = rec.hex === hdMfHoverHex;
+                const hasCode = !!(typeof MF_PIN_CODES !== 'undefined' && MF_PIN_CODES[rec.hex]);
+                const entryObj = {
+                  i: pIdx, hex: rec.hex, sx, sy, color: '#f59e0b', done, subMeta, subIdx, hasCode,
+                  isSel, isHov, isAch: true, achPending: !done, achSpotlight: isSpotlightPin
+                };
+                if (isSel) selectedDraw = entryObj;
+                else if (isHov) hoverDraw = entryObj;
+                highZoomVisuals.push(entryObj);
+                hdDrawnMfPins.push({ idx: pIdx, hex: rec.hex, sx, sy, r: visualPr + (isSel ? 3 : 0), done });
+                if (!done && hdRouteActive) mfVisiblePending.push({ id: 'mf.' + rec.hex, gx, gy });
+              }
+            } else {
+              for (let i = 0; i < MF_PINS.length; i++) {
+                const pin = MF_PINS[i];
+                const subIdx = pin[3];
+                const hex = pin[0];
+                const inEffSub = effMfSubs.has(subIdx);
+                const inSpotlightExtra = activeAchSpotlightHexes.has(hex);
+                if (!inEffSub && !inSpotlightExtra) continue;
+                if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[i] !== targetZoneIdx && !inSpotlightExtra) continue;
+                const linkedPanelId = MF_TO_PANEL[hex];
+                if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
+
+                const done = isMfPinDone(hex);
+                mfTotalMatching++;
+                if (done) mfDoneMatching++;
+                if (!inSpotlightExtra && hex !== selectedMfHex) {
+                  if (statusFilter === 'pending' && done) continue;
+                  if (statusFilter === 'done' && !done) continue;
+                }
+
+                const gx = pin[1];
+                const gy = pin[2];
+                if (gx < cMinGx || gx > cMaxGx || gy < cMinGy || gy > cMaxGy) continue;
+
+                const sx = vw / 2 + (gx - hdCam.cx) * ppm;
+                const sy = vh / 2 - (gy - hdCam.cy) * ppm;
+                const subMeta = MF_SUBS[subIdx];
+                const color = subMeta ? subMeta[4] : '#ec4899';
+                const isSel = hex === selectedMfHex;
+                const isHov = hex === hdMfHoverHex;
+                const r = (isSel || isHov) ? (baseR + 2.2) : baseR;
+                const hasCode = !!(typeof MF_PIN_CODES !== 'undefined' && MF_PIN_CODES[hex]);
+                const achHits = ACH_BY_MF_HEX.get(hex);
+                const achSpotlight = inSpotlightExtra;
+                const achPending = achSpotlight
+                  ? (hdActiveAchievementId ? !isAchEffectivelyDone(hdActiveAchievementId, achMetrics) : true)
+                  : (achHits ? !areAllLinkedAchsDone(achHits, achMetrics) : false);
+                const isAch = Boolean(achSpotlight || achPending);
+
+                if (isSel) {
+                  selectedDraw = { i, hex, sx, sy, r: r + 1.5, color, done, subMeta, subIdx, hasCode, gx, gy, isAch, achPending, achSpotlight };
+                } else if (isHov) {
+                  hoverDraw = { i, hex, sx, sy, r, color, done, subMeta, subIdx, hasCode, isAch, achPending, achSpotlight };
+                } else {
+                  if (done) {
+                    donePts.push(sx, sy);
+                  } else {
+                    let arr = pendingByColor.get(color);
+                    if (!arr) { arr = []; pendingByColor.set(color, arr); }
+                    arr.push(sx, sy);
+                  }
+                  if (isAch && achOverviewPins.length < 40) {
+                    achOverviewPins.push({ sx, sy, r, done, achSpotlight });
+                  }
+                }
+
+                if (wantVisual && highZoomVisuals.length <= 451) {
+                  highZoomVisuals.push({ i, hex, sx, sy, color, done, subMeta, subIdx, hasCode, isSel, isHov, isAch, achPending, achSpotlight });
+                }
+
+                hdDrawnMfPins.push({ idx: i, hex, sx, sy, r: wantVisual ? Math.max(r, visualPr) : r, done });
+                if (!done && hdRouteActive && mfVisiblePending.length < 180) {
+                  mfVisiblePending.push({ id: 'mf.' + hex, gx, gy });
+                }
+              }
+            }
+
             if (wantVisual && highZoomVisuals.length > 0 && highZoomVisuals.length <= 450) {
               for (let k = 0; k < highZoomVisuals.length; k++) {
                 const it = highZoomVisuals[k];
@@ -10252,7 +10761,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 const it = highZoomVisuals[k];
                 if (!it.isSel && !it.isHov && !it.done) drawVisualMfPin(it, visualPr, false, false);
               }
-              if (hoverDraw && !selectedDraw?.hex || (hoverDraw && hoverDraw.hex !== selectedDraw?.hex)) {
+              if (hoverDraw && (!selectedDraw || hoverDraw.hex !== selectedDraw.hex)) {
                 drawVisualMfPin(hoverDraw, visualPr + 2, true, false);
               }
               if (selectedDraw) {
@@ -10290,6 +10799,16 @@ window.GTAVI_DATA.PLAYLISTS = [
                 drawBatch(pts, baseR, col, batchStroke, 0.94);
               }
 
+              for (let k = 0; k < achOverviewPins.length; k++) {
+                const ap = achOverviewPins[k];
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(ap.sx, ap.sy, ap.r + (ap.achSpotlight ? 4.5 : 3), 0, Math.PI * 2);
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = ap.achSpotlight ? 2.2 : 1.5;
+                ctx.stroke();
+              }
+
               if (hoverDraw) {
                 ctx.globalAlpha = hoverDraw.done ? 0.85 : 1;
                 ctx.beginPath();
@@ -10305,12 +10824,12 @@ window.GTAVI_DATA.PLAYLISTS = [
                 ctx.globalAlpha = 1;
                 ctx.beginPath();
                 ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r + 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(236, 72, 153, 0.35)';
+                ctx.fillStyle = selectedDraw.isAch ? 'rgba(245, 158, 11, 0.38)' : 'rgba(236, 72, 153, 0.35)';
                 ctx.fill();
 
                 ctx.beginPath();
                 ctx.arc(selectedDraw.sx, selectedDraw.sy, selectedDraw.r, 0, Math.PI * 2);
-                ctx.fillStyle = selectedDraw.done ? '#16a34a' : selectedDraw.color;
+                ctx.fillStyle = selectedDraw.done ? '#16a34a' : (selectedDraw.isAch ? '#f59e0b' : selectedDraw.color);
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 2.4;
                 ctx.fill();
@@ -10332,7 +10851,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       let routeInfo = { ordered: [], totalMeters: 0, stepMap: new Map() };
       if (hdRouteActive) {
-        if (hdShowCorePins && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
+        if (hdShowCorePins && !achModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
           routeInfo = computeHdRoute(matchingPending, visiblePending);
         } else if (mfVisiblePending.length >= 2) {
           routeInfo = computeHdRoute(mfVisiblePending, mfVisiblePending);
@@ -10355,27 +10874,30 @@ window.GTAVI_DATA.PLAYLISTS = [
         }
       }
 
-      pinsEl.innerHTML = hdShowCorePins ? visiblePins.map(({ item, sx, sy }) => {
+      pinsEl.innerHTML = (hdShowCorePins && !achModeActive) ? visiblePins.map(({ item, sx, sy }) => {
         const meta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
         const active = item.id === hdSelectedPinId;
         const step = routeInfo.stepMap.get(item.id);
-        return `<button type="button" data-hd-pin="${esc(item.id)}" title="${step ? `#${step} · ` : ''}${esc(item.title)}"
-          class="hd-pin ${item.done ? 'is-done' : ''} ${active ? 'is-active' : ''}"
-          style="background:${meta.color}; transform:translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${active ? 1.24 : 1}); z-index:${active ? 15 : (step ? 12 : (item.done ? 4 : 9))};">
+        const coreAchs = ACH_BY_PANEL_ID.get(item.id);
+        const coreAchPending = coreAchs ? !areAllLinkedAchsDone(coreAchs, achMetrics) : false;
+        const coreAchSpot = Boolean(hdActiveAchievementId && coreAchs && coreAchs.some(e => e.achId === hdActiveAchievementId));
+        const showAchBadge = coreAchPending || coreAchSpot;
+        const visAchs = coreAchs ? coreAchs.filter(e => !isItemSpoiler(e.ach)) : [];
+        const achTitleHint = showAchBadge
+          ? ` · 🏅 ${visAchs.length ? visAchs.map(e => e.ach.title).join(' / ') : 'Logro secreto'}`
+          : '';
+        return `<button type="button" data-hd-pin="${esc(item.id)}" title="${step ? `#${step} · ` : ''}${esc(item.title)}${esc(achTitleHint)}"
+          class="hd-pin ${item.done ? 'is-done' : ''} ${showAchBadge ? 'is-ach-pin' : ''} ${active ? 'is-active' : ''}"
+          style="background:${meta.color}; transform:translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${active ? 1.24 : 1}); z-index:${active ? 15 : (coreAchSpot ? 13 : (step ? 12 : (item.done ? 4 : 9)))};">
           ${item.done ? '✓' : (item.id.startsWith('pl.') ? '🎵' : meta.icon)}
           ${step ? `<span class="hd-pin-step">${step}</span>` : ''}
+          ${showAchBadge ? '<span class="hd-pin-ach">🏅</span>' : ''}
         </button>`;
       }).join('') : '';
 
       if (statusEl) {
         const routeTxt = hdRouteActive && routeInfo.ordered.length >= 2
           ? ` · 🧭 Ruta: ${routeInfo.ordered.length} (${(routeInfo.totalMeters / 1000).toFixed(1)} km)`
-          : '';
-        const coreTxt = hdShowCorePins
-          ? `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} panel`
-          : 'Solo capas MetaForge';
-        const mfTxt = mfTotalMatching > 0
-          ? ` · +${mfTotalMatching.toLocaleString('es-ES')} MetaForge (${mfDoneMatching} ✓)`
           : '';
         const fTags = [];
         if (zoneFilter !== 'ALL') fTags.push('📍 ' + zoneFilter.replace('Vice City — ', 'VC · ').split('/')[0].trim());
@@ -10384,7 +10906,17 @@ window.GTAVI_DATA.PLAYLISTS = [
         if (statusFilter === 'noted') fTags.push('📝 Notas');
         else if (statusFilter === 'done') fTags.push('✓ Hechos');
         const filterTxt = fTags.length ? ` · ${fTags.join(' · ')}` : '';
-        statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+        if (achModeActive) {
+          statusEl.textContent = `🏅 Logros: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+        } else {
+          const coreTxt = hdShowCorePins
+            ? `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} panel`
+            : 'Solo capas MetaForge';
+          const mfTxt = mfTotalMatching > 0
+            ? ` · +${mfTotalMatching.toLocaleString('es-ES')} MetaForge (${mfDoneMatching} ✓)`
+            : '';
+          statusEl.textContent = `${coreTxt}${mfTxt} · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+        }
       }
 
       if (hdSelectedPinId && typeof positionSelectedHdPopup === 'function') {
@@ -10453,15 +10985,20 @@ window.GTAVI_DATA.PLAYLISTS = [
                 const codeChip = codeArr && codeArr[0]
                   ? `<span style="color:#facc15;font-family:monospace;font-weight:700;margin-left:4px;">🔑 ${esc(codeArr[0])}</span>`
                   : '';
+                const achHits = (ACH_BY_MF_HEX.get(hit.hex) || []).filter(e => !isItemSpoiler(e.ach));
+                const achLine = achHits.length
+                  ? `<div class="text-[10px] truncate" style="color:#fbbf24;font-weight:600;">🏅 Logro: ${esc(achHits[0].ach.title)} (${achHits[0].ach.g}G)</div>`
+                  : '';
                 hoverTip.innerHTML = `
                   ${thumb ? `<img src="${esc(thumb)}" alt="" class="hd-hover-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />` : `<span class="text-base shrink-0 leading-none">${sub[3]}</span>`}
                   <div class="min-w-0 flex-1">
                     <div class="font-semibold text-[11px] leading-tight text-white truncate">${hit.done ? '✓ ' : ''}${esc(lbl)}${codeChip}</div>
                     <div class="text-[10px] text-slate-300 truncate">${esc(sub[2])}</div>
+                    ${achLine}
                   </div>
                 `;
                 const tipLeft = Math.min(Math.max(8, sx + 14), Math.max(8, rect.width - 288));
-                const tipTop = Math.max(8, Math.min(sy - 38, rect.height - 58));
+                const tipTop = Math.max(8, Math.min(sy - 38, rect.height - (achLine ? 74 : 58)));
                 hoverTip.style.left = `${tipLeft.toFixed(0)}px`;
                 hoverTip.style.top = `${tipTop.toFixed(0)}px`;
                 hoverTip.classList.remove('hidden');
@@ -10807,6 +11344,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     function focusItemOnMap(itemId) {
       if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+      hdActiveAchievementId = null;
       if (itemId && itemId.startsWith('mf.')) {
         const hex = itemId.slice(3);
         const pIdx = MF_PIN_BY_HEX.get(hex);
@@ -10889,6 +11427,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       bar.querySelectorAll('[data-map-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           const cid = btn.dataset.mapCat;
+          hdActiveAchievementId = null;
           mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
           if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
             hdShowCorePins = true;
@@ -10927,6 +11466,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         mfControls.classList.toggle('hidden', !isNative);
         if (isNative) renderMfLayerControls();
       }
+      renderHdAchBanner();
 
       if (isNative) {
         bindSyncedHdMapOnce();
@@ -13550,6 +14090,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       document.querySelectorAll('#appMain [data-map-cat]').forEach(el => {
         el.addEventListener('click', () => {
           const cid = el.dataset.mapCat;
+          hdActiveAchievementId = null;
           mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
           if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
             hdShowCorePins = true;
@@ -13770,8 +14311,70 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest && e.target.closest('[data-sync-est-pct]');
-      if (!btn) return;
-      syncOfficialPctToEstimated();
+      if (btn) {
+        syncOfficialPctToEstimated();
+        return;
+      }
+      const focusAchBtn = e.target.closest && e.target.closest('[data-focus-ach]');
+      if (focusAchBtn) {
+        focusAchievementOnMap(focusAchBtn.dataset.focusAch);
+        return;
+      }
+      const toggleAchBtn = e.target.closest && e.target.closest('[data-toggle-ach]');
+      if (toggleAchBtn) {
+        const achId = toggleAchBtn.dataset.toggleAch;
+        const m = computeMetrics();
+        const curDone = !!(m.achEffectiveMap[achId] && m.achEffectiveMap[achId].done);
+        setDone(achId, !curDone);
+        render();
+        return;
+      }
+      const jumpAchBtn = e.target.closest && e.target.closest('[data-jump-ach]');
+      if (jumpAchBtn) {
+        const achId = jumpAchBtn.dataset.jumpAch;
+        lastTabBeforeMap = null;
+        hdActiveAchievementId = null;
+        activeTab = 'achievements';
+        ensureTabGroupOpen('achievements');
+        safeSet('gtavi_panel_active_tab', 'achievements');
+        clearSearchInputs();
+        render();
+        const cardEl = document.querySelector(`#appMain [data-card-id="${CSS.escape(achId)}"]`);
+        if (cardEl) {
+          const parentDet = cardEl.closest('details[data-fold-key]');
+          if (parentDet && !parentDet.open) {
+            parentDet.open = true;
+            parentDet._prevOpen = true;
+            if (parentDet.dataset.foldKey) setFoldOpen(parentDet.dataset.foldKey, true);
+          }
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cardEl.style.transition = 'box-shadow 0.25s ease';
+          cardEl.style.boxShadow = '0 0 0 2px #f59e0b, 0 0 24px rgba(245, 158, 11, 0.35)';
+          setTimeout(() => { cardEl.style.boxShadow = ''; }, 1800);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const clrAchBtn = e.target.closest && e.target.closest('#btnClearHdAchBanner');
+      if (clrAchBtn) {
+        hdActiveAchievementId = null;
+        if (mfActivePreset === 'achievements') {
+          mfActiveSubs = buildPresetSubSet('weapons_cars');
+          saveMfActiveSubs('weapons_cars');
+          hdSelectedPinId = null;
+          render();
+        } else {
+          renderHdAchBanner();
+          scheduleHdDraw();
+        }
+        return;
+      }
+      const revealBtn = e.target.closest && e.target.closest('#syncedHdPopup [data-reveal-spoiler], #hdAchBanner [data-reveal-spoiler]');
+      if (revealBtn) {
+        revealedSpoilers.add(revealBtn.dataset.revealSpoiler);
+        render();
+      }
     });
 
     function populateZoneSelects() {
