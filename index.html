@@ -275,17 +275,27 @@
     .pill-warn {
       background: rgba(245, 158, 11, 0.14);
       border-color: rgba(245, 158, 11, 0.42);
-      color: #f59e0b;
+      color: #fbbf24;
     }
     .pill-night {
       background: rgba(129, 140, 248, 0.14);
       border-color: rgba(129, 140, 248, 0.42);
-      color: #818cf8;
+      color: #a5b4fc;
     }
     .pill-boost {
       background: rgba(34, 197, 94, 0.14);
       border-color: rgba(34, 197, 94, 0.4);
-      color: #22c55e;
+      color: #4ade80;
+    }
+    .pill-bug {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fca5a5;
+    }
+    .pill-scope {
+      background: color-mix(in srgb, var(--secondary) 72%, transparent);
+      border-color: var(--border);
+      color: var(--muted-foreground);
     }
     .pill-done {
       background: color-mix(in srgb, var(--success) 16%, transparent);
@@ -371,6 +381,85 @@
       background: rgba(245, 158, 11, 0.16);
       border-color: rgba(245, 158, 11, 0.65);
       color: #fbbf24;
+    }
+    .filter-chip.is-on-boost {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.58);
+      color: #4ade80;
+    }
+    .hdr-chip-lbl { display: none; }
+    .hdr-act-lbl-xl { display: none; }
+    .hdr-act-lbl-2xl { display: none; }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      #topHeader .hdr-brand-wrap { max-width: 186px; }
+      #topHeader .hdr-middle-bar { gap: 4px; }
+      #topHeader .hdr-right-bar { gap: 4px; }
+      #topHeader .hdr-right-bar > button { padding-left: 6px; padding-right: 6px; }
+      #topHeader #globalZoneFilter { max-width: 112px; }
+      #topHeader .filter-chip { padding: 4px 6px; }
+    }
+    @media (min-width: 1280px) and (max-width: 1535px) {
+      #topHeader .hdr-brand-wrap { max-width: 225px; }
+      #topHeader .hdr-right-bar > button { padding-left: 7px; padding-right: 7px; }
+      #topHeader #globalZoneFilter { max-width: 136px; }
+      #topHeader .filter-chip { padding: 5px 7px; }
+    }
+    @media (min-width: 1536px) {
+      .hdr-act-lbl-xl { display: inline; }
+      #topHeader .hdr-brand-wrap { max-width: 245px; }
+      #topHeader #globalZoneFilter { max-width: 145px; }
+      #topHeader .filter-chip { padding: 5px 7px; }
+    }
+    @media (min-width: 1680px) {
+      .hdr-act-lbl-2xl { display: inline; }
+    }
+    @media (min-width: 2080px) {
+      .hdr-chip-lbl { display: inline; }
+      #topHeader .filter-chip { padding: 4px 7px; gap: 3px; font-size: calc(0.75rem * var(--font-mult)); }
+    }
+
+    /* Compound vehicle sub-checkbox pills */
+    .compound-sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: calc(0.75rem * var(--font-mult));
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .compound-sub-pill:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--secondary) 55%, var(--background));
+    }
+    .compound-sub-pill.is-checked {
+      border-color: color-mix(in srgb, var(--success) 52%, var(--border));
+      background: color-mix(in srgb, var(--success) 10%, var(--background));
+      color: var(--muted-foreground);
+    }
+    .compound-sub-pill.is-checked > span {
+      text-decoration: line-through;
+    }
+
+    /* Known game bug callout strip */
+    .bug-alert-box {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: calc(0.78rem * var(--font-mult));
+      line-height: 1.45;
+      background: rgba(239, 68, 68, 0.11);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .bug-alert-box strong {
+      color: #fca5a5;
     }
 
     /* Spoiler blur mode */
@@ -1096,7 +1185,7 @@
     .pill-ach {
       background: color-mix(in srgb, var(--warning) 16%, transparent);
       border-color: color-mix(in srgb, var(--warning) 48%, transparent);
-      color: var(--warning);
+      color: #fbbf24;
     }
     .mf-layer-drawer {
       max-height: 340px;
@@ -1199,6 +1288,581 @@
     .route-dash-line {
       animation: routeDashFlow 1.1s linear infinite;
     }
+
+    /* Light-mode WCAG AA contrast overrides for semantic pills */
+    html[data-theme="light"] .pill-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(180, 83, 9, 0.38);
+      color: #92400e;
+    }
+    html[data-theme="light"] .pill-night {
+      background: rgba(79, 70, 229, 0.12);
+      border-color: rgba(67, 56, 202, 0.35);
+      color: #3730a3;
+    }
+    html[data-theme="light"] .pill-boost {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(21, 128, 61, 0.36);
+      color: #166534;
+    }
+    html[data-theme="light"] .pill-ach {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(180, 83, 9, 0.42);
+      color: #92400e;
+    }
+    html[data-theme="light"] .pill-bug {
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(185, 28, 28, 0.38);
+      color: #991b1b;
+    }
+    html[data-theme="light"] .pill-scope {
+      background: rgba(100, 116, 139, 0.10);
+      border-color: rgba(100, 116, 139, 0.32);
+      color: #475569;
+    }
+    html[data-theme="light"] .filter-chip.is-on-night {
+      background: rgba(79, 70, 229, 0.12);
+      border-color: rgba(67, 56, 202, 0.42);
+      color: #3730a3;
+    }
+    html[data-theme="light"] .filter-chip.is-on-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(180, 83, 9, 0.42);
+      color: #92400e;
+    }
+    html[data-theme="light"] .filter-chip.is-on-boost {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(21, 128, 61, 0.42);
+      color: #166534;
+    }
+    html[data-theme="light"] .bug-alert-box {
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(185, 28, 28, 0.35);
+      color: #7f1d1d;
+    }
+    html[data-theme="light"] .bug-alert-box strong {
+      color: #991b1b;
+    }
+
+    /* Second-screen touch ergonomics & crisp interactive targets */
+    [data-counter-dec],
+    [data-counter-inc] {
+      min-width: 34px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    input[type="checkbox"][data-toggle-id],
+    input[type="checkbox"][data-subtoggle-id] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      min-height: 18px;
+    }
+    @media (pointer: coarse), (max-width: 1023px) {
+      [data-counter-dec],
+      [data-counter-inc] {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1rem;
+      }
+      input[type="checkbox"][data-toggle-id],
+      input[type="checkbox"][data-subtoggle-id] {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        min-height: 22px;
+      }
+      .filter-chip,
+      #mobileTabs [data-tab] {
+        min-height: 38px;
+        padding: 6px 11px;
+      }
+      .compound-sub-pill {
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+    }
+    @media (max-width: 1023px) {
+      #topHeader > div {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+    }
+
+    /* Command Palette trigger & dialog (Ctrl+K / Cmd+K) */
+    .cmd-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 0.5rem;
+      font-size: calc(0.78rem * var(--font-mult));
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.25;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .cmd-trigger-btn:hover {
+      background: var(--secondary);
+      border-color: var(--primary);
+    }
+    .cmd-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 23, 0.76);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      padding: 48px 12px 16px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .cmd-modal:not(.hidden) {
+      display: flex;
+    }
+    .cmd-modal.hidden {
+      display: none;
+    }
+    .cmd-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: min(78vh, 640px);
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      color: var(--foreground);
+    }
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--sidebar);
+    }
+    .cmd-search-icon {
+      font-size: 0.95rem;
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--foreground);
+      font-size: calc(0.95rem * var(--font-mult));
+      padding: 4px 2px;
+    }
+    .cmd-input::placeholder {
+      color: var(--placeholder);
+    }
+    .cmd-close-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cmd-close-btn:hover {
+      color: var(--foreground);
+      background: var(--secondary);
+    }
+    .cmd-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmd-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted-foreground);
+      font-size: calc(0.875rem * var(--font-mult));
+    }
+    .cmd-group-label {
+      padding: 6px 8px 2px;
+      font-size: calc(0.72rem * var(--font-mult));
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 110ms ease, border-color 110ms ease;
+    }
+    .cmd-row:hover {
+      background: color-mix(in srgb, var(--secondary) 65%, transparent);
+    }
+    .cmd-row.is-active {
+      background: color-mix(in srgb, var(--primary) 16%, var(--background));
+      border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+    }
+    .cmd-row-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cmd-row-status {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .cmd-row-status.is-done {
+      background: color-mix(in srgb, var(--success) 18%, transparent);
+      border-color: color-mix(in srgb, var(--success) 55%, transparent);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .cmd-row-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .cmd-row-title {
+      font-size: calc(0.88rem * var(--font-mult));
+      font-weight: 600;
+      color: var(--foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cmd-row-title.is-done {
+      text-decoration: line-through;
+      color: var(--muted-foreground);
+    }
+    .cmd-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: calc(0.75rem * var(--font-mult));
+      color: var(--muted-foreground);
+    }
+    .cmd-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cmd-act-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: calc(0.75rem * var(--font-mult));
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cmd-act-btn:hover {
+      background: var(--secondary);
+      border-color: var(--primary);
+    }
+    .cmd-act-btn.is-done {
+      border-color: color-mix(in srgb, var(--success) 55%, transparent);
+      color: var(--success);
+    }
+    .cmd-act-btn.is-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--link);
+    }
+    .cmd-act-btn.is-map {
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+      color: var(--primary);
+    }
+    .cmd-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--sidebar);
+      font-size: calc(0.74rem * var(--font-mult));
+      color: var(--muted-foreground);
+    }
+    @media (pointer: coarse), (max-width: 1023px) {
+      .cmd-modal {
+        padding: 12px 8px;
+      }
+      .cmd-act-btn {
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+      .cmd-row {
+        padding: 10px;
+      }
+    }
+
+    /* P1 Speedrun & Route Optimizer semantic styles (static Tailwind safe) */
+    .macro-regions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .macro-regions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      .macro-regions-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .macro-region-btn {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+    .macro-region-btn:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--secondary) 55%, var(--background));
+    }
+    .macro-region-btn.is-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: transparent;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .macro-region-btn.is-child-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, var(--background));
+    }
+    .macro-region-btn.is-done-region:not(.is-active) {
+      border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+      background: color-mix(in srgb, var(--success) 7%, var(--background));
+    }
+    .zone-card-dimmed {
+      opacity: 0.56;
+    }
+    .zone-card-dimmed:hover {
+      opacity: 1;
+    }
+    .zone-night-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: calc(0.68rem * var(--font-mult));
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(129, 140, 248, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .macro-region-btn.is-active .zone-night-pill {
+      background: rgba(0, 0, 0, 0.24);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+    html[data-theme="light"] .zone-night-pill {
+      background: rgba(79, 70, 229, 0.12);
+      border-color: rgba(67, 56, 202, 0.36);
+      color: #3730a3;
+    }
+
+    .next-best-card {
+      border-radius: 0.875rem;
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--card)) 0%, var(--card) 52%, color-mix(in srgb, var(--link) 8%, var(--card)) 100%);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+    .next-best-card.is-complete {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--success) 12%, var(--card)) 0%, var(--card) 100%);
+    }
+    .next-best-runners {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    }
+    .next-best-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.62rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: calc(0.75rem * var(--font-mult));
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .next-best-chip:hover {
+      border-color: var(--primary);
+      background: var(--secondary);
+    }
+    .next-best-night-chip {
+      border-color: rgba(129, 140, 248, 0.55);
+      background: rgba(129, 140, 248, 0.14);
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+    .next-best-night-chip:hover {
+      background: rgba(129, 140, 248, 0.24);
+      border-color: rgba(129, 140, 248, 0.85);
+    }
+    html[data-theme="light"] .next-best-night-chip {
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(67, 56, 202, 0.4);
+      color: #3730a3;
+    }
+
+    .hero-breakdown-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.75rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 0.6rem;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #e2e8f0;
+      font-size: calc(0.75rem * var(--font-mult));
+      backdrop-filter: blur(4px);
+    }
+
+    .c100-breakdown-box {
+      margin-top: 0.45rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .c100-breakdown-summary {
+      font-size: calc(0.78rem * var(--font-mult));
+      color: var(--foreground);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .c100-breakdown-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+    @media (min-width: 768px) {
+      .c100-breakdown-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .c100-group-card {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.625rem;
+      background: var(--background);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .session-metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.55rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 0.6rem;
+      background: var(--background);
+      border: 1px solid var(--card-border);
+      font-size: calc(0.75rem * var(--font-mult));
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+    }
+    .session-stops-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+    @media (min-width: 640px) {
+      .session-stops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .session-stops-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1536px) {
+      .session-stops-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .session-stop-card {
+      padding: 0.65rem;
+      border-radius: 0.625rem;
+      background: var(--background);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      transition: border-color 140ms ease;
+    }
+    .session-stop-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+    .session-stop-card.is-night {
+      border-color: rgba(129, 140, 248, 0.42);
+    }
+    .session-stop-card.is-strict {
+      border-color: color-mix(in srgb, var(--primary) 42%, var(--card-border));
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -1208,7 +1872,7 @@
     <div class="px-3 sm:px-4 lg:px-5 py-2">
       <div class="flex items-center justify-between gap-2 lg:gap-3">
         <!-- Brand & Live Save Indicator -->
-        <div class="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-none">
+        <div class="hdr-brand-wrap flex items-center gap-2.5 min-w-0 flex-1 lg:flex-none">
           <div class="w-8 h-8 rounded-lg vc-brand-badge flex items-center justify-center font-black text-sm tracking-tight shrink-0">
             VI
           </div>
@@ -1226,10 +1890,10 @@
         </div>
 
         <!-- Desktop Inline Search & Tactical Filters (lg+) -->
-        <div class="hidden lg:flex items-center gap-1.5 flex-1 min-w-0 max-w-4xl">
+        <div class="hdr-middle-bar hidden lg:flex items-center gap-1.5 flex-1 min-w-0">
           <div class="relative flex-1 min-w-[80px]">
             <input id="globalSearch" type="search" autocomplete="off"
-              placeholder="Buscar coche, zona, código, animal, logro... (pulsa /)"
+              placeholder="Buscar coche, zona, código, animal, logro... (Ctrl+K o /)"
               class="w-full pl-7 pr-7 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] pointer-events-none">🔍</span>
             <button id="btnClearSearch" type="button" aria-label="Limpiar búsqueda" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
@@ -1249,28 +1913,38 @@
           </select>
 
           <button id="btnQuickPending" type="button" title="Mostrar solo elementos pendientes" class="filter-chip">
-            <span>⏳</span><span class="hidden 2xl:inline">Pendientes</span>
+            <span>⏳</span><span class="hdr-chip-lbl">Pendientes</span>
           </button>
           <button id="btnQuickNight" type="button" title="Filtrar eventos, caza o coches nocturnos (22:00–04:00)" class="filter-chip">
-            <span>🌙</span><span class="hidden 2xl:inline">Noche</span>
+            <span>🌙</span><span class="hdr-chip-lbl">Noche</span>
           </button>
           <button id="btnQuickMissable" type="button" title="Filtrar perdibles y eventos de 1 solo intento" class="filter-chip">
-            <span>⚠️</span><span class="hidden 2xl:inline">Perdibles</span>
+            <span>⚠️</span><span class="hdr-chip-lbl">Perdibles</span>
+          </button>
+          <button id="btnQuickStrict100" type="button" title="Filtrar solo requisitos estrictos del 100% oficial (0 margen)" class="filter-chip">
+            <span>🎯</span><span class="hdr-chip-lbl">100% Estricto</span>
+          </button>
+          <button id="btnQuickStatBoost" type="button" title="Filtrar solo mejoras permanentes de atributos y equipo clave" class="filter-chip">
+            <span>⚡</span><span class="hdr-chip-lbl">Mejoras</span>
           </button>
           <button id="btnToggleSpoilers" type="button" title="Ocultar / difuminar logros secretos y contenido de capítulos avanzados" class="filter-chip">
-            <span>🙈</span><span class="hidden 2xl:inline">Sin Spoilers</span>
+            <span>🙈</span><span class="hdr-chip-lbl">Sin Spoilers</span>
           </button>
           <button id="btnToggleAllGuides" type="button" title="Expandir o contraer todas las guías visibles" class="filter-chip">
-            <span>📖</span><span class="hidden 2xl:inline">Guías</span>
+            <span>📖</span><span class="hdr-chip-lbl">Guías</span>
           </button>
         </div>
 
         <!-- Right Action Buttons -->
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="hdr-right-bar flex items-center gap-1.5 shrink-0">
           <button id="btnMobileFilters" type="button" aria-expanded="false"
             class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer inline-flex items-center gap-1">
             <span>⚙️</span><span>Filtros</span>
             <span id="mobileFilterCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">0</span>
+          </button>
+          <button id="btnOpenCmdPalette" type="button" title="Paleta rápida de comandos, objetivos y códigos (Ctrl+K / Cmd+K)" aria-label="Abrir paleta de comandos (Ctrl+K)"
+            class="cmd-trigger-btn">
+            <span>⌘K</span>
           </button>
           <button id="btnFontSize" type="button" title="Cambiar tamaño de letra: Cómoda / Grande (A+) / Compacta (A-)"
             class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
@@ -1278,19 +1952,19 @@
           </button>
           <button id="btnOpenCodesModal" type="button" title="Directorio maestro de todos los códigos de cajas fuertes y puertas"
             class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-            <span>🔑</span><span class="hidden xl:inline">Códigos</span>
+            <span>🔑</span><span class="hdr-act-lbl-xl">Códigos</span>
           </button>
           <button id="btnOpenSocialModal" type="button" title="Tarjeta Vice City (PNG) y Comparar progreso con un amigo"
             class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-            <span>🆚</span><span class="hidden 2xl:inline">Tarjeta / Amigo</span>
+            <span>🆚</span><span class="hdr-act-lbl-2xl">Tarjeta / Amigo</span>
           </button>
           <button id="btnAddCustom" type="button" title="Añadir objetivo personalizado"
             class="hidden md:inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-            <span>+</span><span class="hidden xl:inline">Objetivo</span>
+            <span>+</span><span class="hdr-act-lbl-xl">Objetivo</span>
           </button>
           <button id="btnOpenSaveModal" type="button" title="Guardado, sincronización móvil y copia de seguridad"
             class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer inline-flex items-center gap-1">
-            <span>💾</span><span class="hidden sm:inline lg:hidden xl:inline">Guardado</span>
+            <span>💾</span><span class="hidden sm:inline lg:hidden">Guardado</span><span class="hdr-act-lbl-xl">Guardado</span>
           </button>
           <button id="btnThemeStandalone" type="button" title="Cambiar tema claro/oscuro"
             class="hidden px-2 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
@@ -1341,6 +2015,8 @@
           <button id="btnQuickPendingMobile" type="button" class="filter-chip">⏳ Pendientes</button>
           <button id="btnQuickNightMobile" type="button" class="filter-chip">🌙 Noche</button>
           <button id="btnQuickMissableMobile" type="button" class="filter-chip">⚠️ Perdibles</button>
+          <button id="btnQuickStrict100Mobile" type="button" class="filter-chip">🎯 100% Estricto</button>
+          <button id="btnQuickStatBoostMobile" type="button" class="filter-chip">⚡ Mejoras</button>
           <button id="btnToggleSpoilersMobile" type="button" class="filter-chip">🙈 Sin Spoilers</button>
           <button id="btnToggleAllGuidesMobile" type="button" class="filter-chip">📖 Guías</button>
           <button id="btnOpenCodesModalMobile" type="button" class="filter-chip">🔑 Códigos</button>
@@ -1891,6 +2567,24 @@
       <div class="p-3 sm:p-4 bg-black/90 flex items-center justify-center">
         <img id="imgLightboxImg" src="" alt="" crossorigin="anonymous" referrerpolicy="no-referrer"
           class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL COMMAND PALETTE MODAL (CTRL+K / CMD+K) -->
+  <div id="cmdPaletteModal" class="hidden cmd-modal" role="dialog" aria-modal="true" aria-label="Paleta de comandos rápida">
+    <div class="cmd-dialog">
+      <div class="cmd-header">
+        <span class="cmd-search-icon" aria-hidden="true">⌘</span>
+        <input id="cmdPaletteInput" type="search" autocomplete="off"
+          placeholder="Buscar objetivo, pestaña, código o acción… (↑↓ navegar · Enter abrir · Esc cerrar)"
+          class="cmd-input" />
+        <button id="btnCloseCmdPalette" type="button" aria-label="Cerrar paleta de comandos" class="cmd-close-btn">✕</button>
+      </div>
+      <div id="cmdPaletteList" class="cmd-list thin-scroll" role="listbox" aria-label="Resultados de comandos"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Mover · Enter Abrir · Esc Cerrar · 1-9 Pestañas · M Mapa · C Códigos</span>
+        <span id="cmdPaletteCount" class="font-mono"></span>
       </div>
     </div>
   </div>
@@ -5593,15 +6287,15 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (!bgVal) {
         const themes = {
           dark: {
-            '--background': '#0d1117',
+            '--background': '#0c1017',
             '--sidebar': '#131922',
             '--content': '#11161f',
-            '--card': '#161d28',
-            '--card-border': '#253042',
-            '--border': '#293548',
-            '--foreground': '#eef2f7',
-            '--muted-foreground': '#9aa7b8',
-            '--placeholder': '#6f7e91',
+            '--card': '#151c27',
+            '--card-border': '#2a374b',
+            '--border': '#33435b',
+            '--foreground': '#f1f5f9',
+            '--muted-foreground': '#aebbd0',
+            '--placeholder': '#8b9bb2',
             '--primary': '#ec4899',
             '--primary-foreground': '#ffffff',
             '--secondary': '#1f2937',
@@ -5635,6 +6329,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         function applyStandalone(m) {
           const t = themes[m] || themes.dark;
           Object.keys(t).forEach(k => document.documentElement.style.setProperty(k, t[k]));
+          document.documentElement.dataset.theme = m;
           safeSet('gtavi_standalone_theme', m);
         }
         applyStandalone(mode);
@@ -6249,18 +6944,114 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     let userState = loadSyncState();
+    let stateRevision = 0;
+    let _metricsCache = { rev: -1, ref: null, value: null, hits: 0, misses: 0 };
+    let _unifiedCache = { rev: -1, ref: null, value: null, hits: 0, misses: 0 };
+    function bumpStateRevision() { stateRevision++; }
+    window.__GTAVI_PERF__ = () => ({
+      stateRevision,
+      metricsHits: _metricsCache.hits,
+      metricsMisses: _metricsCache.misses,
+      unifiedHits: _unifiedCache.hits,
+      unifiedMisses: _unifiedCache.misses
+    });
     let linkedFileHandle = null;
     let expandAllGuides = false;
     let activeTab = safeGet('gtavi_panel_active_tab', 'resumen');
+    const LEONIDA_MACRO_REGIONS = [
+      {
+        id: 'vice_city',
+        label: '🌴 Vice City',
+        zones: [
+          'Vice City — Ocean Beach',
+          'Vice City — Downtown',
+          'Vice City — La Perle',
+          'Vice City — Salton / Southside',
+          'Vice City — Balsero / Little Cuba',
+          'Vice City — Rockridge / Crosstown / Stockyard',
+          'Vice City — Bayside / Vice Beach / Islas'
+        ],
+        cam: { cx: -120, cy: 480, z: 2.0 }
+      },
+      {
+        id: 'keys',
+        label: '🏝️ Key Lento / Keys',
+        zones: [
+          'Key Lento / Leonida Keys',
+          'Dalton Island / Bobcat Key / Belpoint'
+        ],
+        cam: { cx: -4100, cy: -5850, z: 1.9 }
+      },
+      {
+        id: 'gellhorn_kelly',
+        label: '🏁 Port Gellhorn / Kelly',
+        zones: [
+          'Port Gellhorn / Kelly County',
+          'Capri / Watson Bay / Mariana County'
+        ],
+        cam: { cx: -5900, cy: 1300, z: 1.6 }
+      },
+      {
+        id: 'ambrosia',
+        label: '🏭 Ambrosía / Costa Este',
+        zones: [
+          'Ambrosía / Grayson',
+          'Belville / Waning Sands / Leonard County'
+        ],
+        cam: { cx: -1815, cy: 3740, z: 1.8 }
+      },
+      {
+        id: 'grassrivers',
+        label: '🐊 Grassrivers',
+        zones: [
+          'Grassrivers / Buckskin Swamp'
+        ],
+        cam: { cx: -3350, cy: -3450, z: 2.0 }
+      },
+      {
+        id: 'kalaga',
+        label: '⛰️ Mount Kalaga / Norte',
+        zones: [
+          'Mount Kalaga / Lummox County / Emerald Springs'
+        ],
+        cam: { cx: -3250, cy: 6150, z: 1.85 }
+      }
+    ];
+    const MACRO_REGION_BY_ID = new Map(LEONIDA_MACRO_REGIONS.map(r => [r.id, r]));
+    const MACRO_REGION_BY_ZONE = new Map();
+    const MACRO_REGION_ZONE_SETS = new Map();
+    LEONIDA_MACRO_REGIONS.forEach(r => {
+      MACRO_REGION_ZONE_SETS.set(r.id, new Set(r.zones));
+      r.zones.forEach(z => MACRO_REGION_BY_ZONE.set(z, r));
+    });
+    function getMacroRegionById(id) {
+      return MACRO_REGION_BY_ID.get(id) || null;
+    }
+    function getMacroRegionForZone(zoneName) {
+      return MACRO_REGION_BY_ZONE.get(zoneName) || null;
+    }
+    function matchesZoneAndMacroFilter(zoneName) {
+      if (zoneFilter !== 'ALL') return zoneName === zoneFilter;
+      if (macroRegionFilter !== 'ALL') {
+        const zSet = MACRO_REGION_ZONE_SETS.get(macroRegionFilter);
+        return zSet ? zSet.has(zoneName) : true;
+      }
+      return true;
+    }
+
     let searchQuery = '';
     let zoneFilter = 'ALL';
+    let macroRegionFilter = 'ALL';
     let statusFilter = 'all';
     let nightOnly = false;
     let missableOnly = false;
+    let strict100Only = false;
+    let statBoostOnly = false;
     let hideSpoilers = safeGet('gtavi_panel_hide_spoilers', '0') === '1';
     let revealedSpoilers = new Set();
     let expandedCards = new Set();
     let collapsedCards = new Set();
+    const cardRenderMeta = new Map();
     let mobileFiltersOpen = false;
     let pendingHashState = null;
     const undoStack = [];
@@ -6280,6 +7071,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     let codesCatFilter = 'ALL';
     let activeSocialTab = 'card';
     let sessionPlanMode = 'stats';
+    let sessionDurationMin = 30;
     let copilotMode = 'route';
     let copilotQueueIds = [];
     let copilotIdx = 0;
@@ -6290,11 +7082,11 @@ window.GTAVI_DATA.PLAYLISTS = [
     try { sidebarGroupCollapsed = JSON.parse(safeGet('gtavi_panel_sidegroups_v1', '{}')) || {}; } catch (_) { sidebarGroupCollapsed = {}; }
 
     function isAnyFilterActive() {
-      return !!(searchQuery.trim() || zoneFilter !== 'ALL' || statusFilter !== 'all' || nightOnly || missableOnly);
+      return !!(searchQuery.trim() || zoneFilter !== 'ALL' || macroRegionFilter !== 'ALL' || statusFilter !== 'all' || nightOnly || missableOnly || strict100Only || statBoostOnly);
     }
     function isNarrowFilterActive() {
-      // Only text search / zone / night / missable should auto-open content blocks; Pendientes keeps user fold state calm!
-      return !!(searchQuery.trim() || zoneFilter !== 'ALL' || nightOnly || missableOnly);
+      // Only text search / zone / macro / night / missable / strict100 / statboost should auto-open content blocks; Pendientes keeps user fold state calm!
+      return !!(searchQuery.trim() || zoneFilter !== 'ALL' || macroRegionFilter !== 'ALL' || nightOnly || missableOnly || strict100Only || statBoostOnly);
     }
     function isUtilityFold(key) {
       return !key || key.startsWith('vidbar.') || key === 'robberies.howcodes' || key === 'resumen.tips' || key === 'guides.controls' || key === 'zonas.picker';
@@ -6328,6 +7120,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       try {
         const snap = JSON.parse(undoStack.pop());
         userState = normalizeState(snap);
+        bumpStateRevision();
         persistState('↩️ Cambio deshecho', { skipAchToast: true });
         render();
         return true;
@@ -6389,6 +7182,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         req.onsuccess = () => {
           if (req.result) {
             userState = normalizeState(req.result);
+            bumpStateRevision();
             const wrote = safeSet(STORAGE_KEY, JSON.stringify(userState));
             if (storageAvailable && !wrote) storageWriteFailed = true;
             else if (wrote) storageWriteFailed = false;
@@ -6462,6 +7256,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       }
       pushUndo();
       userState = normalizeState(snap.state);
+      bumpStateRevision();
       persistState('♻️ Copia previa restaurada', { skipAchToast: true, allowUndo: true });
       const modal = document.getElementById('saveModal');
       if (modal) modal.classList.add('hidden');
@@ -6482,6 +7277,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     function persistState(toastMsg, opts = {}) {
+      bumpStateRevision();
       userState.lastSaved = new Date().toISOString();
       const wroteMain = safeSet(STORAGE_KEY, JSON.stringify(userState));
       if (storageAvailable && !wroteMain) {
@@ -6573,9 +7369,17 @@ window.GTAVI_DATA.PLAYLISTS = [
     // ========================================================================
     // 2. EFFECTIVE VALUE HELPERS (USER OVERRIDE ALWAYS WINS OVER DEFAULT SEED)
     // ========================================================================
+    const COMPOUND_VEHICLE_EXCLUDED = new Set(['veh.wyman_classics']);
+
     function isDone(id, defaultVal = false) {
       if (Object.prototype.hasOwnProperty.call(userState.checks, id)) {
         return !!userState.checks[id];
+      }
+      if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id)) {
+        const gKey = `${id}::garage`;
+        if (Object.prototype.hasOwnProperty.call(userState.subChecks, gKey)) {
+          return !!userState.subChecks[gKey];
+        }
       }
       return isSeedMode() ? !!defaultVal : false;
     }
@@ -6583,6 +7387,9 @@ window.GTAVI_DATA.PLAYLISTS = [
     function setDone(id, val, toastMsg) {
       pushUndo();
       userState.checks[id] = !!val;
+      if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id)) {
+        userState.subChecks[`${id}::garage`] = !!val;
+      }
       persistState(toastMsg || (val ? '✓ Guardado como completado' : 'Desmarcado y guardado'), { allowUndo: true });
     }
 
@@ -6590,12 +7397,24 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (Object.prototype.hasOwnProperty.call(userState.subChecks, subId)) {
         return !!userState.subChecks[subId];
       }
+      if (subId && subId.startsWith('veh.') && subId.endsWith('::garage')) {
+        const vehId = subId.slice(0, -8);
+        if (!COMPOUND_VEHICLE_EXCLUDED.has(vehId) && Object.prototype.hasOwnProperty.call(userState.checks, vehId)) {
+          return !!userState.checks[vehId];
+        }
+      }
       return isSeedMode() ? !!defaultVal : false;
     }
 
     function setSubDone(subId, val, toastMsg) {
       pushUndo();
       userState.subChecks[subId] = !!val;
+      if (subId && subId.startsWith('veh.') && subId.endsWith('::garage')) {
+        const vehId = subId.slice(0, -8);
+        if (!COMPOUND_VEHICLE_EXCLUDED.has(vehId)) {
+          userState.checks[vehId] = !!val;
+        }
+      }
       persistState(toastMsg || (val ? '✓ Progreso guardado' : 'Desmarcado y guardado'), { allowUndo: true });
     }
 
@@ -6666,6 +7485,105 @@ window.GTAVI_DATA.PLAYLISTS = [
       'veh.thrax_node': '8554013',
       'egg.karkinos': '0072'
     };
+    const STRICT_100_C100_IDS = new Set((D.CHECKLIST_100 || []).filter(c => c.strict).map(c => c.id));
+    const STRICT_100_PREFIXES = ['gang.', 'vault.', 'bank.', 'lbank.', 'loan.', 'range.', 'drone.', 'bret.', 'pl.', 'kenton.'];
+    const EGG_BY_ID = new Map((D.EASTER_EGGS || []).map(e => [e.id, e]));
+    const KNOWN_GAME_BUGS = {
+      garage_full: {
+        key: 'garage_full',
+        short: 'Bug garaje "lleno"',
+        fix: 'Vende un coche barato en el taller o saca y vuelve a meter 1 vehículo para forzar el recálculo de plazas.'
+      },
+      diving_suit_loss: {
+        key: 'diving_suit_loss',
+        short: 'Traje se quita en tierra',
+        fix: 'El traje de buceo desaparece al pisar tierra firme; deja un bote o moto de agua cerca o re-equípalo en tu embarcación.'
+      },
+      workshop_reject: {
+        key: 'workshop_reject',
+        short: 'Taller rechaza / requiere útil',
+        fix: 'Talleres/Moses rechazan vehículos especiales o gigantes; usa un garaje amplio y lleva Clonador de llaves + Cizalla.'
+      },
+      bret_jason_only: {
+        key: 'bret_jason_only',
+        short: 'Exclusivo de Jason',
+        fix: 'Bret Vogel solo atiende a Jason; si vas con Lucía no llegan mensajes ni cuentan las entregas.'
+      },
+      meditation_ascent: {
+        key: 'meditation_ascent',
+        short: 'Desbloqueo cima #10',
+        fix: '#10 Ascent requiere completar los 8 puntos regulares con AMBOS protagonistas; la meditación tutorial de Cap. 1 NO es obligatoria ni bloquea el logro.'
+      }
+    };
+
+    function isItemStrict100(item) {
+      if (!item) return false;
+      if (item.strict === true) return true;
+      const id = String(item.id || '');
+      if (!id) return false;
+      if (STRICT_100_C100_IDS.has(id)) return true;
+      if (id.endsWith('_ue')) return false;
+      return STRICT_100_PREFIXES.some(p => id.startsWith(p));
+    }
+
+    function isItemStatBoost(item) {
+      if (!item) return false;
+      const id = String(item.id || '');
+      if (
+        id === 'dive.harpoon'
+        || id === 'c100.meditation'
+        || id.startsWith('med.')
+        || id === 'c100.shooting_ranges'
+        || id.startsWith('range.')
+      ) return true;
+      const eggRef = id.startsWith('egg.') ? EGG_BY_ID.get(id) : null;
+      const cat = String(item.cat || (eggRef && eggRef.cat) || '');
+      const stat = String(item.stat || (eggRef && eggRef.stat) || '');
+      if (id.startsWith('egg.') || cat || stat) {
+        if (cat.includes('Mejoras Permanentes')) return true;
+        if (/salud|resistencia|concentraci[oó]n|permanente/i.test(stat)) return true;
+      }
+      return false;
+    }
+
+    function getItemScopeMeta(item) {
+      if (!item) return { key: 'optional', label: '✨ Coleccionismo opcional', cls: 'pill pill-scope' };
+      const id = String(item.id || '');
+      if (id.startsWith('ach.') || item.tab === 'achievements') {
+        return { key: 'ach', label: '🏅 Logro', cls: 'pill pill-ach' };
+      }
+      if (id.startsWith('c100.') || item.tab === 'checklist100') {
+        return isItemStrict100(item)
+          ? { key: 'strict100', label: '🎯 100% Estricto', cls: 'pill pill-accent' }
+          : { key: 'margin100', label: '📊 100% Con margen', cls: 'pill pill-scope' };
+      }
+      if (isItemStrict100(item)) {
+        return { key: 'strict100', label: '🎯 100% Estricto', cls: 'pill pill-accent' };
+      }
+      if (isItemStatBoost(item)) {
+        return { key: 'statboost', label: '⚡ Mejora permanente', cls: 'pill pill-boost' };
+      }
+      if (id.startsWith('card.') || id.startsWith('randy.')) {
+        return { key: 'margin100', label: '📊 100% Con margen', cls: 'pill pill-scope' };
+      }
+      return { key: 'optional', label: '✨ Coleccionismo opcional', cls: 'pill pill-scope' };
+    }
+
+    function getItemKnownBug(item) {
+      if (!item) return null;
+      const id = String(item.id || '');
+      if (id.startsWith('garage.')) return KNOWN_GAME_BUGS.garage_full;
+      if (id === 'dive.gear' || id.startsWith('kenton.')) return KNOWN_GAME_BUGS.diving_suit_loss;
+      if (
+        id === 'veh.beer_monster'
+        || id === 'veh.atlantic_volatus'
+        || id === 'veh.black_widow_emerus'
+        || id === 'veh.status_rsx'
+      ) return KNOWN_GAME_BUGS.workshop_reject;
+      if (id.startsWith('bret.')) return KNOWN_GAME_BUGS.bret_jason_only;
+      if (id === 'c100.meditation' || id === 'med.ascent') return KNOWN_GAME_BUGS.meditation_ascent;
+      return null;
+    }
 
     function isItemNight(item) {
       if (!item) return false;
@@ -6712,9 +7630,12 @@ window.GTAVI_DATA.PLAYLISTS = [
     function classifyPill(text, isPrimary = false) {
       const s = String(text || '');
       const low = s.toLowerCase();
+      if (s.includes('🐞') || low.includes('bug ')) return 'pill pill-bug';
       if (s.includes('⚠️') || low.includes('perdible') || low.includes('misión final') || low.includes('1 intento')) return 'pill pill-warn';
       if (s.includes('🌙') || low.includes('noche') || low.includes('00:00') || low.includes('22:00') || low.includes('02:00')) return 'pill pill-night';
       if (s.includes('⚡') || low.includes('permanente') || s.includes('✓ completo')) return 'pill pill-boost';
+      if (s.includes('🎯') || low.includes('estricto')) return 'pill pill-accent';
+      if (s.includes('📊') || low.includes('con margen') || low.includes('coleccionismo opcional')) return 'pill pill-scope';
       if (low.includes('código:') || /^\d{4,7}$/.test(s.trim())) return 'pill pill-code';
       return isPrimary ? 'pill' : 'pill pill-muted';
     }
@@ -6723,12 +7644,31 @@ window.GTAVI_DATA.PLAYLISTS = [
     // 3. LIVE AGGREGATED METRICS + AUTO-LINKED ACHIEVEMENTS ENGINE
     // ========================================================================
     function computeMetrics(st = userState) {
+      if (st === userState && _metricsCache.rev === stateRevision && _metricsCache.ref === userState && _metricsCache.value) {
+        _metricsCache.hits++;
+        return _metricsCache.value;
+      }
       const sChecks = (st && st.checks) || {};
       const sSub = (st && st.subChecks) || {};
       const sCounters = (st && st.counters) || {};
       const sSeed = !!(st && st.profileMode === 'seed_varo');
-      const sDone = (id, defVal = false) => Object.prototype.hasOwnProperty.call(sChecks, id) ? !!sChecks[id] : (sSeed ? !!defVal : false);
-      const sSubDone = (sid, defVal = false) => Object.prototype.hasOwnProperty.call(sSub, sid) ? !!sSub[sid] : (sSeed ? !!defVal : false);
+      const sDone = (id, defVal = false) => {
+        if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
+        if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
+          return !!sSub[`${id}::garage`];
+        }
+        return sSeed ? !!defVal : false;
+      };
+      const sSubDone = (sid, defVal = false) => {
+        if (Object.prototype.hasOwnProperty.call(sSub, sid)) return !!sSub[sid];
+        if (sid && sid.startsWith('veh.') && sid.endsWith('::garage')) {
+          const vehId = sid.slice(0, -8);
+          if (!COMPOUND_VEHICLE_EXCLUDED.has(vehId) && Object.prototype.hasOwnProperty.call(sChecks, vehId)) {
+            return !!sChecks[vehId];
+          }
+        }
+        return sSeed ? !!defVal : false;
+      };
       const sCounter = (id, defVal = 0) => {
         const val = Object.prototype.hasOwnProperty.call(sCounters, id)
           ? sCounters[id]
@@ -7074,7 +8014,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       const moneyDone = moneyMethods.filter(x => sDone(x.id, false)).length;
       const moneyTotal = moneyMethods.length;
 
-      return {
+      const result = {
         randyDone, randyTotal,
         garagesDone, garagesTotal: 18, muralsDone, purchasableGaragesDone,
         vaultsDone, smallBanksDone, largeBanksDone, banksDone, loansDone,
@@ -7094,6 +8034,11 @@ window.GTAVI_DATA.PLAYLISTS = [
         achDone, achTotal: D.ACHIEVEMENTS.length, achG, achAutoCount, achEffectiveMap, achChecklistMap,
         c100Completed, c100Total: D.CHECKLIST_100.length, c100Map, estPct, strictDone, strictTotal
       };
+      if (st === userState) {
+        _metricsCache.misses++;
+        _metricsCache = { ..._metricsCache, rev: stateRevision, ref: userState, value: result };
+      }
+      return result;
     }
 
     function syncPrevUnlockedAchievements() {
@@ -7121,12 +8066,31 @@ window.GTAVI_DATA.PLAYLISTS = [
     // 4. UNIFIED ITEM INDEX (FOR GLOBAL SEARCH, MAP PINS & FRIEND COMPARE)
     // ========================================================================
     function buildUnifiedItems(m, st = userState) {
+      if (st === userState && (!m || m === _metricsCache.value) && _unifiedCache.rev === stateRevision && _unifiedCache.ref === userState && _unifiedCache.value) {
+        _unifiedCache.hits++;
+        return _unifiedCache.value;
+      }
       const metrics = m || computeMetrics(st);
       const sChecks = (st && st.checks) || {};
       const sSub = (st && st.subChecks) || {};
       const sSeed = !!(st && st.profileMode === 'seed_varo');
-      const sDone = (id, defVal = false) => Object.prototype.hasOwnProperty.call(sChecks, id) ? !!sChecks[id] : (sSeed ? !!defVal : false);
-      const sSubDone = (sid, defVal = false) => Object.prototype.hasOwnProperty.call(sSub, sid) ? !!sSub[sid] : (sSeed ? !!defVal : false);
+      const sDone = (id, defVal = false) => {
+        if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
+        if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
+          return !!sSub[`${id}::garage`];
+        }
+        return sSeed ? !!defVal : false;
+      };
+      const sSubDone = (sid, defVal = false) => {
+        if (Object.prototype.hasOwnProperty.call(sSub, sid)) return !!sSub[sid];
+        if (sid && sid.startsWith('veh.') && sid.endsWith('::garage')) {
+          const vehId = sid.slice(0, -8);
+          if (!COMPOUND_VEHICLE_EXCLUDED.has(vehId) && Object.prototype.hasOwnProperty.call(sChecks, vehId)) {
+            return !!sChecks[vehId];
+          }
+        }
+        return sSeed ? !!defVal : false;
+      };
 
       const list = [];
       D.RANDY.forEach(r => {
@@ -7331,6 +8295,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           id: ci.id, section: '100% Oficial', tab: 'checklist100',
           title: ci.title, zone: ci.zone, subzone: ci.group,
           badge: stC.done ? '✓ Completo' : `${stC.cur}/${ci.target}`,
+          strict: !!ci.strict,
           isMulti: ci.type !== 'check', linkFold: ci.linkFold || '', hideOnMap: true,
           done: !!stC.done, mapUrl: ci.mapUrl || D.MAPS.leonida_mapgenie, summary: ci.summary, guide: ci.guide
         });
@@ -7388,16 +8353,22 @@ window.GTAVI_DATA.PLAYLISTS = [
           done: !!cp.done, mapUrl: D.MAPS.leonida_mapgenie, guide: cp.note || '', summary: cp.note || ''
         });
       });
+      if (st === userState && (!m || m === _metricsCache.value)) {
+        _unifiedCache.misses++;
+        _unifiedCache = { ..._unifiedCache, rev: stateRevision, ref: userState, value: list };
+      }
       return list;
     }
 
     function matchesFilters(item) {
-      if (zoneFilter !== 'ALL' && item.zone !== zoneFilter) return false;
+      if (!matchesZoneAndMacroFilter(item.zone)) return false;
       if (statusFilter === 'pending' && item.done) return false;
       if (statusFilter === 'done' && !item.done) return false;
       if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) return false;
       if (nightOnly && !isItemNight(item)) return false;
       if (missableOnly && !isItemMissable(item)) return false;
+      if (strict100Only && !isItemStrict100(item)) return false;
+      if (statBoostOnly && !isItemStatBoost(item)) return false;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         const checklistTxt = Array.isArray(item.checklist)
@@ -7507,12 +8478,18 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderActiveFiltersBanner() {
       const chips = [];
       if (zoneFilter !== 'ALL') chips.push({ kind: 'zone', label: `📍 Zona: ${zoneFilter}` });
+      if (macroRegionFilter !== 'ALL') {
+        const mr = getMacroRegionById(macroRegionFilter);
+        if (mr) chips.push({ kind: 'macro', label: `🗾 Región: ${mr.label}` });
+      }
       if (statusFilter !== 'all') {
         const lbl = statusFilter === 'pending' ? '⏳ Solo Pendientes' : (statusFilter === 'done' ? '✓ Solo Completados' : '📝 Solo Con Notas');
         chips.push({ kind: 'status', label: lbl });
       }
       if (nightOnly) chips.push({ kind: 'night', label: '🌙 Solo Noche (22:00–04:00)' });
       if (missableOnly) chips.push({ kind: 'missable', label: '⚠️ Solo Perdibles / 1 intento' });
+      if (strict100Only) chips.push({ kind: 'strict100', label: '🎯 Solo 100% Estricto' });
+      if (statBoostOnly) chips.push({ kind: 'statboost', label: '⚡ Solo Mejoras Permanentes' });
       if (!chips.length) return '';
       return `
         <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--primary)]/55 text-xs">
@@ -7529,6 +8506,33 @@ window.GTAVI_DATA.PLAYLISTS = [
             class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer font-medium">
             Ver todo
           </button>
+        </div>
+      `;
+    }
+
+    function renderBugAlertStrip(bug) {
+      if (!bug) return '';
+      return `
+        <div class="bug-alert-box">
+          <strong>🐞 ${esc(bug.short)}:</strong> ${esc(bug.fix)}
+        </div>
+      `;
+    }
+
+    function buildVehicleCompoundControlsHtml(vehId, defaultGarageDone = false) {
+      if (!vehId || !vehId.startsWith('veh.') || COMPOUND_VEHICLE_EXCLUDED.has(vehId)) return '';
+      const wainkDone = isSubDone(`${vehId}::waink`, false);
+      const garageDone = isSubDone(`${vehId}::garage`, defaultGarageDone);
+      return `
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <label class="compound-sub-pill ${wainkDone ? 'is-checked' : ''}">
+            <input type="checkbox" data-subtoggle-id="${esc(vehId)}::waink" ${wainkDone ? 'checked' : ''} />
+            <span>📱 Escaneado (WAiNK)</span>
+          </label>
+          <label class="compound-sub-pill ${garageDone ? 'is-checked' : ''}">
+            <input type="checkbox" data-subtoggle-id="${esc(vehId)}::garage" ${garageDone ? 'checked' : ''} />
+            <span>🏠 Registrado en garaje</span>
+          </label>
         </div>
       `;
     }
@@ -7559,13 +8563,45 @@ window.GTAVI_DATA.PLAYLISTS = [
       });
     }
 
+    function renderCardGuideBody(id, meta) {
+      if (!meta) return '';
+      const { title = '', guide = '', resolvedVid = null, spoilerMasked = false, knownBug = null } = meta;
+      const note = getNote(id);
+      return `
+        <div class="pt-2 space-y-2.5">
+          ${knownBug ? `
+            <div class="bug-alert-box">
+              <strong>🐞 Bug conocido — Solución rápida:</strong> ${esc(knownBug.fix)}
+            </div>
+          ` : ''}
+          ${guide ? `
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs guide-text text-[var(--foreground)] ${spoilerMasked ? 'spoiler-blur' : ''}"
+              ${spoilerMasked ? `data-reveal-spoiler="${esc(id)}"` : ''}>${esc(guide)}</div>
+          ` : ''}
+          ${!resolvedVid ? `
+            <div class="flex items-center justify-end">
+              <a href="${esc(youtubeSearchUrl(title))}" target="_blank" rel="noopener noreferrer"
+                class="text-[11px] px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">
+                🔎 Buscar guía en vídeo en español (YouTube) ↗
+              </a>
+            </div>
+          ` : ''}
+          <div>
+            <label class="block text-[11px] text-[var(--muted-foreground)] mb-1">📝 Tu nota personal (se guarda automáticamente):</label>
+            <textarea data-note-id="${esc(id)}" rows="2" placeholder="Escribe aquí apuntes, horario, si ya viste el coche, código..."
+              class="w-full p-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]">${esc(note)}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
     function renderItemCard(opts) {
       const {
         id, title, zone, subzone = '', badge = '', extraBadges = [],
         done = false, mapUrl = D.MAPS.leonida_mapgenie, altMapUrl = '', videoUrl = '',
         summary = '', guide = '', hideCheckbox = false, customControlsHtml = '',
         isCustom = false, isCustomPin = false, hideOnMap = false, gx = undefined, gy = undefined,
-        safeCode = '', time = '', prereq = '', cat = '', tab = ''
+        safeCode = '', time = '', prereq = '', cat = '', tab = '', stat = '', strict = undefined
       } = opts;
       const note = getNote(id);
       const isOpen = expandAllGuides ? !collapsedCards.has(id) : expandedCards.has(id);
@@ -7577,6 +8613,8 @@ window.GTAVI_DATA.PLAYLISTS = [
       const achPinCnt = achTarget ? getAchMapPinCount(id) : 0;
       const canFocusMap = canFocusItemOnMap({ id, zone, cat, tab, hideOnMap, isCustomPin, gx, gy });
       const resolvedVid = resolveItemVideo({ id, title, videoUrl, tab });
+      const knownBug = getItemKnownBug({ id, tab, cat });
+      cardRenderMeta.set(id, { id, title, guide, resolvedVid, spoilerMasked, knownBug });
       const mfHex = (!isCustom && !isCustomPin) ? getPanelMfHex(id) : '';
       const effMfHex = mfHex || (achTarget && achTarget.pinHex && !spoilerMasked ? achTarget.pinHex : '');
       const itemMedia = (!isCustom && !isCustomPin) ? getPanelItemVisual(id) : null;
@@ -7586,9 +8624,19 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const allExtra = extraBadges.filter(Boolean);
       const hasDoneBadge = /complet/i.test(badge || '');
+      const hasChecklistScopeBadge = [badge, ...allExtra].some(b => /estricto|con margen/i.test(String(b || '')));
+      const scopeMeta = (!isCustom && !isCustomPin && !hasChecklistScopeBadge)
+        ? getItemScopeMeta({ id, tab, cat, stat, strict })
+        : null;
+      const renderedBadgeText = [badge, ...allExtra].filter(Boolean).join(' ');
+      const autoMissable = !/⚠️|perdible|1 intento/i.test(renderedBadgeText)
+        && isItemMissable({ id, prereq, guide, summary });
       const badgeHtml = [
         badge && !(done && hasDoneBadge) ? `<span class="${classifyPill(badge, true)}">${esc(badge)}</span>` : '',
+        scopeMeta ? `<span class="${esc(scopeMeta.cls)}">${esc(scopeMeta.label)}</span>` : '',
         ...allExtra.map(b => `<span class="${classifyPill(b, false)}">${esc(b)}</span>`),
+        knownBug ? `<span class="pill pill-bug" title="${esc(knownBug.fix)}">🐞 ${esc(knownBug.short)}</span>` : '',
+        autoMissable ? `<span class="pill pill-warn">⚠️ Perdible / 1 intento</span>` : '',
         ...visibleLinkedAchs.map(e => `<span class="pill pill-ach" title="Completa aquí el logro ${esc(e.ach.title)} (${e.ach.g}G)">🏅 Logro: ${esc(e.ach.title)}</span>`),
         note ? `<span class="pill pill-warn" title="Tienes una nota guardada">📝 Nota</span>` : ''
       ].filter(Boolean).join('');
@@ -7698,33 +8746,13 @@ window.GTAVI_DATA.PLAYLISTS = [
                     </button>
                   ` : ''}
                 </div>
-                <button type="button" data-toggle-guide="${esc(id)}"
+                <button type="button" data-toggle-guide="${esc(id)}" aria-expanded="${isOpen ? 'true' : 'false'}"
                   class="text-[11px] font-medium text-[var(--link)] hover:underline cursor-pointer inline-flex items-center gap-1">
-                  <span>${isOpen ? '▾ Ocultar guía' : '▸ Guía y nota'}</span>
+                  <span data-guide-toggle-label="${esc(id)}">${isOpen ? '▾ Ocultar guía' : '▸ Guía y nota'}</span>
                 </button>
               </div>
 
-              ${isOpen ? `
-                <div class="pt-2 space-y-2.5">
-                  ${guide ? `
-                    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs guide-text text-[var(--foreground)] ${spoilerMasked ? 'spoiler-blur' : ''}"
-                      ${spoilerMasked ? `data-reveal-spoiler="${esc(id)}"` : ''}>${esc(guide)}</div>
-                  ` : ''}
-                  ${!resolvedVid ? `
-                    <div class="flex items-center justify-end">
-                      <a href="${esc(youtubeSearchUrl(title))}" target="_blank" rel="noopener noreferrer"
-                        class="text-[11px] px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">
-                        🔎 Buscar guía en vídeo en español (YouTube) ↗
-                      </a>
-                    </div>
-                  ` : ''}
-                  <div>
-                    <label class="block text-[11px] text-[var(--muted-foreground)] mb-1">📝 Tu nota personal (se guarda automáticamente):</label>
-                    <textarea data-note-id="${esc(id)}" rows="2" placeholder="Escribe aquí apuntes, horario, si ya viste el coche, código..."
-                      class="w-full p-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]">${esc(note)}</textarea>
-                  </div>
-                </div>
-              ` : ''}
+              <div data-guide-slot="${esc(id)}">${isOpen ? renderCardGuideBody(id, cardRenderMeta.get(id)) : ''}</div>
             </div>
           </div>
         </article>
@@ -7797,6 +8825,10 @@ window.GTAVI_DATA.PLAYLISTS = [
       setCls('btnQuickNightMobile', 'filter-chip', nightOnly, 'is-on-night');
       setCls('btnQuickMissable', 'filter-chip', missableOnly, 'is-on-warn');
       setCls('btnQuickMissableMobile', 'filter-chip', missableOnly, 'is-on-warn');
+      setCls('btnQuickStrict100', 'filter-chip', strict100Only, 'is-on');
+      setCls('btnQuickStrict100Mobile', 'filter-chip', strict100Only, 'is-on');
+      setCls('btnQuickStatBoost', 'filter-chip', statBoostOnly, 'is-on-boost');
+      setCls('btnQuickStatBoostMobile', 'filter-chip', statBoostOnly, 'is-on-boost');
       setCls('btnToggleSpoilers', 'filter-chip', hideSpoilers, 'is-on');
       setCls('btnToggleSpoilersMobile', 'filter-chip', hideSpoilers, 'is-on');
       setCls('btnToggleAllGuides', 'filter-chip', expandAllGuides, 'is-on');
@@ -7814,9 +8846,12 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const activeCount = (searchQuery.trim() ? 1 : 0)
         + (zoneFilter !== 'ALL' ? 1 : 0)
+        + (macroRegionFilter !== 'ALL' ? 1 : 0)
         + (statusFilter !== 'all' ? 1 : 0)
         + (nightOnly ? 1 : 0)
         + (missableOnly ? 1 : 0)
+        + (strict100Only ? 1 : 0)
+        + (statBoostOnly ? 1 : 0)
         + (hideSpoilers ? 1 : 0);
       const badge = document.getElementById('mobileFilterCount');
       if (badge) {
@@ -7950,7 +8985,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <span>Logros</span>
             <strong class="text-[var(--foreground)]">${m.achG} / 1000G</strong>
           </div>
-          <div class="pt-1 text-[10px] opacity-80">Atajos: <code class="kbd-code">/</code> buscar · <code class="kbd-code">Ctrl+Z</code> deshacer</div>
+          <div class="pt-1 text-[10px] opacity-80 truncate" title="Ctrl+K paleta · / buscar · 1–9/0 pestañas · C códigos · M mapa · ? ayuda · Ctrl+Z deshacer">⌨️ Ctrl+K · / · 1-9 · C · M · Ctrl+Z</div>
         `;
       }
 
@@ -7972,11 +9007,14 @@ window.GTAVI_DATA.PLAYLISTS = [
     // ========================================================================
     function renderGlobalSearchResults(m) {
       const all = buildUnifiedItems(m).filter(matchesFilters);
+      const mrActive = macroRegionFilter !== 'ALL' ? getMacroRegionById(macroRegionFilter) : null;
       const activeTags = [
         searchQuery.trim() ? `Búsqueda: "${searchQuery.trim()}"` : '',
         nightOnly ? '🌙 Solo nocturnos' : '',
         missableOnly ? '⚠️ Solo perdibles / 1 intento' : '',
-        zoneFilter !== 'ALL' ? `📍 ${zoneFilter}` : '',
+        strict100Only ? '🎯 Solo 100% Estricto' : '',
+        statBoostOnly ? '⚡ Solo Mejoras Permanentes' : '',
+        zoneFilter !== 'ALL' ? `📍 ${zoneFilter}` : (mrActive ? `🗾 ${mrActive.label}` : ''),
         statusFilter !== 'all' ? `Estado: ${statusFilter}` : ''
       ].filter(Boolean);
       return `
@@ -8010,60 +9048,380 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
           ` : `
             <div class="cards-grid">
-              ${all.map(item => renderItemCard({
-                id: item.id,
-                tab: item.tab,
-                hideOnMap: !!item.hideOnMap,
-                isCustomPin: !!item.isCustomPin,
-                gx: item.gx,
-                gy: item.gy,
-                title: item.title,
-                zone: item.zone,
-                subzone: item.subzone,
-                badge: item.section,
-                extraBadges: [item.badge !== item.section ? item.badge : '', item.time || '', item.prereq || ''].filter(Boolean),
-                done: item.done,
-                hideCheckbox: !!item.isMulti,
-                isCustom: !!item.isCustom,
-                safeCode: item.safeCode || '',
-                cat: item.cat || '',
-                prereq: item.prereq || '',
-                mapUrl: item.mapUrl,
-                altMapUrl: item.altMapUrl || '',
-                videoUrl: item.videoUrl || '',
-                summary: item.summary,
-                guide: item.guide,
-                customControlsHtml: (item.isMulti || item.hideOnMap || item.tab === 'achievements') ? `
-                  <button type="button" data-jump-tab="${esc(item.tab)}"${item.linkFold ? ` data-jump-fold="${esc(item.linkFold)}"` : ''} class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
-                    Abrir en ${esc(item.section)} →
-                  </button>
-                ` : ''
-              })).join('')}
+              ${all.map(item => {
+                const isVehCompound = item.id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(item.id);
+                const vehWainkDone = isVehCompound && isSubDone(`${item.id}::waink`, false);
+                return renderItemCard({
+                  id: item.id,
+                  tab: item.tab,
+                  hideOnMap: !!item.hideOnMap,
+                  isCustomPin: !!item.isCustomPin,
+                  gx: item.gx,
+                  gy: item.gy,
+                  title: item.title,
+                  zone: item.zone,
+                  subzone: item.subzone,
+                  badge: item.section,
+                  extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', item.time || '', item.prereq || ''].filter(Boolean),
+                  done: item.done,
+                  hideCheckbox: !!item.isMulti,
+                  isCustom: !!item.isCustom,
+                  safeCode: item.safeCode || '',
+                  cat: item.cat || '',
+                  stat: item.stat || '',
+                  strict: item.strict,
+                  prereq: item.prereq || '',
+                  mapUrl: item.mapUrl,
+                  altMapUrl: item.altMapUrl || '',
+                  videoUrl: item.videoUrl || '',
+                  summary: item.summary,
+                  guide: item.guide,
+                  customControlsHtml: isVehCompound
+                    ? buildVehicleCompoundControlsHtml(item.id, item.done)
+                    : ((item.isMulti || item.hideOnMap || item.tab === 'achievements') ? `
+                      <button type="button" data-jump-tab="${esc(item.tab)}"${item.linkFold ? ` data-jump-fold="${esc(item.linkFold)}"` : ''} class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
+                        Abrir en ${esc(item.section)} →
+                      </button>
+                    ` : '')
+                });
+              }).join('')}
             </div>
           `}
         </section>
       `;
     }
 
-    function buildSessionPlan(m, mode = sessionPlanMode) {
+    function compute100Breakdown(m) {
+      const groupOrder = ['Historia y Tareas', 'Exploración y Actividades', 'Descubrimiento'];
+      const map = m && m.c100Map ? m.c100Map : {};
+      let strictDoneAll = 0;
+      let strictTotalAll = 0;
+      let totalWeightAll = 0;
+      let totalEarnedRaw = 0;
+      let doneAll = 0;
+
+      const groups = groupOrder.map(gName => {
+        const items = (D.CHECKLIST_100 || []).filter(i => i.group === gName);
+        let done = 0;
+        let strictDone = 0;
+        let strictTotal = 0;
+        let weightEarnedRaw = 0;
+        let weightTotal = 0;
+
+        items.forEach(it => {
+          const st = map[it.id] || { cur: 0, target: it.target, done: false };
+          const w = Number(it.weight) > 0 ? Number(it.weight) : 1;
+          const frac = it.target > 0 ? Math.min(1, (st.cur || 0) / it.target) : (st.done ? 1 : 0);
+          weightTotal += w;
+          weightEarnedRaw += frac * w;
+          totalWeightAll += w;
+          totalEarnedRaw += frac * w;
+          if (st.done) {
+            done++;
+            doneAll++;
+          }
+          if (it.strict) {
+            strictTotal++;
+            strictTotalAll++;
+            if (st.done) {
+              strictDone++;
+              strictDoneAll++;
+            }
+          }
+        });
+
+        return {
+          name: gName,
+          done,
+          total: items.length,
+          strictDone,
+          strictTotal,
+          strictLeft: Math.max(0, strictTotal - strictDone),
+          weightEarned: Math.round(weightEarnedRaw * 10) / 10,
+          weightTotal
+        };
+      });
+
+      const totalCount = (D.CHECKLIST_100 || []).length;
+      const remainingTotal = Math.max(0, totalCount - doneAll);
+      const remainingStrict = Math.max(0, strictTotalAll - strictDoneAll);
+      const remainingMargin = Math.max(0, remainingTotal - remainingStrict);
+      const remainingWeightPct = remainingTotal === 0
+        ? 0
+        : Math.max(0, Math.round((totalWeightAll - totalEarnedRaw) * 10) / 10);
+
+      return {
+        remainingTotal,
+        remainingStrict,
+        remainingMargin,
+        remainingWeightPct,
+        groups
+      };
+    }
+
+    function computeNextBestActions(m) {
+      const unified = buildUnifiedItems(m);
+      const pendingAll = unified.filter(it => !it.done && !it.hideOnMap && it.tab !== 'achievements' && it.tab !== 'custom_pin');
+      const nightPending = pendingAll.filter(it => isItemNight(it));
+      const statBoostEggs = unified.filter(it => it.id.startsWith('egg.') && (it.cat || '').includes('Mejoras Permanentes') && !it.done);
+      const shirleyPending = statBoostEggs.find(it => it.id === 'egg.shirley_rum') || null;
+      const actions = [];
+
+      // 1. Mejoras Permanentes y Perdibles de Cap. 1
+      if (statBoostEggs.length > 0) {
+        if (shirleyPending) {
+          actions.push({
+            id: 'nba.stat_missable',
+            tag: '⚠️ Perdible Cap. 1 + Atributo',
+            title: `Recoge el Ron de Shirley (Cap. 1) + ${statBoostEggs.length} mejoras permanentes`,
+            rationale: 'El Ron de Shirley solo aparece en el Cap. 1 y da Concentración permanente. Completa después las demás mejoras de Salud y Resistencia para facilitar todo el 100%.',
+            remainingText: `${statBoostEggs.length} mejoras pend.`,
+            score: 120,
+            tab: 'easter_eggs',
+            focusId: 'egg.shirley_rum',
+            copilotMode: 'stats'
+          });
+        } else {
+          actions.push({
+            id: 'nba.stat_missable',
+            tag: '⚡ Mejora permanente',
+            title: 'Completa las mejoras permanentes de Salud, Resistencia y Concentración',
+            rationale: 'Subir atributos permanentes antes de los atracos y desafíos duros reduce muertes y acelera carreras, tiroteos y nado.',
+            remainingText: `${statBoostEggs.length} mejoras pend.`,
+            score: 89 + Math.min(4, statBoostEggs.length),
+            tab: 'easter_eggs',
+            focusId: statBoostEggs[0].id,
+            copilotMode: 'stats'
+          });
+        }
+      }
+
+      // 2. Buceo Sinergia (Kenton 5/7 + 33 Submarinos + Arpón nocturno)
+      const kentonLeft = Math.max(0, 5 - m.kentonSetsDone);
+      const uwLeft = Math.max(0, 33 - m.underwaterCount);
+      const harpoonPending = !unified.some(it => it.id === 'dive.harpoon' && it.done);
+      if (kentonLeft > 0 || uwLeft > 0 || harpoonPending) {
+        const firstDive = pendingAll.find(it => it.tab === 'diving' && (it.id === 'dive.harpoon' || it.id.startsWith('kenton.')));
+        actions.push({
+          id: 'nba.diving_synergy',
+          tag: 'Sinergia x3 · 100% Estricto',
+          title: `Buceo Sinergia: Kenton (${m.kentonSetsDone}/5) + ${uwLeft} Submarinos${harpoonPending ? ' + Arpón nocturno' : ''}`,
+          rationale: 'Cada pecio de Kenton suma progreso de descubrimientos submarinos (33/33 estricto) y reliquias de alto valor. Recoge primero el Arpón (02:00–04:00) contra tiburones.',
+          remainingText: `${kentonLeft} pecios · ${uwLeft} sub.${harpoonPending ? ' · Arpón' : ''}`,
+          score: 94 + (uwLeft > 0 && kentonLeft > 0 ? 3 : 0),
+          tab: 'diving',
+          focusId: firstDive ? firstDive.id : 'dive.gear',
+          copilotMode: harpoonPending && kentonLeft === 0 && uwLeft === 0 ? 'night' : 'route'
+        });
+      }
+
+      // 3. Caza Sinergia (Bret 15 listas con Jason + 100 Animales + Snapmatic)
+      const bretLeft = Math.max(0, 15 - m.bretDone);
+      const animLeft = Math.max(0, 100 - m.animalsCount);
+      if (bretLeft > 0 || animLeft > 0) {
+        const firstHunt = pendingAll.find(it => it.tab === 'hunting');
+        actions.push({
+          id: 'nba.hunting_synergy',
+          tag: 'Sinergia x2 · Exclusivo Jason',
+          title: `Caza Sinergia (con Jason): Bret ${m.bretDone}/15 + ${animLeft} Animales + Snapmatic`,
+          rationale: 'Cambia a Jason para hacer las 15 listas estrictas de Bret mientras escaneas especies con prismáticos (100/255) y sacas el logro Fair Game con animales únicos.',
+          remainingText: `${bretLeft} listas Bret · ${animLeft} animales`,
+          score: 90 + (bretLeft > 0 ? 2 : 0),
+          tab: 'hunting',
+          fold: 'hunting.decks',
+          focusId: firstHunt ? firstHunt.id : '',
+          copilotMode: 'hunting'
+        });
+      }
+
+      // 4. Tanda de Precisión (42 Oros Galerías de Tiro + 42 Drones Top Fun)
+      const goldsLeft = Math.max(0, 42 - m.rangeGoldsDone);
+      const dronesLeft = Math.max(0, 42 - m.dronesDone);
+      if (goldsLeft > 0 || dronesLeft > 0) {
+        const firstRd = pendingAll.find(it => it.tab === 'ranges_drones');
+        actions.push({
+          id: 'nba.precision',
+          tag: '100% Estricto · 2 Logros',
+          title: `Tanda de Precisión: Galerías de Tiro (${m.rangeGoldsDone}/42) + Drones (${m.dronesDone}/42)`,
+          rationale: 'Ambos requisitos tienen 0 margen para el 100% oficial y desbloquean The Shootist (40G) y Top Fun (15G). Compra primero el pase de 5 $ en cada galería.',
+          remainingText: `${goldsLeft} oros · ${dronesLeft} drones`,
+          score: 86 + (goldsLeft > 0 && dronesLeft > 0 ? 2 : 0),
+          tab: 'ranges_drones',
+          fold: goldsLeft > 0 ? 'rd.ranges' : 'rd.drones',
+          focusId: firstRd ? firstRd.id : '',
+          copilotMode: 'route'
+        });
+      }
+
+      // 5. Limpieza Bancos/Cámaras/Bandas (8 Cámaras + 22 Bancos + 7 Payday + 39 Bandas)
+      const vaultsLeft = Math.max(0, 8 - m.vaultsDone);
+      const banksLeft = Math.max(0, 22 - m.banksDone);
+      const loansLeft = Math.max(0, 7 - m.loansDone);
+      const gangsLeft = Math.max(0, 39 - m.gangEffective);
+      if (vaultsLeft > 0 || banksLeft > 0 || loansLeft > 0 || gangsLeft > 0) {
+        const goRob = (vaultsLeft + banksLeft + loansLeft) > 0;
+        const firstCrime = pendingAll.find(it => (goRob ? it.tab === 'robberies' : it.tab === 'gangs'));
+        actions.push({
+          id: 'nba.heists_gangs',
+          tag: '100% Estricto + Dinero',
+          title: 'Limpieza Táctica: 8 Cámaras + 22 Bancos + 7 Payday + 39 Bandas',
+          rationale: 'Los 4 bloques son 100% estrictos y además generan dinero para garajes, lavan 250k $ en billetes marcados y suman relojes de lujo/armas clave.',
+          remainingText: `${vaultsLeft} cám. · ${banksLeft} bnc. · ${loansLeft} prést. · ${gangsLeft} bandas`,
+          score: 84 + (vaultsLeft > 0 ? 3 : 0),
+          tab: goRob ? 'robberies' : 'gangs',
+          fold: goRob ? (vaultsLeft > 0 ? 'robberies.vaults' : (banksLeft > 0 ? 'robberies.banks22' : 'robberies.loans')) : '',
+          focusId: firstCrime ? firstCrime.id : '',
+          copilotMode: 'money'
+        });
+      }
+
+      // 6. Cadena Lista de Randy (20 coches -> Delivery Day + 200k $ Perista)
+      const randyLeft = Math.max(0, m.randyTotal - m.randyDone);
+      const fencedCur = (m.c100Map && m.c100Map['c100.vehicles_fenced']?.cur) || 0;
+      const fencedLeft = Math.max(0, 200000 - fencedCur);
+      if (randyLeft > 0 || fencedLeft > 0) {
+        const firstRandy = pendingAll.find(it => it.tab === 'randy');
+        actions.push({
+          id: 'nba.randy_chain',
+          tag: 'Sinergia x2 · Delivery Day',
+          title: `Cadena Lista de Randy (${m.randyDone}/${m.randyTotal}) → Delivery Day + 200k $ Perista`,
+          rationale: 'Cada coche de Randy en estado impecable paga hasta +10.000 $ extra, llena el requisito estricto de 200.000 $ en peristas y desbloquea Delivery Day + garaje.',
+          remainingText: `${randyLeft} coches${fencedLeft > 0 ? ` · ${fencedLeft.toLocaleString('es-ES')} $` : ''}`,
+          score: 82 + (randyLeft > 0 && randyLeft <= 6 ? 6 : 0),
+          tab: 'randy',
+          focusId: firstRandy ? firstRandy.id : '',
+          copilotMode: 'randy'
+        });
+      }
+
+      // 7. Turno Nocturno Consolidado
+      if (nightPending.length > 0) {
+        const firstNight = nightPending[0];
+        actions.push({
+          id: 'nba.night_shift',
+          tag: '🌙 Ventana 22:00–04:00',
+          title: `Turno Nocturno Consolidado (${nightPending.length} objetivos nocturnos)`,
+          rationale: 'Encadena los eventos, spawns y secretos exclusivos de noche en una sola ventana horaria sin esperar ciclos día/noche.',
+          remainingText: `${nightPending.length} nocturnos`,
+          score: 79 + Math.min(8, nightPending.length),
+          tab: firstNight.tab || 'resumen',
+          focusId: canFocusItemOnMap(firstNight) ? firstNight.id : '',
+          copilotMode: 'night',
+          nightCount: nightPending.length
+        });
+      }
+
+      // 8. Macro-Región más densa de Leonida
+      let bestMacro = null;
+      LEONIDA_MACRO_REGIONS.forEach(mr => {
+        const zSet = MACRO_REGION_ZONE_SETS.get(mr.id);
+        const items = pendingAll.filter(it => zSet.has(it.zone));
+        if (!items.length) return;
+        const strictPend = items.filter(it => isItemStrict100(it)).length;
+        if (!bestMacro || items.length > bestMacro.pending || (items.length === bestMacro.pending && strictPend > bestMacro.strictPend)) {
+          bestMacro = { id: mr.id, label: mr.label, pending: items.length, strictPend };
+        }
+      });
+      if (bestMacro) {
+        actions.push({
+          id: 'nba.dense_macro',
+          tag: '🗺️ Macro-Región Densa',
+          title: `Barrido por zona: ${bestMacro.label}`,
+          rationale: `Es la macro-región con mayor concentración de objetivos pendientes (${bestMacro.pending} totales${bestMacro.strictPend > 0 ? `, ${bestMacro.strictPend} estrictos del 100%` : ''}). Ábrela en Mapa y Zonas para limpiar sin viajes largos.`,
+          remainingText: `${bestMacro.pending} pend.${bestMacro.strictPend > 0 ? ` · 🎯 ${bestMacro.strictPend}` : ''}`,
+          score: 76 + Math.min(10, Math.floor(bestMacro.pending / 4)),
+          tab: 'zonas',
+          macroId: bestMacro.id,
+          macroLabel: bestMacro.label,
+          copilotMode: 'route'
+        });
+      }
+
+      actions.sort((a, b) => b.score - a.score);
+      return actions;
+    }
+
+    function estimateItemMinutes(item) {
+      if (!item) return 6;
+      const id = String(item.id || '');
+      if (id.startsWith('range.') || id.startsWith('drone.')) return 12;
+      if (id.startsWith('vault.') || id.startsWith('bank.big_')) return 10;
+      if (id.startsWith('kenton.') || id.startsWith('bret.')) return 10;
+      if (id.startsWith('gang.') || id.startsWith('randy.')) return 9;
+      if (id.startsWith('bank.') || id.startsWith('dive.') || id.startsWith('money.')) return 8;
+      if (id === 'egg.alien' || id === 'egg.hell_circles' || id === 'egg.mushrooms' || id === 'egg.rumba') return 8;
+      if (id.startsWith('veh.')) return 7;
+      if (id.startsWith('loan.') || id.startsWith('snap_animal.') || id.startsWith('wpn.') || id.startsWith('egg.')) return 6;
+      if (id.startsWith('garage.') || id.startsWith('mural.') || id.startsWith('pl.') || id.startsWith('med.') || id.startsWith('style.')) return 5;
+      return 6;
+    }
+
+    function buildSessionPlan(m, mode = sessionPlanMode, durationMin = sessionDurationMin) {
+      const dur = [30, 60, 120].includes(Number(durationMin)) ? Number(durationMin) : 30;
+      const maxStops = dur >= 120 ? 16 : (dur >= 60 ? 10 : 6);
       const all = buildUnifiedItems(m).filter(it => !it.done && !it.hideOnMap && it.tab !== 'achievements' && it.tab !== 'custom_pin');
-      let pool = [];
+
+      const getCoords = (it) => (typeof it.gx === 'number' && typeof it.gy === 'number')
+        ? [it.gx, it.gy]
+        : (resolveItemCoords(it)?.coords || null);
+
+      let primaryPool = [];
+      let secondaryPool = [];
+      let totalPool = 0;
       let subtitle = '';
-      if (mode === 'stats') {
-        pool = all.filter(it => it.id.startsWith('egg.') && (it.cat || '').includes('Mejoras Permanentes'));
-        subtitle = 'Mejoras permanentes de Salud, Resistencia y Concentración aún pendientes.';
+      let regionLabel = '';
+
+      if (mode === 'speed100') {
+        const strictPool = all.filter(it => isItemStrict100(it));
+        const baseStrict = strictPool.length > 0 ? strictPool : all;
+        totalPool = baseStrict.length;
+        const mappableStrict = baseStrict.filter(it => !!getCoords(it));
+        const byMacro = new Map();
+        mappableStrict.forEach(it => {
+          const mr = getMacroRegionForZone(it.zone);
+          const key = mr ? mr.id : '__other__';
+          if (!byMacro.has(key)) byMacro.set(key, []);
+          byMacro.get(key).push(it);
+        });
+        let bestMacroId = null;
+        let bestArr = [];
+        for (const [k, arr] of byMacro.entries()) {
+          if (k === '__other__') continue;
+          if (arr.length > bestArr.length) {
+            bestMacroId = k;
+            bestArr = arr;
+          }
+        }
+        if (bestMacroId) {
+          const mr = getMacroRegionById(bestMacroId);
+          const bestSet = new Set(bestArr.map(x => x.id));
+          primaryPool = bestArr;
+          secondaryPool = baseStrict.filter(x => !bestSet.has(x.id));
+          regionLabel = mr ? mr.label : '';
+          subtitle = `Objetivos 100% estrictos agrupados en ${regionLabel || 'la macro-región más densa'} (${dur} min).`;
+        } else {
+          primaryPool = baseStrict;
+          subtitle = `Ruta prioritaria de requisitos estrictos del 100% (${dur} min).`;
+        }
+      } else if (mode === 'stats') {
+        primaryPool = all.filter(it => it.id.startsWith('egg.') && (it.cat || '').includes('Mejoras Permanentes'));
+        totalPool = primaryPool.length;
+        subtitle = `Mejoras permanentes de Salud, Resistencia y Concentración aún pendientes (${dur} min).`;
       } else if (mode === 'money') {
-        pool = all.filter(it => it.id.startsWith('money.') || it.id.startsWith('vault.') || it.id.startsWith('bank.') || it.id.startsWith('randy.') || it.id.startsWith('kenton.'));
-        subtitle = 'Cámaras acorazadas (hasta 205k $), coches de Randy (30k $+), bancos y tesoros pendientes.';
+        primaryPool = all.filter(it => it.id.startsWith('money.') || it.id.startsWith('vault.') || it.id.startsWith('bank.') || it.id.startsWith('randy.') || it.id.startsWith('kenton.'));
+        totalPool = primaryPool.length;
+        subtitle = `Cámaras acorazadas (hasta 205k $), coches de Randy (30k $+), bancos y tesoros pendientes (${dur} min).`;
       } else if (mode === 'night') {
-        pool = all.filter(it => isItemNight(it));
-        subtitle = 'Eventos, Easter Eggs y spawns exclusivos de 22:00–04:00 AM para aprovechar la noche in-game.';
+        primaryPool = all.filter(it => isItemNight(it));
+        totalPool = primaryPool.length;
+        subtitle = `Eventos, Easter Eggs y spawns exclusivos de 22:00–04:00 AM (${dur} min).`;
       } else if (mode === 'missable') {
-        pool = all.filter(it => isItemMissable(it));
-        subtitle = 'Eventos de 1 solo intento o perdibles de capítulo: haz guardado manual antes de ir.';
+        primaryPool = all.filter(it => isItemMissable(it));
+        totalPool = primaryPool.length;
+        subtitle = `Eventos de 1 solo intento o perdibles de capítulo: haz guardado manual antes de ir (${dur} min).`;
       } else {
-        // quick15: pick the zone with the most mappable pending items and chain 5 closest together!
-        const mappable = all.filter(it => it.zone && it.zone !== 'Todo Leonida (Múltiples Zonas)' && resolveItemCoords(it));
+        // quick15: pick the zone with the most mappable pending items and build a closed micro-route
+        const mappable = all.filter(it => it.zone && it.zone !== 'Todo Leonida (Múltiples Zonas)' && getCoords(it));
         const byZone = new Map();
         mappable.forEach(it => {
           if (!byZone.has(it.zone)) byZone.set(it.zone, []);
@@ -8073,35 +9431,132 @@ window.GTAVI_DATA.PLAYLISTS = [
         for (const [z, arr] of byZone.entries()) {
           if (arr.length > bestArr.length) { bestZone = z; bestArr = arr; }
         }
-        pool = bestArr;
-        subtitle = bestZone ? `5 objetivos pendientes agrupados en ${bestZone} para limpiar rápido sin perder tiempo conduciendo.` : '¡No quedan objetivos pendientes agrupados!';
-      }
-
-      // Order mappable pool by nearest-neighbor starting from first item for an efficient real route
-      const ordered = [];
-      const rem = pool.slice();
-      if (rem.length > 0) {
-        ordered.push(rem.shift());
-        while (ordered.length < 5 && rem.length > 0) {
-          const prev = ordered[ordered.length - 1];
-          const pCoords = (typeof prev.gx === 'number') ? [prev.gx, prev.gy] : resolveItemCoords(prev)?.coords;
-          if (!pCoords) { ordered.push(rem.shift()); continue; }
-          let bestI = 0, bestD = Infinity;
-          for (let i = 0; i < rem.length; i++) {
-            const c = (typeof rem[i].gx === 'number') ? [rem[i].gx, rem[i].gy] : resolveItemCoords(rem[i])?.coords;
-            const d = c ? Math.hypot(c[0] - pCoords[0], c[1] - pCoords[1]) : 99999;
-            if (d < bestD) { bestD = d; bestI = i; }
+        if (bestZone) {
+          const mr = getMacroRegionForZone(bestZone);
+          const bestSet = new Set(bestArr.map(x => x.id));
+          primaryPool = bestArr;
+          if (mr) {
+            const zSet = MACRO_REGION_ZONE_SETS.get(mr.id);
+            secondaryPool = mappable.filter(x => !bestSet.has(x.id) && zSet.has(x.zone));
           }
-          ordered.push(rem.splice(bestI, 1)[0]);
+          totalPool = primaryPool.length + secondaryPool.length;
+          regionLabel = bestZone.replace('Vice City — ', 'VC · ').split('/')[0].trim();
+          subtitle = `Micro-ruta en ${bestZone} para limpiar rápido sin viajes largos (${dur} min).`;
+        } else {
+          primaryPool = all.slice();
+          totalPool = primaryPool.length;
+          subtitle = '¡No quedan objetivos pendientes agrupados!';
         }
       }
-      return { stops: ordered, totalPool: pool.length, subtitle };
+
+      const ordered = [];
+      let estMinutes = 0;
+
+      const appendNearestFrom = (sourceArr) => {
+        const rem = sourceArr.slice();
+        if (rem.length === 0) return;
+        if (ordered.length === 0) {
+          let cx = 0, cy = 0, cnt = 0;
+          rem.forEach(it => {
+            const c = getCoords(it);
+            if (c) { cx += c[0]; cy += c[1]; cnt++; }
+          });
+          let startIdx = 0;
+          if (cnt > 0) {
+            cx /= cnt; cy /= cnt;
+            let bestStartD = Infinity;
+            for (let i = 0; i < rem.length; i++) {
+              const c = getCoords(rem[i]);
+              const d = c ? Math.hypot(c[0] - cx, c[1] - cy) : 999999;
+              if (d < bestStartD) { bestStartD = d; startIdx = i; }
+            }
+          }
+          const first = rem.splice(startIdx, 1)[0];
+          const firstMin = estimateItemMinutes(first);
+          ordered.push({ ...first, estMin: firstMin });
+          estMinutes += firstMin;
+        }
+        while (ordered.length < maxStops && rem.length > 0) {
+          const prev = ordered[ordered.length - 1];
+          const pCoords = getCoords(prev);
+          let bestI = 0, bestD = Infinity;
+          if (pCoords) {
+            for (let i = 0; i < rem.length; i++) {
+              const c = getCoords(rem[i]);
+              const d = c ? Math.hypot(c[0] - pCoords[0], c[1] - pCoords[1]) : 999999;
+              if (d < bestD) { bestD = d; bestI = i; }
+            }
+          }
+          const cand = rem[bestI];
+          const candMin = estimateItemMinutes(cand);
+          if (estMinutes + candMin > dur) {
+            let fitIdx = -1, fitD = Infinity;
+            for (let i = 0; i < rem.length; i++) {
+              const mItem = estimateItemMinutes(rem[i]);
+              if (estMinutes + mItem <= dur) {
+                const c = getCoords(rem[i]);
+                const d = (pCoords && c) ? Math.hypot(c[0] - pCoords[0], c[1] - pCoords[1]) : 999999;
+                if (d < fitD) { fitD = d; fitIdx = i; }
+              }
+            }
+            if (fitIdx === -1) break;
+            const fitPick = rem.splice(fitIdx, 1)[0];
+            const fitMin = estimateItemMinutes(fitPick);
+            ordered.push({ ...fitPick, estMin: fitMin });
+            estMinutes += fitMin;
+          } else {
+            rem.splice(bestI, 1);
+            ordered.push({ ...cand, estMin: candMin });
+            estMinutes += candMin;
+          }
+        }
+      };
+
+      appendNearestFrom(primaryPool);
+      if (ordered.length < maxStops && estMinutes < dur && secondaryPool.length > 0) {
+        appendNearestFrom(secondaryPool);
+      }
+
+      if (!regionLabel && ordered.length > 0) {
+        const counts = new Map();
+        ordered.forEach(st => {
+          const mr = getMacroRegionForZone(st.zone);
+          if (mr) counts.set(mr.label, (counts.get(mr.label) || 0) + 1);
+        });
+        let topLbl = '', topCnt = 0;
+        for (const [lbl, cnt] of counts.entries()) {
+          if (cnt > topCnt) { topLbl = lbl; topCnt = cnt; }
+        }
+        if (topCnt >= 2 || (ordered.length === 1 && topCnt === 1)) {
+          regionLabel = topLbl;
+        }
+      }
+
+      const nightCount = ordered.filter(st => isItemNight(st)).length;
+      const strictCount = ordered.filter(st => isItemStrict100(st)).length;
+
+      return {
+        stops: ordered,
+        totalPool,
+        subtitle,
+        estMinutes,
+        durationMin: dur,
+        nightCount,
+        strictCount,
+        regionLabel
+      };
     }
 
     function renderResumen(m) {
       const randyLeft = Math.max(0, m.randyTotal - m.randyDone);
       const animalsLeft = Math.max(0, 100 - m.animalsCount);
-      const plan = buildSessionPlan(m, sessionPlanMode);
+      const plan = buildSessionPlan(m, sessionPlanMode, sessionDurationMin);
+      const bd = compute100Breakdown(m);
+      const nextActions = computeNextBestActions(m);
+      const nightPendingCount = buildUnifiedItems(m).filter(it => !it.done && !it.hideOnMap && it.tab !== 'achievements' && it.tab !== 'custom_pin' && isItemNight(it)).length;
+      const topAction = nextActions[0] || null;
+      const runnerActions = nextActions.slice(1, 3);
+
       const cards = [
         { tab: 'checklist100', title: '100% Oficial (35 req.)', val: `${m.c100Completed} / ${m.c100Total}`, cur: m.c100Completed, max: m.c100Total, note: `Estimado: ${m.estPct}% · "A Long Road" (100G)` },
         { tab: 'randy', title: 'Lista de Randy', val: `${m.randyDone} / ${m.randyTotal}`, cur: m.randyDone, max: m.randyTotal, note: randyLeft === 0 ? '¡Lista completada! (Delivery Day)' : `${randyLeft} restante${randyLeft === 1 ? '' : 's'} (todos detallados)` },
@@ -8142,15 +9597,114 @@ window.GTAVI_DATA.PLAYLISTS = [
         ? 'Partida nueva sin spoilers · Marca tus avances en cada sección: los logros vinculados se desbloquean solos y todo se guarda localmente.'
         : `Checklist 100%: ${m.c100Completed}/${m.c100Total} bloques (est. ${m.estPct}%) · Logros: ${m.achDone}/55 (${m.achG}G) · Easter Eggs: ${m.eggsDone}/${m.eggsTotal}.`;
 
+      const heroBreakdownStrip = bd.remainingTotal === 0
+        ? `<div class="hero-breakdown-strip"><span>🏆 <strong>35/35 bloques del 100% completados</strong> · 0 pendientes · Estimado 100%</span></div>`
+        : `<div class="hero-breakdown-strip">
+            <span>📊 Faltan <strong>${bd.remainingTotal}</strong> bloques (🎯 <strong>${bd.remainingStrict}</strong> estrictos · ${bd.remainingMargin} con margen)</span>
+            <span>· ~<strong>${bd.remainingWeightPct}%</strong> restante</span>
+            <span class="text-slate-300">${bd.groups.map(g => `${g.name.split(' ')[0]} ${g.done}/${g.total}`).join(' · ')}</span>
+          </div>`;
+
+      const nextBestStepHtml = !topAction ? `
+        <section id="nextBestStepCard" class="next-best-card is-complete">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="pill pill-done">✓ 100% Táctico Alcanzado</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--success)]">🏆 ¡Todas las sinergias y bloques principales completados!</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">No quedan objetivos pendientes en las rutas prioritarias de Leonida. Revisa Logros o Mapa HD si buscas coleccionismo libre.</p>
+            </div>
+            <button type="button" data-jump-tab="achievements" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              🏅 Ver Logros →
+            </button>
+          </div>
+        </section>
+      ` : `
+        <section id="nextBestStepCard" class="next-best-card">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="pill pill-accent font-semibold">${esc(topAction.tag)}</span>
+                <span class="pill pill-muted font-mono">🎯 Siguiente Mejor Acción (#1)</span>
+                <span class="pill pill-warn font-mono">${esc(topAction.remainingText)}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)]">${esc(topAction.title)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(topAction.rationale)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${topAction.macroId ? `
+                <button type="button" data-jump-macro="${esc(topAction.macroId)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  Abrir bloque →
+                </button>
+              ` : `
+                <button type="button" data-jump-tab="${esc(topAction.tab)}"${topAction.fold ? ` data-jump-fold="${esc(topAction.fold)}"` : ''}${topAction.focusId ? ` data-jump-focus="${esc(topAction.focusId)}"` : ''}
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  Abrir bloque →
+                </button>
+              `}
+              <button type="button" data-open-copilot="${esc(topAction.copilotMode || 'route')}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
+                🎯 Copiloto
+              </button>
+              ${topAction.macroId ? `
+                <button type="button" data-jump-macro="${esc(topAction.macroId)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+                  🗺️ Mapa
+                </button>
+              ` : (topAction.focusId ? `
+                <button type="button" data-focus-map="${esc(topAction.focusId)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+                  🗺️ Mapa
+                </button>
+              ` : '')}
+            </div>
+          </div>
+          ${(runnerActions.length > 0 || nightPendingCount > 0) ? `
+            <div class="next-best-runners">
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">También recomendado:</span>
+              ${runnerActions.map(ra => ra.macroId ? `
+                <button type="button" data-jump-macro="${esc(ra.macroId)}" class="next-best-chip">
+                  <span>${esc(ra.title)}</span>
+                  <span class="font-mono text-[10px] text-[var(--muted-foreground)]">· ${esc(ra.remainingText)}</span>
+                </button>
+              ` : `
+                <button type="button" data-jump-tab="${esc(ra.tab)}"${ra.fold ? ` data-jump-fold="${esc(ra.fold)}"` : ''}${ra.focusId ? ` data-jump-focus="${esc(ra.focusId)}"` : ''} class="next-best-chip">
+                  <span>${esc(ra.title)}</span>
+                  <span class="font-mono text-[10px] text-[var(--muted-foreground)]">· ${esc(ra.remainingText)}</span>
+                </button>
+              `).join('')}
+              ${nightPendingCount > 0 ? `
+                <button type="button" data-activate-night="1" class="next-best-chip next-best-night-chip" title="Filtrar los objetivos nocturnos pendientes (22:00–04:00)">
+                  🌙 Turno nocturno (${nightPendingCount})
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </section>
+      `;
+
       const plannerBody = `
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               ${[
+                { min: 30, label: '⏱️ 30 min' },
+                { min: 60, label: '⏱️ 1 hora' },
+                { min: 120, label: '⏱️ 2 horas' }
+              ].map(d => `
+                <button type="button" data-session-duration="${d.min}" class="filter-chip ${sessionDurationMin === d.min ? 'is-on' : ''}">
+                  ${d.label}
+                </button>
+              `).join('')}
+              <span class="text-[var(--muted-foreground)] text-xs px-0.5">|</span>
+              ${[
+                { id: 'speed100', label: '🏆 Ruta 100%' },
                 { id: 'stats', label: '⭐ Subir atributos ya' },
                 { id: 'money', label: '💰 Dinero rápido' },
                 { id: 'night', label: '🌙 Turno Noche (22:00–04:00)' },
-                { id: 'quick15', label: '⚡ Sesión rápida 15 min' },
+                { id: 'quick15', label: '⚡ Zona más densa' },
                 { id: 'missable', label: '⚠️ Perdibles prioritarios' }
               ].map(p => `
                 <button type="button" data-plan-mode="${p.id}" class="filter-chip ${sessionPlanMode === p.id ? 'is-on' : ''}">
@@ -8171,19 +9725,31 @@ window.GTAVI_DATA.PLAYLISTS = [
               </div>
             ` : ''}
           </div>
+          <div class="session-metrics-bar">
+            <span>~${plan.estMinutes} min / ${plan.durationMin} min · ${plan.stops.length} paradas${plan.strictCount ? ` · 🎯 ${plan.strictCount} estrictas` : ''}${plan.nightCount ? ` · 🌙 ${plan.nightCount} noche` : ''}${plan.regionLabel ? ` · 📍 ${esc(plan.regionLabel)}` : ''}</span>
+          </div>
           ${plan.stops.length === 0 ? `
             <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--success)] font-medium">
               ✓ ¡Objetivo completado! No tienes nada pendiente en este bloque. Prueba otra categoría arriba.
             </div>
           ` : `
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-2">
+            <div class="session-stops-grid">
               ${plan.stops.map((st, idx) => {
                 const vid = resolveItemVideo(st);
+                const isStrict = isItemStrict100(st);
+                const isNight = isItemNight(st);
+                const canCheck = !st.isMulti;
                 return `
-                  <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex flex-col justify-between gap-2">
+                  <div class="session-stop-card ${isNight ? 'is-night' : (isStrict ? 'is-strict' : '')}">
                     <div class="space-y-1">
                       <div class="flex items-center justify-between gap-1">
-                        <span class="pill pill-accent font-mono">#${idx + 1}</span>
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          ${canCheck ? `<input type="checkbox" class="w-3.5 h-3.5 shrink-0 rounded cursor-pointer" data-toggle-id="${esc(st.id)}" ${st.isCustom ? 'data-is-custom="1"' : ''} ${st.done ? 'checked' : ''} title="Marcar completado" />` : ''}
+                          <span class="pill pill-accent font-mono">#${idx + 1}</span>
+                          <span class="text-[10px] font-mono text-[var(--muted-foreground)]">~${st.estMin}m</span>
+                          ${isStrict ? '<span title="100% Estricto" class="text-[11px]">🎯</span>' : ''}
+                          ${isNight ? '<span title="Nocturno (22:00–04:00)" class="text-[11px]">🌙</span>' : ''}
+                        </div>
                         <span class="text-[10px] text-[var(--muted-foreground)] truncate">${esc((st.zone || '').replace('Vice City — ', 'VC · '))}</span>
                       </div>
                       <div class="text-xs font-bold leading-snug">${esc(st.title)}</div>
@@ -8292,6 +9858,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
 
             ${progressBar(userState.officialPct, 100, '--primary')}
+            ${heroBreakdownStrip}
 
             <div class="pt-1 flex flex-wrap items-center gap-1.5">
               <button type="button" data-jump-tab="zonas" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">🗺️ Mapa HD</button>
@@ -8301,6 +9868,8 @@ window.GTAVI_DATA.PLAYLISTS = [
             </div>
           </div>
         </section>
+
+        ${nextBestStepHtml}
 
         <!-- MetaForge-Style Visual Bento Hub with Live Progress -->
         <section id="resumenBentoHub" class="space-y-2.5 sm:space-y-3">
@@ -8357,7 +9926,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
         </section>
 
-        ${renderFold('resumen.planner', '⚡ Planificador "¿Qué hago ahora?"', `${plan.stops.length} paradas`, plannerBody, {
+        ${renderFold('resumen.planner', '⚡ Planificador "¿Qué hago ahora?"', `${plan.stops.length} paradas · ~${plan.estMinutes} min`, plannerBody, {
           defaultOpen: true,
           subtitle: plan.subtitle
         })}
@@ -9364,6 +10933,21 @@ window.GTAVI_DATA.PLAYLISTS = [
         MF_PIN_ZONE_IDX[i] = bestIdx;
       }
     }
+    function getActiveZoneIdxSet() {
+      if (zoneFilter !== 'ALL') {
+        return MF_ZONE_TO_IDX.has(zoneFilter) ? new Set([MF_ZONE_TO_IDX.get(zoneFilter)]) : null;
+      }
+      if (macroRegionFilter !== 'ALL') {
+        const mr = getMacroRegionById(macroRegionFilter);
+        if (!mr) return null;
+        const s = new Set();
+        mr.zones.forEach(z => {
+          if (MF_ZONE_TO_IDX.has(z)) s.add(MF_ZONE_TO_IDX.get(z));
+        });
+        return s.size > 0 ? s : null;
+      }
+      return null;
+    }
 
     const MF_PANEL_CAT_SUB_SHORTS = {
       randy: ['randy-vehicle', 'moses-vehicle', 'wymans-car'],
@@ -9639,8 +11223,11 @@ window.GTAVI_DATA.PLAYLISTS = [
       safeSet('gtavi_panel_map_engine', 'synced_hd');
       mapCatFilter = 'ALL';
       zoneFilter = 'ALL';
+      macroRegionFilter = 'ALL';
       nightOnly = false;
       missableOnly = false;
+      strict100Only = false;
+      statBoostOnly = false;
       clearSearchInputs();
       const achDone = isAchEffectivelyDone(achId);
       if (statusFilter === 'noted' || (statusFilter === 'pending' && achDone) || (statusFilter === 'done' && !achDone)) {
@@ -9748,7 +11335,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 
     function getEffectiveMfSubSet() {
       if (!MF_DATA) return MF_EMPTY_SET;
-      if (nightOnly || missableOnly || statusFilter === 'noted') return MF_EMPTY_SET;
+      if (nightOnly || missableOnly || strict100Only || statBoostOnly || statusFilter === 'noted') return MF_EMPTY_SET;
       if (mapCatFilter === 'ALL') return mfActiveSubs;
       if (mfActivePreset === 'only_panel' || mapCatFilter === 'custom_pin') return MF_EMPTY_SET;
       if (!MF_CAT_SUB_CACHE.has(mapCatFilter)) {
@@ -9775,13 +11362,13 @@ window.GTAVI_DATA.PLAYLISTS = [
         const pIdx = MF_PIN_BY_HEX.get(hex);
         if (pIdx !== undefined && MF_PINS[pIdx]) {
           const pin = MF_PINS[pIdx];
-          const tzIdx = (zoneFilter !== 'ALL' && MF_ZONE_TO_IDX.has(zoneFilter)) ? MF_ZONE_TO_IDX.get(zoneFilter) : -1;
-          const achModeActive = mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && statusFilter !== 'noted';
+          const targetZoneIdxSet = getActiveZoneIdxSet();
+          const achModeActive = mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted';
           if (achModeActive && ACH_EXACT_HEX_SET.has(hex)) {
             const entries = ACH_BY_MF_HEX.get(hex) || [];
             const achDone = areAllLinkedAchsDone(entries);
             const isSpotlight = Boolean(hdActiveAchievementId && entries.some(e => e.achId === hdActiveAchievementId));
-            keep = (tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
+            keep = (!targetZoneIdxSet || targetZoneIdxSet.has(MF_PIN_ZONE_IDX[pIdx]))
               && (isSpotlight || (!(statusFilter === 'pending' && achDone) && !(statusFilter === 'done' && !achDone)));
           } else {
             const effSubs = getEffectiveMfSubSet();
@@ -9789,7 +11376,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             const inSpot = Boolean(actT && (actT.pinHex === hex || (actT.extraHexes && actT.extraHexes.includes(hex))));
             const done = isMfPinDone(hex);
             keep = (effSubs.has(pin[3]) || inSpot)
-              && (inSpot || tzIdx === -1 || MF_PIN_ZONE_IDX[pIdx] === tzIdx)
+              && (inSpot || !targetZoneIdxSet || targetZoneIdxSet.has(MF_PIN_ZONE_IDX[pIdx]))
               && (inSpot || (!(statusFilter === 'pending' && done) && !(statusFilter === 'done' && !done)));
           }
         }
@@ -9798,9 +11385,11 @@ window.GTAVI_DATA.PLAYLISTS = [
         const item = hdPinsData.find(p => p.id === hdSelectedPinId);
         if (item) {
           keep = (mapCatFilter === 'ALL' || item.tab === mapCatFilter)
-            && (zoneFilter === 'ALL' || item.zone === zoneFilter)
+            && matchesZoneAndMacroFilter(item.zone)
             && (!nightOnly || isItemNight(item))
             && (!missableOnly || isItemMissable(item))
+            && (!strict100Only || isItemStrict100(item))
+            && (!statBoostOnly || isItemStatBoost(item))
             && !(statusFilter === 'pending' && item.done)
             && !(statusFilter === 'done' && !item.done)
             && !(statusFilter === 'noted' && !(getNote(item.id) || '').trim());
@@ -10831,7 +12420,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       }
 
       // Filter & draw synced pins + 60 FPS MetaForge Canvas + optional Auto-Route
-      const achModeActive = Boolean(MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && statusFilter !== 'noted');
+      const achModeActive = Boolean(MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
       const achMetrics = (achModeActive || hdActiveAchievementId || ACH_BY_PANEL_ID.size > 0 || ACH_BY_MF_HEX.size > 0) ? computeMetrics() : null;
       const activeAchTarget = (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
       const activeAchSpotlightHexes = new Set();
@@ -10849,9 +12438,11 @@ window.GTAVI_DATA.PLAYLISTS = [
       if (hdShowCorePins && !achModeActive) {
         for (const item of hdPinsData) {
           if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
-          if (zoneFilter !== 'ALL' && item.zone !== zoneFilter) continue;
+          if (!matchesZoneAndMacroFilter(item.zone)) continue;
           if (nightOnly && !isItemNight(item)) continue;
           if (missableOnly && !isItemMissable(item)) continue;
+          if (strict100Only && !isItemStrict100(item)) continue;
+          if (statBoostOnly && !isItemStatBoost(item)) continue;
           totalMatching++;
           if (item.done) doneMatching++;
           else matchingPending.push(item);
@@ -10874,7 +12465,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       let mfDoneMatching = 0;
       const mfVisiblePending = [];
       const effMfSubs = getEffectiveMfSubSet();
-      const targetZoneIdx = (zoneFilter !== 'ALL' && MF_ZONE_TO_IDX.has(zoneFilter)) ? MF_ZONE_TO_IDX.get(zoneFilter) : -1;
+      const targetZoneIdxSet = getActiveZoneIdxSet();
 
       if (canvas) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -11023,7 +12614,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 const pIdx = rec.pIdx;
                 const pin = MF_PINS[pIdx];
                 if (!pin) continue;
-                if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[pIdx] !== targetZoneIdx) continue;
+                if (targetZoneIdxSet && !targetZoneIdxSet.has(MF_PIN_ZONE_IDX[pIdx])) continue;
                 const done = areAllLinkedAchsDone(rec.entries, achMetrics);
                 const isSpotlightPin = Boolean(hdActiveAchievementId && rec.entries.some(e => e.achId === hdActiveAchievementId));
                 mfTotalMatching++;
@@ -11060,7 +12651,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 const inEffSub = effMfSubs.has(subIdx);
                 const inSpotlightExtra = activeAchSpotlightHexes.has(hex);
                 if (!inEffSub && !inSpotlightExtra) continue;
-                if (targetZoneIdx !== -1 && MF_PIN_ZONE_IDX[i] !== targetZoneIdx && !inSpotlightExtra) continue;
+                if (targetZoneIdxSet && !targetZoneIdxSet.has(MF_PIN_ZONE_IDX[i]) && !inSpotlightExtra) continue;
                 const linkedPanelId = MF_TO_PANEL[hex];
                 if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
 
@@ -11268,8 +12859,14 @@ window.GTAVI_DATA.PLAYLISTS = [
           : '';
         const fTags = [];
         if (zoneFilter !== 'ALL') fTags.push('📍 ' + zoneFilter.replace('Vice City — ', 'VC · ').split('/')[0].trim());
+        else if (macroRegionFilter !== 'ALL') {
+          const mr = getMacroRegionById(macroRegionFilter);
+          if (mr) fTags.push('🗾 ' + mr.label);
+        }
         if (nightOnly) fTags.push('🌙 Noche');
         if (missableOnly) fTags.push('⚠️ Perd.');
+        if (strict100Only) fTags.push('🎯 100%');
+        if (statBoostOnly) fTags.push('⚡ Mejoras');
         if (statusFilter === 'noted') fTags.push('📝 Notas');
         else if (statusFilter === 'done') fTags.push('✓ Hechos');
         const filterTxt = fTags.length ? ` · ${fTags.join(' · ')}` : '';
@@ -11653,6 +13250,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               realMapEngine = 'synced_hd';
               mapCatFilter = 'ALL';
               zoneFilter = 'ALL';
+              macroRegionFilter = 'ALL';
               hdCam.cx = target.gx; hdCam.cy = target.gy; hdCam.z = 3.25;
               hdSelectedPinId = target.id;
               render();
@@ -11724,6 +13322,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           safeSet('gtavi_panel_map_engine', 'synced_hd');
           mapCatFilter = 'ALL';
           zoneFilter = 'ALL';
+          macroRegionFilter = 'ALL';
           clearSearchInputs();
           if (!mfActiveSubs.has(p[3])) {
             mfActiveSubs.add(p[3]);
@@ -11745,6 +13344,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       safeSet('gtavi_panel_map_engine', 'synced_hd');
       mapCatFilter = 'ALL';
       zoneFilter = 'ALL';
+      macroRegionFilter = 'ALL';
       clearSearchInputs();
       refreshHdPinsData();
       const lookupId = itemId && itemId.startsWith('bank.big_') ? ('vault.' + itemId.slice(9)) : itemId;
@@ -11881,25 +13481,51 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderZonasPlanner(m) {
       const all = buildUnifiedItems(m);
       const selectedZone = zoneFilter !== 'ALL' ? zoneFilter : null;
+      const selectedMacro = !selectedZone && macroRegionFilter !== 'ALL' ? getMacroRegionById(macroRegionFilter) : null;
 
       // Apply category filter for checklist & zone counts
       const catFilteredAll = mapCatFilter === 'ALL'
         ? all
         : all.filter(i => i.tab === mapCatFilter);
 
+      const macroCounts = LEONIDA_MACRO_REGIONS.map(mr => {
+        const zSet = MACRO_REGION_ZONE_SETS.get(mr.id);
+        const items = catFilteredAll.filter(i => zSet.has(i.zone));
+        const pendItems = items.filter(i => !i.done);
+        const pend = pendItems.length;
+        const strictPend = pendItems.filter(i => isItemStrict100(i)).length;
+        const nightPend = pendItems.filter(i => isItemNight(i)).length;
+        const isExactActive = Boolean(selectedMacro && selectedMacro.id === mr.id);
+        const isChildActive = Boolean(!selectedMacro && selectedZone && zSet.has(selectedZone));
+        return {
+          ...mr,
+          total: items.length,
+          pending: pend,
+          done: items.length - pend,
+          strictPend,
+          nightPend,
+          isExactActive,
+          isChildActive
+        };
+      });
+
       const zoneCounts = D.ZONES.map(z => {
         const items = catFilteredAll.filter(i => i.zone === z);
-        const pend = items.filter(i => !i.done).length;
-        return { zone: z, total: items.length, pending: pend, done: items.length - pend };
+        const pendItems = items.filter(i => !i.done);
+        const pend = pendItems.length;
+        const nightPend = pendItems.filter(i => isItemNight(i)).length;
+        return { zone: z, total: items.length, pending: pend, done: items.length - pend, nightPend };
       });
 
       const filtered = catFilteredAll.filter(i => {
-        if (selectedZone && i.zone !== selectedZone) return false;
+        if (!matchesZoneAndMacroFilter(i.zone)) return false;
         if (statusFilter === 'pending' && i.done) return false;
         if (statusFilter === 'done' && !i.done) return false;
         if (statusFilter === 'noted' && !(getNote(i.id) || '').trim()) return false;
         if (nightOnly && !isItemNight(i)) return false;
         if (missableOnly && !isItemMissable(i)) return false;
+        if (strict100Only && !isItemStrict100(i)) return false;
+        if (statBoostOnly && !isItemStatBoost(i)) return false;
         return true;
       });
 
@@ -11907,9 +13533,14 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const pickerBody = `
         <div class="space-y-3">
-          ${selectedZone ? `
-            <div class="flex justify-end">
-              <button type="button" data-pick-zone="ALL" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          ${(selectedZone || selectedMacro) ? `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-[var(--muted-foreground)]">
+                ${selectedZone
+                  ? `Zona activa: <strong class="text-[var(--foreground)]">${esc(selectedZone)}</strong>`
+                  : `Macro-región activa: <strong class="text-[var(--foreground)]">${esc(selectedMacro.label)}</strong>`}
+              </span>
+              <button type="button" id="btnResetMapFilters" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
                 ✕ Ver todo Leonida
               </button>
             </div>
@@ -11934,22 +13565,50 @@ window.GTAVI_DATA.PLAYLISTS = [
           </div>
           ` : ''}
 
+          <!-- 6 Macro-Regions of Leonida Bar -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">🗾 6 Macro-Regiones de Leonida (pulsa para centrar mapa y filtrar sus distritos):</div>
+            <div class="macro-regions-grid">
+              ${macroCounts.map(mc => {
+                const isRegionDone = mc.total > 0 && mc.pending === 0;
+                return `
+                  <button type="button" data-pick-macro="${esc(mc.id)}"
+                    class="macro-region-btn ${mc.isExactActive ? 'is-active' : (mc.isChildActive ? 'is-child-active' : '')} ${isRegionDone ? 'is-done-region' : ''}"
+                    title="${esc(mc.label)} · ${mc.zones.length} zonas · ${mc.pending} pendientes">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-xs font-bold truncate">${esc(mc.label)}</span>
+                      ${mc.nightPend > 0 ? `<span class="zone-night-pill" title="Objetivos nocturnos pendientes">🌙 ${mc.nightPend}</span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between gap-1 text-[11px] font-mono tabular-nums ${mc.isExactActive ? 'opacity-95' : 'text-[var(--muted-foreground)]'}">
+                      <span>${isRegionDone ? '✓ Completado' : `${mc.pending} pend.`}</span>
+                      <span>${mc.strictPend > 0 ? `🎯 ${mc.strictPend}` : `${mc.done}/${mc.total}`}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
           <!-- Compact Zone Selector Grid -->
           <div class="zones-grid">
             ${zoneCounts.map(zc => {
               const active = selectedZone === zc.zone;
               const pct = zc.total > 0 ? Math.round((zc.done / zc.total) * 100) : 0;
               const isZoneDone = zc.total > 0 && zc.pending === 0;
+              const dimmed = Boolean(selectedMacro && !MACRO_REGION_ZONE_SETS.get(selectedMacro.id).has(zc.zone));
               return `
                 <button type="button" data-pick-zone="${esc(zc.zone)}" title="${esc(zc.zone)}"
                   class="text-left p-2.5 rounded-lg border cursor-pointer transition space-y-1.5 ${
                     active
                       ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-                      : `bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--primary)] ${isZoneDone ? 'card-completed' : ''}`
+                      : `bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--primary)] ${isZoneDone ? 'card-completed' : ''} ${dimmed ? 'zone-card-dimmed' : ''}`
                   }">
                   <div class="flex items-center justify-between gap-1.5">
                     <span class="text-xs font-semibold truncate">📍 ${esc(zc.zone)}</span>
-                    ${isZoneDone ? `<span class="text-[11px] font-bold shrink-0 ${active ? 'text-white' : 'text-[var(--success)]'}">✓</span>` : ''}
+                    <div class="flex items-center gap-1 shrink-0">
+                      ${zc.nightPend > 0 ? `<span class="zone-night-pill" title="Objetivos nocturnos pendientes en esta zona">🌙 ${zc.nightPend}</span>` : ''}
+                      ${isZoneDone ? `<span class="text-[11px] font-bold ${active ? 'text-white' : 'text-[var(--success)]'}">✓</span>` : ''}
+                    </div>
                   </div>
                   <div class="flex items-center justify-between text-[11px] font-mono tabular-nums ${active ? 'opacity-90' : 'text-[var(--muted-foreground)]'}">
                     <span class="${isZoneDone && !active ? 'text-[var(--success)] font-semibold' : ''}">${isZoneDone ? '✓ Completado' : `${zc.pending} pend.`}</span>
@@ -11971,48 +13630,58 @@ window.GTAVI_DATA.PLAYLISTS = [
         </div>
       ` : `
         <div class="cards-grid">
-          ${filtered.map(item => renderItemCard({
-            id: item.id,
-            title: item.title,
-            zone: item.zone,
-            subzone: item.subzone,
-            badge: item.section,
-            extraBadges: [item.badge !== item.section ? item.badge : '', item.time || '', item.prereq || ''].filter(Boolean),
-            done: item.done,
-            hideCheckbox: !!item.isMulti,
-            isCustom: !!item.isCustom,
-            safeCode: item.safeCode || '',
-            cat: item.cat || '',
-            prereq: item.prereq || '',
-            mapUrl: item.mapUrl,
-            altMapUrl: item.altMapUrl || '',
-            videoUrl: item.videoUrl || '',
-            summary: item.summary,
-            guide: item.guide,
-            customControlsHtml: item.isMulti ? `
-              <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
-                Abrir en ${esc(item.section)} →
-              </button>
-            ` : ''
-          })).join('')}
+          ${filtered.map(item => {
+            const isVehCompound = item.id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(item.id);
+            const vehWainkDone = isVehCompound && isSubDone(`${item.id}::waink`, false);
+            return renderItemCard({
+              id: item.id,
+              tab: item.tab,
+              title: item.title,
+              zone: item.zone,
+              subzone: item.subzone,
+              badge: item.section,
+              extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', item.time || '', item.prereq || ''].filter(Boolean),
+              done: item.done,
+              hideCheckbox: !!item.isMulti,
+              isCustom: !!item.isCustom,
+              safeCode: item.safeCode || '',
+              cat: item.cat || '',
+              stat: item.stat || '',
+              strict: item.strict,
+              prereq: item.prereq || '',
+              mapUrl: item.mapUrl,
+              altMapUrl: item.altMapUrl || '',
+              videoUrl: item.videoUrl || '',
+              summary: item.summary,
+              guide: item.guide,
+              customControlsHtml: isVehCompound
+                ? buildVehicleCompoundControlsHtml(item.id, item.done)
+                : (item.isMulti ? `
+                  <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
+                    Abrir en ${esc(item.section)} →
+                  </button>
+                ` : '')
+            });
+          }).join('')}
         </div>
       `;
 
-      const listTitle = `${selectedZone ? `📋 ${esc(selectedZone)}` : '📋 Lista completa de objetivos del mapa'}${mapCatFilter !== 'ALL' ? ` · ${esc(activeCatObj.label)}` : ''}`;
-      const listPool = selectedZone ? catFilteredAll.filter(i => i.zone === selectedZone) : catFilteredAll;
+      const activeAreaLabel = selectedZone || (selectedMacro ? selectedMacro.label : '');
+      const listTitle = `${activeAreaLabel ? `📋 ${esc(activeAreaLabel)}` : '📋 Lista completa de objetivos del mapa'}${mapCatFilter !== 'ALL' ? ` · ${esc(activeCatObj.label)}` : ''}`;
+      const listPool = catFilteredAll.filter(i => matchesZoneAndMacroFilter(i.zone));
       const listCompleted = listPool.length > 0 && listPool.every(i => i.done);
 
       return `
-        ${renderFold('zonas.picker', '📍 Selector rápido por Zona y Categoría', selectedZone ? selectedZone : `${zoneCounts.length} zonas`, pickerBody, {
+        ${renderFold('zonas.picker', '📍 Selector rápido por Macro-Región, Zona y Categoría', activeAreaLabel ? activeAreaLabel : `${zoneCounts.length} zonas`, pickerBody, {
           defaultOpen: true,
           compact: true,
-          subtitle: 'Pulsa cualquier barrio para centrar el mapa arriba y filtrar la lista abajo.'
+          subtitle: 'Pulsa una macro-región o barrio para centrar el mapa arriba y filtrar la lista abajo.'
         })}
         ${renderFold('zonas.list', listTitle, `${filtered.length} elementos`, listBody, {
-          defaultOpen: !!(selectedZone || mapCatFilter !== 'ALL'),
+          defaultOpen: !!(selectedZone || selectedMacro || mapCatFilter !== 'ALL'),
           completed: listCompleted,
-          subtitle: selectedZone || mapCatFilter !== 'ALL'
-            ? 'Mostrando elementos filtrados para esta zona/capa.'
+          subtitle: selectedZone || selectedMacro || mapCatFilter !== 'ALL'
+            ? 'Mostrando elementos filtrados para esta región/zona/capa.'
             : 'Plegada por defecto para no saturar debajo del mapa — pulsa para ver los ' + filtered.length + ' objetivos.'
         })}
       `;
@@ -12021,12 +13690,14 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderChecklist100(m) {
       const groups = ['Historia y Tareas', 'Exploración y Actividades', 'Descubrimiento'];
       const c100Complete = m.c100Total > 0 && m.c100Completed >= m.c100Total;
+      const bd = compute100Breakdown(m);
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 ${c100Complete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🏆 Checklist Oficial 100% — Los 35 Requisitos ("A Long Road" · 100G)</h2>
+                <span class="pill pill-accent font-semibold whitespace-nowrap">🏆 100% Oficial</span>
                 ${c100Complete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
               <p class="text-xs text-[var(--muted-foreground)]">
@@ -12046,6 +13717,35 @@ window.GTAVI_DATA.PLAYLISTS = [
             <span>Estimado: <strong>${m.estPct}%</strong></span>
           </div>
           ${progressBar(m.c100Completed, m.c100Total, '--success')}
+          <div id="c100BreakdownBox" class="c100-breakdown-box">
+            <div class="c100-breakdown-summary">
+              <span>
+                ${bd.remainingTotal === 0
+                  ? '🏆 ¡35/35 bloques completados! ~0% restante'
+                  : `Faltan ${bd.remainingTotal} bloques: 🎯 ${bd.remainingStrict} estrictos · 📊 ${bd.remainingMargin} con margen · ~${bd.remainingWeightPct}% restante`}
+              </span>
+              <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Desglose por grupo (peso oficial 100%)</span>
+            </div>
+            <div class="c100-breakdown-grid">
+              ${bd.groups.map(g => {
+                const grpPct = g.weightTotal > 0 ? Math.min(100, Math.round((g.weightEarned / g.weightTotal) * 100)) : 0;
+                const grpDone = g.total > 0 && g.done >= g.total;
+                return `
+                  <div class="c100-group-card">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-xs font-bold truncate">${esc(g.name)}</span>
+                      <span class="text-xs font-mono font-bold tabular-nums ${grpDone ? 'text-[var(--success)]' : ''}">${g.done}/${g.total}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-1 text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]">
+                      <span>${g.strictLeft === 0 ? '🎯 Estrictos ✓' : `🎯 ${g.strictLeft} estrictos pend.`}</span>
+                      <span>${g.weightEarned}/${g.weightTotal}% (${grpPct}%)</span>
+                    </div>
+                    ${progressBar(g.weightEarned, g.weightTotal, grpDone ? '--success' : '--primary')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
         </section>
 
         ${renderFoldControls('3 bloques del 100% oficial')}
@@ -12055,7 +13755,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           const doneInG = allInG.filter(i => m.c100Map[i.id]?.done).length;
           const items = allInG.filter(i => {
             const st = m.c100Map[i.id];
-            return matchesFilters({ ...i, done: st.done });
+            return matchesFilters({ ...i, strict: i.strict, done: st.done });
           });
           if (items.length === 0) return '';
           const body = `
@@ -12133,10 +13833,12 @@ window.GTAVI_DATA.PLAYLISTS = [
                 }
                 return renderItemCard({
                   id: item.id,
+                  tab: 'checklist100',
                   title: item.title,
                   zone: item.zone,
                   badge: st.done ? '✓ Completo' : `${st.cur}/${item.target}`,
                   extraBadges: [item.strict ? '🎯 Estricto (0 margen)' : `📊 Con margen (${item.target}/${item.totalInGame})`],
+                  strict: !!item.strict,
                   done: st.done,
                   hideCheckbox: item.type !== 'check',
                   mapUrl: item.mapUrl,
@@ -12207,10 +13909,12 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🏠 Garajes (${m.garagesDone} / 18 Desbloqueables) + Murales 1010 (${m.muralsDone}/5)</h2>
+                <span class="pill pill-accent font-semibold whitespace-nowrap">🏆 18 Desbloqueables</span>
+                <span class="pill pill-scope whitespace-nowrap">✨ 3 Opcionales (Edición / GTA+)</span>
                 ${garagesComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
-              <p class="text-xs text-[var(--muted-foreground)]">
-                Bug de garaje "lleno": vende un coche barato en el taller para forzar el recálculo. Código Del Rio Blvd: <code class="kbd-code">92665</code> · Southside Storage: <code class="kbd-code">1010</code>.
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">
+                Código Del Rio Blvd: <code class="kbd-code">92665</code> · Southside Storage: <code class="kbd-code">1010</code>.
               </p>
             </div>
             <div class="flex gap-1.5">
@@ -12224,6 +13928,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
+          ${renderBugAlertStrip(KNOWN_GAME_BUGS.garage_full)}
           ${progressBar(m.garagesDone, 18, garagesComplete ? '--success' : '--primary')}
         </section>
 
@@ -12246,7 +13951,12 @@ window.GTAVI_DATA.PLAYLISTS = [
               guide: mu.guide
             })).join('')}
           </div>`,
-          { defaultOpen: true, completed: m.muralsDone >= 5, subtitle: 'Usa CÁMARA del móvil (NO WAiNK) para fotografiar los 5 murales.' }
+          {
+            defaultOpen: true,
+            completed: m.muralsDone >= 5,
+            subtitle: 'Usa CÁMARA del móvil (NO WAiNK) para fotografiar los 5 murales.',
+            rightHtml: '<span class="pill pill-accent whitespace-nowrap">🏆 Desbloqueables</span>'
+          }
         ) : ''}
 
         ${cats.map((cat, idx) => {
@@ -12254,6 +13964,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           const doneInCat = allInCat.filter(g => isDone(g.id, g.defaultDone)).length;
           const items = allInCat.filter(g => matchesFilters({ ...g, done: isDone(g.id, g.defaultDone) }));
           if (items.length === 0) return '';
+          const isOptCat = cat.startsWith('Opcional');
           const body = `
             <div class="cards-grid">
               ${items.map(g => renderItemCard({
@@ -12271,7 +13982,11 @@ window.GTAVI_DATA.PLAYLISTS = [
           `;
           return renderFold(`garages.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
             defaultOpen: idx === 0,
-            completed: allInCat.length > 0 && doneInCat >= allInCat.length
+            completed: allInCat.length > 0 && doneInCat >= allInCat.length,
+            subtitle: isOptCat ? 'Exclusivo de edición/suscripción: NO cuenta para los 18 desbloqueables ni para el 100%.' : '',
+            rightHtml: isOptCat
+              ? '<span class="pill pill-scope whitespace-nowrap">✨ Opcional (Edición / GTA+)</span>'
+              : '<span class="pill pill-accent whitespace-nowrap">🏆 Desbloqueables</span>'
           });
         }).join('')}
       `;
@@ -12652,6 +14367,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               Puntos clave fuera de naufragios: <strong>Mariana</strong> (Underwater Hotel y Trolley Car Reefs al oeste de Key Lento), <strong>Kelly</strong> (Selfie Circle y Burg Facility 3), <strong>Vice-Dale</strong> (Kraken Sculpture), <strong>Leonard</strong> (Burg Facility 2).
             </p>
           </div>
+          ${renderBugAlertStrip(KNOWN_GAME_BUGS.diving_suit_loss)}
         </section>
 
         ${(wrecks.length > 0 || guides.length > 0) ? renderFoldControls('2 bloques de buceo y Kenton') : ''}
@@ -12742,7 +14458,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 ${uniqueDecks.map(b => {
                   const done = isDone(b.id, false);
                   return `
-                    <label class="flex items-start gap-2 p-2 rounded-lg border ${done ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)] bg-[var(--card)]/50 hover:bg-[var(--secondary)]/40'} text-xs cursor-pointer transition-colors">
+                    <label data-card-id="${esc(b.id)}" class="flex items-start gap-2 p-2 rounded-lg border ${done ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)] bg-[var(--card)]/50 hover:bg-[var(--secondary)]/40'} text-xs cursor-pointer transition-colors">
                       <input type="checkbox" data-toggle-id="${esc(b.id)}" ${done ? 'checked' : ''} class="mt-0.5 w-3.5 h-3.5 shrink-0 rounded" />
                       <span class="min-w-0 flex-1 leading-snug">
                         <span class="font-semibold block ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(b.title)}</span>
@@ -12779,6 +14495,7 @@ window.GTAVI_DATA.PLAYLISTS = [
               Consejo rápido para llegar a 100 sin esfuerzo: estudia <strong>todas las razas de perros y gatos</strong> en paseos y barrios de Vice City, <strong>peces</strong> nadando cerca mientras haces Kenton, <strong>aves</strong> en playas/muelles y fauna de Grassrivers + Mount Kalaga.
             </p>
           </div>
+          ${renderBugAlertStrip(KNOWN_GAME_BUGS.bret_jason_only)}
         </section>
 
         ${(snapFiltered.length > 0 || decks.length > 0) ? renderFoldControls('2 bloques de caza') : ''}
@@ -12822,15 +14539,20 @@ window.GTAVI_DATA.PLAYLISTS = [
         'Especiales y Mecánicas'
       ];
       const vehComplete = m.vehTotal > 0 && m.vehDone >= m.vehTotal;
+      const compoundVehicles = D.VEHICLES.filter(v => !COMPOUND_VEHICLE_EXCLUDED.has(v.id));
+      const compoundTotal = compoundVehicles.length;
+      const wainkDoneCount = compoundVehicles.filter(v => isSubDone(`${v.id}::waink`, false)).length;
       return `
         <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 ${vehComplete ? 'card-completed' : ''}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🏎️ Top 10 Standout, Exclusivos y los 6 de Fast & Furious (${m.vehDone}/${m.vehTotal})</h2>
+                <span class="pill pill-scope font-semibold whitespace-nowrap">✨ Coleccionismo / Post-Game Opcional</span>
+                <span class="pill pill-ach whitespace-nowrap">🏅 Logros: On the Spot / Whip It Good</span>
                 ${vehComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
-              <p class="text-xs text-[var(--muted-foreground)]">
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">
                 Incluye el <strong>#1 más rápido (Andrew Node's Thrax, Vel 9.2, sin rastreador)</strong>, las motos gratuitas sin clonador, el <strong>Coquette Olvido</strong> y los 6 guiños a Fast & Furious (el #7 <em>Devil's Rope Gauntlet</em> está listado en F&F #5 para no duplicarlo).
               </p>
             </div>
@@ -12845,6 +14567,11 @@ window.GTAVI_DATA.PLAYLISTS = [
               </a>
             </div>
           </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="pill ${wainkDoneCount >= compoundTotal ? 'pill-done' : 'pill-scope'} font-mono">📱 Escaneados WAiNK: ${wainkDoneCount}/${compoundTotal}</span>
+            <span class="pill ${vehComplete ? 'pill-done' : 'pill-muted'} font-mono">🏠 Registrados en garaje: ${m.vehDone}/${m.vehTotal}</span>
+          </div>
+          ${renderBugAlertStrip(KNOWN_GAME_BUGS.workshop_reject)}
           ${progressBar(m.vehDone, m.vehTotal, vehComplete ? '--success' : '--primary')}
         </section>
 
@@ -12857,13 +14584,20 @@ window.GTAVI_DATA.PLAYLISTS = [
           if (items.length === 0) return '';
           const body = `
             <div class="cards-grid">
-              ${items.map(v => renderItemCard({
-                id: v.id, title: v.title, zone: v.zone, subzone: v.subzone,
-                badge: v.category.startsWith('Top 10') ? '★ Standout' : v.category,
-                safeCode: v.safeCode || '',
-                done: isDone(v.id, v.defaultDone),
-                mapUrl: v.mapUrl, guide: v.guide
-              })).join('')}
+              ${items.map(v => {
+                const isCompound = !COMPOUND_VEHICLE_EXCLUDED.has(v.id);
+                const cardDone = isDone(v.id, v.defaultDone);
+                const wainkDone = isCompound && isSubDone(`${v.id}::waink`, false);
+                return renderItemCard({
+                  id: v.id, title: v.title, zone: v.zone, subzone: v.subzone,
+                  badge: v.category.startsWith('Top 10') ? '★ Standout' : v.category,
+                  extraBadges: [wainkDone ? '📱 WAiNK ✓' : ''].filter(Boolean),
+                  safeCode: v.safeCode || '',
+                  done: cardDone,
+                  mapUrl: v.mapUrl, guide: v.guide,
+                  customControlsHtml: isCompound ? buildVehicleCompoundControlsHtml(v.id, cardDone) : ''
+                });
+              }).join('')}
             </div>
           `;
           return renderFold(`veh.c${idx}`, esc(cat), `${doneInCat}/${allInCat.length}`, body, {
@@ -12883,9 +14617,12 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🥚 Easter Eggs, Mejoras Permanentes y Secretos de Leonida (${m.eggsDone}/${m.eggsTotal})</h2>
+                <span class="pill pill-scope font-semibold whitespace-nowrap">✨ Coleccionismo / Post-Game Opcional</span>
+                <span class="pill pill-boost whitespace-nowrap">⚡ 9 Mejoras Permanentes</span>
+                <span class="pill pill-ach whitespace-nowrap">🏅 Logros vinculados</span>
                 ${eggsComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
-              <p class="text-xs text-[var(--muted-foreground)]">
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">
                 Mejoras permanentes de <strong>Salud</strong>, <strong>Resistencia</strong> y <strong>Concentración</strong>, misiones secretas y encuentros paranormales con horario y paso a paso. ⚠️ Haz <strong>guardado manual</strong> antes de encuentros de 1 intento.
               </p>
             </div>
@@ -12926,6 +14663,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 time: e.time || '',
                 prereq: e.prereq || '',
                 cat: e.cat || '',
+                stat: e.stat || '',
                 done: isDone(e.id, e.defaultDone),
                 safeCode: e.safeCode || '',
                 videoUrl: e.videoUrl || '',
@@ -12996,6 +14734,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🏅 Los 55 Logros / Trofeos (${m.achDone}/55 · ${m.achG}G / 1000G)</h2>
+                <span class="pill pill-ach font-semibold whitespace-nowrap">🏅 Logros (55 · 1000G)</span>
                 ${achComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
               <p class="text-xs text-[var(--muted-foreground)]">
@@ -13065,6 +14804,7 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold">🔫 Armas Únicas Standout — Perdibles, Secretas y Tiendas (${m.weaponsDone}/${m.weaponsTotal})</h2>
+                <span class="pill pill-scope font-semibold whitespace-nowrap">✨ Coleccionismo / Post-Game Opcional</span>
                 ${weapComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
               <p class="text-xs text-[var(--muted-foreground)]">
@@ -13118,7 +14858,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     function renderGuides(m) {
       const chapters = [...new Set((D.CHAPTER_MISSABLES || []).map(c => c.chapter))];
       const q = searchQuery.trim().toLowerCase();
-      const visibleControls = (D.CONTROLS_GUIDE || []).filter(c => {
+      const visibleControls = (D.CONTROLS_GUIDE || []).map((c, idx) => ({ ...c, _idx: idx })).filter(c => {
         if (!q) return true;
         return `${c.title} ${c.cat} ${c.ps5} ${c.xbox} ${c.desc}`.toLowerCase().includes(q);
       });
@@ -13134,7 +14874,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 <h4 class="text-xs sm:text-sm font-bold px-0.5 text-[var(--primary)]">${esc(cat)}</h4>
                 <div class="cards-grid">
                   ${list.map(ctrl => `
-                    <article class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
+                    <article data-card-id="ctrl.${ctrl._idx}" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
                       <div class="font-semibold text-sm leading-snug">${esc(ctrl.title)}</div>
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span class="ctrl-key"><strong class="text-[var(--link)]">PS5:</strong> ${esc(ctrl.ps5)}</span>
@@ -13315,7 +15055,7 @@ window.GTAVI_DATA.PLAYLISTS = [
                 const st = m.cheatsAutoMap[c.id] || { done: false, autoUnlocked: false, reason: '' };
                 const cVis = getPanelItemVisual(c.id);
                 return `
-                  <article class="item-card ${st.done ? 'is-done' : ''} rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
+                  <article data-card-id="${esc(c.id)}" class="item-card ${st.done ? 'is-done' : ''} rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
                     <div class="flex items-start gap-2.5">
                       <input type="checkbox" data-toggle-id="${esc(c.id)}" ${st.done ? 'checked' : ''}
                         class="mt-1 w-4 h-4 shrink-0 rounded" aria-label="${esc(c.name)}" />
@@ -13634,6 +15374,8 @@ window.GTAVI_DATA.PLAYLISTS = [
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base sm:text-lg font-bold">👕 Ropa, Máscaras Únicas (${m.styleDone}/${m.styleTotal}) y 💸 Dinero Rápido (${m.moneyDone}/${m.moneyTotal})</h2>
+                <span class="pill pill-scope font-semibold whitespace-nowrap">✨ Coleccionismo / Post-Game Opcional</span>
+                <span class="pill pill-ach whitespace-nowrap">🏅 Vinculado: Estilos 100% / Treat Yo Self</span>
                 ${smComplete ? `<span class="pill pill-done font-semibold whitespace-nowrap">✓ Completado</span>` : ''}
               </div>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -14212,6 +15954,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     }
 
     function render() {
+      cardRenderMeta.clear();
       flushPendingNotes();
       const m = computeMetrics();
       renderTabs(m);
@@ -14220,7 +15963,7 @@ window.GTAVI_DATA.PLAYLISTS = [
 
       const main = document.getElementById('appMain');
       const useGlobalView = searchQuery.trim().length > 0
-        || (activeTab === 'resumen' && (nightOnly || missableOnly || zoneFilter !== 'ALL' || statusFilter !== 'all'));
+        || (activeTab === 'resumen' && (nightOnly || missableOnly || strict100Only || statBoostOnly || zoneFilter !== 'ALL' || macroRegionFilter !== 'ALL' || statusFilter !== 'all'));
 
       if (useGlobalView) {
         syncRealLeonidaMap(false);
@@ -14382,9 +16125,13 @@ window.GTAVI_DATA.PLAYLISTS = [
         if (clearFilterBtn) {
           const kind = clearFilterBtn.dataset.clearFilter;
           if (kind === 'zone' || kind === 'all') zoneFilter = 'ALL';
+          if (kind === 'macro' || kind === 'all') macroRegionFilter = 'ALL';
           if (kind === 'status' || kind === 'all') statusFilter = 'all';
           if (kind === 'night' || kind === 'all') nightOnly = false;
           if (kind === 'missable' || kind === 'all') missableOnly = false;
+          if (kind === 'strict100' || kind === 'all') strict100Only = false;
+          if (kind === 'statboost' || kind === 'all') statBoostOnly = false;
+          pruneHiddenSelectedHdPin();
           render();
           return;
         }
@@ -14412,6 +16159,27 @@ window.GTAVI_DATA.PLAYLISTS = [
           return;
         }
 
+        const activateNightBtn = e.target.closest('[data-activate-night]');
+        if (activateNightBtn) {
+          nightOnly = true;
+          if (statusFilter === 'done' || statusFilter === 'all') statusFilter = 'pending';
+          pruneHiddenSelectedHdPin();
+          render();
+          showToast('🌙 Turno nocturno activado (22:00–04:00)');
+          return;
+        }
+
+        const sessDurBtn = e.target.closest('[data-session-duration]');
+        if (sessDurBtn) {
+          const mins = Number(sessDurBtn.dataset.sessionDuration);
+          if (mins === 30 || mins === 60 || mins === 120) {
+            sessionDurationMin = mins;
+            setFoldOpen('resumen.planner', true);
+            render();
+          }
+          return;
+        }
+
         const planModeBtn = e.target.closest('[data-plan-mode]');
         if (planModeBtn) {
           sessionPlanMode = planModeBtn.dataset.planMode;
@@ -14422,8 +16190,8 @@ window.GTAVI_DATA.PLAYLISTS = [
         const startPlanCopilotBtn = e.target.closest('[data-start-plan-copilot]');
         if (startPlanCopilotBtn) {
           const pm = startPlanCopilotBtn.dataset.startPlanCopilot;
-          const plan = buildSessionPlan(computeMetrics(), pm);
-          openCopilotModal(pm === 'quick15' || pm === 'missable' ? 'custom_plan' : pm, plan.stops.map(s => s.id));
+          const plan = buildSessionPlan(computeMetrics(), pm, sessionDurationMin);
+          openCopilotModal(pm === 'quick15' || pm === 'missable' || pm === 'speed100' ? 'custom_plan' : pm, plan.stops.map(s => s.id));
           return;
         }
 
@@ -14436,9 +16204,69 @@ window.GTAVI_DATA.PLAYLISTS = [
           return;
         }
 
+        const jumpMacroBtn = e.target.closest('[data-jump-macro]');
+        if (jumpMacroBtn) {
+          const id = jumpMacroBtn.dataset.jumpMacro;
+          const mr = getMacroRegionById(id);
+          if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+          activeTab = 'zonas';
+          ensureTabGroupOpen('zonas');
+          safeSet('gtavi_panel_active_tab', 'zonas');
+          clearSearchInputs();
+          zoneFilter = 'ALL';
+          macroRegionFilter = mr ? id : 'ALL';
+          if (mr && mr.cam) {
+            hdCam.cx = mr.cam.cx; hdCam.cy = mr.cam.cy; hdCam.z = mr.cam.z;
+          } else {
+            hdCam.cx = HD_JUMPS.all.cx; hdCam.cy = HD_JUMPS.all.cy; hdCam.z = HD_JUMPS.all.z;
+          }
+          pruneHiddenSelectedHdPin();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (mr) showToast(`🗾 Macro-región: ${mr.label}`);
+          return;
+        }
+
+        const pickMacroBtn = e.target.closest('[data-pick-macro]');
+        if (pickMacroBtn) {
+          const id = pickMacroBtn.dataset.pickMacro;
+          macroRegionFilter = (id !== 'ALL' && macroRegionFilter === id) ? 'ALL' : id;
+          zoneFilter = 'ALL';
+          if (macroRegionFilter === 'ALL') {
+            hdCam.cx = HD_JUMPS.all.cx; hdCam.cy = HD_JUMPS.all.cy; hdCam.z = HD_JUMPS.all.z;
+            showToast('🗾 Filtro de macro-región limpiado (todo Leonida)');
+          } else {
+            const mr = getMacroRegionById(macroRegionFilter);
+            if (mr && mr.cam) {
+              hdCam.cx = mr.cam.cx; hdCam.cy = mr.cam.cy; hdCam.z = mr.cam.z;
+            }
+            showToast(`🗾 Filtrado por ${mr ? mr.label : macroRegionFilter} · Pulsa ✕ arriba para ver todo`);
+          }
+          if (activeTab === 'resumen') {
+            lastTabBeforeMap = 'resumen';
+            activeTab = 'zonas';
+            ensureTabGroupOpen('zonas');
+            safeSet('gtavi_panel_active_tab', activeTab);
+          }
+          pruneHiddenSelectedHdPin();
+          render();
+          return;
+        }
+
+        if (e.target.closest('#btnResetMapFilters')) {
+          zoneFilter = 'ALL';
+          macroRegionFilter = 'ALL';
+          hdCam.cx = HD_JUMPS.all.cx; hdCam.cy = HD_JUMPS.all.cy; hdCam.z = HD_JUMPS.all.z;
+          pruneHiddenSelectedHdPin();
+          render();
+          showToast('📍 Filtros de mapa limpiados (todo Leonida)');
+          return;
+        }
+
         const pickZoneBtn = e.target.closest('[data-pick-zone]');
         if (pickZoneBtn) {
           zoneFilter = pickZoneBtn.dataset.pickZone;
+          macroRegionFilter = 'ALL';
           if (zoneFilter === 'ALL') {
             hdCam.cx = HD_JUMPS.all.cx; hdCam.cy = HD_JUMPS.all.cy; hdCam.z = HD_JUMPS.all.z;
             showToast('📍 Filtro de zona limpiado (todo Leonida)');
@@ -14570,9 +16398,13 @@ window.GTAVI_DATA.PLAYLISTS = [
         if (e.target.closest('#btnResetFiltersInline')) {
           clearSearchInputs();
           zoneFilter = 'ALL';
+          macroRegionFilter = 'ALL';
           statusFilter = 'all';
           nightOnly = false;
           missableOnly = false;
+          strict100Only = false;
+          statBoostOnly = false;
+          pruneHiddenSelectedHdPin();
           render();
           return;
         }
@@ -14580,7 +16412,6 @@ window.GTAVI_DATA.PLAYLISTS = [
         const guideBtn = e.target.closest('[data-toggle-guide]');
         if (guideBtn && !e.target.closest('a, input, textarea, select')) {
           const id = guideBtn.dataset.toggleGuide;
-          const sy = window.scrollY;
           if (expandAllGuides) {
             if (collapsedCards.has(id)) collapsedCards.delete(id);
             else collapsedCards.add(id);
@@ -14588,8 +16419,29 @@ window.GTAVI_DATA.PLAYLISTS = [
             if (expandedCards.has(id)) expandedCards.delete(id);
             else expandedCards.add(id);
           }
-          render();
-          window.scrollTo(0, sy);
+          const nowOpen = expandAllGuides ? !collapsedCards.has(id) : expandedCards.has(id);
+          if (!nowOpen && pendingNotes.has(id)) {
+            const pending = pendingNotes.get(id);
+            clearTimeout(pending.timer);
+            pendingNotes.delete(id);
+            setNote(id, pending.value);
+          }
+          const slots = main.querySelectorAll(`[data-guide-slot="${CSS.escape(id)}"]`);
+          const meta = cardRenderMeta.get(id);
+          if (slots.length > 0 && meta) {
+            const bodyHtml = nowOpen ? renderCardGuideBody(id, meta) : '';
+            slots.forEach(slot => { slot.innerHTML = bodyHtml; });
+            main.querySelectorAll(`button[data-toggle-guide="${CSS.escape(id)}"]`).forEach(btn => {
+              btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+            });
+            main.querySelectorAll(`[data-guide-toggle-label="${CSS.escape(id)}"]`).forEach(lbl => {
+              lbl.textContent = nowOpen ? '▾ Ocultar guía' : '▸ Guía y nota';
+            });
+          } else {
+            const sy = window.scrollY;
+            render();
+            window.scrollTo(0, sy);
+          }
         }
       });
 
@@ -14881,6 +16733,7 @@ window.GTAVI_DATA.PLAYLISTS = [
     // Zone & Status Selects (Desktop + Mobile)
     const onZoneChange = (val) => {
       zoneFilter = val;
+      macroRegionFilter = 'ALL';
       if (val === 'ALL') {
         hdCam.cx = HD_JUMPS.all.cx;
         hdCam.cy = HD_JUMPS.all.cy;
@@ -14921,6 +16774,18 @@ window.GTAVI_DATA.PLAYLISTS = [
       render();
       showToast(missableOnly ? '⚠️ Mostrando solo perdibles y eventos de 1 intento' : 'Filtro de perdibles desactivado');
     };
+    const toggleStrict100 = () => {
+      strict100Only = !strict100Only;
+      pruneHiddenSelectedHdPin();
+      render();
+      showToast(strict100Only ? '🎯 Mostrando solo requisitos estrictos del 100% oficial' : 'Filtro 100% Estricto desactivado');
+    };
+    const toggleStatBoost = () => {
+      statBoostOnly = !statBoostOnly;
+      pruneHiddenSelectedHdPin();
+      render();
+      showToast(statBoostOnly ? '⚡ Mostrando solo mejoras permanentes y equipo clave' : 'Filtro de mejoras permanentes desactivado');
+    };
     const toggleSpoilers = () => {
       hideSpoilers = !hideSpoilers;
       safeSet('gtavi_panel_hide_spoilers', hideSpoilers ? '1' : '0');
@@ -14943,6 +16808,8 @@ window.GTAVI_DATA.PLAYLISTS = [
     bindBoth('btnQuickPending', 'btnQuickPendingMobile', togglePending);
     bindBoth('btnQuickNight', 'btnQuickNightMobile', toggleNight);
     bindBoth('btnQuickMissable', 'btnQuickMissableMobile', toggleMissable);
+    bindBoth('btnQuickStrict100', 'btnQuickStrict100Mobile', toggleStrict100);
+    bindBoth('btnQuickStatBoost', 'btnQuickStatBoostMobile', toggleStatBoost);
     bindBoth('btnToggleSpoilers', 'btnToggleSpoilersMobile', toggleSpoilers);
     bindBoth('btnToggleAllGuides', 'btnToggleAllGuidesMobile', toggleAllGuides);
 
@@ -14950,16 +16817,467 @@ window.GTAVI_DATA.PLAYLISTS = [
     const btnToastUndo = document.getElementById('btnToastUndo');
     if (btnToastUndo) btnToastUndo.addEventListener('click', performUndo);
 
-    // Keyboard Shortcuts: / (search), Esc (close modal / clear search), Ctrl+Z (undo)
+    // ========================================================================
+    // 10B. GLOBAL COMMAND PALETTE (CTRL+K / CMD+K) & FAST KEYBOARD SHORTCUTS
+    // ========================================================================
+    const MODAL_IDS = [
+      'cmdPaletteModal', 'saveModal', 'codesModal', 'socialModal',
+      'customModal', 'customPinModal', 'copilotModal', 'videoModal', 'imgLightboxModal'
+    ];
+    function isAnyModalOpen() {
+      return MODAL_IDS.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function focusCustomPin(pinId) {
+      focusItemOnMap(pinId);
+    }
+
+    const TAB_SHORTCUT_MAP = {
+      '1': 'resumen',
+      '2': 'zonas',
+      '3': 'checklist100',
+      '4': 'randy',
+      '5': 'robberies',
+      '6': 'gangs',
+      '7': 'ranges_drones',
+      '8': 'diving',
+      '9': 'hunting',
+      '0': 'achievements'
+    };
+
+    const cmdPaletteModal = document.getElementById('cmdPaletteModal');
+    const cmdPaletteInput = document.getElementById('cmdPaletteInput');
+    const cmdPaletteList = document.getElementById('cmdPaletteList');
+    const cmdPaletteCount = document.getElementById('cmdPaletteCount');
+    let cmdPaletteEntries = [];
+    let cmdPaletteActiveIdx = 0;
+
+    function scoreCmdMatch(q, title, code = '', extra = '') {
+      if (!q) return 0;
+      const t = String(title || '').toLowerCase();
+      const tClean = t.replace(/^[^a-z0-9áéíóúüñ]+/i, '');
+      const c = String(code || '').toLowerCase();
+      const ex = String(extra || '').toLowerCase();
+      if (t === q || tClean === q || (c && c === q)) return 1000;
+      if (t.startsWith(q) || tClean.startsWith(q) || (c && c.startsWith(q))) return 750;
+      if (t.includes(' ' + q) || t.includes('· ' + q) || t.includes('- ' + q)) return 520;
+      if (t.includes(q) || (c && c.includes(q))) return 340;
+      if (ex.includes(q)) return 120;
+      return 0;
+    }
+
+    function setCmdPaletteActive(nextIdx) {
+      if (!cmdPaletteEntries.length || !cmdPaletteList) return;
+      cmdPaletteActiveIdx = ((nextIdx % cmdPaletteEntries.length) + cmdPaletteEntries.length) % cmdPaletteEntries.length;
+      const rows = cmdPaletteList.querySelectorAll('[data-cmd-idx]');
+      rows.forEach((row, i) => {
+        const active = i === cmdPaletteActiveIdx;
+        row.classList.toggle('is-active', active);
+        row.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active && typeof row.scrollIntoView === 'function') {
+          row.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function activateCmdPaletteEntry(entry) {
+      if (!entry) return;
+      if (entry.kind === 'tab') {
+        closeCmdPalette();
+        handleJumpTabElement({ dataset: { jumpTab: entry.tab.id } });
+        return;
+      }
+      if (entry.kind === 'action') {
+        closeCmdPalette();
+        entry.action.run();
+        return;
+      }
+      if (entry.kind === 'item') {
+        const item = entry.item;
+        closeCmdPalette();
+        if (item.isCustomPin || item.tab === 'custom_pin') {
+          focusCustomPin(item.id);
+          return;
+        }
+        if (item.tab === 'codes' || String(item.id || '').startsWith('xcode.')) {
+          openCodesModal();
+          if (codesSearchInput) {
+            codesSearchInput.value = item.safeCode || item.title || '';
+            renderCodesModal();
+          }
+          return;
+        }
+        if (!matchesZoneAndMacroFilter(item.zone)) {
+          zoneFilter = 'ALL';
+          macroRegionFilter = 'ALL';
+        }
+        if (statusFilter === 'pending' && item.done) statusFilter = 'all';
+        if (statusFilter === 'done' && !item.done) statusFilter = 'all';
+        if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) statusFilter = 'all';
+        if (nightOnly && !isItemNight(item)) nightOnly = false;
+        if (missableOnly && !isItemMissable(item)) missableOnly = false;
+        if (strict100Only && !isItemStrict100(item)) strict100Only = false;
+        if (statBoostOnly && !isItemStatBoost(item)) statBoostOnly = false;
+        if (item.tab === 'cheats') cheatFilter = 'ALL';
+        if (item.tab === 'collections' && String(item.id || '').startsWith('card.')) colCardFilter = 'ALL';
+
+        let jumpFold = '';
+        if (item.isCustom) jumpFold = 'resumen.custom';
+        else if (item.tab !== 'checklist100' && item.linkFold) jumpFold = item.linkFold;
+        else if (item.tab === 'robberies') {
+          if (item.id.startsWith('vault.')) jumpFold = 'robberies.vaults';
+          else if (item.id.startsWith('bank.')) jumpFold = 'robberies.banks22';
+          else if (item.id.startsWith('loan.')) jumpFold = 'robberies.loans';
+        } else if (item.tab === 'collections') {
+          if (item.id.startsWith('card.')) jumpFold = 'col.cards';
+          else if (item.id.startsWith('med.')) jumpFold = 'col.meds';
+          else if (item.id.startsWith('pl.')) jumpFold = 'col.playlists';
+        } else if (item.tab === 'ranges_drones') {
+          if (item.id.startsWith('range.')) jumpFold = 'rd.ranges';
+          else if (item.id.startsWith('drone.')) jumpFold = 'rd.drones';
+        } else if (item.tab === 'hunting') {
+          if (item.id.startsWith('snap_animal.')) jumpFold = 'hunting.snapmatic';
+          else if (item.id.startsWith('bret.')) jumpFold = 'hunting.decks';
+        } else if (item.tab === 'style_money') {
+          if (item.id.startsWith('money.')) jumpFold = 'sm.money';
+          else if (item.id.startsWith('style.')) jumpFold = 'sm.style';
+        }
+        handleJumpTabElement({ dataset: { jumpTab: item.tab, jumpFold, jumpFocus: item.id } });
+      }
+    }
+
+    function renderCmdPaletteResults(query = '', preserveIdx = false) {
+      if (!cmdPaletteList) return;
+      const m = computeMetrics();
+      const tabs = getTabs(m);
+      const runSessionPreset = (mins, mode = 'speed100') => {
+        sessionDurationMin = mins;
+        sessionPlanMode = mode;
+        zoneFilter = 'ALL';
+        macroRegionFilter = 'ALL';
+        statusFilter = 'all';
+        nightOnly = false;
+        missableOnly = false;
+        strict100Only = false;
+        statBoostOnly = false;
+        handleJumpTabElement({ dataset: { jumpTab: 'resumen', jumpFold: 'resumen.planner' } });
+        showToast(`⏱️ Sesión ${mins === 120 ? '2 horas' : (mins === 60 ? '1 hora' : '30 min')} · 🏆 Ruta 100%`);
+      };
+      const quickActions = [
+        { id: 'act.copilot', icon: '🎯', title: 'Copiloto / Siguiente parada', keywords: 'copiloto ruta parada sofa gps', badge: 'Copiloto', run: () => openCopilotModal('route') },
+        { id: 'act.session30', icon: '⏱️', title: 'Sesión 30 min · 🏆 Ruta 100%', keywords: 'sesion 30 min minutos ruta 100 speedrun planificador', badge: '30 min', run: () => runSessionPreset(30, 'speed100') },
+        { id: 'act.session60', icon: '⏱️', title: 'Sesión 1 hora (60 min) · 🏆 Ruta 100%', keywords: 'sesion 1 hora 60 min minutos ruta 100 speedrun planificador', badge: '1 hora', run: () => runSessionPreset(60, 'speed100') },
+        { id: 'act.session120', icon: '⏱️', title: 'Sesión 2 horas (120 min) · 🏆 Ruta 100%', keywords: 'sesion 2 horas 120 min minutos ruta 100 speedrun planificador', badge: '2 horas', run: () => runSessionPreset(120, 'speed100') },
+        { id: 'act.codes', icon: '🔑', title: 'Directorio de Códigos', keywords: 'codigos cajas fuertes puertas garajes passwords c', badge: 'Códigos (C)', run: () => openCodesModal() },
+        { id: 'act.save', icon: '💾', title: 'Guardado / Backup y Sincronización', keywords: 'guardar backup json exportar importar enlace', badge: 'Guardado', run: () => openSaveModal() },
+        { id: 'act.pending', icon: '⏳', title: `Alternar Pendientes (${statusFilter === 'pending' ? 'Activo' : 'Inactivo'})`, keywords: 'pendientes filtrar ocultar completados', badge: statusFilter === 'pending' ? 'ON' : 'OFF', run: () => togglePending() },
+        { id: 'act.night', icon: '🌙', title: `Alternar Noche 22:00–04:00 (${nightOnly ? 'Activo' : 'Inactivo'})`, keywords: 'noche nocturno horario 22:00 04:00', badge: nightOnly ? 'ON' : 'OFF', run: () => toggleNight() },
+        { id: 'act.missable', icon: '⚠️', title: `Alternar Perdibles (${missableOnly ? 'Activo' : 'Inactivo'})`, keywords: 'perdibles missable 1 intento capitulo', badge: missableOnly ? 'ON' : 'OFF', run: () => toggleMissable() },
+        { id: 'act.strict100', icon: '🎯', title: `Alternar 100% Estricto (${strict100Only ? 'Activo' : 'Inactivo'})`, keywords: 'estricto 100 oficial obligatorio margen', badge: strict100Only ? 'ON' : 'OFF', run: () => toggleStrict100() },
+        { id: 'act.statboost', icon: '⚡', title: `Alternar Mejoras Permanentes (${statBoostOnly ? 'Activo' : 'Inactivo'})`, keywords: 'mejoras permanentes salud resistencia concentracion boost', badge: statBoostOnly ? 'ON' : 'OFF', run: () => toggleStatBoost() },
+        { id: 'act.custom', icon: '➕', title: 'Añadir Objetivo Propio', keywords: 'nuevo objetivo propio nota tarea personalizada', badge: '+ Objetivo', run: () => openCustomModal() }
+      ];
+
+      const q = String(query || '').trim().toLowerCase();
+      let entries = [];
+
+      if (!q) {
+        entries = [
+          ...quickActions.map(a => ({ kind: 'action', action: a, score: 100 })),
+          ...tabs.slice(0, 17).map(t => ({ kind: 'tab', tab: t, score: 50 }))
+        ];
+      } else {
+        const scored = [];
+        tabs.forEach(t => {
+          const s = scoreCmdMatch(q, t.label, t.id, `${t.badge} pestaña seccion`);
+          if (s > 0) scored.push({ kind: 'tab', tab: t, score: s + 40 });
+        });
+        quickActions.forEach(a => {
+          const s = scoreCmdMatch(q, a.title, '', `${a.keywords} ${a.badge}`);
+          if (s > 0) scored.push({ kind: 'action', action: a, score: s + 30 });
+        });
+        const allItems = buildUnifiedItems(m);
+        for (let i = 0; i < allItems.length; i++) {
+          const item = allItems[i];
+          const copyCode = extractCopyCode(item);
+          const extra = [item.section, item.zone, item.subzone, item.badge, item.summary, item.safeCode, item.gang, item.animals, item.valuables, getNote(item.id)].filter(Boolean).join(' ');
+          const s = scoreCmdMatch(q, item.title, copyCode || item.safeCode || '', extra);
+          if (s > 0) {
+            scored.push({
+              kind: 'item',
+              item,
+              copyCode,
+              score: s + (!item.done ? 15 : 0)
+            });
+          }
+        }
+        (D.EXTRA_CODES || []).forEach(ec => {
+          const extra = [ec.catGroup, ec.zone, ec.subzone, ec.displayCode].filter(Boolean).join(' ');
+          const s = scoreCmdMatch(q, ec.title, ec.code, extra);
+          if (s > 0) {
+            const done = isDone(ec.id, false);
+            scored.push({
+              kind: 'item',
+              item: {
+                id: ec.id,
+                tab: 'codes',
+                section: ec.catGroup,
+                title: ec.title,
+                zone: ec.zone,
+                subzone: ec.subzone,
+                safeCode: ec.code,
+                hideOnMap: true,
+                done
+              },
+              copyCode: ec.code,
+              score: s - 5 + (!done ? 10 : 0)
+            });
+          }
+        });
+        scored.sort((a, b) => b.score - a.score);
+        entries = scored.slice(0, 24);
+      }
+
+      cmdPaletteEntries = entries;
+      if (!preserveIdx) {
+        cmdPaletteActiveIdx = 0;
+      } else if (cmdPaletteActiveIdx >= entries.length) {
+        cmdPaletteActiveIdx = Math.max(0, entries.length - 1);
+      }
+
+      if (cmdPaletteCount) {
+        cmdPaletteCount.textContent = entries.length > 0 ? `${entries.length} resultado${entries.length === 1 ? '' : 's'}` : '0 resultados';
+      }
+
+      if (entries.length === 0) {
+        cmdPaletteList.innerHTML = `<div class="cmd-empty">No hay coincidencias para "<strong>${esc(query)}</strong>". Prueba con otro término, código o pestaña.</div>`;
+        return;
+      }
+
+      cmdPaletteList.innerHTML = entries.map((entry, idx) => {
+        const activeCls = idx === cmdPaletteActiveIdx ? 'is-active' : '';
+        if (entry.kind === 'tab') {
+          const t = entry.tab;
+          return `
+            <div class="cmd-row ${activeCls}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdPaletteActiveIdx ? 'true' : 'false'}">
+              <div class="cmd-row-main">
+                <span class="cmd-row-status">${t.icon}</span>
+                <div class="cmd-row-text">
+                  <div class="cmd-row-title">${esc(t.label)}</div>
+                  <div class="cmd-row-meta">
+                    <span class="pill pill-scope">Pestaña</span>
+                    <span class="pill pill-muted font-mono">${esc(t.badge)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cmd-row-actions">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">↵ Abrir</span>
+              </div>
+            </div>
+          `;
+        }
+        if (entry.kind === 'action') {
+          const a = entry.action;
+          return `
+            <div class="cmd-row ${activeCls}" data-cmd-idx="${idx}" data-cmd-action="${esc(a.id)}" role="option" aria-selected="${idx === cmdPaletteActiveIdx ? 'true' : 'false'}">
+              <div class="cmd-row-main">
+                <span class="cmd-row-status">${a.icon}</span>
+                <div class="cmd-row-text">
+                  <div class="cmd-row-title">${esc(a.title)}</div>
+                  <div class="cmd-row-meta">
+                    <span class="pill pill-accent">Acción táctica</span>
+                    <span class="pill pill-scope">${esc(a.badge)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cmd-row-actions">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">↵ Ejecutar</span>
+              </div>
+            </div>
+          `;
+        }
+        const item = entry.item;
+        const code = entry.copyCode || extractCopyCode(item);
+        const canMap = canFocusItemOnMap(item);
+        const canToggle = !item.isMulti && !item.isCustomPin;
+        return `
+          <div class="cmd-row ${activeCls}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdPaletteActiveIdx ? 'true' : 'false'}">
+            <div class="cmd-row-main">
+              <span class="cmd-row-status ${item.done ? 'is-done' : ''}">${item.done ? '✓' : '⏳'}</span>
+              <div class="cmd-row-text">
+                <div class="cmd-row-title ${item.done ? 'is-done' : ''}">${esc(item.title)}</div>
+                <div class="cmd-row-meta">
+                  <span class="pill pill-scope">${esc(item.section)}</span>
+                  ${item.zone ? `<span>📍 ${esc(item.zone)}</span>` : ''}
+                  ${isItemNight(item) ? '<span class="pill pill-night">🌙 Noche</span>' : ''}
+                  ${isItemMissable(item) ? '<span class="pill pill-warn">⚠️ Perdible</span>' : ''}
+                </div>
+              </div>
+            </div>
+            <div class="cmd-row-actions">
+              ${code ? `
+                <button type="button" class="cmd-act-btn is-code" data-cmd-copy="${esc(code)}" title="Copiar código ${esc(code)}">
+                  📋 ${esc(code)}
+                </button>
+              ` : ''}
+              ${canMap ? `
+                <button type="button" class="cmd-act-btn is-map" data-cmd-map-id="${esc(item.id)}" title="Ubicar en Mi Mapa HD">
+                  🎯 Mapa
+                </button>
+              ` : ''}
+              ${canToggle ? `
+                <button type="button" class="cmd-act-btn ${item.done ? 'is-done' : ''}" data-cmd-toggle-id="${esc(item.id)}" title="${item.done ? 'Marcar como pendiente' : 'Marcar como completado'}">
+                  ${item.done ? '✓ Hecho' : '✓'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCmdPalette() {
+      if (!cmdPaletteModal) return;
+      if (cmdPaletteInput) cmdPaletteInput.value = '';
+      cmdPaletteActiveIdx = 0;
+      renderCmdPaletteResults('');
+      cmdPaletteModal.classList.remove('hidden');
+      if (cmdPaletteInput) {
+        cmdPaletteInput.focus();
+        setTimeout(() => cmdPaletteInput.focus(), 10);
+      }
+    }
+
+    function closeCmdPalette() {
+      if (!cmdPaletteModal) return;
+      cmdPaletteModal.classList.add('hidden');
+      if (cmdPaletteInput && document.activeElement === cmdPaletteInput && typeof cmdPaletteInput.blur === 'function') {
+        cmdPaletteInput.blur();
+      }
+    }
+
+    const btnOpenCmdPalette = document.getElementById('btnOpenCmdPalette');
+    const btnCloseCmdPalette = document.getElementById('btnCloseCmdPalette');
+    if (btnOpenCmdPalette) btnOpenCmdPalette.addEventListener('click', openCmdPalette);
+    if (btnCloseCmdPalette) btnCloseCmdPalette.addEventListener('click', closeCmdPalette);
+    if (cmdPaletteModal) {
+      cmdPaletteModal.addEventListener('click', (e) => {
+        if (e.target === cmdPaletteModal) closeCmdPalette();
+      });
+    }
+    if (cmdPaletteInput) {
+      cmdPaletteInput.addEventListener('input', () => {
+        renderCmdPaletteResults(cmdPaletteInput.value);
+      });
+    }
+    if (cmdPaletteList) {
+      cmdPaletteList.addEventListener('click', async (e) => {
+        const copyBtn = e.target.closest('[data-cmd-copy]');
+        if (copyBtn) {
+          const code = copyBtn.dataset.cmdCopy;
+          try {
+            await navigator.clipboard.writeText(code);
+            showToast(`📋 Código ${code} copiado`);
+          } catch (_) {
+            showToast(`📋 Código: ${code}`);
+          }
+          return;
+        }
+        const mapBtn = e.target.closest('[data-cmd-map-id]');
+        if (mapBtn) {
+          const id = mapBtn.dataset.cmdMapId;
+          closeCmdPalette();
+          focusItemOnMap(id);
+          return;
+        }
+        const togBtn = e.target.closest('[data-cmd-toggle-id]');
+        if (togBtn) {
+          const id = togBtn.dataset.cmdToggleId;
+          const entry = cmdPaletteEntries.find(x => x.kind === 'item' && x.item.id === id);
+          const item = entry ? entry.item : null;
+          if (item && item.isCustom) {
+            const idx = userState.customTasks.findIndex(x => x.id === id);
+            if (idx >= 0) {
+              pushUndo();
+              userState.customTasks[idx].done = !userState.customTasks[idx].done;
+              persistState(userState.customTasks[idx].done ? '✓ Objetivo completado' : 'Objetivo marcado como pendiente', { allowUndo: true });
+            }
+          } else {
+            setDone(id, !(item ? item.done : isDone(id, false)));
+          }
+          render();
+          renderCmdPaletteResults(cmdPaletteInput ? cmdPaletteInput.value : '', true);
+          return;
+        }
+        const row = e.target.closest('[data-cmd-idx]');
+        if (row) {
+          const idx = Number(row.dataset.cmdIdx);
+          if (Number.isInteger(idx) && cmdPaletteEntries[idx]) {
+            activateCmdPaletteEntry(cmdPaletteEntries[idx]);
+          }
+        }
+      });
+    }
+
+    // Keyboard Shortcuts: Ctrl+K (palette), / (search), 1-9/0 (tabs), C (codes), M (map), ? (help), Esc (close modal / clear search), Ctrl+Z (undo)
     document.addEventListener('keydown', (e) => {
-      const tag = (document.activeElement && document.activeElement.tagName) || '';
-      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const activeEl = document.activeElement;
+      const tag = (activeEl && activeEl.tagName) || '';
+      const isEditable = !!(activeEl && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || activeEl.isContentEditable));
+      const isVisiblyFocused = !!(activeEl && (
+        typeof activeEl.getClientRects === 'function'
+          ? activeEl.getClientRects().length > 0
+          : !(activeEl.closest && activeEl.closest('.hidden'))
+      ));
+      const typing = isEditable && isVisiblyFocused;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdPaletteModal && !cmdPaletteModal.classList.contains('hidden')) {
+          closeCmdPalette();
+        } else {
+          openCmdPalette();
+        }
+        return;
+      }
+
+      if (cmdPaletteModal && !cmdPaletteModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeCmdPalette();
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setCmdPaletteActive(cmdPaletteActiveIdx + 1);
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setCmdPaletteActive(cmdPaletteActiveIdx - 1);
+          return;
+        }
+        if (e.key === 'Enter') {
+          const inListBtn = e.target && e.target.closest && e.target.closest('#cmdPaletteList button');
+          const isCloseBtn = e.target && e.target.id === 'btnCloseCmdPalette';
+          if (!inListBtn && !isCloseBtn) {
+            e.preventDefault();
+            if (cmdPaletteEntries[cmdPaletteActiveIdx]) {
+              activateCmdPaletteEntry(cmdPaletteEntries[cmdPaletteActiveIdx]);
+            }
+          }
+          return;
+        }
+      }
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) {
         if (performUndo()) e.preventDefault();
         return;
       }
-      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
         e.preventDefault();
         if (window.innerWidth >= 1024 && searchInput) {
           searchInput.focus();
@@ -14975,7 +17293,9 @@ window.GTAVI_DATA.PLAYLISTS = [
         const lbm = document.getElementById('imgLightboxModal');
         const vm = document.getElementById('videoModal');
         const cm = document.getElementById('copilotModal');
-        if (lbm && !lbm.classList.contains('hidden')) {
+        if (cmdPaletteModal && !cmdPaletteModal.classList.contains('hidden')) {
+          closeCmdPalette();
+        } else if (lbm && !lbm.classList.contains('hidden')) {
           closeImgLightbox();
         } else if (vm && !vm.classList.contains('hidden')) {
           closeVideoModal();
@@ -14996,6 +17316,49 @@ window.GTAVI_DATA.PLAYLISTS = [
         } else if (searchQuery) {
           clearSearchInputs();
           render();
+        }
+        return;
+      }
+
+      if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
+        if (Object.prototype.hasOwnProperty.call(TAB_SHORTCUT_MAP, e.key)) {
+          e.preventDefault();
+          const targetTab = TAB_SHORTCUT_MAP[e.key];
+          if (targetTab === 'zonas' && activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+          else if (targetTab !== 'zonas') lastTabBeforeMap = null;
+          activeTab = targetTab;
+          if (searchQuery) clearSearchInputs();
+          ensureTabGroupOpen(activeTab);
+          safeSet('gtavi_panel_active_tab', activeTab);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const lowKey = e.key.toLowerCase();
+        if (lowKey === 'c') {
+          e.preventDefault();
+          openCodesModal();
+          return;
+        }
+        if (lowKey === 'm') {
+          e.preventDefault();
+          if (activeTab === 'zonas') {
+            activeTab = (lastTabBeforeMap && lastTabBeforeMap !== 'zonas') ? lastTabBeforeMap : 'resumen';
+            lastTabBeforeMap = null;
+          } else {
+            lastTabBeforeMap = activeTab;
+            activeTab = 'zonas';
+          }
+          if (searchQuery) clearSearchInputs();
+          ensureTabGroupOpen(activeTab);
+          safeSet('gtavi_panel_active_tab', activeTab);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (e.key === '?') {
+          e.preventDefault();
+          showToast('Atajos: Ctrl+K paleta · / buscar · 1–9/0 pestañas · C códigos · M mapa · Ctrl+Z deshacer');
         }
       }
     });
@@ -15102,6 +17465,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         savePreOverwriteBackup('file_link_import');
         pushUndo();
         userState = normalizeState(data);
+        bumpStateRevision();
         linkedFileHandle = handle;
         persistState('📂 Progreso cargado y archivo vinculado', { skipAchToast: true, allowUndo: true });
         openSaveModal();
@@ -15133,6 +17497,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           savePreOverwriteBackup('json_file_import');
           pushUndo();
           userState = normalizeState(parsed);
+          bumpStateRevision();
           persistState('♻️ Progreso importado correctamente', { skipAchToast: true, allowUndo: true });
           saveModal.classList.add('hidden');
           render();
@@ -15167,6 +17532,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         savePreOverwriteBackup('paste_code_restore');
         pushUndo();
         userState = normalizeState(parsed);
+        bumpStateRevision();
         persistState('♻️ Progreso restaurado desde código', { skipAchToast: true, allowUndo: true });
         saveModal.classList.add('hidden');
         render();
@@ -15240,6 +17606,7 @@ window.GTAVI_DATA.PLAYLISTS = [
           if (hasStateContent(userState)) savePreOverwriteBackup('hash_auto');
           pushUndo();
           userState = normalized;
+          bumpStateRevision();
           cleanUrlHash();
           persistState(`📱 Progreso sincronizado automáticamente (${normalized.officialPct}%)`, { skipAchToast: true, allowUndo: true });
           render();
@@ -15274,6 +17641,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         savePreOverwriteBackup('hash_confirm_import');
         pushUndo();
         userState = pendingHashState;
+        bumpStateRevision();
         pendingHashState = null;
         document.getElementById('hashImportBanner').classList.add('hidden');
         cleanUrlHash();
@@ -15302,6 +17670,7 @@ window.GTAVI_DATA.PLAYLISTS = [
       savePreOverwriteBackup('manual_reset');
       pushUndo();
       userState = cloneDefault('fresh');
+      bumpStateRevision();
       persistState('🆕 Todo reiniciado a 0%', { skipAchToast: true, allowUndo: true });
       saveModal.classList.add('hidden');
       render();
@@ -15321,6 +17690,7 @@ window.GTAVI_DATA.PLAYLISTS = [
         savePreOverwriteBackup('load_seed_preset');
         pushUndo();
         userState = cloneDefault('seed_varo');
+        bumpStateRevision();
         persistState('📦 Plantilla Post-Game (67,4%) cargada', { skipAchToast: true, allowUndo: true });
         saveModal.classList.add('hidden');
         render();
