@@ -404,6 +404,7 @@ let hdNightMode = false;
 let hdShowLabels = safeGet('gtavi_panel_hd_labels', '1') !== '0';
 let hdSelectedPinId = null;
 let hdRouteActive = false;
+let hdCopilotFocus = null;
 let hdDropPinMode = false;
 let pendingPinCoords = null;
 let cheatFilter = 'ALL';

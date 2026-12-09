@@ -622,6 +622,24 @@ body.map-fs-open {
   flex-wrap: wrap;
   overflow-x: visible;
 }
+#realMapSection.is-fullscreen #hdMapSearchWrap > div:first-child {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+#realMapSection.is-fullscreen #hdMapSearchWrap [data-open-copilot] {
+  width: 100%;
+  justify-content: center;
+}
+#realMapSection.is-fullscreen #hdMapSearchWrap [data-open-copilot] span.hidden {
+  display: inline;
+}
+#realMapSection.is-fullscreen #hdAchBanner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 10px;
+}
 #realMapSection.is-fullscreen #mfLayerDrawer {
   max-height: none;
   overflow-y: visible;

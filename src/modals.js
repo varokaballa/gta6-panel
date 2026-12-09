@@ -327,8 +327,17 @@ function renderCmdPaletteResults(query = '', preserveIdx = false) {
   }).join('');
 }
 
+function exitNativeFullscreenIfNeeded() {
+  try {
+    if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+      document.exitFullscreen().catch(() => {});
+    }
+  } catch (_) {}
+}
+
 function openCmdPalette() {
   if (!cmdPaletteModal) return;
+  exitNativeFullscreenIfNeeded();
   if (cmdPaletteInput) cmdPaletteInput.value = '';
   cmdPaletteActiveIdx = 0;
   renderCmdPaletteResults('');
@@ -1678,6 +1687,7 @@ applyFontSizeMode(fontSizeMode, false);
 // 15. EMBEDDED FULLSCREEN VIDEO PLAYER (#videoModal) & MODO COPILOTO (#copilotModal)
 // ========================================================================
 function openVideoModal(url, title = 'Guía en Vídeo', badge = 'Guía YouTube') {
+  exitNativeFullscreenIfNeeded();
   const modal = document.getElementById('videoModal');
   const iframe = document.getElementById('videoModalIframe');
   const titleEl = document.getElementById('videoModalTitle');
@@ -1746,11 +1756,24 @@ function buildCopilotQueue(mode, explicitIds = null) {
   } else if (mode === 'hunting') {
     pool = pool.filter(it => it.tab === 'hunting');
   } else {
-    // route: nearest-neighbor starting from current HD map camera!
+    // route: nearest-neighbor starting from current HD map camera, respecting ALL active map filters!
     refreshHdPinsData();
-    const pendingPins = hdPinsData.filter(p => !p.done && (mapCatFilter === 'ALL' || p.tab === mapCatFilter));
-    const r = computeHdRoute(pendingPins, pendingPins);
-    if (r.ordered.length > 0) return r.ordered.map(x => x.id);
+    const pendingPins = hdPinsData.filter(p =>
+      !p.done
+      && (mapCatFilter === 'ALL' || p.tab === mapCatFilter)
+      && matchesZoneAndMacroFilter(p.zone)
+      && (!nightOnly || isItemNight(p))
+      && (!missableOnly || isItemMissable(p))
+      && (!strict100Only || isItemStrict100(p))
+      && (!statBoostOnly || isItemStatBoost(p))
+    );
+    if (pendingPins.length >= 2) {
+      const r = computeHdRoute(pendingPins, pendingPins);
+      if (r.ordered.length > 0) return r.ordered.map(x => x.id);
+    }
+    if (pendingPins.length === 1) return [pendingPins[0].id];
+    const anyMapFilter = mapCatFilter !== 'ALL' || zoneFilter !== 'ALL' || macroRegionFilter !== 'ALL' || nightOnly || missableOnly || strict100Only || statBoostOnly;
+    if (anyMapFilter) return [];
   }
   // Order remaining pool by proximity to camera when possible
   const withPos = pool.map(it => {
@@ -1928,11 +1951,44 @@ function renderCopilotModal() {
 
   const bMap = document.getElementById('btnCopilotFocusMap');
   if (bMap) bMap.addEventListener('click', () => {
+    const modeLabels = {
+      route: 'Ruta Cercana',
+      stats: 'Atributos Perm.',
+      night: 'Turno Noche',
+      money: 'Dinero / Bancos',
+      randy: 'Lista de Randy',
+      eggs: 'Easter Eggs',
+      weapons: 'Armas',
+      hunting: 'Animales / Caza',
+      custom_plan: 'Plan de Sesión'
+    };
+    const modeLabel = modeLabels[copilotMode] || 'Ruta Copiloto';
+    const rotatedQueue = copilotQueueIds.slice(copilotIdx).concat(copilotQueueIds.slice(0, copilotIdx));
+    const secPool = all.filter(x => !x.done && x.section === item.section && canFocusItemOnMap(x));
+    const secPos = new Map();
+    secPool.forEach(x => {
+      const c = (typeof x.gx === 'number' && typeof x.gy === 'number') ? [x.gx, x.gy] : resolveItemCoords(x)?.coords;
+      if (c) secPos.set(x.id, c);
+    });
+    const secOrdered = [item.id];
+    let curCoord = secPos.get(item.id) || [hdCam.cx, hdCam.cy];
+    const secRem = secPool.filter(x => x.id !== item.id);
+    while (secRem.length > 0) {
+      let bestI = 0, bestD = Infinity;
+      for (let i = 0; i < secRem.length; i++) {
+        const c = secPos.get(secRem[i].id);
+        const d = c ? Math.hypot(c[0] - curCoord[0], c[1] - curCoord[1]) : 999999;
+        if (d < bestD) { bestD = d; bestI = i; }
+      }
+      const pick = secRem.splice(bestI, 1)[0];
+      secOrdered.push(pick.id);
+      if (secPos.has(pick.id)) curCoord = secPos.get(pick.id);
+    }
     closeCopilotModal();
-    hdRouteActive = true;
-    const bRoute = document.getElementById('btnHdRoute');
-    if (bRoute) bRoute.classList.add('is-on');
-    focusItemOnMap(item.id);
+    activateCopilotMapFocus(item.id, rotatedQueue, modeLabel, copilotMode, {
+      sectionLabel: item.section,
+      sectionIds: secOrdered
+    });
   });
 
   const bCopy = document.getElementById('btnCopilotCopyCode');
@@ -1944,6 +2000,7 @@ function renderCopilotModal() {
 }
 
 function openCopilotModal(mode = 'route', explicitIds = null) {
+  exitNativeFullscreenIfNeeded();
   copilotMode = mode;
   copilotIdx = 0;
   copilotQueueIds = buildCopilotQueue(mode, explicitIds);
@@ -1970,6 +2027,7 @@ document.querySelectorAll('[data-copilot-mode]').forEach(btn => {
 
 // Image Lightbox Modal (MetaForge full-size artwork viewer)
 function openImgLightbox(url, title = 'Vista previa', mfUrl = '') {
+  exitNativeFullscreenIfNeeded();
   const modal = document.getElementById('imgLightboxModal');
   const img = document.getElementById('imgLightboxImg');
   const cap = document.getElementById('imgLightboxCaption');

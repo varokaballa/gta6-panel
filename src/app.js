@@ -343,15 +343,28 @@ function bindAppMainDelegationOnce() {
 
     const startPlanMapBtn = e.target.closest('[data-start-plan-map]');
     if (startPlanMapBtn) {
-      hdRouteActive = true;
-      const bRoute = document.getElementById('btnHdRoute');
-      if (bRoute) bRoute.classList.add('is-on');
-      focusItemOnMap(startPlanMapBtn.dataset.startPlanMap);
+      const plan = buildSessionPlan(computeMetrics(), sessionPlanMode, sessionDurationMin);
+      const modeNames = {
+        speed100: '100% Estricto',
+        stats: 'Atributos Perm.',
+        money: 'Dinero rápido',
+        night: 'Turno Noche',
+        quick15: 'Zona más densa',
+        missable: 'Perdibles'
+      };
+      const planLabel = `${modeNames[sessionPlanMode] || 'Plan de Sesión'}${plan.regionLabel ? ' · ' + plan.regionLabel : ''}`;
+      activateCopilotMapFocus(
+        startPlanMapBtn.dataset.startPlanMap,
+        plan.stops.map(s => s.id),
+        planLabel,
+        sessionPlanMode
+      );
       return;
     }
 
     const jumpMacroBtn = e.target.closest('[data-jump-macro]');
     if (jumpMacroBtn) {
+      clearHdCopilotFocus(false);
       const id = jumpMacroBtn.dataset.jumpMacro;
       const mr = getMacroRegionById(id);
       if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
@@ -375,6 +388,7 @@ function bindAppMainDelegationOnce() {
 
     const pickMacroBtn = e.target.closest('[data-pick-macro]');
     if (pickMacroBtn) {
+      clearHdCopilotFocus(false);
       const id = pickMacroBtn.dataset.pickMacro;
       macroRegionFilter = (id !== 'ALL' && macroRegionFilter === id) ? 'ALL' : id;
       zoneFilter = 'ALL';
@@ -400,6 +414,7 @@ function bindAppMainDelegationOnce() {
     }
 
     if (e.target.closest('#btnResetMapFilters')) {
+      clearHdCopilotFocus(true);
       zoneFilter = 'ALL';
       macroRegionFilter = 'ALL';
       hdCam.cx = HD_JUMPS.all.cx; hdCam.cy = HD_JUMPS.all.cy; hdCam.z = HD_JUMPS.all.z;
@@ -411,6 +426,7 @@ function bindAppMainDelegationOnce() {
 
     const pickZoneBtn = e.target.closest('[data-pick-zone]');
     if (pickZoneBtn) {
+      clearHdCopilotFocus(false);
       zoneFilter = pickZoneBtn.dataset.pickZone;
       macroRegionFilter = 'ALL';
       if (zoneFilter === 'ALL') {
@@ -445,6 +461,7 @@ function bindAppMainDelegationOnce() {
     if (mapCatBtn) {
       const cid = mapCatBtn.dataset.mapCat;
       hdActiveAchievementId = null;
+      clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
       if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
         hdShowCorePins = true;
@@ -774,6 +791,45 @@ document.addEventListener('click', (e) => {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    return;
+  }
+  const clrCopilotBtn = e.target.closest && e.target.closest('#btnClearHdCopilotFocus');
+  if (clrCopilotBtn) {
+    clearHdCopilotFocus(true);
+    render();
+    showToast('🗺️ Modo Copiloto del mapa cerrado');
+    return;
+  }
+  const reopenCopilotBtn = e.target.closest && e.target.closest('#btnReopenCopilotFromMap');
+  if (reopenCopilotBtn) {
+    openCopilotModal((hdCopilotFocus && hdCopilotFocus.mode) || 'route', hdCopilotFocus ? hdCopilotFocus.ids : null);
+    return;
+  }
+  const onlySecBtn = e.target.closest && e.target.closest('#btnCopilotOnlySection');
+  if (onlySecBtn && hdCopilotFocus && Array.isArray(hdCopilotFocus.sectionIds) && hdCopilotFocus.sectionIds.length) {
+    const nextIds = hdCopilotFocus.sectionIds.slice();
+    const nextLabel = hdCopilotFocus.sectionLabel || hdCopilotFocus.label;
+    hdCopilotFocus = {
+      ...hdCopilotFocus,
+      label: nextLabel,
+      ids: nextIds,
+      sectionIds: []
+    };
+    const isStopPending = (sid) => sid && sid.startsWith('mf.') ? !isMfPinDone(sid.slice(3)) : !isDone(sid, false);
+    const firstPend = nextIds.find(isStopPending) || nextIds[0];
+    if (firstPend && (!hdSelectedPinId || !nextIds.includes(hdSelectedPinId) || !isStopPending(hdSelectedPinId))) {
+      hdSelectedPinId = firstPend;
+      refreshHdPinsData();
+      const target = hdPinsData.find(p => p.id === firstPend);
+      if (target) {
+        hdCam.cx = target.gx;
+        hdCam.cy = target.gy;
+        hdCam.z = Math.max(hdCam.z, 2.35);
+      }
+    }
+    pruneHiddenSelectedHdPin();
+    render();
+    showToast(`🎯 Mostrando solo: ${nextLabel}`);
     return;
   }
   const clrAchBtn = e.target.closest && e.target.closest('#btnClearHdAchBanner');

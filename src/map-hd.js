@@ -326,9 +326,11 @@ const EXACT_ITEM_COORDS = {
   'garage.diablo_roofing':       [-1364, -375],
   'garage.shore_court_pre':      [1952, 865],
   'garage.crosstown_gtaplus':    [-670, 1388],
+  'kenton.noche':                [-2639, -7157],
   'kenton.cinco_torres':         [-2576, -6807],
   'kenton.lujuriosa':            [-2780, -6902],
   'kenton.santa_sierra':         [-1873, -7016],
+  'kenton.etica_laxa':           [-3242, -7501],
   'veh.yago_elegy':              [-1145, 1365],
   'wpn.monty_1922':              [422, 1438],
   'wpn.gil_kalinga':             [-345, 1670],
@@ -580,6 +582,8 @@ const MF_SUB_BY_KEY = new Map();
 const MF_SUB_BY_SHORT = new Map();
 
 if (MF_DATA) {
+  if (!MF_PANEL_TO_MF['kenton.noche']) MF_PANEL_TO_MF['kenton.noche'] = 'a2a8b0e9ea9b46d2a08ccae397e50c32';
+  if (!MF_PANEL_TO_MF['kenton.etica_laxa']) MF_PANEL_TO_MF['kenton.etica_laxa'] = '64453b2d2d16456d944a431284ed8246';
   for (const [panelId, hex] of Object.entries(MF_PANEL_TO_MF)) {
     if (hex && !MF_TO_PANEL[hex]) MF_TO_PANEL[hex] = panelId;
   }
@@ -1190,6 +1194,104 @@ function renderAchPopupSection(entries) {
   }).join('');
 }
 
+function clearHdCopilotFocus(turnOffRoute = false) {
+  hdCopilotFocus = null;
+  if (turnOffRoute) {
+    hdRouteActive = false;
+    const bRoute = document.getElementById('btnHdRoute');
+    if (bRoute) bRoute.classList.remove('is-on');
+  }
+}
+
+function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', sectionMeta = null) {
+  hdActiveAchievementId = null;
+  if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+  activeTab = 'zonas';
+  ensureTabGroupOpen('zonas');
+  safeSet('gtavi_panel_active_tab', 'zonas');
+  realMapEngine = 'synced_hd';
+  safeSet('gtavi_panel_map_engine', 'synced_hd');
+  mapCatFilter = 'ALL';
+  zoneFilter = 'ALL';
+  macroRegionFilter = 'ALL';
+  nightOnly = false;
+  missableOnly = false;
+  strict100Only = false;
+  statBoostOnly = false;
+  clearSearchInputs();
+  hdShowCorePins = true;
+  safeSet('gtavi_panel_hd_core_pins', '1');
+  refreshHdPinsData();
+
+  const coreMap = new Map(hdPinsData.map(p => [p.id, p]));
+  const mapPinId = (rawId) => (rawId && rawId.startsWith('bank.big_')) ? ('vault.' + rawId.slice(9)) : rawId;
+  const isValidStop = (id) => {
+    if (!id) return false;
+    if (id.startsWith('mf.')) return MF_PIN_BY_HEX.has(id.slice(3));
+    return coreMap.has(id);
+  };
+
+  const lookupFocusId = mapPinId(focusId);
+  const seen = new Set();
+  const orderedIds = [];
+  if (lookupFocusId && isValidStop(lookupFocusId)) {
+    seen.add(lookupFocusId);
+    orderedIds.push(lookupFocusId);
+  }
+  if (Array.isArray(queueIds)) {
+    for (let i = 0; i < queueIds.length; i++) {
+      const nid = mapPinId(queueIds[i]);
+      if (nid && !seen.has(nid) && isValidStop(nid)) {
+        seen.add(nid);
+        orderedIds.push(nid);
+      }
+    }
+  }
+
+  const secSeen = new Set();
+  const cleanSectionIds = [];
+  if (sectionMeta && Array.isArray(sectionMeta.sectionIds)) {
+    for (let i = 0; i < sectionMeta.sectionIds.length; i++) {
+      const sid = mapPinId(sectionMeta.sectionIds[i]);
+      if (sid && !secSeen.has(sid) && isValidStop(sid)) {
+        secSeen.add(sid);
+        cleanSectionIds.push(sid);
+      }
+    }
+  }
+
+  hdCopilotFocus = {
+    label: label || 'Ruta Copiloto',
+    mode: mode || 'route',
+    ids: orderedIds,
+    sectionLabel: (sectionMeta && sectionMeta.sectionLabel) ? sectionMeta.sectionLabel : '',
+    sectionIds: cleanSectionIds
+  };
+  hdRouteActive = true;
+  const bRoute = document.getElementById('btnHdRoute');
+  if (bRoute) bRoute.classList.add('is-on');
+
+  const focusKey = orderedIds.length ? orderedIds[0] : lookupFocusId;
+  if (focusKey && focusKey.startsWith('mf.')) {
+    const pIdx = MF_PIN_BY_HEX.get(focusKey.slice(3));
+    if (pIdx !== undefined && MF_PINS[pIdx]) {
+      hdCam.cx = MF_PINS[pIdx][1];
+      hdCam.cy = MF_PINS[pIdx][2];
+      hdCam.z = 2.85;
+      hdSelectedPinId = focusKey;
+    }
+  } else if (focusKey && coreMap.has(focusKey)) {
+    const target = coreMap.get(focusKey);
+    hdCam.cx = target.gx;
+    hdCam.cy = target.gy;
+    hdCam.z = 2.85;
+    hdSelectedPinId = target.id;
+  }
+
+  render();
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function renderHdAchBanner() {
   const banner = document.getElementById('hdAchBanner');
   if (!banner) return;
@@ -1241,6 +1343,48 @@ function renderHdAchBanner() {
     `;
     return;
   }
+  if (hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.length > 0) {
+    const isStopPending = (sid) => {
+      if (!sid) return false;
+      if (sid.startsWith('mf.')) return !isMfPinDone(sid.slice(3));
+      return !isDone(sid, false);
+    };
+    const pendCnt = hdCopilotFocus.ids.filter(isStopPending).length;
+    const secSet = Array.isArray(hdCopilotFocus.sectionIds) ? new Set(hdCopilotFocus.sectionIds) : null;
+    const hasSecSplit = Boolean(
+      hdCopilotFocus.sectionLabel
+      && secSet && secSet.size > 0
+      && hdCopilotFocus.ids.some(id => !secSet.has(id))
+    );
+    const secPendCnt = hasSecSplit ? hdCopilotFocus.sectionIds.filter(isStopPending).length : 0;
+    banner.classList.remove('hidden');
+    banner.innerHTML = `
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+          <span>🎯 Copiloto en Mapa: ${esc(hdCopilotFocus.label)}</span>
+          <span class="pill ${pendCnt === 0 ? 'pill-done' : 'pill-boost'}">${pendCnt === 0 ? '✓ Completada' : `${pendCnt} pend.`}</span>
+        </div>
+        <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Mostrando solo tus paradas activas (sin pines completados ni ruido).</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        ${(hasSecSplit && secPendCnt >= 1) ? `
+          <button type="button" id="btnCopilotOnlySection"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)]/20 border border-[var(--primary)]/60 text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            🎯 Solo ${esc(hdCopilotFocus.sectionLabel)} (${secPendCnt})
+          </button>
+        ` : ''}
+        <button type="button" id="btnReopenCopilotFromMap"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          🎯 Copiloto
+        </button>
+        <button type="button" id="btnClearHdCopilotFocus"
+          class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          ✕ Salir
+        </button>
+      </div>
+    `;
+    return;
+  }
   if (achModeSummary) {
     const m = computeMetrics();
     const doneCnt = ACH_EXACT_PRIMARY_HEXES.filter(rec => areAllLinkedAchsDone(rec.entries, m)).length;
@@ -1269,6 +1413,7 @@ function renderHdAchBanner() {
 function focusAchievementOnMap(achId) {
   const target = ACHIEVEMENT_MAP_TARGETS[achId];
   if (!target || !MF_DATA) return;
+  clearHdCopilotFocus(false);
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
   ensureTabGroupOpen('zonas');
@@ -1331,7 +1476,7 @@ function focusAchievementOnMap(achId) {
     hdSelectedPinId = 'mf.' + target.pinHex;
   }
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function buildPresetSubSet(presetId) {
@@ -1407,11 +1552,20 @@ function getEffectiveMfSubSet() {
     }
     MF_CAT_SUB_CACHE.set(mapCatFilter, s);
   }
-  return MF_CAT_SUB_CACHE.get(mapCatFilter);
+  const catSet = MF_CAT_SUB_CACHE.get(mapCatFilter);
+  if (mfActivePreset === 'underwater_33') {
+    const inter = new Set();
+    mfActiveSubs.forEach(idx => { if (catSet.has(idx)) inter.add(idx); });
+    return inter;
+  }
+  return catSet;
 }
 
 function pruneHiddenSelectedHdPin() {
   if (!hdSelectedPinId) return;
+  if (hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.includes(hdSelectedPinId)) {
+    return;
+  }
   let keep = false;
   if (hdSelectedPinId.startsWith('mf.')) {
     const hex = hdSelectedPinId.slice(3);
@@ -1683,6 +1837,7 @@ function renderMfLayerControls() {
   if (clrCatBtn) {
     clrCatBtn.addEventListener('click', () => {
       hdActiveAchievementId = null;
+      clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
       pruneHiddenSelectedHdPin();
       render();
@@ -1693,6 +1848,7 @@ function renderMfLayerControls() {
     btn.addEventListener('click', () => {
       const pId = btn.dataset.mfPreset;
       hdActiveAchievementId = null;
+      clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
       if (pId === 'only_panel') {
         hdShowCorePins = true;
@@ -2478,9 +2634,12 @@ function drawSyncedHdMap() {
   }
 
   // Filter & draw synced pins + 60 FPS MetaForge Canvas + optional Auto-Route
-  const achModeActive = Boolean(MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
+  const copilotFocusActive = Boolean(hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.length > 0);
+  const copilotIdSet = copilotFocusActive ? new Set(hdCopilotFocus.ids) : null;
+  const achModeActive = Boolean(!copilotFocusActive && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
+  const uwModeActive = Boolean(!copilotFocusActive && !achModeActive && MF_DATA && mfActivePreset === 'underwater_33' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
   const achMetrics = (achModeActive || hdActiveAchievementId || ACH_BY_PANEL_ID.size > 0 || ACH_BY_MF_HEX.size > 0) ? computeMetrics() : null;
-  const activeAchTarget = (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
+  const activeAchTarget = (!copilotFocusActive && hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
   const activeAchSpotlightHexes = new Set();
   if (activeAchTarget) {
     if (activeAchTarget.pinHex) activeAchSpotlightHexes.add(activeAchTarget.pinHex);
@@ -2493,20 +2652,30 @@ function drawSyncedHdMap() {
   const visibleCoreIds = new Set();
   let totalMatching = 0;
   let doneMatching = 0;
-  if (hdShowCorePins && !achModeActive) {
+  if (hdShowCorePins && !achModeActive && !uwModeActive) {
     for (const item of hdPinsData) {
-      if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
-      if (!matchesZoneAndMacroFilter(item.zone)) continue;
-      if (nightOnly && !isItemNight(item)) continue;
-      if (missableOnly && !isItemMissable(item)) continue;
-      if (strict100Only && !isItemStrict100(item)) continue;
-      if (statBoostOnly && !isItemStatBoost(item)) continue;
-      totalMatching++;
-      if (item.done) doneMatching++;
-      else matchingPending.push(item);
-      if (statusFilter === 'pending' && item.done) continue;
-      if (statusFilter === 'done' && !item.done) continue;
-      if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) continue;
+      if (copilotFocusActive) {
+        if (!copilotIdSet.has(item.id)) continue;
+        totalMatching++;
+        if (item.done) doneMatching++;
+        else matchingPending.push(item);
+        if (item.done && item.id !== hdSelectedPinId) continue;
+      } else {
+        if (mapCatFilter !== 'ALL' && item.tab !== mapCatFilter) continue;
+        if (!matchesZoneAndMacroFilter(item.zone)) continue;
+        if (nightOnly && !isItemNight(item)) continue;
+        if (missableOnly && !isItemMissable(item)) continue;
+        if (strict100Only && !isItemStrict100(item)) continue;
+        if (statBoostOnly && !isItemStatBoost(item)) continue;
+        totalMatching++;
+        if (item.done) doneMatching++;
+        else matchingPending.push(item);
+        if (item.id !== hdSelectedPinId) {
+          if (statusFilter === 'pending' && item.done) continue;
+          if (statusFilter === 'done' && !item.done) continue;
+          if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) continue;
+        }
+      }
       const sx = vw / 2 + (item.gx - hdCam.cx) * ppm;
       const sy = vh / 2 - (item.gy - hdCam.cy) * ppm;
       if (sx < -28 || sx > vw + 28 || sy < -28 || sy > vh + 28) continue;
@@ -2541,7 +2710,7 @@ function drawSyncedHdMap() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
 
-      if (MF_DATA && (achModeActive || effMfSubs.size > 0 || activeAchSpotlightHexes.size > 0)) {
+      if (MF_DATA && (copilotFocusActive || achModeActive || effMfSubs.size > 0 || activeAchSpotlightHexes.size > 0)) {
         const padM = 20 / ppm;
         const cMinGx = hdCam.cx - (vw / 2) / ppm - padM;
         const cMaxGx = hdCam.cx + (vw / 2) / ppm + padM;
@@ -2708,15 +2877,21 @@ function drawSyncedHdMap() {
             const hex = pin[0];
             const inEffSub = effMfSubs.has(subIdx);
             const inSpotlightExtra = activeAchSpotlightHexes.has(hex);
-            if (!inEffSub && !inSpotlightExtra) continue;
-            if (targetZoneIdxSet && !targetZoneIdxSet.has(MF_PIN_ZONE_IDX[i]) && !inSpotlightExtra) continue;
-            const linkedPanelId = MF_TO_PANEL[hex];
-            if (hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
+            if (copilotFocusActive) {
+              if (!copilotIdSet.has('mf.' + hex)) continue;
+            } else {
+              if (!inEffSub && !inSpotlightExtra) continue;
+              if (targetZoneIdxSet && !targetZoneIdxSet.has(MF_PIN_ZONE_IDX[i]) && !inSpotlightExtra) continue;
+              const linkedPanelId = MF_TO_PANEL[hex];
+              if (!uwModeActive && hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
+            }
 
             const done = isMfPinDone(hex);
             mfTotalMatching++;
             if (done) mfDoneMatching++;
-            if (!inSpotlightExtra && hex !== selectedMfHex) {
+            if (copilotFocusActive) {
+              if (done && hex !== selectedMfHex) continue;
+            } else if (!inSpotlightExtra && hex !== selectedMfHex) {
               if (statusFilter === 'pending' && done) continue;
               if (statusFilter === 'done' && !done) continue;
             }
@@ -2866,8 +3041,39 @@ function drawSyncedHdMap() {
   }
 
   let routeInfo = { ordered: [], totalMeters: 0, stepMap: new Map() };
+  const bRouteHud = document.getElementById('btnHdRoute');
+  if (bRouteHud) bRouteHud.classList.toggle('is-on', hdRouteActive);
   if (hdRouteActive) {
-    if (hdShowCorePins && !achModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
+    if (copilotFocusActive) {
+      const byId = new Map();
+      for (let i = 0; i < matchingPending.length; i++) {
+        byId.set(matchingPending[i].id, matchingPending[i]);
+      }
+      if (MF_DATA) {
+        for (let i = 0; i < hdCopilotFocus.ids.length; i++) {
+          const cid = hdCopilotFocus.ids[i];
+          if (cid && cid.startsWith('mf.') && !byId.has(cid)) {
+            const hex = cid.slice(3);
+            const pIdx = MF_PIN_BY_HEX.get(hex);
+            if (pIdx !== undefined && MF_PINS[pIdx] && !isMfPinDone(hex)) {
+              byId.set(cid, { id: cid, gx: MF_PINS[pIdx][1], gy: MF_PINS[pIdx][2] });
+            }
+          }
+        }
+      }
+      const ordered = [];
+      for (let i = 0; i < hdCopilotFocus.ids.length; i++) {
+        const stop = byId.get(hdCopilotFocus.ids[i]);
+        if (stop) ordered.push(stop);
+      }
+      let totalMeters = 0;
+      const stepMap = new Map();
+      for (let i = 0; i < ordered.length; i++) {
+        stepMap.set(ordered[i].id, i + 1);
+        if (i > 0) totalMeters += Math.hypot(ordered[i].gx - ordered[i - 1].gx, ordered[i].gy - ordered[i - 1].gy);
+      }
+      routeInfo = { ordered, totalMeters, stepMap };
+    } else if (hdShowCorePins && !achModeActive && !uwModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
       routeInfo = computeHdRoute(matchingPending, visiblePending);
     } else if (mfVisiblePending.length >= 2) {
       routeInfo = computeHdRoute(mfVisiblePending, mfVisiblePending);
@@ -2890,7 +3096,7 @@ function drawSyncedHdMap() {
     }
   }
 
-  pinsEl.innerHTML = (hdShowCorePins && !achModeActive) ? visiblePins.map(({ item, sx, sy }) => {
+  pinsEl.innerHTML = (hdShowCorePins && !achModeActive && !uwModeActive) ? visiblePins.map(({ item, sx, sy }) => {
     const meta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
     const active = item.id === hdSelectedPinId;
     const step = routeInfo.stepMap.get(item.id);
@@ -2928,7 +3134,12 @@ function drawSyncedHdMap() {
     if (statusFilter === 'noted') fTags.push('📝 Notas');
     else if (statusFilter === 'done') fTags.push('✓ Hechos');
     const filterTxt = fTags.length ? ` · ${fTags.join(' · ')}` : '';
-    if (achModeActive) {
+    if (copilotFocusActive) {
+      const copilotPend = (totalMatching - doneMatching) + (mfTotalMatching - mfDoneMatching);
+      statusEl.textContent = `🎯 Copiloto (${hdCopilotFocus.label}): ${copilotPend} pend. · Z${hdCam.z.toFixed(1)}${routeTxt}`;
+    } else if (uwModeActive) {
+      statusEl.textContent = `🤿 33 Submarinos: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+    } else if (achModeActive) {
       statusEl.textContent = `🏅 Logros: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
     } else {
       const coreTxt = hdShowCorePins
@@ -3305,10 +3516,13 @@ function bindSyncedHdMapOnce() {
         const pid = pinBtn.dataset.flyPin;
         const target = hdPinsData.find(p => p.id === pid);
         if (target) {
+          clearHdCopilotFocus(false);
           realMapEngine = 'synced_hd';
           mapCatFilter = 'ALL';
           zoneFilter = 'ALL';
           macroRegionFilter = 'ALL';
+          hdShowCorePins = true;
+          safeSet('gtavi_panel_hd_core_pins', '1');
           hdCam.cx = target.gx; hdCam.cy = target.gy; hdCam.z = 3.25;
           hdSelectedPinId = target.id;
           render();
@@ -3323,6 +3537,7 @@ function bindSyncedHdMapOnce() {
         if (pIdx !== undefined && MF_PINS[pIdx]) {
           const p = MF_PINS[pIdx];
           const sub = MF_SUBS[p[3]];
+          clearHdCopilotFocus(false);
           realMapEngine = 'synced_hd';
           safeSet('gtavi_panel_map_engine', 'synced_hd');
           if (!mfActiveSubs.has(p[3])) {
@@ -3365,9 +3580,12 @@ function updateBackFromMapBtn() {
   }
 }
 
-function focusItemOnMap(itemId) {
+function focusItemOnMap(itemId, opts = {}) {
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   hdActiveAchievementId = null;
+  if (!(opts && opts.keepCopilotFocus)) {
+    clearHdCopilotFocus(false);
+  }
   if (itemId && itemId.startsWith('mf.')) {
     const hex = itemId.slice(3);
     const pIdx = MF_PIN_BY_HEX.get(hex);
@@ -3391,7 +3609,7 @@ function focusItemOnMap(itemId) {
       hdCam.z = 3.4;
       hdSelectedPinId = itemId;
       render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
   }
@@ -3403,6 +3621,12 @@ function focusItemOnMap(itemId) {
   mapCatFilter = 'ALL';
   zoneFilter = 'ALL';
   macroRegionFilter = 'ALL';
+  hdShowCorePins = true;
+  safeSet('gtavi_panel_hd_core_pins', '1');
+  if (mfActivePreset === 'achievements' || mfActivePreset === 'underwater_33') {
+    mfActiveSubs = new Set();
+    saveMfActiveSubs('only_panel');
+  }
   clearSearchInputs();
   refreshHdPinsData();
   const lookupId = itemId && itemId.startsWith('bank.big_') ? ('vault.' + itemId.slice(9)) : itemId;
@@ -3414,7 +3638,7 @@ function focusItemOnMap(itemId) {
     hdSelectedPinId = target.id;
   }
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 const REAL_MAP_ENGINES = {
@@ -3453,6 +3677,7 @@ function renderSyncedMapCatBar() {
     btn.addEventListener('click', () => {
       const cid = btn.dataset.mapCat;
       hdActiveAchievementId = null;
+      clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
       if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
         hdShowCorePins = true;
@@ -3653,6 +3878,7 @@ document.addEventListener('fullscreenchange', () => {
 const mapFsRegionEl = document.getElementById('mapFsRegionSelect');
 if (mapFsRegionEl) {
   mapFsRegionEl.addEventListener('change', (e) => {
+    clearHdCopilotFocus(false);
     const val = e.target.value || 'ALL';
     if (val === 'ALL') {
       zoneFilter = 'ALL';
@@ -3687,6 +3913,7 @@ if (mapFsRegionEl) {
 const btnMapFsResetEl = document.getElementById('btnMapFsResetAll');
 if (btnMapFsResetEl) {
   btnMapFsResetEl.addEventListener('click', () => {
+    clearHdCopilotFocus(true);
     zoneFilter = 'ALL';
     macroRegionFilter = 'ALL';
     statusFilter = 'all';
