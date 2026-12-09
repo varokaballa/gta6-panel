@@ -215,7 +215,7 @@
     <div class="flex-1 min-w-0 px-3 sm:px-5 xl:px-7 py-4 lg:py-5 pb-20 space-y-4 lg:space-y-5">
       <!-- PERSISTENT REAL INTERACTIVE LEONIDA MAP (never reloads when ticking checkboxes/zones!) -->
       <section id="realMapSection" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-3.5 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="mapHeaderBar" class="map-header-bar flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <button type="button" id="btnBackFromMap"
               class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
@@ -242,43 +242,73 @@
               title="Abrir mapa completo de MetaForge con fotos y detalles de cada pin en nueva pestaña">
               🔥 MetaForge ↗
             </a>
+            <button type="button" id="btnMapNativeFs"
+              class="map-fs-only-flex px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer items-center gap-1"
+              title="Pantalla completa del navegador (sin barras del sistema)">
+              🖥️ Pantalla TV
+            </button>
             <button type="button" id="btnMapExpand"
               class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer"
-              title="Ampliar o reducir altura del mapa">
-              ⛶ Ampliar
+              title="Abrir o salir del mapa en pantalla completa (tecla F)">
+              ⛶ Pantalla completa
             </button>
           </div>
         </div>
 
-        <!-- In-Map Quick Search (Places, Districts & All 9,660 MetaForge + Panel Pins) -->
-        <div id="hdMapSearchWrap" class="relative">
-          <div class="relative flex items-center gap-2">
-            <div class="relative flex-1">
-              <input id="hdMapSearchInput" type="search" autocomplete="off"
-                placeholder="🔎 Buscar entre los 9.660 pines, barrios o guías (ej: Vespucci Mansion, Cursed Knife, Doubloon, Safe, 1010...)"
-                class="w-full pl-3 pr-8 py-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-              <button id="btnClearHdMapSearch" type="button" aria-label="Limpiar búsqueda de mapa"
-                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+        <aside id="mapControlsGroup" class="map-controls-group space-y-2.5">
+          <div class="map-fs-sidebar-hdr">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">🎛️ Filtros y Capas</span>
+            <button type="button" id="btnMapFsClosePanel"
+              class="map-fs-close-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              ✕ Ocultar
+            </button>
+          </div>
+
+          <!-- In-Map Quick Search (Places, Districts & All 9,660 MetaForge + Panel Pins) -->
+          <div id="hdMapSearchWrap" class="relative">
+            <div class="relative flex items-center gap-2">
+              <div class="relative flex-1">
+                <input id="hdMapSearchInput" type="search" autocomplete="off"
+                  placeholder="🔎 Buscar entre los 9.660 pines, barrios o guías (ej: Vespucci Mansion, Cursed Knife, Doubloon, Safe, 1010...)"
+                  class="w-full pl-3 pr-8 py-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                <button id="btnClearHdMapSearch" type="button" aria-label="Limpiar búsqueda de mapa"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+              </div>
+              <button type="button" data-open-copilot="route"
+                class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer inline-flex items-center gap-1"
+                title="Abrir Modo Copiloto / Sofá con tu siguiente parada en grande">
+                <span>🎯</span><span class="hidden sm:inline">Modo Copiloto</span>
+              </button>
             </div>
-            <button type="button" data-open-copilot="route"
-              class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer inline-flex items-center gap-1"
-              title="Abrir Modo Copiloto / Sofá con tu siguiente parada en grande">
-              <span>🎯</span><span class="hidden sm:inline">Modo Copiloto</span>
-            </button>
+            <div id="hdMapSearchResults"
+              class="hidden absolute left-0 right-0 mt-1 z-30 max-h-72 overflow-y-auto thin-scroll rounded-xl bg-[var(--card)] border border-[var(--primary)]/60 shadow-2xl divide-y divide-[var(--card-border)]">
+            </div>
           </div>
-          <div id="hdMapSearchResults"
-            class="hidden absolute left-0 right-0 mt-1 z-30 max-h-72 overflow-y-auto thin-scroll rounded-xl bg-[var(--card)] border border-[var(--primary)]/60 shadow-2xl divide-y divide-[var(--card-border)]">
+
+          <!-- Fullscreen Quick Region & Tactical Filters (synced 2-way with global state) -->
+          <div id="mapFsQuickFilters" class="map-fs-only space-y-2">
+            <select id="mapFsRegionSelect" aria-label="Filtrar por región o zona en pantalla completa" class="map-fs-select">
+              <option value="ALL">🗺️ Todo Leonida (todas las zonas)</option>
+            </select>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnMapFsPending" class="filter-chip" title="Mostrar solo pines y objetivos pendientes">⏳ Pend.</button>
+              <button type="button" id="btnMapFsNight" class="filter-chip" title="Filtrar eventos nocturnos (22:00–04:00)">🌙 Noche</button>
+              <button type="button" id="btnMapFsMissable" class="filter-chip" title="Filtrar perdibles y eventos de 1 solo intento">⚠️ Perdibles</button>
+              <button type="button" id="btnMapFsStrict100" class="filter-chip" title="Filtrar solo requisitos estrictos del 100%">🎯 Estricto</button>
+              <button type="button" id="btnMapFsStatBoost" class="filter-chip" title="Filtrar solo mejoras permanentes">⚡ Mejoras</button>
+              <button type="button" id="btnMapFsResetAll" class="filter-chip" title="Limpiar todos los filtros activos del mapa">✕ Limpiar</button>
+            </div>
           </div>
-        </div>
 
-        <!-- Category Filter Chips (syncs pins on Mi Mapa HD AND list below!) -->
-        <div id="syncedMapCatBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <!-- Category Filter Chips (syncs pins on Mi Mapa HD AND list below!) -->
+          <div id="syncedMapCatBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
-        <!-- MetaForge 9,660-Pin Presets & 162-Subcategory Collapsible Layer Drawer -->
-        <div id="mfLayerControls" class="space-y-2"></div>
+          <!-- MetaForge 9,660-Pin Presets & 162-Subcategory Collapsible Layer Drawer -->
+          <div id="mfLayerControls" class="space-y-2"></div>
 
-        <!-- Active Achievement Spotlight Banner on Mi Mapa HD -->
-        <div id="hdAchBanner" class="hidden ach-map-banner"></div>
+          <!-- Active Achievement Spotlight Banner on Mi Mapa HD -->
+          <div id="hdAchBanner" class="hidden ach-map-banner"></div>
+        </aside>
 
         <div id="realMapFrameWrap" class="real-map-frame-wrap">
           <!-- ENGINE 1: NATIVE SYNCED HD MAP (gtadb.org CC BY 4.0 real tiles) -->
@@ -299,6 +329,10 @@
                 <button type="button" data-hd-jump="kalaga" class="hd-hud-btn shrink-0" title="Zoom a Mount Kalaga / Lummox">⛰️ Kalaga</button>
               </div>
               <div class="flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 pointer-events-auto max-w-full">
+                <button type="button" id="btnHdToggleFsPanel" class="hd-hud-btn shrink-0 map-fs-only-flex" aria-expanded="true" title="Mostrar u ocultar panel de filtros y capas">
+                  <span>🎛️ Filtros</span>
+                  <span id="hdFsFilterBadge" class="hd-fs-filter-badge hidden">0</span>
+                </button>
                 <button type="button" id="btnHdRoute" class="hd-hud-btn shrink-0" title="Trazar ruta automática más corta entre tus pines pendientes">🧭 Ruta</button>
                 <button type="button" id="btnHdDropPin" class="hd-hud-btn shrink-0" title="Colocar tu propio pin personalizado en cualquier punto del mapa">📌 + Pin</button>
                 <button type="button" id="btnHdLabels" class="hd-hud-btn shrink-0 is-on" title="Mostrar u ocultar los nombres de ciudades, barrios y zonas en el mapa">🏷️ Sitios</button>
@@ -306,6 +340,7 @@
                 <button type="button" id="btnHdNight" class="hd-hud-btn shrink-0" title="Cambiar vista Día / Noche">🌙</button>
                 <button type="button" id="btnHdZoomIn" class="hd-hud-btn shrink-0" title="Acercar">+</button>
                 <button type="button" id="btnHdZoomOut" class="hd-hud-btn shrink-0" title="Alejar">−</button>
+                <button type="button" id="btnHdFullscreen" class="hd-hud-btn shrink-0" title="Alternar pantalla completa del mapa (tecla F)">⛶</button>
               </div>
             </div>
 

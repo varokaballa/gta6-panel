@@ -399,6 +399,7 @@ let mapCatFilter = 'ALL';
 let realMapEngine = safeGet('gtavi_panel_map_engine', 'synced_hd');
 let realMapLoadedEngine = null;
 let realMapExpanded = false;
+let mapFsPanelOpen = true;
 let hdNightMode = false;
 let hdShowLabels = safeGet('gtavi_panel_hd_labels', '1') !== '0';
 let hdSelectedPinId = null;

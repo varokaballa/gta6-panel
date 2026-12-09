@@ -435,16 +435,21 @@ function syncFilterChipsUI() {
   };
   setCls('btnQuickPending', 'filter-chip', pendingOn, 'is-on');
   setCls('btnQuickPendingMobile', 'filter-chip', pendingOn, 'is-on');
+  setCls('btnMapFsPending', 'filter-chip', pendingOn, 'is-on');
   const bHudPend = document.getElementById('btnHdHideDone');
   if (bHudPend) bHudPend.classList.toggle('is-on', pendingOn);
   setCls('btnQuickNight', 'filter-chip', nightOnly, 'is-on-night');
   setCls('btnQuickNightMobile', 'filter-chip', nightOnly, 'is-on-night');
+  setCls('btnMapFsNight', 'filter-chip', nightOnly, 'is-on-night');
   setCls('btnQuickMissable', 'filter-chip', missableOnly, 'is-on-warn');
   setCls('btnQuickMissableMobile', 'filter-chip', missableOnly, 'is-on-warn');
+  setCls('btnMapFsMissable', 'filter-chip', missableOnly, 'is-on-warn');
   setCls('btnQuickStrict100', 'filter-chip', strict100Only, 'is-on');
   setCls('btnQuickStrict100Mobile', 'filter-chip', strict100Only, 'is-on');
+  setCls('btnMapFsStrict100', 'filter-chip', strict100Only, 'is-on');
   setCls('btnQuickStatBoost', 'filter-chip', statBoostOnly, 'is-on-boost');
   setCls('btnQuickStatBoostMobile', 'filter-chip', statBoostOnly, 'is-on-boost');
+  setCls('btnMapFsStatBoost', 'filter-chip', statBoostOnly, 'is-on-boost');
   setCls('btnToggleSpoilers', 'filter-chip', hideSpoilers, 'is-on');
   setCls('btnToggleSpoilersMobile', 'filter-chip', hideSpoilers, 'is-on');
   setCls('btnToggleAllGuides', 'filter-chip', expandAllGuides, 'is-on');
@@ -454,6 +459,13 @@ function syncFilterChipsUI() {
   const mz = document.getElementById('mobileZoneFilter');
   if (gz) gz.value = zoneFilter;
   if (mz) mz.value = zoneFilter;
+
+  const fsReg = document.getElementById('mapFsRegionSelect');
+  if (fsReg) {
+    if (zoneFilter !== 'ALL') fsReg.value = 'zone:' + zoneFilter;
+    else if (macroRegionFilter !== 'ALL') fsReg.value = 'macro:' + macroRegionFilter;
+    else fsReg.value = 'ALL';
+  }
 
   const gs = document.getElementById('globalStatusFilter');
   const ms = document.getElementById('mobileStatusFilter');
@@ -473,6 +485,20 @@ function syncFilterChipsUI() {
   if (badge) {
     badge.textContent = String(activeCount);
     badge.classList.toggle('hidden', activeCount === 0);
+  }
+  const fsMapActiveCount = (zoneFilter !== 'ALL' ? 1 : 0)
+    + (macroRegionFilter !== 'ALL' ? 1 : 0)
+    + (statusFilter !== 'all' ? 1 : 0)
+    + (nightOnly ? 1 : 0)
+    + (missableOnly ? 1 : 0)
+    + (strict100Only ? 1 : 0)
+    + (statBoostOnly ? 1 : 0)
+    + (mapCatFilter !== 'ALL' ? 1 : 0)
+    + (hdActiveAchievementId ? 1 : 0);
+  const fsBadge = document.getElementById('hdFsFilterBadge');
+  if (fsBadge) {
+    fsBadge.textContent = String(fsMapActiveCount);
+    fsBadge.classList.toggle('hidden', fsMapActiveCount === 0);
   }
 }
 

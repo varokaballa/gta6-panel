@@ -806,11 +806,32 @@ function populateZoneSelects() {
   const gz = document.getElementById('globalZoneFilter');
   const mz = document.getElementById('mobileZoneFilter');
   const cz = document.getElementById('customZone');
+  const fsReg = document.getElementById('mapFsRegionSelect');
   D.ZONES.forEach(z => {
     if (gz) { const o = document.createElement('option'); o.value = z; o.textContent = '📍 ' + z; gz.appendChild(o); }
     if (mz) { const o = document.createElement('option'); o.value = z; o.textContent = '📍 ' + z; mz.appendChild(o); }
     if (cz) { const o = document.createElement('option'); o.value = z; o.textContent = z; cz.appendChild(o); }
   });
+  if (fsReg) {
+    const ogMacro = document.createElement('optgroup');
+    ogMacro.label = '🗺️ Macro-Regiones (6)';
+    LEONIDA_MACRO_REGIONS.forEach(mr => {
+      const o = document.createElement('option');
+      o.value = 'macro:' + mr.id;
+      o.textContent = mr.label;
+      ogMacro.appendChild(o);
+    });
+    fsReg.appendChild(ogMacro);
+    const ogZones = document.createElement('optgroup');
+    ogZones.label = '📍 Zonas detalladas (16)';
+    D.ZONES.forEach(z => {
+      const o = document.createElement('option');
+      o.value = 'zone:' + z;
+      o.textContent = '📍 ' + z;
+      ogZones.appendChild(o);
+    });
+    fsReg.appendChild(ogZones);
+  }
 }
 
 function handleTabNavClick(e) {
@@ -953,6 +974,16 @@ bindBoth('btnQuickStrict100', 'btnQuickStrict100Mobile', toggleStrict100);
 bindBoth('btnQuickStatBoost', 'btnQuickStatBoostMobile', toggleStatBoost);
 bindBoth('btnToggleSpoilers', 'btnToggleSpoilersMobile', toggleSpoilers);
 bindBoth('btnToggleAllGuides', 'btnToggleAllGuidesMobile', toggleAllGuides);
+[
+  ['btnMapFsPending', togglePending],
+  ['btnMapFsNight', toggleNight],
+  ['btnMapFsMissable', toggleMissable],
+  ['btnMapFsStrict100', toggleStrict100],
+  ['btnMapFsStatBoost', toggleStatBoost]
+].forEach(([id, fn]) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', fn);
+});
 
 // Toast Undo Button
 const btnToastUndo = document.getElementById('btnToastUndo');

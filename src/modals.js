@@ -502,6 +502,10 @@ document.addEventListener('keydown', (e) => {
       customModal.classList.add('hidden');
     } else if (hdDropPinMode) {
       setHdDropPinMode(false);
+    } else if (realMapExpanded && mapFsPanelOpen && window.innerWidth < 1024) {
+      toggleMapFsPanel(false);
+    } else if (realMapExpanded) {
+      setRealMapFullscreen(false);
     } else if (searchQuery) {
       clearSearchInputs();
       render();
@@ -524,6 +528,11 @@ document.addEventListener('keydown', (e) => {
       return;
     }
     const lowKey = e.key.toLowerCase();
+    if (lowKey === 'f' && activeTab === 'zonas') {
+      e.preventDefault();
+      setRealMapFullscreen(!realMapExpanded);
+      return;
+    }
     if (lowKey === 'c') {
       e.preventDefault();
       openCodesModal();

@@ -1348,6 +1348,8 @@ function buildPresetSubSet(presetId) {
       if (MF_PRESET_WEAPONS_CARS_SHORTS.has(shortKey)) set.add(i);
     } else if (presetId === 'collectibles') {
       if (catKey === 'collectibles' || MF_PRESET_COLLECTIBLES_100_ACT_SHORTS.has(shortKey)) set.add(i);
+    } else if (presetId === 'underwater_33') {
+      if (shortKey === 'underwater-discovery') set.add(i);
     } else if (presetId === 'heists') {
       if (catKey === 'illegal-operations' || MF_PRESET_HEIST_STORE_SHORTS.has(shortKey)) set.add(i);
     }
@@ -1612,6 +1614,7 @@ function renderMfLayerControls() {
     { id: 'only_panel',   label: '🎯 Solo Mi Panel',           title: 'Mostrar solo tus pines sincronizados del panel' },
     { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
     { id: 'collectibles', label: '🏆 Coleccionables 100%',     title: 'Todos los coleccionables, cartas, saltos, puentes, drones y baloncesto' },
+    { id: 'underwater_33', label: '🤿 33 Submarinos',          title: 'Mostrar SOLO los 33 Hallazgos Submarinos del 100% oficial (sin doblones ni cofres)' },
     { id: 'heists',       label: '🏦 Atracos (Cajas/CCTV)',    title: 'Todas las cajas fuertes, cámaras CCTV, alarmas, botín, bancos y bandas' },
     { id: 'achievements', label: `🏅 Logros (${ACH_EXACT_PRIMARY_HEXES.length})`, title: 'Mostrar las ubicaciones exactas de logros secretos y de mapa (Bad Luck I Guess, Ocean View, Tanque Rhino...)' },
     { id: 'all',          label: '🌍 Todos (9.660)',           title: 'Activar las 162 subcategorías y los 9.660 pines de Leonida en GPU Canvas' }
@@ -3461,6 +3464,79 @@ function renderSyncedMapCatBar() {
   });
 }
 
+function updateMapFsChromeState() {
+  const sec = document.getElementById('realMapSection');
+  if (sec) {
+    sec.classList.toggle('is-fullscreen', realMapExpanded);
+    sec.classList.toggle('is-panel-closed', realMapExpanded && !mapFsPanelOpen);
+  }
+  document.body.classList.toggle('map-fs-open', realMapExpanded);
+
+  const btnExp = document.getElementById('btnMapExpand');
+  if (btnExp) {
+    btnExp.textContent = realMapExpanded ? '✕ Salir' : '⛶ Pantalla completa';
+    btnExp.title = realMapExpanded
+      ? 'Salir de pantalla completa (Esc / F)'
+      : 'Abrir mapa en pantalla completa (tecla F)';
+  }
+  const btnHudFs = document.getElementById('btnHdFullscreen');
+  if (btnHudFs) {
+    btnHudFs.textContent = realMapExpanded ? '✕' : '⛶';
+    btnHudFs.classList.toggle('is-on', realMapExpanded);
+    btnHudFs.title = realMapExpanded
+      ? 'Salir de pantalla completa (Esc / F)'
+      : 'Abrir mapa en pantalla completa (F)';
+  }
+  const btnPanelTog = document.getElementById('btnHdToggleFsPanel');
+  if (btnPanelTog) {
+    btnPanelTog.classList.toggle('is-on', realMapExpanded && mapFsPanelOpen);
+    btnPanelTog.setAttribute('aria-expanded', String(Boolean(realMapExpanded && mapFsPanelOpen)));
+  }
+  const btnClosePanel = document.getElementById('btnMapFsClosePanel');
+  if (btnClosePanel) {
+    btnClosePanel.textContent = window.innerWidth < 1024 ? '✕ Ver mapa' : '✕ Ocultar';
+  }
+  const btnNativeFs = document.getElementById('btnMapNativeFs');
+  if (btnNativeFs) {
+    if (!document.fullscreenEnabled) {
+      btnNativeFs.classList.add('hidden');
+    } else {
+      btnNativeFs.classList.remove('hidden');
+      const isNativeFs = !!document.fullscreenElement;
+      btnNativeFs.textContent = isNativeFs ? '🗗 Salir TV' : '🖥️ Pantalla TV';
+      btnNativeFs.classList.toggle('is-on', isNativeFs);
+    }
+  }
+}
+
+function setRealMapFullscreen(on) {
+  const next = !!on;
+  if (next && !realMapExpanded) {
+    mapFsPanelOpen = window.innerWidth >= 1024;
+  }
+  realMapExpanded = next;
+  if (!realMapExpanded && document.fullscreenElement) {
+    try {
+      const p = document.exitFullscreen();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (_) {}
+  }
+  syncRealLeonidaMap(activeTab === 'zonas');
+  if (realMapEngine === 'synced_hd') {
+    requestAnimationFrame(() => scheduleHdDraw());
+    setTimeout(scheduleHdDraw, 140);
+  }
+}
+
+function toggleMapFsPanel(forceVal) {
+  mapFsPanelOpen = (typeof forceVal === 'boolean') ? forceVal : !mapFsPanelOpen;
+  updateMapFsChromeState();
+  if (realMapEngine === 'synced_hd') {
+    requestAnimationFrame(() => scheduleHdDraw());
+    setTimeout(scheduleHdDraw, 60);
+  }
+}
+
 function syncRealLeonidaMap(showMap) {
   const sec = document.getElementById('realMapSection');
   const iframe = document.getElementById('realLeonidaIframe');
@@ -3472,7 +3548,21 @@ function syncRealLeonidaMap(showMap) {
   if (!sec || !iframe || !nativeVp) return;
 
   sec.classList.toggle('hidden', !showMap);
-  if (!showMap) return;
+  if (!showMap) {
+    if (realMapExpanded) {
+      realMapExpanded = false;
+      if (document.fullscreenElement) {
+        try {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_) {}
+      }
+    }
+    document.body.classList.remove('map-fs-open');
+    sec.classList.remove('is-fullscreen', 'is-panel-closed');
+    if (wrap) wrap.classList.remove('is-expanded');
+    return;
+  }
 
   const engineKey = REAL_MAP_ENGINES[realMapEngine] ? realMapEngine : 'synced_hd';
   const eng = REAL_MAP_ENGINES[engineKey];
@@ -3504,9 +3594,8 @@ function syncRealLeonidaMap(showMap) {
 
   if (credit) credit.innerHTML = `<span>${eng.credit}</span>`;
   if (wrap) wrap.classList.toggle('is-expanded', realMapExpanded);
-
-  const btnExp = document.getElementById('btnMapExpand');
-  if (btnExp) btnExp.textContent = realMapExpanded ? '🗗 Tamaño normal' : '⛶ Ampliar mapa';
+  updateMapFsChromeState();
+  if (typeof syncFilterChipsUI === 'function') syncFilterChipsUI();
 
   document.querySelectorAll('[data-map-engine]').forEach(btn => {
     const on = btn.dataset.mapEngine === engineKey;
@@ -3516,7 +3605,7 @@ function syncRealLeonidaMap(showMap) {
   });
 }
 
-// Bind persistent Real Map switcher & expand controls once
+// Bind persistent Real Map switcher & fullscreen/filter controls once
 document.querySelectorAll('[data-map-engine]').forEach(btn => {
   btn.addEventListener('click', () => {
     realMapEngine = btn.dataset.mapEngine;
@@ -3526,10 +3615,99 @@ document.querySelectorAll('[data-map-engine]').forEach(btn => {
 });
 const btnMapExpandEl = document.getElementById('btnMapExpand');
 if (btnMapExpandEl) {
-  btnMapExpandEl.addEventListener('click', () => {
-    realMapExpanded = !realMapExpanded;
-    syncRealLeonidaMap(true);
-    if (realMapEngine === 'synced_hd') setTimeout(scheduleHdDraw, 220);
+  btnMapExpandEl.addEventListener('click', () => setRealMapFullscreen(!realMapExpanded));
+}
+const btnHdFsEl = document.getElementById('btnHdFullscreen');
+if (btnHdFsEl) {
+  btnHdFsEl.addEventListener('click', () => setRealMapFullscreen(!realMapExpanded));
+}
+const btnHdToggleFsPanelEl = document.getElementById('btnHdToggleFsPanel');
+if (btnHdToggleFsPanelEl) {
+  btnHdToggleFsPanelEl.addEventListener('click', () => toggleMapFsPanel());
+}
+const btnMapFsClosePanelEl = document.getElementById('btnMapFsClosePanel');
+if (btnMapFsClosePanelEl) {
+  btnMapFsClosePanelEl.addEventListener('click', () => toggleMapFsPanel(false));
+}
+const btnMapNativeFsEl = document.getElementById('btnMapNativeFs');
+if (btnMapNativeFsEl) {
+  btnMapNativeFsEl.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (document.documentElement && document.documentElement.requestFullscreen) {
+        if (!realMapExpanded) setRealMapFullscreen(true);
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (_) {
+      showToast('El navegador no permite pantalla completa automática aquí (usa F11)');
+    }
+  });
+}
+document.addEventListener('fullscreenchange', () => {
+  updateMapFsChromeState();
+  if (activeTab === 'zonas' && realMapEngine === 'synced_hd') {
+    setTimeout(scheduleHdDraw, 120);
+  }
+});
+const mapFsRegionEl = document.getElementById('mapFsRegionSelect');
+if (mapFsRegionEl) {
+  mapFsRegionEl.addEventListener('change', (e) => {
+    const val = e.target.value || 'ALL';
+    if (val === 'ALL') {
+      zoneFilter = 'ALL';
+      macroRegionFilter = 'ALL';
+      hdCam.cx = HD_JUMPS.all.cx;
+      hdCam.cy = HD_JUMPS.all.cy;
+      hdCam.z = HD_JUMPS.all.z;
+    } else if (val.startsWith('macro:')) {
+      const mId = val.slice(6);
+      const mr = getMacroRegionById(mId);
+      macroRegionFilter = mr ? mr.id : 'ALL';
+      zoneFilter = 'ALL';
+      if (mr && mr.cam) {
+        hdCam.cx = mr.cam.cx;
+        hdCam.cy = mr.cam.cy;
+        hdCam.z = mr.cam.z;
+      }
+    } else if (val.startsWith('zone:')) {
+      const zName = val.slice(5);
+      zoneFilter = zName;
+      macroRegionFilter = 'ALL';
+      if (ZONE_COORDS[zName]) {
+        hdCam.cx = ZONE_COORDS[zName][0];
+        hdCam.cy = ZONE_COORDS[zName][1];
+        hdCam.z = zName.startsWith('Vice City') ? 2.6 : 2.1;
+      }
+    }
+    pruneHiddenSelectedHdPin();
+    render();
+  });
+}
+const btnMapFsResetEl = document.getElementById('btnMapFsResetAll');
+if (btnMapFsResetEl) {
+  btnMapFsResetEl.addEventListener('click', () => {
+    zoneFilter = 'ALL';
+    macroRegionFilter = 'ALL';
+    statusFilter = 'all';
+    nightOnly = false;
+    missableOnly = false;
+    strict100Only = false;
+    statBoostOnly = false;
+    mapCatFilter = 'ALL';
+    hdActiveAchievementId = null;
+    const msIn = document.getElementById('hdMapSearchInput');
+    const msClear = document.getElementById('btnClearHdMapSearch');
+    const msRes = document.getElementById('hdMapSearchResults');
+    if (msIn) msIn.value = '';
+    if (msClear) msClear.classList.add('hidden');
+    if (msRes) msRes.classList.add('hidden');
+    hdCam.cx = HD_JUMPS.all.cx;
+    hdCam.cy = HD_JUMPS.all.cy;
+    hdCam.z = HD_JUMPS.all.z;
+    pruneHiddenSelectedHdPin();
+    render();
+    showToast('🧹 Filtros del mapa limpiados');
   });
 }
 
