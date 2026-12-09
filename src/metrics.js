@@ -13,6 +13,9 @@ function computeMetrics(st = userState) {
   const sCounters = (st && st.counters) || {};
   const sSeed = !!(st && st.profileMode === 'seed_varo');
   const sDone = (id, defVal = false) => {
+    if (id && id.startsWith('card.') && typeof getCardSetProgress === 'function') {
+      return getCardSetProgress(id, st).setDone;
+    }
     if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
     if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
       return !!sSub[`${id}::garage`];
@@ -98,7 +101,25 @@ function computeMetrics(st = userState) {
   const animalsCount = sCounter('c100.animals', 23);
 
   // Collections: 18 Card Sets (15 for 100%, 3 for Don't Touch My Deck), 10 Meditation Spots (18 sessions), 7 Unique Playlist Posters (2 groups)
-  const cardSetsChecked = (D.CARD_SETS || []).filter(cs => sDone(cs.id, false)).length;
+  let cardSetsChecked = 0;
+  let cardsCollectedTotal = 0;
+  let cardsTotalAll = 0;
+  let cardsCollectedRec = 0;
+  let cardsTotalRec = 0;
+  let cardsInProgressSets = 0;
+  (D.CARD_SETS || []).forEach(cs => {
+    const prog = typeof getCardSetProgress === 'function'
+      ? getCardSetProgress(cs.id, st)
+      : { done: sDone(cs.id, false) ? (cs.cards || 0) : 0, total: cs.cards || 0, setDone: sDone(cs.id, false) };
+    if (prog.setDone) cardSetsChecked++;
+    else if (prog.done > 0) cardsInProgressSets++;
+    cardsCollectedTotal += prog.done;
+    cardsTotalAll += prog.total;
+    if (cs.recommended) {
+      cardsCollectedRec += prog.done;
+      cardsTotalRec += prog.total;
+    }
+  });
   const legacyCardSets = ['c100.cards::set1', 'c100.cards::set2', 'c100.cards::set3']
     .filter(sid => sSubDone(sid, false)).length;
   const cardSetsDone = Math.max(cardSetsChecked, legacyCardSets);
@@ -383,6 +404,7 @@ function computeMetrics(st = userState) {
     kentonSetsDone, underwaterCount,
     bretDone, animalsCount,
     cardSetsDone, cardSetsTotal: (D.CARD_SETS || []).length,
+    cardsCollectedTotal, cardsTotalAll, cardsCollectedRec, cardsTotalRec, cardsInProgressSets,
     meditationsDone, medSpotsComplete, playlistsDone, playlistsTotal,
     uniquePlaylistsDone, uniquePlaylistsTotal,
     ffDone, ffTotal: ffCars.length, vehDone, vehTotal,
@@ -435,6 +457,9 @@ function buildUnifiedItems(m, st = userState) {
   const sSub = (st && st.subChecks) || {};
   const sSeed = !!(st && st.profileMode === 'seed_varo');
   const sDone = (id, defVal = false) => {
+    if (id && id.startsWith('card.') && typeof getCardSetProgress === 'function') {
+      return getCardSetProgress(id, st).setDone;
+    }
     if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
     if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
       return !!sSub[`${id}::garage`];

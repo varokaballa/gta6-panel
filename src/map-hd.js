@@ -935,6 +935,10 @@ function isMfPinDone(hex32) {
     if (hdCoreDoneLookup.has(pid)) return !!hdCoreDoneLookup.get(pid);
     return isDone(pid, false);
   }
+  const cardEntry = typeof getCardByMfHex === 'function' ? getCardByMfHex(hex32) : null;
+  if (cardEntry) {
+    return isCardEntryDone(cardEntry, userState);
+  }
   return !!userState.checks['mf.' + hex32];
 }
 function toggleMfPinDone(hex32) {
@@ -942,9 +946,14 @@ function toggleMfPinDone(hex32) {
   const cur = isMfPinDone(hex32);
   if (pid) {
     setDone(pid, !cur);
-  } else {
-    setDone('mf.' + hex32, !cur, !cur ? '✓ Pin de MetaForge completado' : 'Pin marcado como pendiente');
+    return !cur;
   }
+  const cardEntry = typeof getCardByMfHex === 'function' ? getCardByMfHex(hex32) : null;
+  if (cardEntry) {
+    setCardEntryDone(cardEntry, !cur);
+    return !cur;
+  }
+  setDone('mf.' + hex32, !cur, !cur ? '✓ Pin de MetaForge completado' : 'Pin marcado como pendiente');
   return !cur;
 }
 
@@ -1102,6 +1111,7 @@ if (MF_DATA) {
 }
 
 let hdActiveAchievementId = null;
+let hdActiveCardSetId = null;
 
 function resolveAchSubSet(target) {
   const set = new Set();
@@ -1206,6 +1216,7 @@ function clearHdCopilotFocus(turnOffRoute = false) {
 
 function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', sectionMeta = null) {
   hdActiveAchievementId = null;
+  hdActiveCardSetId = null;
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
   ensureTabGroupOpen('zonas');
@@ -1296,7 +1307,7 @@ function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', secti
 function renderHdAchBanner() {
   const banner = document.getElementById('hdAchBanner');
   if (!banner) return;
-  const achModeSummary = !hdActiveAchievementId && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL';
+  const achModeSummary = !hdActiveAchievementId && !hdActiveCardSetId && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL';
   if (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] && ACH_BY_ID.has(hdActiveAchievementId)) {
     const achId = hdActiveAchievementId;
     const ach = ACH_BY_ID.get(achId);
@@ -1343,6 +1354,41 @@ function renderHdAchBanner() {
       </div>
     `;
     return;
+  }
+  if (hdActiveCardSetId && MF_DATA && typeof getCardSetCatalog === 'function') {
+    const cat = getCardSetCatalog(hdActiveCardSetId);
+    if (cat) {
+      const prog = getCardSetProgress(hdActiveCardSetId, userState);
+      const rem = Math.max(0, prog.total - prog.done);
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+            <span>🃏 Set en el mapa: ${esc(cat.set.title)}</span>
+            <span class="pill ${prog.setDone ? 'pill-done' : 'pill-warn'} font-mono">${prog.done}/${prog.total} cartas</span>
+            ${prog.setDone
+              ? '<span class="pill pill-boost">✓ Completado</span>'
+              : `<span class="pill pill-muted">${rem} ${rem === 1 ? 'pendiente' : 'pendientes'}</span>`}
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Mostrando solo las cartas de este set. Pulsa cualquier pin del mapa para marcarla al instante.</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" data-open-card-set="${esc(hdActiveCardSetId)}"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)]/20 border border-[var(--primary)]/60 text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            🃏 Ver álbum (${prog.done}/${prog.total})
+          </button>
+          <button type="button" data-jump-tab="collections"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            ← Colecciones
+          </button>
+          <button type="button" id="btnClearHdCardSetBanner" title="Salir del filtro de este set"
+            class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            ✕ Salir
+          </button>
+        </div>
+      `;
+      return;
+    }
   }
   if (hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.length > 0) {
     const isStopPending = (sid) => {
@@ -1414,6 +1460,7 @@ function renderHdAchBanner() {
 function focusAchievementOnMap(achId) {
   const target = ACHIEVEMENT_MAP_TARGETS[achId];
   if (!target || !MF_DATA) return;
+  hdActiveCardSetId = null;
   clearHdCopilotFocus(false);
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
@@ -1480,6 +1527,85 @@ function focusAchievementOnMap(achId) {
   if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function focusCardSetOnMap(setId, focusHex = null) {
+  const cat = typeof getCardSetCatalog === 'function' ? getCardSetCatalog(setId) : null;
+  if (!cat || !MF_DATA || cat.subIdx < 0) return;
+  hdActiveAchievementId = null;
+  clearHdCopilotFocus(false);
+  if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+  activeTab = 'zonas';
+  ensureTabGroupOpen('zonas');
+  safeSet('gtavi_panel_active_tab', 'zonas');
+  realMapEngine = 'synced_hd';
+  safeSet('gtavi_panel_map_engine', 'synced_hd');
+  mapCatFilter = 'ALL';
+  zoneFilter = 'ALL';
+  macroRegionFilter = 'ALL';
+  nightOnly = false;
+  missableOnly = false;
+  strict100Only = false;
+  statBoostOnly = false;
+  clearSearchInputs();
+
+  hdActiveCardSetId = setId;
+  mfActiveSubs = new Set([cat.subIdx]);
+  saveMfActiveSubs('custom');
+
+  if (focusHex && MF_PIN_BY_HEX.has(focusHex)) {
+    const p = MF_PINS[MF_PIN_BY_HEX.get(focusHex)];
+    const cardEntry = typeof getCardByMfHex === 'function' ? getCardByMfHex(focusHex) : null;
+    const cardDone = cardEntry ? isCardEntryDone(cardEntry, userState) : isMfPinDone(focusHex);
+    if (statusFilter === 'noted' || (statusFilter === 'pending' && cardDone) || (statusFilter === 'done' && !cardDone)) {
+      statusFilter = 'all';
+    }
+    hdCam.cx = p[1];
+    hdCam.cy = p[2];
+    hdCam.z = 3.2;
+    hdSelectedPinId = 'mf.' + focusHex;
+    render();
+    if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(`🃏 Carta enfocada: ${cardEntry ? cardEntry.title : (p[4] || cat.set.title)}`);
+    return;
+  }
+
+  const prog = getCardSetProgress(setId, userState);
+  if (statusFilter === 'noted' || (statusFilter === 'pending' && prog.setDone)) {
+    statusFilter = 'all';
+  }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < MF_PINS.length; i++) {
+    const p = MF_PINS[i];
+    if (p[3] !== cat.subIdx) continue;
+    const done = isMfPinDone(p[0]);
+    if (prog.done < prog.total && done) continue;
+    if (p[1] < minX) minX = p[1];
+    if (p[1] > maxX) maxX = p[1];
+    if (p[2] < minY) minY = p[2];
+    if (p[2] > maxY) maxY = p[2];
+  }
+  if (minX === Infinity) {
+    for (let i = 0; i < MF_PINS.length; i++) {
+      const p = MF_PINS[i];
+      if (p[3] !== cat.subIdx) continue;
+      if (p[1] < minX) minX = p[1];
+      if (p[1] > maxX) maxX = p[1];
+      if (p[2] < minY) minY = p[2];
+      if (p[2] > maxY) maxY = p[2];
+    }
+  }
+  if (minX < Infinity) {
+    hdCam.cx = Math.round((minX + maxX) / 2);
+    hdCam.cy = Math.round((minY + maxY) / 2);
+    const span = Math.max(2400, maxX - minX, maxY - minY);
+    hdCam.z = Math.max(0.9, Math.min(2.5, 5 - Math.log2(span / 460)));
+  }
+  hdSelectedPinId = null;
+  render();
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+  const rem = Math.max(0, prog.total - prog.done);
+  showToast(`🃏 ${cat.set.title}: ${prog.done}/${prog.total} cartas (${rem} pend.)`);
+}
+
 function buildPresetSubSet(presetId) {
   const set = new Set();
   if (!MF_DATA) return set;
@@ -1496,6 +1622,8 @@ function buildPresetSubSet(presetId) {
       if (catKey === 'collectibles' || MF_PRESET_COLLECTIBLES_100_ACT_SHORTS.has(shortKey)) set.add(i);
     } else if (presetId === 'underwater_33') {
       if (shortKey === 'underwater-discovery') set.add(i);
+    } else if (presetId === 'cards_all') {
+      if (shortKey.startsWith('cards-')) set.add(i);
     } else if (presetId === 'heists') {
       if (catKey === 'illegal-operations' || MF_PRESET_HEIST_STORE_SHORTS.has(shortKey)) set.add(i);
     }
@@ -1554,7 +1682,7 @@ function getEffectiveMfSubSet() {
     MF_CAT_SUB_CACHE.set(mapCatFilter, s);
   }
   const catSet = MF_CAT_SUB_CACHE.get(mapCatFilter);
-  if (mfActivePreset === 'underwater_33') {
+  if (mfActivePreset === 'underwater_33' || mfActivePreset === 'cards_all') {
     const inter = new Set();
     mfActiveSubs.forEach(idx => { if (catSet.has(idx)) inter.add(idx); });
     return inter;
@@ -1770,6 +1898,7 @@ function renderMfLayerControls() {
     { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
     { id: 'collectibles', label: '🏆 Coleccionables 100%',     title: 'Todos los coleccionables, cartas, saltos, puentes, drones y baloncesto' },
     { id: 'underwater_33', label: '🤿 33 Submarinos',          title: 'Mostrar SOLO los 33 Hallazgos Submarinos del 100% oficial (sin doblones ni cofres)' },
+    { id: 'cards_all',    label: '🃏 Cartas (18)',             title: 'Mostrar SOLO las 480 Cartas Coleccionables (18 sets, sin pines del panel)' },
     { id: 'heists',       label: '🏦 Atracos (Cajas/CCTV)',    title: 'Todas las cajas fuertes, cámaras CCTV, alarmas, botín, bancos y bandas' },
     { id: 'achievements', label: `🏅 Logros (${ACH_EXACT_PRIMARY_HEXES.length})`, title: 'Mostrar las ubicaciones exactas de logros secretos y de mapa (Bad Luck I Guess, Ocean View, Tanque Rhino...)' },
     { id: 'all',          label: '🌍 Todos (9.660)',           title: 'Activar las 162 subcategorías y los 9.660 pines de Leonida en GPU Canvas' }
@@ -1838,6 +1967,7 @@ function renderMfLayerControls() {
   if (clrCatBtn) {
     clrCatBtn.addEventListener('click', () => {
       hdActiveAchievementId = null;
+      hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
       pruneHiddenSelectedHdPin();
@@ -1849,6 +1979,7 @@ function renderMfLayerControls() {
     btn.addEventListener('click', () => {
       const pId = btn.dataset.mfPreset;
       hdActiveAchievementId = null;
+      hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
       if (pId === 'only_panel') {
@@ -1865,6 +1996,8 @@ function renderMfLayerControls() {
       const cnt = countActiveMfPins();
       if (pId === 'achievements') {
         showToast(`🏅 Mostrando ${ACH_EXACT_PRIMARY_HEXES.length} ubicaciones exactas de logros (pulsa cualquiera para ver cómo sacarlo)`);
+      } else if (pId === 'cards_all') {
+        showToast('🃏 Mostrando los 18 sets de cartas coleccionables (480 cartas únicas)');
       } else {
         showToast(pId === 'all'
           ? '🌍 Los 9.660 pines de Leonida activados'
@@ -1902,8 +2035,9 @@ function renderMfLayerControls() {
       });
     }
     const resetCatForDrawerEdit = () => {
-      if (hdActiveAchievementId) {
+      if (hdActiveAchievementId || hdActiveCardSetId) {
         hdActiveAchievementId = null;
+        hdActiveCardSetId = null;
         renderHdAchBanner();
       }
       if (mapCatFilter !== 'ALL') {
@@ -2139,6 +2273,8 @@ function renderHdPopup() {
       if (actObj && matchAct) pushAch({ achId: hdActiveAchievementId, ach: actObj, target: actT });
     }
     const achHtml = renderAchPopupSection(achEntries);
+    const cardEntry = typeof getCardByMfHex === 'function' ? getCardByMfHex(pHex) : null;
+    const cardProg = cardEntry && typeof getCardSetProgress === 'function' ? getCardSetProgress(cardEntry.setId, userState) : null;
 
     pop.innerHTML = `
       <div class="space-y-2">
@@ -2154,6 +2290,8 @@ function renderHdPopup() {
               <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                 <span class="pill" style="border-color:${subMeta[4]};color:#fff;background:${subMeta[4]}33;">${subMeta[3]} ${esc(subMeta[2])}</span>
                 ${done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                ${cardProg ? `<span class="pill pill-scope font-mono">${cardProg.done}/${cardProg.total} del set</span>` : ''}
+                ${cardEntry && cardEntry.hexes.length > 1 ? `<span class="pill pill-muted">📍 ${cardEntry.hexes.length} ubicaciones</span>` : ''}
               </div>
               <div class="text-sm font-bold leading-snug text-white">${esc(title)}</div>
               <div class="text-[11px] text-slate-300 mt-0.5">📍 ${esc(nearZone)} · ${esc(catMeta[1])}</div>
@@ -2170,6 +2308,12 @@ function renderHdPopup() {
             }">
             ${done ? '↩️ Marcar pendiente' : '✓ Marcar hecho'}
           </button>
+          ${cardEntry ? `
+            <button type="button" data-open-card-set="${esc(cardEntry.setId)}"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 border border-amber-400/50 text-amber-200 hover:bg-amber-500/30 cursor-pointer">
+              🃏 Álbum del set
+            </button>
+          ` : ''}
           <a href="${esc(mfUrl)}" target="_blank" rel="noopener noreferrer"
             class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600/90 hover:bg-pink-500 text-white">
             📸 Ficha MetaForge ↗
@@ -2196,6 +2340,7 @@ function renderHdPopup() {
     const togMfBtn = document.getElementById('btnHdMfPopupToggle');
     if (togMfBtn) togMfBtn.addEventListener('click', () => {
       toggleMfPinDone(pHex);
+      if (typeof refreshCardSetModalIfOpen === 'function') refreshCardSetModalIfOpen();
       render();
       renderMfLayerControls();
     });
@@ -2639,6 +2784,7 @@ function drawSyncedHdMap() {
   const copilotIdSet = copilotFocusActive ? new Set(hdCopilotFocus.ids) : null;
   const achModeActive = Boolean(!copilotFocusActive && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
   const uwModeActive = Boolean(!copilotFocusActive && !achModeActive && MF_DATA && mfActivePreset === 'underwater_33' && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
+  const cardsModeActive = Boolean(!copilotFocusActive && !achModeActive && !uwModeActive && MF_DATA && (mfActivePreset === 'cards_all' || hdActiveCardSetId) && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
   const achMetrics = (achModeActive || hdActiveAchievementId || ACH_BY_PANEL_ID.size > 0 || ACH_BY_MF_HEX.size > 0) ? computeMetrics() : null;
   const activeAchTarget = (!copilotFocusActive && hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
   const activeAchSpotlightHexes = new Set();
@@ -2653,7 +2799,7 @@ function drawSyncedHdMap() {
   const visibleCoreIds = new Set();
   let totalMatching = 0;
   let doneMatching = 0;
-  if (hdShowCorePins && !achModeActive && !uwModeActive) {
+  if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive) {
     for (const item of hdPinsData) {
       if (copilotFocusActive) {
         if (!copilotIdSet.has(item.id)) continue;
@@ -3074,7 +3220,7 @@ function drawSyncedHdMap() {
         if (i > 0) totalMeters += Math.hypot(ordered[i].gx - ordered[i - 1].gx, ordered[i].gy - ordered[i - 1].gy);
       }
       routeInfo = { ordered, totalMeters, stepMap };
-    } else if (hdShowCorePins && !achModeActive && !uwModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
+    } else if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
       routeInfo = computeHdRoute(matchingPending, visiblePending);
     } else if (mfVisiblePending.length >= 2) {
       routeInfo = computeHdRoute(mfVisiblePending, mfVisiblePending);
@@ -3097,7 +3243,7 @@ function drawSyncedHdMap() {
     }
   }
 
-  pinsEl.innerHTML = (hdShowCorePins && !achModeActive && !uwModeActive) ? visiblePins.map(({ item, sx, sy }) => {
+  pinsEl.innerHTML = (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive) ? visiblePins.map(({ item, sx, sy }) => {
     const meta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
     const active = item.id === hdSelectedPinId;
     const step = routeInfo.stepMap.get(item.id);
@@ -3142,6 +3288,22 @@ function drawSyncedHdMap() {
       statusEl.textContent = `🤿 33 Submarinos: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
     } else if (achModeActive) {
       statusEl.textContent = `🏅 Logros: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+    } else if (cardsModeActive) {
+      if (hdActiveCardSetId && typeof getCardSetCatalog === 'function') {
+        const cat = getCardSetCatalog(hdActiveCardSetId);
+        const prog = getCardSetProgress(hdActiveCardSetId, userState);
+        const title = cat ? cat.set.title : 'Set de Cartas';
+        const pend = targetZoneIdxSet ? Math.max(0, mfTotalMatching - mfDoneMatching) : Math.max(0, prog.total - prog.done);
+        const done = targetZoneIdxSet ? mfDoneMatching : prog.done;
+        const tot = targetZoneIdxSet ? mfTotalMatching : prog.total;
+        statusEl.textContent = `🃏 ${title}: ${pend} pend. · ${done}/${tot} cartas · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+      } else {
+        const mCard = achMetrics || computeMetrics();
+        const pend = targetZoneIdxSet ? Math.max(0, mfTotalMatching - mfDoneMatching) : Math.max(0, mCard.cardsTotalAll - mCard.cardsCollectedTotal);
+        const done = targetZoneIdxSet ? mfDoneMatching : mCard.cardsCollectedTotal;
+        const tot = targetZoneIdxSet ? mfTotalMatching : mCard.cardsTotalAll;
+        statusEl.textContent = `🃏 Cartas (18 sets): ${pend} pend. · ${done}/${tot} cartas (${mCard.cardSetsDone}/${mCard.cardSetsTotal} sets) · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+      }
     } else {
       const coreTxt = hdShowCorePins
         ? `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} panel`
@@ -3584,6 +3746,7 @@ function updateBackFromMapBtn() {
 function focusItemOnMap(itemId, opts = {}) {
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   hdActiveAchievementId = null;
+  hdActiveCardSetId = null;
   if (!(opts && opts.keepCopilotFocus)) {
     clearHdCopilotFocus(false);
   }
@@ -3624,7 +3787,7 @@ function focusItemOnMap(itemId, opts = {}) {
   macroRegionFilter = 'ALL';
   hdShowCorePins = true;
   safeSet('gtavi_panel_hd_core_pins', '1');
-  if (mfActivePreset === 'achievements' || mfActivePreset === 'underwater_33') {
+  if (mfActivePreset === 'achievements' || mfActivePreset === 'underwater_33' || mfActivePreset === 'cards_all') {
     mfActiveSubs = new Set();
     saveMfActiveSubs('only_panel');
   }
@@ -3678,6 +3841,7 @@ function renderSyncedMapCatBar() {
     btn.addEventListener('click', () => {
       const cid = btn.dataset.mapCat;
       hdActiveAchievementId = null;
+      hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
       if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
@@ -3924,6 +4088,7 @@ if (btnMapFsResetEl) {
     statBoostOnly = false;
     mapCatFilter = 'ALL';
     hdActiveAchievementId = null;
+    hdActiveCardSetId = null;
     const msIn = document.getElementById('hdMapSearchInput');
     const msClear = document.getElementById('btnClearHdMapSearch');
     const msRes = document.getElementById('hdMapSearchResults');

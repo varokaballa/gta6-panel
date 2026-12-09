@@ -494,7 +494,8 @@ function syncFilterChipsUI() {
     + (strict100Only ? 1 : 0)
     + (statBoostOnly ? 1 : 0)
     + (mapCatFilter !== 'ALL' ? 1 : 0)
-    + (hdActiveAchievementId ? 1 : 0);
+    + (hdActiveAchievementId ? 1 : 0)
+    + (hdActiveCardSetId ? 1 : 0);
   const fsBadge = document.getElementById('hdFsFilterBadge');
   if (fsBadge) {
     fsBadge.textContent = String(fsMapActiveCount);

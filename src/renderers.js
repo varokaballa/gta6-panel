@@ -1915,11 +1915,19 @@ function renderCheats(m) {
 function renderCollections(m) {
   const cardSets = D.CARD_SETS || [];
   const recSets = cardSets.filter(c => c.recommended);
+  const inProgCnt = cardSets.filter(c => {
+    const pr = getCardSetProgress(c.id);
+    return pr.done > 0 && !pr.setDone;
+  }).length;
   const visibleCards = cardSets.filter(c => {
-    const done = isDone(c.id, false);
+    const prog = getCardSetProgress(c.id);
+    const done = prog.setDone;
     if (colCardFilter === 'REC' && !c.recommended) return false;
     if (colCardFilter === 'PENDING' && done) return false;
-    return matchesFilters({ ...c, zone: 'Todo Leonida (Múltiples Zonas)', subzone: c.tier, done });
+    if (colCardFilter === 'IN_PROGRESS' && !(prog.done > 0 && !prog.setDone)) return false;
+    const cat = typeof getCardSetCatalog === 'function' ? getCardSetCatalog(c.id) : null;
+    const cardNamesTxt = cat && cat.cards.length ? cat.cards.map(x => x.title).join(' ') : '';
+    return matchesFilters({ ...c, zone: 'Todo Leonida (Múltiples Zonas)', subzone: c.tier, finds: cardNamesTxt, done });
   });
   const totalCardsRec = recSets.reduce((s, c) => s + c.cards, 0);
   const totalCardsAll = cardSets.reduce((s, c) => s + c.cards, 0);
@@ -1942,12 +1950,13 @@ function renderCollections(m) {
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-xs text-[var(--muted-foreground)]">
-          💡 <strong>Truco 100%:</strong> si eliges los <strong>15 sets más cortos</strong> (${totalCardsRec} cartas vs ${totalCardsAll}), te ahorras <strong>108 cartas</strong>.
+          💡 <strong>Truco 100%:</strong> si eliges los <strong>15 sets más cortos</strong> (${totalCardsRec} cartas vs ${totalCardsAll}), te ahorras <strong>108 cartas</strong> · Llevas <strong class="text-[var(--foreground)] font-mono">🃏 ${m.cardsCollectedTotal}/${m.cardsTotalAll}</strong> cartas (<strong class="font-mono">${m.cardsCollectedRec}/${m.cardsTotalRec}</strong> en los 15 rec.).
         </p>
         <div class="flex flex-wrap items-center gap-1.5">
           ${[
             { id: 'ALL', label: `Todos (${cardSets.length})` },
             { id: 'REC', label: '⭐ 15 Recomendados' },
+            { id: 'IN_PROGRESS', label: `🔄 En progreso (${inProgCnt})` },
             { id: 'PENDING', label: '⏳ Pendientes' }
           ].map(fc => {
             const on = colCardFilter === fc.id;
@@ -1971,18 +1980,45 @@ function renderCollections(m) {
       ` : `
         <div class="cards-grid">
           ${visibleCards.map(cs => {
-            const done = isDone(cs.id, false);
+            const prog = getCardSetProgress(cs.id);
+            const done = prog.setDone;
+            const rem = Math.max(0, prog.total - prog.done);
+            const pct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
+            const barVar = done ? '--success' : (prog.done > 0 ? '--warning' : '--primary');
+            const customControlsHtml = `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums">
+                  <span class="${done ? 'text-[var(--success)] font-bold' : (prog.done > 0 ? 'text-[var(--warning)] font-semibold' : 'text-[var(--muted-foreground)]')}">
+                    🃏 ${prog.done}/${prog.total} cartas ${done ? '✓' : (prog.done > 0 ? `(${pct}%)` : '')}
+                  </span>
+                  <span class="text-[var(--muted-foreground)]">${rem > 0 ? `Faltan ${rem}` : 'Set completo'}</span>
+                </div>
+                ${progressBar(prog.done, Math.max(1, prog.total), barVar)}
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <button type="button" data-open-card-set="${esc(cs.id)}"
+                    class="text-[11px] px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-semibold">
+                    🃏 Ver cartas (${prog.done}/${prog.total})
+                  </button>
+                  <button type="button" data-focus-card-set="${esc(cs.id)}"
+                    title="Ver solo las cartas de este set en Mi Mapa HD"
+                    class="text-[11px] px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer font-semibold">
+                    🎯 Mapa (${rem > 0 ? `${rem} pend.` : prog.total})
+                  </button>
+                </div>
+              </div>
+            `;
             return renderItemCard({
               id: cs.id,
               title: `${cs.title} (${cs.cards} cartas)`,
               zone: 'Todo Leonida (Múltiples Zonas)',
               subzone: cs.tier,
               badge: cs.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)',
-              extraBadges: [`${cs.cards} cartas`],
+              extraBadges: [`${prog.done}/${prog.total} cartas`],
               done,
               mapUrl: D.MAPS.leonida_mapgenie,
               summary: cs.tier,
-              guide: cs.guide
+              guide: cs.guide,
+              customControlsHtml
             });
           }).join('')}
         </div>
@@ -2090,6 +2126,9 @@ function renderCollections(m) {
           <div class="text-[11px] ${m.cardSetsDone >= 15 ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">
             ${m.cardSetsDone >= 15 ? '✓ Completado · 15/18 sets para 100%' : (m.cardSetsDone >= 3 ? '✓ Logro Don\'t Touch My Deck (3/3) desbloqueado' : `Faltan ${3 - m.cardSetsDone} sets para Don't Touch My Deck (30G)`)}
           </div>
+          <div class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]">
+            🃏 ${m.cardsCollectedTotal}/${m.cardsTotalAll} cartas (${m.cardsCollectedRec}/${m.cardsTotalRec} rec.${m.cardsInProgressSets > 0 ? ` · ${m.cardsInProgressSets} en curso` : ''})
+          </div>
         </div>
         <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 ${m.meditationsDone >= 18 ? 'card-completed' : ''}">
           <div class="flex items-center justify-between gap-1.5 font-semibold">
@@ -2122,7 +2161,7 @@ function renderCollections(m) {
 
     ${renderFoldControls('3 bloques de colecciones')}
 
-    ${(visibleCards.length > 0 || colCardFilter !== 'ALL') ? renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15`, cardsBody, { defaultOpen: true, completed: m.cardSetsDone >= 15 }) : ''}
+    ${(visibleCards.length > 0 || colCardFilter !== 'ALL') ? renderFold('col.cards', '🃏 Los 18 Sets de Cartas Coleccionables (15 para el 100%)', `${m.cardSetsDone}/15 · ${m.cardsCollectedTotal}/${m.cardsTotalAll} cartas`, cardsBody, { defaultOpen: true, completed: m.cardSetsDone >= 15 }) : ''}
     ${visibleMeds.length > 0 ? renderFold('col.meds', '🧘 Los 10 Puntos de Meditación — 18 Sesiones Totales (10G)', `${m.meditationsDone}/18`, medsBody, {
       defaultOpen: false,
       completed: m.meditationsDone >= 18,

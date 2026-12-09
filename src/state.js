@@ -828,8 +828,217 @@ function showToast(msg, allowUndo = false) {
 // 2. EFFECTIVE VALUE HELPERS (USER OVERRIDE ALWAYS WINS OVER DEFAULT SEED)
 // ========================================================================
 const COMPOUND_VEHICLE_EXCLUDED = new Set(['veh.wyman_classics']);
+const CARD_VARIANT_ORDER = ['Standard', 'Bronze', 'Silver', 'Gold'];
+const CARD_CATALOG_BY_SET = new Map();
+const CARD_BY_MF_HEX = new Map();
+const CARD_SET_BY_SUB_IDX = new Map();
+let cardCatalogReady = false;
+
+function ensureCardCatalog() {
+  if (cardCatalogReady) return;
+  const mfData = typeof window !== 'undefined' ? window.GTAVI_MF_DATA : null;
+  const mfMedia = typeof window !== 'undefined' ? window.GTAVI_MF_MEDIA : null;
+  const cardSets = (typeof D !== 'undefined' && D && Array.isArray(D.CARD_SETS)) ? D.CARD_SETS : [];
+  if (!cardSets.length || !mfData || !Array.isArray(mfData.subs) || !Array.isArray(mfData.pins)) return;
+  cardCatalogReady = true;
+
+  const subSlugToIdx = new Map();
+  for (let i = 0; i < mfData.subs.length; i++) {
+    const fullKey = String(mfData.subs[i][1] || '');
+    const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+    if (shortKey) subSlugToIdx.set(shortKey, i);
+  }
+  const subIdxToPins = new Map();
+  for (let i = 0; i < mfData.pins.length; i++) {
+    const p = mfData.pins[i];
+    const sIdx = p[3];
+    if (!subIdxToPins.has(sIdx)) subIdxToPins.set(sIdx, []);
+    subIdxToPins.get(sIdx).push(p);
+  }
+  const imgBase = (mfMedia && mfMedia.imgBase) ? mfMedia.imgBase : 'https://static.metaforge.app/gta-6/';
+  const pinEntity = (mfMedia && mfMedia.pinEntity) ? mfMedia.pinEntity : null;
+  const entities = (mfMedia && mfMedia.entities) ? mfMedia.entities : null;
+
+  const getPinVisualInfo = (hex) => {
+    const entId = pinEntity ? pinEntity[hex] : null;
+    const ent = (entId != null && entities) ? entities[entId] : null;
+    const rawImg = ent && ent[0] ? String(ent[0]) : '';
+    const imgUrl = rawImg ? (/^https?:\/\//i.test(rawImg) ? rawImg : (imgBase + rawImg)) : '';
+    const desc = (ent && ent[2]) ? String(ent[2]) : '';
+    return { imgUrl, desc };
+  };
+
+  for (const cs of cardSets) {
+    const subIdx = (cs.mfSub && subSlugToIdx.has(cs.mfSub)) ? subSlugToIdx.get(cs.mfSub) : -1;
+    const rawPins = subIdx >= 0 ? (subIdxToPins.get(subIdx) || []) : [];
+    const byTitle = new Map();
+    for (const p of rawPins) {
+      const hex = p[0];
+      const gx = p[1];
+      const gy = p[2];
+      const rawTitle = String(p[4] || '').trim() || cs.title;
+      let entry = byTitle.get(rawTitle);
+      if (!entry) {
+        const dashIdx = rawTitle.lastIndexOf(' - ');
+        const name = dashIdx > 0 ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
+        const variant = dashIdx > 0 ? (rawTitle.slice(dashIdx + 3).trim() || 'Standard') : 'Standard';
+        const vis = getPinVisualInfo(hex);
+        entry = {
+          setId: cs.id,
+          setTitle: cs.title,
+          subIdx,
+          subSlug: cs.mfSub || '',
+          title: rawTitle,
+          name,
+          variant,
+          primaryHex: hex,
+          hexes: [hex],
+          coords: [[gx, gy, hex]],
+          gx,
+          gy,
+          imgUrl: vis.imgUrl,
+          desc: vis.desc
+        };
+        byTitle.set(rawTitle, entry);
+      } else {
+        if (!entry.hexes.includes(hex)) {
+          entry.hexes.push(hex);
+          entry.coords.push([gx, gy, hex]);
+        }
+        if (!entry.imgUrl || !entry.desc) {
+          const vis = getPinVisualInfo(hex);
+          if (!entry.imgUrl && vis.imgUrl) entry.imgUrl = vis.imgUrl;
+          if (!entry.desc && vis.desc) entry.desc = vis.desc;
+        }
+      }
+    }
+
+    const cards = Array.from(byTitle.values()).sort((a, b) => {
+      const nc = a.name.localeCompare(b.name, 'es', { sensitivity: 'base' });
+      if (nc !== 0) return nc;
+      const ai = CARD_VARIANT_ORDER.indexOf(a.variant);
+      const bi = CARD_VARIANT_ORDER.indexOf(b.variant);
+      const ao = ai >= 0 ? ai : 999;
+      const bo = bi >= 0 ? bi : 999;
+      if (ao !== bo) return ao - bo;
+      return a.variant.localeCompare(b.variant, 'es', { sensitivity: 'base' });
+    });
+    cards.forEach((c, idx) => { c.idx = idx + 1; });
+
+    CARD_CATALOG_BY_SET.set(cs.id, { set: cs, subIdx, subSlug: cs.mfSub || '', cards });
+    if (subIdx >= 0) CARD_SET_BY_SUB_IDX.set(subIdx, cs.id);
+    for (const entry of cards) {
+      for (const h of entry.hexes) {
+        CARD_BY_MF_HEX.set(h, entry);
+      }
+    }
+  }
+}
+
+function getCardSetCatalog(setId) {
+  ensureCardCatalog();
+  return CARD_CATALOG_BY_SET.get(setId) || null;
+}
+
+function getCardByMfHex(hex32) {
+  ensureCardCatalog();
+  return CARD_BY_MF_HEX.get(hex32) || null;
+}
+
+function getCardSetProgress(setId, st = userState) {
+  ensureCardCatalog();
+  const sChecks = (st && st.checks) || {};
+  const cat = CARD_CATALOG_BY_SET.get(setId);
+  const csRef = cat ? cat.set : ((typeof D !== 'undefined' && D && Array.isArray(D.CARD_SETS)) ? D.CARD_SETS.find(c => c.id === setId) : null);
+  const cards = cat ? cat.cards : [];
+  const total = cards.length > 0 ? cards.length : (csRef ? (csRef.cards || 0) : 0);
+  const setFlag = Object.prototype.hasOwnProperty.call(sChecks, setId) ? !!sChecks[setId] : false;
+
+  if (!cards.length) {
+    return {
+      done: setFlag ? total : 0,
+      total,
+      explicitDone: setFlag ? total : 0,
+      hasExplicitTouched: false,
+      isLegacyFull: setFlag,
+      setDone: setFlag
+    };
+  }
+
+  let hasExplicitTouched = false;
+  let hasExplicitFalse = false;
+  let explicitDone = 0;
+  for (const entry of cards) {
+    let anyTouched = false;
+    let anyDone = false;
+    let allFalse = true;
+    for (const h of entry.hexes) {
+      const k = 'mf.' + h;
+      if (Object.prototype.hasOwnProperty.call(sChecks, k)) {
+        anyTouched = true;
+        if (sChecks[k]) { anyDone = true; allFalse = false; }
+      } else {
+        allFalse = false;
+      }
+    }
+    if (anyTouched) hasExplicitTouched = true;
+    if (anyDone) explicitDone++;
+    else if (anyTouched && allFalse) hasExplicitFalse = true;
+  }
+
+  const isLegacyFull = setFlag && !hasExplicitFalse && explicitDone < total;
+  const done = isLegacyFull ? total : explicitDone;
+  const setDone = isLegacyFull || (total > 0 ? done >= total : setFlag);
+  return { done, total, explicitDone, hasExplicitTouched, isLegacyFull, setDone };
+}
+
+function isCardEntryDone(entry, st = userState) {
+  if (!entry) return false;
+  const prog = getCardSetProgress(entry.setId, st);
+  if (prog.isLegacyFull) return true;
+  const sChecks = (st && st.checks) || {};
+  return entry.hexes.some(h => !!sChecks['mf.' + h]);
+}
+
+function setCardEntryDone(entry, val) {
+  if (!entry) return null;
+  const cat = getCardSetCatalog(entry.setId);
+  const progBefore = getCardSetProgress(entry.setId, userState);
+  pushUndo();
+  if (!val && progBefore.isLegacyFull && cat && cat.cards.length) {
+    for (const c of cat.cards) {
+      for (const h of c.hexes) {
+        userState.checks['mf.' + h] = true;
+      }
+    }
+  }
+  for (const h of entry.hexes) {
+    userState.checks['mf.' + h] = !!val;
+  }
+  const total = cat && cat.cards.length ? cat.cards.length : progBefore.total;
+  let doneAfter = 0;
+  if (cat && cat.cards.length) {
+    for (const c of cat.cards) {
+      if (c.hexes.some(h => !!userState.checks['mf.' + h])) doneAfter++;
+    }
+  }
+  if (total > 0 && doneAfter >= total) {
+    userState.checks[entry.setId] = true;
+  } else {
+    userState.checks[entry.setId] = false;
+  }
+  if (val === true) recordSessionCompletion();
+  const msg = (total > 0 && doneAfter >= total)
+    ? `🃏 ¡Set completado: ${entry.setTitle} (${doneAfter}/${total})!`
+    : `🃏 ${val ? '✓' : '↩️'} ${entry.title} (${doneAfter}/${total})`;
+  persistState(msg, { allowUndo: true });
+  return { done: doneAfter, total, setDone: total > 0 && doneAfter >= total };
+}
 
 function isDone(id, defaultVal = false) {
+  if (id && id.startsWith('card.')) {
+    return getCardSetProgress(id, userState).setDone;
+  }
   if (Object.prototype.hasOwnProperty.call(userState.checks, id)) {
     return !!userState.checks[id];
   }
@@ -845,7 +1054,21 @@ function isDone(id, defaultVal = false) {
 function setDone(id, val, toastMsg) {
   pushUndo();
   userState.checks[id] = !!val;
-  if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id)) {
+  if (id && id.startsWith('card.')) {
+    const cat = getCardSetCatalog(id);
+    if (cat && cat.cards.length) {
+      for (const entry of cat.cards) {
+        for (const h of entry.hexes) {
+          userState.checks['mf.' + h] = !!val;
+        }
+      }
+      if (!toastMsg) {
+        toastMsg = val
+          ? `🃏 ✓ ${cat.set.title} (${cat.cards.length}/${cat.cards.length} cartas)`
+          : `🃏 ↩️ ${cat.set.title} (0/${cat.cards.length} cartas)`;
+      }
+    }
+  } else if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id)) {
     userState.subChecks[`${id}::garage`] = !!val;
   }
   if (val === true) recordSessionCompletion();

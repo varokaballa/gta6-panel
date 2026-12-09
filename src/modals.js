@@ -5,7 +5,7 @@
 // ========================================================================
 const MODAL_IDS = [
   'cmdPaletteModal', 'saveModal', 'codesModal', 'socialModal',
-  'customModal', 'customPinModal', 'copilotModal', 'videoModal', 'imgLightboxModal'
+  'customModal', 'customPinModal', 'copilotModal', 'videoModal', 'cardSetModal', 'imgLightboxModal'
 ];
 function isAnyModalOpen() {
   return MODAL_IDS.some(id => {
@@ -490,6 +490,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const lbm = document.getElementById('imgLightboxModal');
     const vm = document.getElementById('videoModal');
+    const csm = document.getElementById('cardSetModal');
     const cm = document.getElementById('copilotModal');
     if (cmdPaletteModal && !cmdPaletteModal.classList.contains('hidden')) {
       closeCmdPalette();
@@ -497,6 +498,8 @@ document.addEventListener('keydown', (e) => {
       closeImgLightbox();
     } else if (vm && !vm.classList.contains('hidden')) {
       closeVideoModal();
+    } else if (csm && !csm.classList.contains('hidden')) {
+      closeCardSetModal();
     } else if (cm && !cm.classList.contains('hidden')) {
       closeCopilotModal();
     } else if (codesModal && !codesModal.classList.contains('hidden')) {
@@ -2075,3 +2078,334 @@ document.addEventListener('click', (e) => {
     trigger.getAttribute('data-zoom-mf') || ''
   );
 });
+
+// ========================================================================
+// 15. TRADING CARD SET ALBUM MODAL (480 INDIVIDUAL CARDS)
+// ========================================================================
+let activeCardSetModalId = null;
+let cardSetModalStatus = 'all';
+let cardSetModalVariant = 'ALL';
+let cardSetModalQuery = '';
+let cardSetModalBound = false;
+
+function getCardVariantTone(variant) {
+  const v = String(variant || '').trim().toLowerCase();
+  if (!v || v === 'standard' || v === 'white') return '';
+  if (v.includes('gold')) return 'tone-gold';
+  if (v.includes('silver')) return 'tone-silver';
+  if (v.includes('bronze')) return 'tone-bronze';
+  if (v.includes('pink')) return 'tone-pink';
+  if (v.includes('purple')) return 'tone-purple';
+  if (v.includes('blue')) return 'tone-blue';
+  if (v.includes('teal')) return 'tone-teal';
+  if (v.includes('red') || v.includes('maroon')) return 'tone-red';
+  if (v.includes('orange')) return 'tone-orange';
+  if (v.includes('yellow')) return 'tone-yellow';
+  if (v.includes('green')) return 'tone-green';
+  return '';
+}
+
+function bindCardSetModalOnce() {
+  if (cardSetModalBound) return;
+  const modal = document.getElementById('cardSetModal');
+  if (!modal) return;
+  cardSetModalBound = true;
+
+  const btnClose = document.getElementById('btnCloseCardSetModal');
+  if (btnClose) btnClose.addEventListener('click', closeCardSetModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeCardSetModal();
+  });
+
+  const searchIn = document.getElementById('cardSetSearchInput');
+  if (searchIn) {
+    searchIn.addEventListener('input', () => {
+      cardSetModalQuery = searchIn.value || '';
+      renderCardSetModalBody(false);
+    });
+  }
+
+  const btnMap = document.getElementById('btnCardSetViewMap');
+  if (btnMap) {
+    btnMap.addEventListener('click', () => {
+      const sid = activeCardSetModalId;
+      if (!sid) return;
+      closeCardSetModal();
+      if (typeof focusCardSetOnMap === 'function') focusCardSetOnMap(sid);
+    });
+  }
+
+  const btnMarkAll = document.getElementById('btnCardSetMarkAll');
+  if (btnMarkAll) {
+    btnMarkAll.addEventListener('click', () => {
+      if (!activeCardSetModalId) return;
+      setDone(activeCardSetModalId, true);
+      render();
+    });
+  }
+
+  const btnClearAll = document.getElementById('btnCardSetClearAll');
+  if (btnClearAll) {
+    btnClearAll.addEventListener('click', () => {
+      if (!activeCardSetModalId) return;
+      setDone(activeCardSetModalId, false);
+      render();
+    });
+  }
+
+  const statusBar = document.getElementById('cardSetStatusBar');
+  if (statusBar) {
+    statusBar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cs-status]');
+      if (!b) return;
+      cardSetModalStatus = b.dataset.csStatus || 'all';
+      renderCardSetModalBody(false);
+    });
+  }
+
+  const variantBar = document.getElementById('cardSetVariantBar');
+  if (variantBar) {
+    variantBar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cs-variant]');
+      if (!b) return;
+      cardSetModalVariant = b.dataset.csVariant || 'ALL';
+      renderCardSetModalBody(false);
+    });
+  }
+
+  const grid = document.getElementById('cardSetCardsGrid');
+  if (grid) {
+    grid.addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-card-toggle-hex]');
+      if (!cb) return;
+      const entry = typeof getCardByMfHex === 'function' ? getCardByMfHex(cb.dataset.cardToggleHex) : null;
+      if (!entry) return;
+      setCardEntryDone(entry, cb.checked);
+      render();
+    });
+    grid.addEventListener('click', (e) => {
+      const mapBtn = e.target.closest('[data-focus-card-pin]');
+      if (!mapBtn) return;
+      const hex = mapBtn.dataset.focusCardPin;
+      const sid = mapBtn.dataset.cardSetId || activeCardSetModalId;
+      closeCardSetModal();
+      if (typeof focusCardSetOnMap === 'function') {
+        focusCardSetOnMap(sid, hex);
+      } else {
+        focusItemOnMap('mf.' + hex);
+      }
+    });
+  }
+}
+
+function openCardSetModal(setId) {
+  const cat = typeof getCardSetCatalog === 'function' ? getCardSetCatalog(setId) : null;
+  const modal = document.getElementById('cardSetModal');
+  if (!cat || !modal) return;
+  bindCardSetModalOnce();
+  if (activeCardSetModalId !== setId) {
+    cardSetModalStatus = 'all';
+    cardSetModalVariant = 'ALL';
+    cardSetModalQuery = '';
+    const searchIn = document.getElementById('cardSetSearchInput');
+    if (searchIn) searchIn.value = '';
+  }
+  activeCardSetModalId = setId;
+  renderCardSetModalBody(false);
+  modal.classList.remove('hidden');
+}
+
+function closeCardSetModal() {
+  const modal = document.getElementById('cardSetModal');
+  if (modal) modal.classList.add('hidden');
+  activeCardSetModalId = null;
+}
+
+function refreshCardSetModalIfOpen() {
+  const modal = document.getElementById('cardSetModal');
+  if (!modal || modal.classList.contains('hidden') || !activeCardSetModalId) return;
+  renderCardSetModalBody(true);
+}
+
+function renderCardSetModalBody(preserveScroll = false) {
+  if (!activeCardSetModalId || typeof getCardSetCatalog !== 'function') return;
+  const cat = getCardSetCatalog(activeCardSetModalId);
+  if (!cat) return;
+  const grid = document.getElementById('cardSetCardsGrid');
+  const prevScroll = (preserveScroll && grid) ? grid.scrollTop : 0;
+
+  const prog = getCardSetProgress(activeCardSetModalId, userState);
+  const rem = Math.max(0, prog.total - prog.done);
+  const pct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
+
+  const thumb = document.getElementById('cardSetModalThumb');
+  if (thumb) {
+    const vis = typeof getPanelItemVisual === 'function' ? getPanelItemVisual(activeCardSetModalId) : null;
+    const coverUrl = (vis && vis.imgUrl) || (cat.cards[0] && cat.cards[0].imgUrl) || '';
+    if (coverUrl) {
+      thumb.src = coverUrl;
+      thumb.alt = cat.set.title;
+      thumb.classList.remove('hidden');
+    } else {
+      thumb.classList.add('hidden');
+    }
+  }
+
+  const titleEl = document.getElementById('cardSetModalTitle');
+  if (titleEl) titleEl.textContent = `${cat.set.title} (${prog.total} cartas)`;
+
+  const badgesEl = document.getElementById('cardSetModalBadges');
+  if (badgesEl) {
+    badgesEl.innerHTML = [
+      `<span class="pill ${cat.set.recommended ? 'pill-boost' : 'pill-muted'}">${cat.set.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)'}</span>`,
+      `<span class="pill pill-scope">📊 100% Con margen</span>`,
+      `<span class="pill ${prog.setDone ? 'pill-done' : 'pill-warn'} font-mono">${prog.setDone ? '✓ Set completo' : `${rem} pendientes`}</span>`
+    ].join('');
+  }
+
+  const counterEl = document.getElementById('cardSetModalCounter');
+  if (counterEl) {
+    counterEl.textContent = `🃏 ${prog.done}/${prog.total} cartas (${pct}%) · ${rem > 0 ? `Faltan ${rem}` : '✓ Set completo'}`;
+  }
+
+  const barEl = document.getElementById('cardSetModalProgressBar');
+  if (barEl) {
+    barEl.style.width = `${pct}%`;
+    barEl.style.backgroundColor = `var(${prog.setDone ? '--success' : (prog.done > 0 ? '--warning' : '--primary')})`;
+  }
+
+  const btnMarkAll = document.getElementById('btnCardSetMarkAll');
+  if (btnMarkAll) {
+    btnMarkAll.disabled = prog.setDone;
+    btnMarkAll.classList.toggle('opacity-50', prog.setDone);
+  }
+  const btnClearAll = document.getElementById('btnCardSetClearAll');
+  if (btnClearAll) {
+    btnClearAll.disabled = prog.done === 0 && !prog.setDone;
+    btnClearAll.classList.toggle('opacity-50', prog.done === 0 && !prog.setDone);
+  }
+
+  const statusBar = document.getElementById('cardSetStatusBar');
+  if (statusBar) {
+    const stOpts = [
+      { id: 'all', label: `Todas (${prog.total})` },
+      { id: 'pending', label: `⏳ Faltan (${rem})` },
+      { id: 'done', label: `✓ Tengo (${prog.done})` }
+    ];
+    statusBar.innerHTML = stOpts.map(opt => {
+      const on = cardSetModalStatus === opt.id;
+      return `
+        <button type="button" data-cs-status="${opt.id}"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
+            on
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+              : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+          }">${opt.label}</button>
+      `;
+    }).join('');
+  }
+
+  const variantSet = [];
+  const variantCounts = new Map();
+  for (const c of cat.cards) {
+    if (!variantCounts.has(c.variant)) {
+      variantSet.push(c.variant);
+      variantCounts.set(c.variant, 0);
+    }
+    variantCounts.set(c.variant, variantCounts.get(c.variant) + 1);
+  }
+  variantSet.sort((a, b) => {
+    const ai = CARD_VARIANT_ORDER.indexOf(a);
+    const bi = CARD_VARIANT_ORDER.indexOf(b);
+    const ao = ai >= 0 ? ai : 999;
+    const bo = bi >= 0 ? bi : 999;
+    if (ao !== bo) return ao - bo;
+    return a.localeCompare(b, 'es', { sensitivity: 'base' });
+  });
+  if (cardSetModalVariant !== 'ALL' && !variantCounts.has(cardSetModalVariant)) {
+    cardSetModalVariant = 'ALL';
+  }
+
+  const variantBar = document.getElementById('cardSetVariantBar');
+  if (variantBar) {
+    if (variantSet.length > 1) {
+      variantBar.classList.remove('hidden');
+      const vOpts = [{ id: 'ALL', label: `Todas las variantes (${cat.cards.length})` }]
+        .concat(variantSet.map(v => ({ id: v, label: `${v} (${variantCounts.get(v)})` })));
+      variantBar.innerHTML = vOpts.map(vo => {
+        const on = cardSetModalVariant === vo.id;
+        return `
+          <button type="button" data-cs-variant="${esc(vo.id)}"
+            class="px-2 py-0.5 rounded-full text-[11px] font-medium border cursor-pointer transition ${
+              on
+                ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
+                : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+            }">${esc(vo.label)}</button>
+        `;
+      }).join('');
+    } else {
+      variantBar.innerHTML = '';
+      variantBar.classList.add('hidden');
+    }
+  }
+
+  if (!grid) return;
+  const q = cardSetModalQuery.trim().toLowerCase();
+  const filtered = cat.cards.filter(c => {
+    const done = isCardEntryDone(c, userState);
+    if (cardSetModalStatus === 'pending' && done) return false;
+    if (cardSetModalStatus === 'done' && !done) return false;
+    if (cardSetModalVariant !== 'ALL' && c.variant !== cardSetModalVariant) return false;
+    if (q) {
+      const zone = typeof estimateZoneForCoords === 'function' ? estimateZoneForCoords(c.gx, c.gy) : '';
+      const hay = `${c.title} ${c.name} ${c.variant} ${zone} ${c.desc || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card-album-empty p-6 text-center rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">No hay cartas que coincidan con los filtros actuales en ${esc(cat.set.title)}.</div>`;
+  } else {
+    grid.innerHTML = filtered.map(c => {
+      const cDone = isCardEntryDone(c, userState);
+      const zoneFull = typeof estimateZoneForCoords === 'function' ? estimateZoneForCoords(c.gx, c.gy) : 'Leonida';
+      const zoneShort = zoneFull.replace('Vice City — ', 'VC · ').split('/')[0].trim();
+      const mfUrl = typeof getMfMarkerUrl === 'function' ? getMfMarkerUrl(c.primaryHex) : '#';
+      const toneCls = getCardVariantTone(c.variant);
+      const chkId = `csCard_${c.primaryHex}`;
+      return `
+        <div class="card-album-row ${cDone ? 'is-done' : ''}" data-card-hex="${esc(c.primaryHex)}">
+          <input id="${esc(chkId)}" type="checkbox" class="card-album-check" data-card-toggle-hex="${esc(c.primaryHex)}" ${cDone ? 'checked' : ''} aria-label="${esc(c.title)}" />
+          ${c.imgUrl ? `
+            <button type="button" class="card-album-thumb-btn" data-zoom-img="${esc(c.imgUrl)}" data-zoom-title="${esc(c.title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar carta ${esc(c.title)}">
+              <img src="${esc(c.imgUrl)}" alt="${esc(c.title)}" class="card-album-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+            </button>
+          ` : ''}
+          <label for="${esc(chkId)}" class="min-w-0 flex-1 cursor-pointer space-y-0.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono text-[var(--muted-foreground)]">#${c.idx}</span>
+              <span class="text-xs font-bold leading-snug ${cDone ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(c.name)}</span>
+              <span class="card-variant-pill ${toneCls}">${esc(c.variant)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] leading-snug">
+              <span>📍 ${esc(zoneShort)}</span>
+              ${c.hexes.length > 1 ? `<span class="text-[var(--primary)] font-semibold">· ${c.hexes.length} ubicaciones</span>` : ''}
+            </div>
+          </label>
+          <button type="button" data-focus-card-pin="${esc(c.primaryHex)}" data-card-set-id="${esc(activeCardSetModalId)}"
+            title="Ver ${esc(c.title)} en Mi Mapa HD"
+            class="shrink-0 px-2 py-1 rounded-md text-[11px] font-semibold bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
+            🎯 Mapa
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (preserveScroll) {
+    grid.scrollTop = prevScroll;
+  } else {
+    grid.scrollTop = 0;
+  }
+}

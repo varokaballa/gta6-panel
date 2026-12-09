@@ -69,6 +69,7 @@ function render() {
     syncRealLeonidaMap(false);
     main.innerHTML = renderGlobalSearchResults(m);
     bindDynamicEvents(m);
+    if (typeof refreshCardSetModalIfOpen === 'function') refreshCardSetModalIfOpen();
     return;
   }
 
@@ -113,6 +114,7 @@ function render() {
 
   main.innerHTML = html;
   bindDynamicEvents(m);
+  if (typeof refreshCardSetModalIfOpen === 'function') refreshCardSetModalIfOpen();
 }
 
 // ========================================================================
@@ -488,6 +490,7 @@ function bindAppMainDelegationOnce() {
     if (mapCatBtn) {
       const cid = mapCatBtn.dataset.mapCat;
       hdActiveAchievementId = null;
+      hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
       if (mapCatFilter === 'custom_pin' || mfActivePreset === 'only_panel') {
@@ -798,6 +801,7 @@ document.addEventListener('click', (e) => {
     const achId = jumpAchBtn.dataset.jumpAch;
     lastTabBeforeMap = null;
     hdActiveAchievementId = null;
+    hdActiveCardSetId = null;
     activeTab = 'achievements';
     ensureTabGroupOpen('achievements');
     safeSet('gtavi_panel_active_tab', 'achievements');
@@ -818,6 +822,32 @@ document.addEventListener('click', (e) => {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    return;
+  }
+  const openCardSetBtn = e.target.closest && e.target.closest('[data-open-card-set]');
+  if (openCardSetBtn) {
+    if (typeof openCardSetModal === 'function') {
+      openCardSetModal(openCardSetBtn.dataset.openCardSet);
+    }
+    return;
+  }
+  const focusCardSetBtn = e.target.closest && e.target.closest('[data-focus-card-set]');
+  if (focusCardSetBtn) {
+    if (typeof focusCardSetOnMap === 'function') {
+      focusCardSetOnMap(focusCardSetBtn.dataset.focusCardSet);
+    }
+    return;
+  }
+  const clrCardSetBtn = e.target.closest && e.target.closest('#btnClearHdCardSetBanner');
+  if (clrCardSetBtn) {
+    hdActiveCardSetId = null;
+    if (mfActivePreset === 'custom') {
+      mfActiveSubs = buildPresetSubSet('weapons_cars');
+      saveMfActiveSubs('weapons_cars');
+    }
+    hdSelectedPinId = null;
+    render();
+    showToast('🗺️ Filtro de set de cartas cerrado');
     return;
   }
   const clrCopilotBtn = e.target.closest && e.target.closest('#btnClearHdCopilotFocus');
@@ -862,6 +892,7 @@ document.addEventListener('click', (e) => {
   const clrAchBtn = e.target.closest && e.target.closest('#btnClearHdAchBanner');
   if (clrAchBtn) {
     hdActiveAchievementId = null;
+    hdActiveCardSetId = null;
     if (mfActivePreset === 'achievements') {
       mfActiveSubs = buildPresetSubSet('weapons_cars');
       saveMfActiveSubs('weapons_cars');
