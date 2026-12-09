@@ -2085,6 +2085,8 @@ document.addEventListener('click', (e) => {
 let activeCardSetModalId = null;
 let cardSetModalStatus = 'all';
 let cardSetModalVariant = 'ALL';
+let cardSetModalScope = 'ALL';
+let cardSetModalSetFilter = 'ALL';
 let cardSetModalQuery = '';
 let cardSetModalBound = false;
 
@@ -2130,15 +2132,21 @@ function bindCardSetModalOnce() {
     btnMap.addEventListener('click', () => {
       const sid = activeCardSetModalId;
       if (!sid) return;
+      const isAll = sid === 'ALL_CARDS';
+      const recOnly = cardSetModalScope === 'REC';
       closeCardSetModal();
-      if (typeof focusCardSetOnMap === 'function') focusCardSetOnMap(sid);
+      if (isAll) {
+        if (typeof focusAllPendingCardsOnMap === 'function') focusAllPendingCardsOnMap(recOnly);
+      } else {
+        if (typeof focusCardSetOnMap === 'function') focusCardSetOnMap(sid);
+      }
     });
   }
 
   const btnMarkAll = document.getElementById('btnCardSetMarkAll');
   if (btnMarkAll) {
     btnMarkAll.addEventListener('click', () => {
-      if (!activeCardSetModalId) return;
+      if (!activeCardSetModalId || activeCardSetModalId === 'ALL_CARDS') return;
       setDone(activeCardSetModalId, true);
       render();
     });
@@ -2147,7 +2155,7 @@ function bindCardSetModalOnce() {
   const btnClearAll = document.getElementById('btnCardSetClearAll');
   if (btnClearAll) {
     btnClearAll.addEventListener('click', () => {
-      if (!activeCardSetModalId) return;
+      if (!activeCardSetModalId || activeCardSetModalId === 'ALL_CARDS') return;
       setDone(activeCardSetModalId, false);
       render();
     });
@@ -2166,6 +2174,19 @@ function bindCardSetModalOnce() {
   const variantBar = document.getElementById('cardSetVariantBar');
   if (variantBar) {
     variantBar.addEventListener('click', (e) => {
+      const scopeBtn = e.target.closest('[data-cs-scope]');
+      if (scopeBtn) {
+        cardSetModalScope = scopeBtn.dataset.csScope === 'REC' ? 'REC' : 'ALL';
+        cardSetModalSetFilter = 'ALL';
+        renderCardSetModalBody(false);
+        return;
+      }
+      const setBtn = e.target.closest('[data-cs-set]');
+      if (setBtn) {
+        cardSetModalSetFilter = setBtn.dataset.csSet || 'ALL';
+        renderCardSetModalBody(false);
+        return;
+      }
       const b = e.target.closest('[data-cs-variant]');
       if (!b) return;
       cardSetModalVariant = b.dataset.csVariant || 'ALL';
@@ -2189,7 +2210,7 @@ function bindCardSetModalOnce() {
       const hex = mapBtn.dataset.focusCardPin;
       const sid = mapBtn.dataset.cardSetId || activeCardSetModalId;
       closeCardSetModal();
-      if (typeof focusCardSetOnMap === 'function') {
+      if (typeof focusCardSetOnMap === 'function' && sid && sid !== 'ALL_CARDS') {
         focusCardSetOnMap(sid, hex);
       } else {
         focusItemOnMap('mf.' + hex);
@@ -2206,11 +2227,29 @@ function openCardSetModal(setId) {
   if (activeCardSetModalId !== setId) {
     cardSetModalStatus = 'all';
     cardSetModalVariant = 'ALL';
+    cardSetModalScope = 'ALL';
+    cardSetModalSetFilter = 'ALL';
     cardSetModalQuery = '';
     const searchIn = document.getElementById('cardSetSearchInput');
     if (searchIn) searchIn.value = '';
   }
   activeCardSetModalId = setId;
+  renderCardSetModalBody(false);
+  modal.classList.remove('hidden');
+}
+
+function openAllPendingCardsModal(recOnly = false) {
+  const modal = document.getElementById('cardSetModal');
+  if (!modal) return;
+  bindCardSetModalOnce();
+  activeCardSetModalId = 'ALL_CARDS';
+  cardSetModalStatus = 'pending';
+  cardSetModalScope = recOnly ? 'REC' : 'ALL';
+  cardSetModalSetFilter = 'ALL';
+  cardSetModalVariant = 'ALL';
+  cardSetModalQuery = '';
+  const searchIn = document.getElementById('cardSetSearchInput');
+  if (searchIn) searchIn.value = '';
   renderCardSetModalBody(false);
   modal.classList.remove('hidden');
 }
@@ -2229,143 +2268,279 @@ function refreshCardSetModalIfOpen() {
 
 function renderCardSetModalBody(preserveScroll = false) {
   if (!activeCardSetModalId || typeof getCardSetCatalog !== 'function') return;
-  const cat = getCardSetCatalog(activeCardSetModalId);
-  if (!cat) return;
+  const isAllMode = activeCardSetModalId === 'ALL_CARDS';
   const grid = document.getElementById('cardSetCardsGrid');
   const prevScroll = (preserveScroll && grid) ? grid.scrollTop : 0;
 
-  const prog = getCardSetProgress(activeCardSetModalId, userState);
-  const rem = Math.max(0, prog.total - prog.done);
-  const pct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
-
   const thumb = document.getElementById('cardSetModalThumb');
-  if (thumb) {
-    const vis = typeof getPanelItemVisual === 'function' ? getPanelItemVisual(activeCardSetModalId) : null;
-    const coverUrl = (vis && vis.imgUrl) || (cat.cards[0] && cat.cards[0].imgUrl) || '';
-    if (coverUrl) {
-      thumb.src = coverUrl;
-      thumb.alt = cat.set.title;
-      thumb.classList.remove('hidden');
-    } else {
-      thumb.classList.add('hidden');
-    }
-  }
-
   const titleEl = document.getElementById('cardSetModalTitle');
-  if (titleEl) titleEl.textContent = `${cat.set.title} (${prog.total} cartas)`;
-
   const badgesEl = document.getElementById('cardSetModalBadges');
-  if (badgesEl) {
-    badgesEl.innerHTML = [
-      `<span class="pill ${cat.set.recommended ? 'pill-boost' : 'pill-muted'}">${cat.set.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)'}</span>`,
-      `<span class="pill pill-scope">📊 100% Con margen</span>`,
-      `<span class="pill ${prog.setDone ? 'pill-done' : 'pill-warn'} font-mono">${prog.setDone ? '✓ Set completo' : `${rem} pendientes`}</span>`
-    ].join('');
-  }
-
   const counterEl = document.getElementById('cardSetModalCounter');
-  if (counterEl) {
-    counterEl.textContent = `🃏 ${prog.done}/${prog.total} cartas (${pct}%) · ${rem > 0 ? `Faltan ${rem}` : '✓ Set completo'}`;
-  }
-
   const barEl = document.getElementById('cardSetModalProgressBar');
-  if (barEl) {
-    barEl.style.width = `${pct}%`;
-    barEl.style.backgroundColor = `var(${prog.setDone ? '--success' : (prog.done > 0 ? '--warning' : '--primary')})`;
-  }
-
+  const btnMap = document.getElementById('btnCardSetViewMap');
   const btnMarkAll = document.getElementById('btnCardSetMarkAll');
-  if (btnMarkAll) {
-    btnMarkAll.disabled = prog.setDone;
-    btnMarkAll.classList.toggle('opacity-50', prog.setDone);
-  }
   const btnClearAll = document.getElementById('btnCardSetClearAll');
-  if (btnClearAll) {
-    btnClearAll.disabled = prog.done === 0 && !prog.setDone;
-    btnClearAll.classList.toggle('opacity-50', prog.done === 0 && !prog.setDone);
-  }
-
   const statusBar = document.getElementById('cardSetStatusBar');
-  if (statusBar) {
-    const stOpts = [
-      { id: 'all', label: `Todas (${prog.total})` },
-      { id: 'pending', label: `⏳ Faltan (${rem})` },
-      { id: 'done', label: `✓ Tengo (${prog.done})` }
-    ];
-    statusBar.innerHTML = stOpts.map(opt => {
-      const on = cardSetModalStatus === opt.id;
-      return `
-        <button type="button" data-cs-status="${opt.id}"
-          class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
-            on
-              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
-              : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
-          }">${opt.label}</button>
-      `;
-    }).join('');
-  }
-
-  const variantSet = [];
-  const variantCounts = new Map();
-  for (const c of cat.cards) {
-    if (!variantCounts.has(c.variant)) {
-      variantSet.push(c.variant);
-      variantCounts.set(c.variant, 0);
-    }
-    variantCounts.set(c.variant, variantCounts.get(c.variant) + 1);
-  }
-  variantSet.sort((a, b) => {
-    const ai = CARD_VARIANT_ORDER.indexOf(a);
-    const bi = CARD_VARIANT_ORDER.indexOf(b);
-    const ao = ai >= 0 ? ai : 999;
-    const bo = bi >= 0 ? bi : 999;
-    if (ao !== bo) return ao - bo;
-    return a.localeCompare(b, 'es', { sensitivity: 'base' });
-  });
-  if (cardSetModalVariant !== 'ALL' && !variantCounts.has(cardSetModalVariant)) {
-    cardSetModalVariant = 'ALL';
-  }
-
   const variantBar = document.getElementById('cardSetVariantBar');
-  if (variantBar) {
-    if (variantSet.length > 1) {
-      variantBar.classList.remove('hidden');
-      const vOpts = [{ id: 'ALL', label: `Todas las variantes (${cat.cards.length})` }]
-        .concat(variantSet.map(v => ({ id: v, label: `${v} (${variantCounts.get(v)})` })));
-      variantBar.innerHTML = vOpts.map(vo => {
-        const on = cardSetModalVariant === vo.id;
+
+  let cardsPool = [];
+  let doneCnt = 0;
+  let totalCnt = 0;
+  let emptySubject = '';
+
+  if (isAllMode) {
+    const allSets = (D && Array.isArray(D.CARD_SETS)) ? D.CARD_SETS : [];
+    const poolSets = cardSetModalScope === 'REC' ? allSets.filter(cs => cs.recommended) : allSets;
+    const m = computeMetrics();
+    const remAll = Math.max(0, m.cardsTotalAll - m.cardsCollectedTotal);
+    const remRec = Math.max(0, m.cardsTotalRec - m.cardsCollectedRec);
+    const perSetMatchCount = new Map();
+
+    for (const cs of poolSets) {
+      const cat = getCardSetCatalog(cs.id);
+      if (!cat) continue;
+      let sc = 0;
+      for (const c of cat.cards) {
+        const d = isCardEntryDone(c, userState);
+        if (d) doneCnt++;
+        if (
+          cardSetModalStatus === 'all'
+          || (cardSetModalStatus === 'pending' && !d)
+          || (cardSetModalStatus === 'done' && d)
+        ) {
+          sc++;
+        }
+        cardsPool.push(c);
+      }
+      perSetMatchCount.set(cs.id, sc);
+    }
+    totalCnt = cardsPool.length;
+    const rem = Math.max(0, totalCnt - doneCnt);
+    const pct = totalCnt > 0 ? Math.round((doneCnt / totalCnt) * 100) : 0;
+    const isComplete = totalCnt > 0 && rem === 0;
+    emptySubject = cardSetModalScope === 'REC' ? 'los 15 sets recomendados' : 'los 18 sets de cartas';
+
+    if (thumb) thumb.classList.add('hidden');
+    if (titleEl) {
+      titleEl.textContent = cardSetModalScope === 'REC'
+        ? `Cartas de los 15 Sets Recomendados (${totalCnt})`
+        : `Todas las Cartas Coleccionables (${totalCnt})`;
+    }
+    if (badgesEl) {
+      badgesEl.innerHTML = [
+        `<span class="pill pill-accent font-mono">🃏 ${m.cardSetsDone}/15 sets para 100%</span>`,
+        `<span class="pill pill-scope">📊 100% Con margen</span>`,
+        `<span class="pill ${isComplete ? 'pill-done' : 'pill-warn'} font-mono">${isComplete ? '✓ Completado' : `⏳ ${rem} pendientes`}</span>`
+      ].join('');
+    }
+    if (counterEl) {
+      counterEl.textContent = `🃏 ${doneCnt}/${totalCnt} cartas (${pct}%) · ${rem > 0 ? `Faltan ${rem}` : '✓ Completado'}`;
+    }
+    if (barEl) {
+      barEl.style.width = `${pct}%`;
+      barEl.style.backgroundColor = `var(${isComplete ? '--success' : (doneCnt > 0 ? '--warning' : '--primary')})`;
+    }
+    if (btnMap) btnMap.textContent = `🎯 Ver pendientes en Mapa (${rem})`;
+    if (btnMarkAll) btnMarkAll.classList.add('hidden');
+    if (btnClearAll) btnClearAll.classList.add('hidden');
+
+    if (statusBar) {
+      const stOpts = [
+        { id: 'all', label: `Todas (${totalCnt})` },
+        { id: 'pending', label: `⏳ Faltan (${rem})` },
+        { id: 'done', label: `✓ Tengo (${doneCnt})` }
+      ];
+      statusBar.innerHTML = stOpts.map(opt => {
+        const on = cardSetModalStatus === opt.id;
         return `
-          <button type="button" data-cs-variant="${esc(vo.id)}"
+          <button type="button" data-cs-status="${opt.id}"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
+              on
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+                : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+            }">${opt.label}</button>
+        `;
+      }).join('');
+    }
+
+    if (cardSetModalSetFilter !== 'ALL' && !poolSets.some(cs => cs.id === cardSetModalSetFilter)) {
+      cardSetModalSetFilter = 'ALL';
+    }
+    if (variantBar) {
+      variantBar.classList.remove('hidden');
+      variantBar.classList.add('is-all-bar');
+      const scopeChips = [
+        { id: 'ALL', label: `🃏 Los 18 sets (${remAll} pend.)` },
+        { id: 'REC', label: `⭐ Solo 15 rec. (${remRec} pend.)` }
+      ].map(sp => {
+        const on = cardSetModalScope === sp.id;
+        return `
+          <button type="button" data-cs-scope="${sp.id}"
+            class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border cursor-pointer transition ${
+              on
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'
+            }">${esc(sp.label)}</button>
+        `;
+      }).join('');
+
+      const setChips = [
+        `<button type="button" data-cs-set="ALL"
+          class="px-2 py-0.5 rounded-full text-[11px] font-medium border cursor-pointer transition ${
+            cardSetModalSetFilter === 'ALL'
+              ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
+              : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }">Todos los sets</button>`
+      ].concat(poolSets.map(cs => {
+        const cnt = perSetMatchCount.get(cs.id) || 0;
+        if (cnt === 0 && cardSetModalSetFilter !== cs.id) return '';
+        const on = cardSetModalSetFilter === cs.id;
+        return `
+          <button type="button" data-cs-set="${esc(cs.id)}"
             class="px-2 py-0.5 rounded-full text-[11px] font-medium border cursor-pointer transition ${
               on
                 ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
                 : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-            }">${esc(vo.label)}</button>
+            }">${esc(cs.title)} (${cnt})</button>
+        `;
+      })).join('');
+
+      variantBar.innerHTML = scopeChips + setChips;
+    }
+  } else {
+    const cat = getCardSetCatalog(activeCardSetModalId);
+    if (!cat) return;
+    const prog = getCardSetProgress(activeCardSetModalId, userState);
+    doneCnt = prog.done;
+    totalCnt = prog.total;
+    const rem = Math.max(0, totalCnt - doneCnt);
+    const pct = totalCnt > 0 ? Math.round((doneCnt / totalCnt) * 100) : 0;
+    cardsPool = cat.cards;
+    emptySubject = cat.set.title;
+
+    if (thumb) {
+      const vis = typeof getPanelItemVisual === 'function' ? getPanelItemVisual(activeCardSetModalId) : null;
+      const coverUrl = (vis && vis.imgUrl) || (cat.cards[0] && cat.cards[0].imgUrl) || '';
+      if (coverUrl) {
+        thumb.src = coverUrl;
+        thumb.alt = cat.set.title;
+        thumb.classList.remove('hidden');
+      } else {
+        thumb.classList.add('hidden');
+      }
+    }
+    if (titleEl) titleEl.textContent = `${cat.set.title} (${totalCnt} cartas)`;
+    if (badgesEl) {
+      badgesEl.innerHTML = [
+        `<span class="pill ${cat.set.recommended ? 'pill-boost' : 'pill-muted'}">${cat.set.recommended ? '⭐ Recomendado 100%' : 'Opcional (36 cartas)'}</span>`,
+        `<span class="pill pill-scope">📊 100% Con margen</span>`,
+        `<span class="pill ${prog.setDone ? 'pill-done' : 'pill-warn'} font-mono">${prog.setDone ? '✓ Set completo' : `${rem} pendientes`}</span>`
+      ].join('');
+    }
+    if (counterEl) {
+      counterEl.textContent = `🃏 ${doneCnt}/${totalCnt} cartas (${pct}%) · ${rem > 0 ? `Faltan ${rem}` : '✓ Set completo'}`;
+    }
+    if (barEl) {
+      barEl.style.width = `${pct}%`;
+      barEl.style.backgroundColor = `var(${prog.setDone ? '--success' : (doneCnt > 0 ? '--warning' : '--primary')})`;
+    }
+    if (btnMap) btnMap.textContent = '🎯 Ver set en Mapa';
+    if (btnMarkAll) {
+      btnMarkAll.classList.remove('hidden');
+      btnMarkAll.disabled = prog.setDone;
+      btnMarkAll.classList.toggle('opacity-50', prog.setDone);
+    }
+    if (btnClearAll) {
+      btnClearAll.classList.remove('hidden');
+      btnClearAll.disabled = doneCnt === 0 && !prog.setDone;
+      btnClearAll.classList.toggle('opacity-50', doneCnt === 0 && !prog.setDone);
+    }
+
+    if (statusBar) {
+      const stOpts = [
+        { id: 'all', label: `Todas (${totalCnt})` },
+        { id: 'pending', label: `⏳ Faltan (${rem})` },
+        { id: 'done', label: `✓ Tengo (${doneCnt})` }
+      ];
+      statusBar.innerHTML = stOpts.map(opt => {
+        const on = cardSetModalStatus === opt.id;
+        return `
+          <button type="button" data-cs-status="${opt.id}"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition ${
+              on
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+                : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+            }">${opt.label}</button>
         `;
       }).join('');
-    } else {
-      variantBar.innerHTML = '';
-      variantBar.classList.add('hidden');
+    }
+
+    const variantSet = [];
+    const variantCounts = new Map();
+    for (const c of cat.cards) {
+      if (!variantCounts.has(c.variant)) {
+        variantSet.push(c.variant);
+        variantCounts.set(c.variant, 0);
+      }
+      variantCounts.set(c.variant, variantCounts.get(c.variant) + 1);
+    }
+    variantSet.sort((a, b) => {
+      const ai = CARD_VARIANT_ORDER.indexOf(a);
+      const bi = CARD_VARIANT_ORDER.indexOf(b);
+      const ao = ai >= 0 ? ai : 999;
+      const bo = bi >= 0 ? bi : 999;
+      if (ao !== bo) return ao - bo;
+      return a.localeCompare(b, 'es', { sensitivity: 'base' });
+    });
+    if (cardSetModalVariant !== 'ALL' && !variantCounts.has(cardSetModalVariant)) {
+      cardSetModalVariant = 'ALL';
+    }
+
+    if (variantBar) {
+      variantBar.classList.remove('is-all-bar');
+      if (variantSet.length > 1) {
+        variantBar.classList.remove('hidden');
+        const vOpts = [{ id: 'ALL', label: `Todas las variantes (${cat.cards.length})` }]
+          .concat(variantSet.map(v => ({ id: v, label: `${v} (${variantCounts.get(v)})` })));
+        variantBar.innerHTML = vOpts.map(vo => {
+          const on = cardSetModalVariant === vo.id;
+          return `
+            <button type="button" data-cs-variant="${esc(vo.id)}"
+              class="px-2 py-0.5 rounded-full text-[11px] font-medium border cursor-pointer transition ${
+                on
+                  ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)] font-semibold'
+                  : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }">${esc(vo.label)}</button>
+          `;
+        }).join('');
+      } else {
+        variantBar.innerHTML = '';
+        variantBar.classList.add('hidden');
+      }
     }
   }
 
   if (!grid) return;
   const q = cardSetModalQuery.trim().toLowerCase();
-  const filtered = cat.cards.filter(c => {
+  const filtered = cardsPool.filter(c => {
     const done = isCardEntryDone(c, userState);
     if (cardSetModalStatus === 'pending' && done) return false;
     if (cardSetModalStatus === 'done' && !done) return false;
-    if (cardSetModalVariant !== 'ALL' && c.variant !== cardSetModalVariant) return false;
+    if (isAllMode) {
+      if (cardSetModalSetFilter !== 'ALL' && c.setId !== cardSetModalSetFilter) return false;
+    } else if (cardSetModalVariant !== 'ALL' && c.variant !== cardSetModalVariant) {
+      return false;
+    }
     if (q) {
       const zone = typeof estimateZoneForCoords === 'function' ? estimateZoneForCoords(c.gx, c.gy) : '';
-      const hay = `${c.title} ${c.name} ${c.variant} ${zone} ${c.desc || ''}`.toLowerCase();
+      const hay = `${c.title} ${c.name} ${c.variant} ${c.setTitle || ''} ${zone} ${c.desc || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div class="card-album-empty p-6 text-center rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">No hay cartas que coincidan con los filtros actuales en ${esc(cat.set.title)}.</div>`;
+    grid.innerHTML = `<div class="card-album-empty p-6 text-center rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">No hay cartas que coincidan con los filtros actuales en ${esc(emptySubject)}.</div>`;
   } else {
     grid.innerHTML = filtered.map(c => {
       const cDone = isCardEntryDone(c, userState);
@@ -2387,13 +2562,14 @@ function renderCardSetModalBody(preserveScroll = false) {
               <span class="text-[11px] font-mono text-[var(--muted-foreground)]">#${c.idx}</span>
               <span class="text-xs font-bold leading-snug ${cDone ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(c.name)}</span>
               <span class="card-variant-pill ${toneCls}">${esc(c.variant)}</span>
+              ${isAllMode ? `<span class="pill pill-muted card-set-mini-pill" title="${esc(c.setTitle)}">${esc(c.setTitle)}</span>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] leading-snug">
               <span>📍 ${esc(zoneShort)}</span>
               ${c.hexes.length > 1 ? `<span class="text-[var(--primary)] font-semibold">· ${c.hexes.length} ubicaciones</span>` : ''}
             </div>
           </label>
-          <button type="button" data-focus-card-pin="${esc(c.primaryHex)}" data-card-set-id="${esc(activeCardSetModalId)}"
+          <button type="button" data-focus-card-pin="${esc(c.primaryHex)}" data-card-set-id="${esc(c.setId)}"
             title="Ver ${esc(c.title)} en Mi Mapa HD"
             class="shrink-0 px-2 py-1 rounded-md text-[11px] font-semibold bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
             🎯 Mapa

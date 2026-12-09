@@ -1355,6 +1355,48 @@ function renderHdAchBanner() {
     `;
     return;
   }
+  const isCardsGlobalBanner = hdActiveCardSetId === 'ALL_CARDS'
+    || hdActiveCardSetId === 'REC_CARDS'
+    || (!hdActiveCardSetId && !hdActiveAchievementId && !(hdCopilotFocus && hdCopilotFocus.ids && hdCopilotFocus.ids.length) && MF_DATA && mfActivePreset === 'cards_all' && mapCatFilter === 'ALL');
+  if (isCardsGlobalBanner && MF_DATA) {
+    const mCard = computeMetrics();
+    const isRec = hdActiveCardSetId === 'REC_CARDS';
+    const remAll = Math.max(0, mCard.cardsTotalAll - mCard.cardsCollectedTotal);
+    const remRec = Math.max(0, mCard.cardsTotalRec - mCard.cardsCollectedRec);
+    const done = isRec ? mCard.cardsCollectedRec : mCard.cardsCollectedTotal;
+    const tot = isRec ? mCard.cardsTotalRec : mCard.cardsTotalAll;
+    const rem = isRec ? remRec : remAll;
+    const scopeParam = isRec ? 'rec' : 'all';
+    const flipParam = isRec ? 'all' : 'rec';
+    banner.classList.remove('hidden');
+    banner.innerHTML = `
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+          <span>${isRec ? '⭐ Cartas pendientes (15 sets recomendados)' : '🃏 Cartas pendientes en Leonida (18 sets)'}</span>
+          <span class="pill ${rem === 0 ? 'pill-done' : 'pill-warn'} font-mono">${done}/${tot} cartas</span>
+          ${rem === 0
+            ? '<span class="pill pill-boost">✓ Completado</span>'
+            : `<span class="pill pill-muted">${rem} pendientes</span>`}
+        </div>
+        <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Mostrando cartas coleccionables en el mapa (sin ruido del resto del panel).</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button type="button" data-focus-all-pending-cards="${flipParam}"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          ${isRec ? `🃏 Los 18 sets (${remAll})` : `⭐ Solo 15 rec. (${remRec})`}
+        </button>
+        <button type="button" data-open-all-pending-cards="${scopeParam}"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)]/20 border border-[var(--primary)]/60 text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+          🃏 Ver lista (${rem})
+        </button>
+        <button type="button" id="btnClearHdCardSetBanner" title="Salir del filtro de cartas"
+          class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          ✕ Salir
+        </button>
+      </div>
+    `;
+    return;
+  }
   if (hdActiveCardSetId && MF_DATA && typeof getCardSetCatalog === 'function') {
     const cat = getCardSetCatalog(hdActiveCardSetId);
     if (cat) {
@@ -1604,6 +1646,57 @@ function focusCardSetOnMap(setId, focusHex = null) {
   if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
   const rem = Math.max(0, prog.total - prog.done);
   showToast(`🃏 ${cat.set.title}: ${prog.done}/${prog.total} cartas (${rem} pend.)`);
+}
+
+function focusAllPendingCardsOnMap(recOnly = false) {
+  if (!MF_DATA || typeof getCardSetCatalog !== 'function') return;
+  hdActiveAchievementId = null;
+  clearHdCopilotFocus(false);
+  if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+  activeTab = 'zonas';
+  ensureTabGroupOpen('zonas');
+  safeSet('gtavi_panel_active_tab', 'zonas');
+  realMapEngine = 'synced_hd';
+  safeSet('gtavi_panel_map_engine', 'synced_hd');
+  mapCatFilter = 'ALL';
+  zoneFilter = 'ALL';
+  macroRegionFilter = 'ALL';
+  nightOnly = false;
+  missableOnly = false;
+  strict100Only = false;
+  statBoostOnly = false;
+  clearSearchInputs();
+  statusFilter = 'pending';
+
+  if (recOnly) {
+    const recSubSet = new Set();
+    (D.CARD_SETS || []).forEach(cs => {
+      if (!cs.recommended) return;
+      const cat = getCardSetCatalog(cs.id);
+      if (cat && cat.subIdx >= 0) recSubSet.add(cat.subIdx);
+    });
+    hdActiveCardSetId = 'REC_CARDS';
+    mfActiveSubs = recSubSet;
+    saveMfActiveSubs('custom');
+  } else {
+    hdActiveCardSetId = 'ALL_CARDS';
+    mfActiveSubs = buildPresetSubSet('cards_all');
+    saveMfActiveSubs('cards_all');
+  }
+
+  hdCam.cx = HD_JUMPS.all.cx;
+  hdCam.cy = HD_JUMPS.all.cy;
+  hdCam.z = HD_JUMPS.all.z;
+  hdSelectedPinId = null;
+  render();
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+  const m = computeMetrics();
+  const rem = recOnly
+    ? Math.max(0, m.cardsTotalRec - m.cardsCollectedRec)
+    : Math.max(0, m.cardsTotalAll - m.cardsCollectedTotal);
+  showToast(recOnly
+    ? `⭐ Mostrando ${rem} cartas pendientes de los 15 sets recomendados`
+    : `🃏 Mostrando ${rem} cartas pendientes de los 18 sets`);
 }
 
 function buildPresetSubSet(presetId) {
@@ -3289,7 +3382,13 @@ function drawSyncedHdMap() {
     } else if (achModeActive) {
       statusEl.textContent = `🏅 Logros: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
     } else if (cardsModeActive) {
-      if (hdActiveCardSetId && typeof getCardSetCatalog === 'function') {
+      if (hdActiveCardSetId === 'REC_CARDS') {
+        const mCard = achMetrics || computeMetrics();
+        const pend = targetZoneIdxSet ? Math.max(0, mfTotalMatching - mfDoneMatching) : Math.max(0, mCard.cardsTotalRec - mCard.cardsCollectedRec);
+        const done = targetZoneIdxSet ? mfDoneMatching : mCard.cardsCollectedRec;
+        const tot = targetZoneIdxSet ? mfTotalMatching : mCard.cardsTotalRec;
+        statusEl.textContent = `⭐ Cartas 15 rec.: ${pend} pend. · ${done}/${tot} cartas · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+      } else if (hdActiveCardSetId && hdActiveCardSetId !== 'ALL_CARDS' && typeof getCardSetCatalog === 'function') {
         const cat = getCardSetCatalog(hdActiveCardSetId);
         const prog = getCardSetProgress(hdActiveCardSetId, userState);
         const title = cat ? cat.set.title : 'Set de Cartas';

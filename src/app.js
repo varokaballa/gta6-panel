@@ -838,16 +838,30 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
+  const openAllPendingBtn = e.target.closest && e.target.closest('[data-open-all-pending-cards]');
+  if (openAllPendingBtn) {
+    if (typeof openAllPendingCardsModal === 'function') {
+      openAllPendingCardsModal(openAllPendingBtn.dataset.openAllPendingCards === 'rec');
+    }
+    return;
+  }
+  const focusAllPendingBtn = e.target.closest && e.target.closest('[data-focus-all-pending-cards]');
+  if (focusAllPendingBtn) {
+    if (typeof focusAllPendingCardsOnMap === 'function') {
+      focusAllPendingCardsOnMap(focusAllPendingBtn.dataset.focusAllPendingCards === 'rec');
+    }
+    return;
+  }
   const clrCardSetBtn = e.target.closest && e.target.closest('#btnClearHdCardSetBanner');
   if (clrCardSetBtn) {
     hdActiveCardSetId = null;
-    if (mfActivePreset === 'custom') {
+    if (mfActivePreset === 'custom' || mfActivePreset === 'cards_all') {
       mfActiveSubs = buildPresetSubSet('weapons_cars');
       saveMfActiveSubs('weapons_cars');
     }
     hdSelectedPinId = null;
     render();
-    showToast('🗺️ Filtro de set de cartas cerrado');
+    showToast('🗺️ Filtro de cartas cerrado');
     return;
   }
   const clrCopilotBtn = e.target.closest && e.target.closest('#btnClearHdCopilotFocus');

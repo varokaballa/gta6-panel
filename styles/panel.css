@@ -2184,6 +2184,22 @@ html[data-theme="light"] .session-timer-btn.is-running {
   align-items: center;
   gap: 0.375rem;
 }
+.card-album-variant-bar.is-all-bar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 0.125rem;
+}
+.card-album-variant-bar.is-all-bar > button {
+  flex-shrink: 0;
+}
+.card-set-mini-pill {
+  display: inline-block;
+  max-width: 155px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
 .card-album-body {
   flex: 1 1 0%;
   min-height: 180px;

@@ -1946,6 +1946,8 @@ function renderCollections(m) {
   const plGroups = [...new Set(visiblePlaylists.map(p => p.playlist))];
   const allColEmpty = visibleCards.length === 0 && visibleMeds.length === 0 && visiblePlaylists.length === 0;
 
+  const remCardsAll = Math.max(0, m.cardsTotalAll - m.cardsCollectedTotal);
+
   const cardsBody = `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1953,6 +1955,15 @@ function renderCollections(m) {
           💡 <strong>Truco 100%:</strong> si eliges los <strong>15 sets más cortos</strong> (${totalCardsRec} cartas vs ${totalCardsAll}), te ahorras <strong>108 cartas</strong> · Llevas <strong class="text-[var(--foreground)] font-mono">🃏 ${m.cardsCollectedTotal}/${m.cardsTotalAll}</strong> cartas (<strong class="font-mono">${m.cardsCollectedRec}/${m.cardsTotalRec}</strong> en los 15 rec.).
         </p>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-open-all-pending-cards="all"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            🃏 Ver todas pendientes (${remCardsAll})
+          </button>
+          <button type="button" data-focus-all-pending-cards="all"
+            title="Abrir Mi Mapa HD mostrando únicamente las cartas pendientes (sin pines completados ni del panel)"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
+            🗺️ Pendientes en Mapa (${remCardsAll})
+          </button>
           ${[
             { id: 'ALL', label: `Todos (${cardSets.length})` },
             { id: 'REC', label: '⭐ 15 Recomendados' },
