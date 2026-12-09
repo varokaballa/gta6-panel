@@ -825,6 +825,7 @@ function computeNextBestActions(m) {
 
   // 1. Mejoras Permanentes y Perdibles de Cap. 1
   if (statBoostEggs.length > 0) {
+    const statStopIds = statBoostEggs.filter(it => canFocusItemOnMap(it)).map(it => it.id);
     if (shirleyPending) {
       actions.push({
         id: 'nba.stat_missable',
@@ -835,7 +836,8 @@ function computeNextBestActions(m) {
         score: 120,
         tab: 'easter_eggs',
         focusId: 'egg.shirley_rum',
-        copilotMode: 'stats'
+        copilotMode: 'stats',
+        stopIds: statStopIds
       });
     } else {
       actions.push({
@@ -847,7 +849,8 @@ function computeNextBestActions(m) {
         score: 89 + Math.min(4, statBoostEggs.length),
         tab: 'easter_eggs',
         focusId: statBoostEggs[0].id,
-        copilotMode: 'stats'
+        copilotMode: 'stats',
+        stopIds: statStopIds
       });
     }
   }
@@ -857,7 +860,8 @@ function computeNextBestActions(m) {
   const uwLeft = Math.max(0, 33 - m.underwaterCount);
   const harpoonPending = !unified.some(it => it.id === 'dive.harpoon' && it.done);
   if (kentonLeft > 0 || uwLeft > 0 || harpoonPending) {
-    const firstDive = pendingAll.find(it => it.tab === 'diving' && (it.id === 'dive.harpoon' || it.id.startsWith('kenton.')));
+    const divingStops = pendingAll.filter(it => it.tab === 'diving' && canFocusItemOnMap(it));
+    const firstDive = divingStops.find(it => it.id === 'dive.harpoon' || it.id.startsWith('kenton.')) || divingStops[0];
     actions.push({
       id: 'nba.diving_synergy',
       tag: 'Sinergia x3 · 100% Estricto',
@@ -867,7 +871,8 @@ function computeNextBestActions(m) {
       score: 94 + (uwLeft > 0 && kentonLeft > 0 ? 3 : 0),
       tab: 'diving',
       focusId: firstDive ? firstDive.id : 'dive.gear',
-      copilotMode: harpoonPending && kentonLeft === 0 && uwLeft === 0 ? 'night' : 'route'
+      copilotMode: harpoonPending && kentonLeft === 0 && uwLeft === 0 ? 'night' : 'route',
+      stopIds: divingStops.map(it => it.id)
     });
   }
 
@@ -875,7 +880,8 @@ function computeNextBestActions(m) {
   const bretLeft = Math.max(0, 15 - m.bretDone);
   const animLeft = Math.max(0, 100 - m.animalsCount);
   if (bretLeft > 0 || animLeft > 0) {
-    const firstHunt = pendingAll.find(it => it.tab === 'hunting');
+    const huntingStops = pendingAll.filter(it => it.tab === 'hunting' && canFocusItemOnMap(it));
+    const firstHunt = huntingStops[0] || pendingAll.find(it => it.tab === 'hunting');
     actions.push({
       id: 'nba.hunting_synergy',
       tag: 'Sinergia x2 · Exclusivo Jason',
@@ -886,7 +892,8 @@ function computeNextBestActions(m) {
       tab: 'hunting',
       fold: 'hunting.decks',
       focusId: firstHunt ? firstHunt.id : '',
-      copilotMode: 'hunting'
+      copilotMode: 'hunting',
+      stopIds: huntingStops.map(it => it.id)
     });
   }
 
@@ -894,7 +901,8 @@ function computeNextBestActions(m) {
   const goldsLeft = Math.max(0, 42 - m.rangeGoldsDone);
   const dronesLeft = Math.max(0, 42 - m.dronesDone);
   if (goldsLeft > 0 || dronesLeft > 0) {
-    const firstRd = pendingAll.find(it => it.tab === 'ranges_drones');
+    const rdStops = pendingAll.filter(it => it.tab === 'ranges_drones' && canFocusItemOnMap(it));
+    const firstRd = rdStops[0] || pendingAll.find(it => it.tab === 'ranges_drones');
     actions.push({
       id: 'nba.precision',
       tag: '100% Estricto · 2 Logros',
@@ -905,7 +913,8 @@ function computeNextBestActions(m) {
       tab: 'ranges_drones',
       fold: goldsLeft > 0 ? 'rd.ranges' : 'rd.drones',
       focusId: firstRd ? firstRd.id : '',
-      copilotMode: 'route'
+      copilotMode: 'route',
+      stopIds: rdStops.map(it => it.id)
     });
   }
 
@@ -916,6 +925,7 @@ function computeNextBestActions(m) {
   const gangsLeft = Math.max(0, 39 - m.gangEffective);
   if (vaultsLeft > 0 || banksLeft > 0 || loansLeft > 0 || gangsLeft > 0) {
     const goRob = (vaultsLeft + banksLeft + loansLeft) > 0;
+    const crimeStops = pendingAll.filter(it => (it.tab === 'robberies' || it.tab === 'gangs') && canFocusItemOnMap(it));
     const firstCrime = pendingAll.find(it => (goRob ? it.tab === 'robberies' : it.tab === 'gangs'));
     actions.push({
       id: 'nba.heists_gangs',
@@ -927,7 +937,8 @@ function computeNextBestActions(m) {
       tab: goRob ? 'robberies' : 'gangs',
       fold: goRob ? (vaultsLeft > 0 ? 'robberies.vaults' : (banksLeft > 0 ? 'robberies.banks22' : 'robberies.loans')) : '',
       focusId: firstCrime ? firstCrime.id : '',
-      copilotMode: 'money'
+      copilotMode: 'money',
+      stopIds: crimeStops.map(it => it.id)
     });
   }
 
@@ -936,7 +947,8 @@ function computeNextBestActions(m) {
   const fencedCur = (m.c100Map && m.c100Map['c100.vehicles_fenced']?.cur) || 0;
   const fencedLeft = Math.max(0, 200000 - fencedCur);
   if (randyLeft > 0 || fencedLeft > 0) {
-    const firstRandy = pendingAll.find(it => it.tab === 'randy');
+    const randyStops = pendingAll.filter(it => it.tab === 'randy' && canFocusItemOnMap(it));
+    const firstRandy = randyStops[0] || pendingAll.find(it => it.tab === 'randy');
     actions.push({
       id: 'nba.randy_chain',
       tag: 'Sinergia x2 · Delivery Day',
@@ -946,13 +958,15 @@ function computeNextBestActions(m) {
       score: 82 + (randyLeft > 0 && randyLeft <= 6 ? 6 : 0),
       tab: 'randy',
       focusId: firstRandy ? firstRandy.id : '',
-      copilotMode: 'randy'
+      copilotMode: 'randy',
+      stopIds: randyStops.map(it => it.id)
     });
   }
 
   // 7. Turno Nocturno Consolidado
   if (nightPending.length > 0) {
-    const firstNight = nightPending[0];
+    const nightMappable = nightPending.filter(it => canFocusItemOnMap(it));
+    const firstNight = nightMappable[0] || nightPending[0];
     actions.push({
       id: 'nba.night_shift',
       tag: '🌙 Ventana 22:00–04:00',
@@ -963,7 +977,8 @@ function computeNextBestActions(m) {
       tab: firstNight.tab || 'resumen',
       focusId: canFocusItemOnMap(firstNight) ? firstNight.id : '',
       copilotMode: 'night',
-      nightCount: nightPending.length
+      nightCount: nightPending.length,
+      stopIds: nightMappable.map(it => it.id)
     });
   }
 
@@ -979,6 +994,8 @@ function computeNextBestActions(m) {
     }
   });
   if (bestMacro) {
+    const denseSet = MACRO_REGION_ZONE_SETS.get(bestMacro.id);
+    const denseStops = pendingAll.filter(it => denseSet && denseSet.has(it.zone) && canFocusItemOnMap(it));
     actions.push({
       id: 'nba.dense_macro',
       tag: '🗺️ Macro-Región Densa',
@@ -989,7 +1006,8 @@ function computeNextBestActions(m) {
       tab: 'zonas',
       macroId: bestMacro.id,
       macroLabel: bestMacro.label,
-      copilotMode: 'route'
+      copilotMode: 'route',
+      stopIds: denseStops.map(it => it.id)
     });
   }
 
@@ -1029,7 +1047,10 @@ function buildSessionPlan(m, mode = sessionPlanMode, durationMin = sessionDurati
 
   if (mode === 'speed100') {
     const strictPool = all.filter(it => isItemStrict100(it));
-    const baseStrict = strictPool.length > 0 ? strictPool : all;
+    const margin100Pool = (m.meditationsDone < 15)
+      ? all.filter(it => !isItemStrict100(it) && it.id.startsWith('med.'))
+      : [];
+    const baseStrict = strictPool.length > 0 ? strictPool : margin100Pool;
     totalPool = baseStrict.length;
     const mappableStrict = baseStrict.filter(it => !!getCoords(it));
     const byMacro = new Map();
@@ -1055,6 +1076,9 @@ function buildSessionPlan(m, mode = sessionPlanMode, durationMin = sessionDurati
       secondaryPool = baseStrict.filter(x => !bestSet.has(x.id));
       regionLabel = mr ? mr.label : '';
       subtitle = `Objetivos 100% estrictos agrupados en ${regionLabel || 'la macro-región más densa'} (${dur} min).`;
+    } else if (baseStrict.length === 0) {
+      primaryPool = [];
+      subtitle = '¡Todos los objetivos 100% mapeables del panel completados! Revisa el Checklist 100% para contadores restantes.';
     } else {
       primaryPool = baseStrict;
       subtitle = `Ruta prioritaria de requisitos estrictos del 100% (${dur} min).`;

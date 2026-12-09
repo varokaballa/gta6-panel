@@ -186,7 +186,7 @@ function renderResumen(m) {
               Abrir bloque →
             </button>
           `}
-          <button type="button" data-open-copilot="${esc(topAction.copilotMode || 'route')}"
+          <button type="button" data-open-copilot="${esc(topAction.copilotMode || 'route')}" data-nba-id="${esc(topAction.id)}"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer">
             🎯 Copiloto
           </button>
@@ -196,7 +196,7 @@ function renderResumen(m) {
               🗺️ Mapa
             </button>
           ` : (topAction.focusId ? `
-            <button type="button" data-focus-map="${esc(topAction.focusId)}"
+            <button type="button" data-nba-map="${esc(topAction.id)}"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
               🗺️ Mapa
             </button>
@@ -272,7 +272,7 @@ function renderResumen(m) {
             </button>
             <button type="button" data-start-plan-map="${esc(plan.stops[0].id)}"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
-              🧭 Ver #1 en Mapa
+              🧭 Ver ruta en Mapa (${plan.stops.length})
             </button>
           </div>
         ` : ''}
@@ -309,7 +309,7 @@ function renderResumen(m) {
                 </div>
                 <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--card-border)]/60">
                   ${st.zone && st.zone !== 'Todo Leonida (Múltiples Zonas)' ? `
-                    <button type="button" data-focus-map="${esc(st.id)}" class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] cursor-pointer font-semibold">🎯 Mapa</button>
+                    <button type="button" data-start-plan-map="${esc(st.id)}" class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] cursor-pointer font-semibold">🎯 Mapa</button>
                   ` : ''}
                   ${vid ? `
                     <button type="button" data-open-video="${esc(vid.url)}" data-video-title="${esc(st.title)}" data-video-badge="Plan de sesión" class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--warning)]/50 text-[var(--warning)] cursor-pointer font-semibold">▶️ Vídeo</button>

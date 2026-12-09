@@ -255,7 +255,16 @@ function bindAppMainDelegationOnce() {
 
     const copilotBtn = e.target.closest('[data-open-copilot]');
     if (copilotBtn) {
-      openCopilotModal(copilotBtn.dataset.openCopilot || 'route');
+      const mode = copilotBtn.dataset.openCopilot || 'route';
+      const nbaId = copilotBtn.dataset.nbaId;
+      if (nbaId) {
+        const act = computeNextBestActions(computeMetrics()).find(a => a.id === nbaId);
+        if (act && Array.isArray(act.stopIds) && act.stopIds.length) {
+          openCopilotModal(mode, act.stopIds);
+          return;
+        }
+      }
+      openCopilotModal(mode);
       return;
     }
 
@@ -359,6 +368,24 @@ function bindAppMainDelegationOnce() {
         planLabel,
         sessionPlanMode
       );
+      return;
+    }
+
+    const nbaMapBtn = e.target.closest('[data-nba-map]');
+    if (nbaMapBtn) {
+      const actId = nbaMapBtn.dataset.nbaMap;
+      const act = computeNextBestActions(computeMetrics()).find(a => a.id === actId);
+      if (act) {
+        const stopList = (Array.isArray(act.stopIds) && act.stopIds.length)
+          ? act.stopIds
+          : (act.focusId ? [act.focusId] : []);
+        activateCopilotMapFocus(
+          act.focusId || stopList[0] || '',
+          stopList,
+          act.title,
+          act.copilotMode || 'route'
+        );
+      }
       return;
     }
 

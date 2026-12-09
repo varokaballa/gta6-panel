@@ -1195,8 +1195,9 @@ function renderAchPopupSection(entries) {
 }
 
 function clearHdCopilotFocus(turnOffRoute = false) {
+  const wasActive = Boolean(hdCopilotFocus);
   hdCopilotFocus = null;
-  if (turnOffRoute) {
+  if (turnOffRoute || wasActive) {
     hdRouteActive = false;
     const bRoute = document.getElementById('btnHdRoute');
     if (bRoute) bRoute.classList.remove('is-on');
@@ -1234,10 +1235,6 @@ function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', secti
   const lookupFocusId = mapPinId(focusId);
   const seen = new Set();
   const orderedIds = [];
-  if (lookupFocusId && isValidStop(lookupFocusId)) {
-    seen.add(lookupFocusId);
-    orderedIds.push(lookupFocusId);
-  }
   if (Array.isArray(queueIds)) {
     for (let i = 0; i < queueIds.length; i++) {
       const nid = mapPinId(queueIds[i]);
@@ -1246,6 +1243,10 @@ function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', secti
         orderedIds.push(nid);
       }
     }
+  }
+  if (lookupFocusId && !seen.has(lookupFocusId) && isValidStop(lookupFocusId)) {
+    seen.add(lookupFocusId);
+    orderedIds.push(lookupFocusId);
   }
 
   const secSeen = new Set();
@@ -1271,7 +1272,7 @@ function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', secti
   const bRoute = document.getElementById('btnHdRoute');
   if (bRoute) bRoute.classList.add('is-on');
 
-  const focusKey = orderedIds.length ? orderedIds[0] : lookupFocusId;
+  const focusKey = (lookupFocusId && seen.has(lookupFocusId)) ? lookupFocusId : orderedIds[0];
   if (focusKey && focusKey.startsWith('mf.')) {
     const pIdx = MF_PIN_BY_HEX.get(focusKey.slice(3));
     if (pIdx !== undefined && MF_PINS[pIdx]) {
