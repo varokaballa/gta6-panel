@@ -153,6 +153,70 @@ function buildVehicleCompoundControlsHtml(vehId, defaultGarageDone = false) {
   `;
 }
 
+function getRobberyProgressBadgeText(itemId) {
+  if (!itemId) return '';
+  if (typeof isBigBankOrVaultId === 'function' && isBigBankOrVaultId(itemId)) {
+    const prog = getBigBankOverallProgress(itemId);
+    if (!prog || prog.count === 0) return '';
+    if (prog.count === 3) return '🏦 3/3 Completo';
+    const missing = [];
+    if (!prog.regDone) missing.push('Cajas');
+    if (!prog.safeDone) missing.push('Caja fuerte');
+    if (!prog.vaultDone) missing.push('Cámara');
+    return `⏳ ${prog.count}/3 · Falta ${missing.join(' + ')}`;
+  }
+  if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(itemId)) {
+    const prog = getRobberySubProgress(itemId, undefined, userState);
+    if (prog.count !== 1) return '';
+    return prog.regDone ? '⏳ 1/2 · Falta Caja fuerte' : '⏳ 1/2 · Faltan Cajas reg.';
+  }
+  return '';
+}
+
+function buildRobberyCompoundControlsHtml(itemId, defaultDone = false) {
+  if (!itemId) return '';
+  if (typeof isBigBankOrVaultId === 'function' && isBigBankOrVaultId(itemId)) {
+    const big = getBigBankOverallProgress(itemId);
+    if (!big) return '';
+    const pillCls = big.count === 3 ? 'pill-boost' : (big.count > 0 ? 'pill-warn' : 'pill-muted');
+    return `
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <label class="compound-sub-pill ${big.regDone ? 'is-checked' : ''}">
+          <input type="checkbox" data-subtoggle-id="${esc(big.bigBankId)}::registers" ${big.regDone ? 'checked' : ''} />
+          <span>💵 Cajas registradoras</span>
+        </label>
+        <label class="compound-sub-pill ${big.safeDone ? 'is-checked' : ''}">
+          <input type="checkbox" data-subtoggle-id="${esc(big.bigBankId)}::safe" ${big.safeDone ? 'checked' : ''} />
+          <span>🔐 Caja fuerte</span>
+        </label>
+        <label class="compound-sub-pill ${big.vaultDone ? 'is-checked' : ''}">
+          <input type="checkbox" data-subtoggle-id="${esc(big.vaultId)}::vault" ${big.vaultDone ? 'checked' : ''} />
+          <span>🏦 Cámara acorazada</span>
+        </label>
+        <span class="pill ${pillCls} font-mono">${big.count}/3</span>
+      </div>
+    `;
+  }
+  if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(itemId)) {
+    const sub = getRobberySubProgress(itemId, defaultDone, userState);
+    const pillCls = sub.count === 2 ? 'pill-boost' : (sub.count > 0 ? 'pill-warn' : 'pill-muted');
+    return `
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <label class="compound-sub-pill ${sub.regDone ? 'is-checked' : ''}">
+          <input type="checkbox" data-subtoggle-id="${esc(itemId)}::registers" ${sub.regDone ? 'checked' : ''} />
+          <span>💵 Cajas registradoras</span>
+        </label>
+        <label class="compound-sub-pill ${sub.safeDone ? 'is-checked' : ''}">
+          <input type="checkbox" data-subtoggle-id="${esc(itemId)}::safe" ${sub.safeDone ? 'checked' : ''} />
+          <span>🔐 Caja fuerte</span>
+        </label>
+        <span class="pill ${pillCls} font-mono">${sub.count}/2</span>
+      </div>
+    `;
+  }
+  return '';
+}
+
 function renderSectionVideoBar(tabKey) {
   const vids = D.VIDEO_GUIDES?.sectionBars?.[tabKey];
   if (!vids || !vids.length) return '';

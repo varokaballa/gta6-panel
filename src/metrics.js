@@ -16,6 +16,9 @@ function computeMetrics(st = userState) {
     if (id && id.startsWith('card.') && typeof getCardSetProgress === 'function') {
       return getCardSetProgress(id, st).setDone;
     }
+    if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(id)) {
+      return getRobberySubProgress(id, defVal, st).done;
+    }
     if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
     if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
       return !!sSub[`${id}::garage`];
@@ -23,6 +26,19 @@ function computeMetrics(st = userState) {
     return sSeed ? !!defVal : false;
   };
   const sSubDone = (sid, defVal = false) => {
+    if (sid && sid.startsWith('vault.') && sid.endsWith('::vault')) {
+      const vaultId = sid.slice(0, -7);
+      const vDef = typeof getRobberyDefaultDone === 'function' ? getRobberyDefaultDone(vaultId) : false;
+      return sDone(vaultId, defVal || vDef);
+    }
+    if (sid && (sid.endsWith('::registers') || sid.endsWith('::safe'))) {
+      const baseId = sid.slice(0, sid.lastIndexOf('::'));
+      if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(baseId)) {
+        const bDef = typeof getRobberyDefaultDone === 'function' ? getRobberyDefaultDone(baseId) : false;
+        const prog = getRobberySubProgress(baseId, defVal || bDef, st);
+        return sid.endsWith('::registers') ? prog.regDone : prog.safeDone;
+      }
+    }
     if (Object.prototype.hasOwnProperty.call(sSub, sid)) return !!sSub[sid];
     if (sid && sid.startsWith('veh.') && sid.endsWith('::garage')) {
       const vehId = sid.slice(0, -8);
@@ -460,6 +476,9 @@ function buildUnifiedItems(m, st = userState) {
     if (id && id.startsWith('card.') && typeof getCardSetProgress === 'function') {
       return getCardSetProgress(id, st).setDone;
     }
+    if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(id)) {
+      return getRobberySubProgress(id, defVal, st).done;
+    }
     if (Object.prototype.hasOwnProperty.call(sChecks, id)) return !!sChecks[id];
     if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id) && Object.prototype.hasOwnProperty.call(sSub, `${id}::garage`)) {
       return !!sSub[`${id}::garage`];
@@ -467,6 +486,19 @@ function buildUnifiedItems(m, st = userState) {
     return sSeed ? !!defVal : false;
   };
   const sSubDone = (sid, defVal = false) => {
+    if (sid && sid.startsWith('vault.') && sid.endsWith('::vault')) {
+      const vaultId = sid.slice(0, -7);
+      const vDef = typeof getRobberyDefaultDone === 'function' ? getRobberyDefaultDone(vaultId) : false;
+      return sDone(vaultId, defVal || vDef);
+    }
+    if (sid && (sid.endsWith('::registers') || sid.endsWith('::safe'))) {
+      const baseId = sid.slice(0, sid.lastIndexOf('::'));
+      if (typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(baseId)) {
+        const bDef = typeof getRobberyDefaultDone === 'function' ? getRobberyDefaultDone(baseId) : false;
+        const prog = getRobberySubProgress(baseId, defVal || bDef, st);
+        return sid.endsWith('::registers') ? prog.regDone : prog.safeDone;
+      }
+    }
     if (Object.prototype.hasOwnProperty.call(sSub, sid)) return !!sSub[sid];
     if (sid && sid.startsWith('veh.') && sid.endsWith('::garage')) {
       const vehId = sid.slice(0, -8);

@@ -2491,6 +2491,15 @@ function renderHdPopup() {
     : (item.exactCoord
       ? '<span class="pill pill-boost" title="Coordenada exacta verificada en el mapa real de Leonida">📍 Exacto</span>'
       : `<span class="pill pill-muted" title="Zona o bioma aproximado de búsqueda">${item.tab === 'hunting' ? '🦌 Zona de caza' : '📍 Zona aprox.'}</span>`);
+  const bigBankProg = item.id.startsWith('vault.') ? getBigBankOverallProgress(item.id) : null;
+  const smallBankProg = (!item.id.startsWith('vault.') && typeof isRobberySubCheckItem === 'function' && isRobberySubCheckItem(item.id))
+    ? getRobberySubProgress(item.id, undefined, userState)
+    : null;
+  const bankHeaderBadgeHtml = bigBankProg
+    ? `<span class="pill ${bigBankProg.count === 3 ? 'pill-boost' : (bigBankProg.count > 0 ? 'pill-warn' : 'pill-muted')} font-mono">${bigBankProg.count}/3 banco</span>`
+    : (smallBankProg
+      ? `<span class="pill ${smallBankProg.count === 2 ? 'pill-boost' : (smallBankProg.count > 0 ? 'pill-warn' : 'pill-muted')} font-mono">${smallBankProg.count}/2</span>`
+      : '');
 
   pop.innerHTML = `
     <div class="space-y-2">
@@ -2506,6 +2515,7 @@ function renderHdPopup() {
             <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
               <span class="pill" style="border-color:${catMeta.color};color:#fff;background:${catMeta.color}33;">${catMeta.icon} ${esc(item.section)}</span>
               ${item.done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+              ${bankHeaderBadgeHtml}
               ${precBadge}
             </div>
             <div class="text-sm font-bold leading-snug text-white">${esc(item.title)}</div>
@@ -2527,21 +2537,40 @@ function renderHdPopup() {
             class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${lMedDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
             ${lMedDone ? '✓ Lucía' : '○ Lucía'}
           </button>
-        ` : (item.id.startsWith('vault.') ? (() => {
+        ` : (bigBankProg ? (() => {
           const pm = computeMetrics();
-          const bigBankId = 'bank.big_' + item.id.slice(6);
-          const bigBankDone = isDone(bigBankId, false);
           return `
-            <button type="button" id="btnHdPopupToggle"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${item.done ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
-              ${item.done ? `✓ Cámara (${pm.vaultsDone}/8)` : `○ Cámara (${pm.vaultsDone}/8)`}
+            <button type="button" data-popup-sub="${esc(bigBankProg.bigBankId)}::registers"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankProg.regDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+              ${bigBankProg.regDone ? '✓ 💵 Cajas reg.' : '○ 💵 Cajas reg.'}
             </button>
-            <button type="button" id="btnHdPopupBankToggle" data-bank-id="${esc(bigBankId)}"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
-              ${bigBankDone ? `✓ Banco (${pm.banksDone}/22)` : `○ Banco (${pm.banksDone}/22)`}
+            <button type="button" data-popup-sub="${esc(bigBankProg.bigBankId)}::safe"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankProg.safeDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+              ${bigBankProg.safeDone ? '✓ 🔐 Caja fuerte' : '○ 🔐 Caja fuerte'}
+            </button>
+            <button type="button" data-popup-sub="${esc(item.id)}::vault"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${bigBankProg.vaultDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+              ${bigBankProg.vaultDone ? `✓ 🏦 Cámara (${pm.vaultsDone}/8)` : `○ 🏦 Cámara (${pm.vaultsDone}/8)`}
             </button>
           `;
-        })() : (item.isMulti ? `
+        })() : (smallBankProg ? `
+          <button type="button" data-popup-sub="${esc(item.id)}::registers"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${smallBankProg.regDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+            ${smallBankProg.regDone ? '✓ 💵 Cajas reg.' : '○ 💵 Cajas reg.'}
+          </button>
+          <button type="button" data-popup-sub="${esc(item.id)}::safe"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${smallBankProg.safeDone ? 'bg-[#16a34a] text-white' : 'bg-slate-700 text-slate-100 hover:bg-slate-600'}">
+            ${smallBankProg.safeDone ? '✓ 🔐 Caja fuerte' : '○ 🔐 Caja fuerte'}
+          </button>
+          <button type="button" id="btnHdPopupToggle"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              smallBankProg.done
+                ? 'bg-slate-700 text-slate-100 hover:bg-slate-600'
+                : 'bg-[#16a34a] text-white hover:opacity-90'
+            }">
+            ${smallBankProg.done ? '↩️ Reset' : '✓ Todo 2/2'}
+          </button>
+        ` : (item.isMulti ? `
           <button type="button" data-popup-jump="${esc(item.tab)}"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
             Abrir en ${esc(item.section)} →
@@ -2555,7 +2584,7 @@ function renderHdPopup() {
             }">
             ${item.done ? '↩️ Marcar como pendiente' : '✓ Marcar como hecho'}
           </button>
-        `))}
+        `)))}
         ${item.isCustomPin ? `
           <button type="button" id="btnHdDeleteCustomPin"
             class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-red-500/60 text-red-300 hover:bg-red-900/40 cursor-pointer">
@@ -2605,15 +2634,6 @@ function renderHdPopup() {
 
   const closeBtn = document.getElementById('btnCloseHdPopup');
   if (closeBtn) closeBtn.addEventListener('click', () => { hdSelectedPinId = null; renderHdPopup(); scheduleHdDraw(); });
-
-  const togBankBtn = document.getElementById('btnHdPopupBankToggle');
-  if (togBankBtn) togBankBtn.addEventListener('click', () => {
-    const bid = togBankBtn.dataset.bankId;
-    setDone(bid, !isDone(bid, false));
-    render();
-    renderHdPopup();
-    scheduleHdDraw();
-  });
 
   const togBtn = document.getElementById('btnHdPopupToggle');
   if (togBtn) togBtn.addEventListener('click', () => {
@@ -4358,6 +4378,8 @@ function renderZonasPlanner(m) {
       ${filtered.map(item => {
         const isVehCompound = item.id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(item.id);
         const vehWainkDone = isVehCompound && isSubDone(`${item.id}::waink`, false);
+        const isRobCompound = isBigBankOrVaultId(item.id) || isRobberySubCheckItem(item.id);
+        const robBadge = isRobCompound ? getRobberyProgressBadgeText(item.id) : '';
         return renderItemCard({
           id: item.id,
           tab: item.tab,
@@ -4365,7 +4387,7 @@ function renderZonasPlanner(m) {
           zone: item.zone,
           subzone: item.subzone,
           badge: item.section,
-          extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', item.time || '', item.prereq || ''].filter(Boolean),
+          extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', robBadge, item.time || '', item.prereq || ''].filter(Boolean),
           done: item.done,
           hideCheckbox: !!item.isMulti,
           isCustom: !!item.isCustom,
@@ -4381,11 +4403,13 @@ function renderZonasPlanner(m) {
           guide: item.guide,
           customControlsHtml: isVehCompound
             ? buildVehicleCompoundControlsHtml(item.id, item.done)
-            : (item.isMulti ? `
-              <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
-                Abrir en ${esc(item.section)} →
-              </button>
-            ` : '')
+            : (isRobCompound
+              ? buildRobberyCompoundControlsHtml(item.id, item.done)
+              : (item.isMulti ? `
+                <button type="button" data-jump-tab="${item.tab}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer">
+                  Abrir en ${esc(item.section)} →
+                </button>
+              ` : ''))
         });
       }).join('')}
     </div>

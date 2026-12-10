@@ -49,6 +49,8 @@ function renderGlobalSearchResults(m) {
           ${all.map(item => {
             const isVehCompound = item.id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(item.id);
             const vehWainkDone = isVehCompound && isSubDone(`${item.id}::waink`, false);
+            const isRobCompound = isBigBankOrVaultId(item.id) || isRobberySubCheckItem(item.id);
+            const robBadge = isRobCompound ? getRobberyProgressBadgeText(item.id) : '';
             return renderItemCard({
               id: item.id,
               tab: item.tab,
@@ -60,7 +62,7 @@ function renderGlobalSearchResults(m) {
               zone: item.zone,
               subzone: item.subzone,
               badge: item.section,
-              extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', item.time || '', item.prereq || ''].filter(Boolean),
+              extraBadges: [item.badge !== item.section ? item.badge : '', vehWainkDone ? '📱 WAiNK ✓' : '', robBadge, item.time || '', item.prereq || ''].filter(Boolean),
               done: item.done,
               hideCheckbox: !!item.isMulti,
               isCustom: !!item.isCustom,
@@ -76,11 +78,13 @@ function renderGlobalSearchResults(m) {
               guide: item.guide,
               customControlsHtml: isVehCompound
                 ? buildVehicleCompoundControlsHtml(item.id, item.done)
-                : ((item.isMulti || item.hideOnMap || item.tab === 'achievements') ? `
-                  <button type="button" data-jump-tab="${esc(item.tab)}"${item.linkFold ? ` data-jump-fold="${esc(item.linkFold)}"` : ''} class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
-                    Abrir en ${esc(item.section)} →
-                  </button>
-                ` : '')
+                : (isRobCompound
+                  ? buildRobberyCompoundControlsHtml(item.id, item.done)
+                  : ((item.isMulti || item.hideOnMap || item.tab === 'achievements') ? `
+                    <button type="button" data-jump-tab="${esc(item.tab)}"${item.linkFold ? ` data-jump-fold="${esc(item.linkFold)}"` : ''} class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 cursor-pointer font-medium">
+                      Abrir en ${esc(item.section)} →
+                    </button>
+                  ` : ''))
             });
           }).join('')}
         </div>
@@ -834,10 +838,11 @@ function renderRobberies(m) {
               id: b.id, title: b.title, zone: b.zone,
               subzone: `Botín: ${b.take} · Seguridad: ${b.security}`,
               badge: 'Banco Pequeño',
-              extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : ''].filter(Boolean),
+              extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : '', getRobberyProgressBadgeText(b.id)].filter(Boolean),
               safeCode: b.safeCode,
               done: isDone(b.id, b.defaultDone),
-              mapUrl: b.mapUrl, guide: b.guide
+              mapUrl: b.mapUrl, guide: b.guide,
+              customControlsHtml: buildRobberyCompoundControlsHtml(b.id, b.defaultDone)
             })).join('')}
           </div>
         </div>
@@ -850,10 +855,11 @@ function renderRobberies(m) {
               id: b.id, title: b.title, zone: b.zone,
               subzone: `${b.take} · Seguridad: ${b.security}`,
               badge: 'Banco Grande',
-              extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : ''].filter(Boolean),
+              extraBadges: [b.safeCode ? `Código: ${b.safeCode}` : '', getRobberyProgressBadgeText(b.id)].filter(Boolean),
               safeCode: b.safeCode,
               done: isDone(b.id, b.defaultDone),
-              mapUrl: b.mapUrl, guide: b.guide
+              mapUrl: b.mapUrl, guide: b.guide,
+              customControlsHtml: buildRobberyCompoundControlsHtml(b.id, b.defaultDone)
             })).join('')}
           </div>
         </div>
@@ -867,7 +873,7 @@ function renderRobberies(m) {
         <div>
           <h2 class="text-base font-bold">🏦 Cámaras Acorazadas (${m.vaultsDone}/8) · Atracos a Bancos (${m.banksDone}/22) · Préstamos (${m.loansDone}/7)</h2>
           <p class="text-xs text-[var(--muted-foreground)]">
-            <strong>100% separados:</strong> marcar una Cámara Acorazada (0/8) NO marca su Atraco a Banco (0/22) ni al revés, igual que los dos requisitos independientes del 100% del juego. Pulsa cualquier tarjeta abajo para ir directo a ese bloque.
+            <strong>Desglose por objetivo + 100% separados:</strong> marca por separado <em>💵 Cajas registradoras</em>, <em>🔐 Caja fuerte</em> y <em>🏦 Cámara acorazada</em> en cada banco o desde <strong>Mi Mapa HD</strong>. Al completar Cajas + Caja fuerte se marca el Atraco a Banco (0/22); marcar una Cámara (0/8) nunca marca el atraco ni al revés.
           </p>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -934,10 +940,11 @@ function renderRobberies(m) {
           id: v.id, title: v.title, zone: v.zone,
           subzone: `Botín: ${v.take} · Seguridad: ${v.security}`,
           badge: 'Cámara Acorazada',
-          extraBadges: [v.safeCode ? `Código: ${v.safeCode}` : ''].filter(Boolean),
+          extraBadges: [v.safeCode ? `Código: ${v.safeCode}` : '', getRobberyProgressBadgeText(v.id)].filter(Boolean),
           safeCode: v.safeCode,
           done: isDone(v.id, v.defaultDone),
-          mapUrl: v.mapUrl, guide: v.guide
+          mapUrl: v.mapUrl, guide: v.guide,
+          customControlsHtml: buildRobberyCompoundControlsHtml(v.id, v.defaultDone)
         })).join('')}
       </div>`,
       { defaultOpen: true, completed: m.vaultsDone >= 8, subtitle: 'Solo cuenta para "Cámaras Acorazadas (0/8)" y el logro Maximum Withdrawal (5/8).' }
@@ -960,8 +967,10 @@ function renderRobberies(m) {
           id: l.id, title: l.title, zone: l.zone,
           subzone: `Botín: ${l.take} · Seguridad: ${l.security}`,
           badge: 'Payday Loan',
+          extraBadges: [getRobberyProgressBadgeText(l.id)].filter(Boolean),
           done: isDone(l.id, l.defaultDone),
-          mapUrl: l.mapUrl, guide: l.guide
+          mapUrl: l.mapUrl, guide: l.guide,
+          customControlsHtml: buildRobberyCompoundControlsHtml(l.id, l.defaultDone)
         })).join('')}
       </div>`,
       { defaultOpen: false, completed: m.loansDone >= 7 }

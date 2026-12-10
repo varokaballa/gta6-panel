@@ -1035,9 +1035,100 @@ function setCardEntryDone(entry, val) {
   return { done: doneAfter, total, setDone: total > 0 && doneAfter >= total };
 }
 
+let _robberyDefaultDoneMap = null;
+function getRobberyDefaultDone(id) {
+  if (!id) return false;
+  if (!_robberyDefaultDoneMap) {
+    _robberyDefaultDoneMap = new Map();
+    const lists = [D.VAULTS, D.LARGE_BANK_JOBS, D.SMALL_BANKS, D.PAYDAY_LOANS];
+    lists.forEach(arr => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(it => {
+        if (it && it.id) _robberyDefaultDoneMap.set(it.id, !!it.defaultDone);
+      });
+    });
+  }
+  return !!_robberyDefaultDoneMap.get(id);
+}
+
+function isRobberySubCheckItem(id) {
+  return Boolean(id && (id.startsWith('bank.') || id.startsWith('loan.')));
+}
+
+function isBigBankOrVaultId(id) {
+  return Boolean(id && (id.startsWith('vault.') || id.startsWith('bank.big_')));
+}
+
+function getPairedBigBankIds(id) {
+  if (!id) return null;
+  if (id.startsWith('vault.')) {
+    const slug = id.slice(6);
+    return { vaultId: id, bigBankId: 'bank.big_' + slug };
+  }
+  if (id.startsWith('bank.big_')) {
+    const slug = id.slice(9);
+    return { vaultId: 'vault.' + slug, bigBankId: id };
+  }
+  return null;
+}
+
+function getRobberySubProgress(id, defaultVal, st = userState) {
+  const hasOwn = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+  const def = (typeof defaultVal === 'boolean')
+    ? (defaultVal || getRobberyDefaultDone(id))
+    : getRobberyDefaultDone(id);
+  const sChecks = (st && st.checks) || {};
+  const sSub = (st && st.subChecks) || {};
+  const sSeed = !!(st && st.profileMode === 'seed_varo');
+  const baseDone = hasOwn(sChecks, id) ? !!sChecks[id] : (sSeed ? !!def : false);
+  const regKey = `${id}::registers`;
+  const safeKey = `${id}::safe`;
+  const hasReg = hasOwn(sSub, regKey);
+  const hasSafe = hasOwn(sSub, safeKey);
+  if (!hasReg && !hasSafe && baseDone) {
+    return { regDone: true, safeDone: true, done: true, count: 2, total: 2, isLegacyFull: true };
+  }
+  const regDone = hasReg ? !!sSub[regKey] : false;
+  const safeDone = hasSafe ? !!sSub[safeKey] : false;
+  const done = (hasReg || hasSafe) ? (regDone && safeDone) : baseDone;
+  return {
+    regDone,
+    safeDone,
+    done,
+    count: (regDone ? 1 : 0) + (safeDone ? 1 : 0),
+    total: 2,
+    isLegacyFull: false
+  };
+}
+
+function getBigBankOverallProgress(id, st = userState) {
+  const pair = getPairedBigBankIds(id);
+  if (!pair) return null;
+  const bankProg = getRobberySubProgress(pair.bigBankId, undefined, st);
+  const sChecks = (st && st.checks) || {};
+  const sSeed = !!(st && st.profileMode === 'seed_varo');
+  const vaultDone = Object.prototype.hasOwnProperty.call(sChecks, pair.vaultId)
+    ? !!sChecks[pair.vaultId]
+    : (sSeed ? getRobberyDefaultDone(pair.vaultId) : false);
+  const count = (bankProg.regDone ? 1 : 0) + (bankProg.safeDone ? 1 : 0) + (vaultDone ? 1 : 0);
+  return {
+    vaultId: pair.vaultId,
+    bigBankId: pair.bigBankId,
+    regDone: bankProg.regDone,
+    safeDone: bankProg.safeDone,
+    bankDone: bankProg.done,
+    vaultDone,
+    count,
+    total: 3
+  };
+}
+
 function isDone(id, defaultVal = false) {
   if (id && id.startsWith('card.')) {
     return getCardSetProgress(id, userState).setDone;
+  }
+  if (isRobberySubCheckItem(id)) {
+    return getRobberySubProgress(id, defaultVal, userState).done;
   }
   if (Object.prototype.hasOwnProperty.call(userState.checks, id)) {
     return !!userState.checks[id];
@@ -1070,12 +1161,31 @@ function setDone(id, val, toastMsg) {
     }
   } else if (id && id.startsWith('veh.') && !COMPOUND_VEHICLE_EXCLUDED.has(id)) {
     userState.subChecks[`${id}::garage`] = !!val;
+  } else if (isRobberySubCheckItem(id)) {
+    userState.subChecks[`${id}::registers`] = !!val;
+    userState.subChecks[`${id}::safe`] = !!val;
+    if (!toastMsg) {
+      toastMsg = val
+        ? '🏦 ✓ Cajas registradoras + Caja fuerte (2/2)'
+        : '🏦 ↩️ Atraco marcado como pendiente (0/2)';
+    }
   }
   if (val === true) recordSessionCompletion();
   persistState(toastMsg || (val ? '✓ Guardado como completado' : 'Desmarcado y guardado'), { allowUndo: true });
 }
 
 function isSubDone(subId, defaultVal = false) {
+  if (subId && subId.startsWith('vault.') && subId.endsWith('::vault')) {
+    const vaultId = subId.slice(0, -7);
+    return isDone(vaultId, defaultVal || getRobberyDefaultDone(vaultId));
+  }
+  if (subId && (subId.endsWith('::registers') || subId.endsWith('::safe'))) {
+    const baseId = subId.slice(0, subId.lastIndexOf('::'));
+    if (isRobberySubCheckItem(baseId)) {
+      const prog = getRobberySubProgress(baseId, defaultVal || getRobberyDefaultDone(baseId), userState);
+      return subId.endsWith('::registers') ? prog.regDone : prog.safeDone;
+    }
+  }
   if (Object.prototype.hasOwnProperty.call(userState.subChecks, subId)) {
     return !!userState.subChecks[subId];
   }
@@ -1089,6 +1199,39 @@ function isSubDone(subId, defaultVal = false) {
 }
 
 function setSubDone(subId, val, toastMsg) {
+  if (subId && subId.startsWith('vault.') && subId.endsWith('::vault')) {
+    const vaultId = subId.slice(0, -7);
+    pushUndo();
+    userState.checks[vaultId] = !!val;
+    if (val === true) recordSessionCompletion();
+    persistState(toastMsg || (val ? '🏦 Cámara acorazada completada' : '🏦 Cámara acorazada marcada como pendiente'), { allowUndo: true });
+    return;
+  }
+  if (subId && (subId.endsWith('::registers') || subId.endsWith('::safe'))) {
+    const baseId = subId.slice(0, subId.lastIndexOf('::'));
+    if (isRobberySubCheckItem(baseId)) {
+      const prev = getRobberySubProgress(baseId, getRobberyDefaultDone(baseId), userState);
+      pushUndo();
+      if (!val && prev.isLegacyFull) {
+        userState.subChecks[`${baseId}::registers`] = true;
+        userState.subChecks[`${baseId}::safe`] = true;
+      }
+      userState.subChecks[subId] = !!val;
+      const regNow = !!userState.subChecks[`${baseId}::registers`];
+      const safeNow = !!userState.subChecks[`${baseId}::safe`];
+      const bothDone = regNow && safeNow;
+      userState.checks[baseId] = bothDone;
+      if (val === true) recordSessionCompletion();
+      const partLabel = subId.endsWith('::registers') ? 'Cajas registradoras' : 'Caja fuerte';
+      const defaultMsg = bothDone
+        ? '🏦 ¡Atraco completo: Cajas + Caja fuerte (2/2)!'
+        : (val
+          ? `🏦 ${partLabel} ✓ (1/2 · falta ${subId.endsWith('::registers') ? 'Caja fuerte' : 'Cajas registradoras'})`
+          : `🏦 ${partLabel} desmarcada (${(regNow || safeNow) ? '1/2' : '0/2'})`);
+      persistState(toastMsg || defaultMsg, { allowUndo: true });
+      return;
+    }
+  }
   pushUndo();
   userState.subChecks[subId] = !!val;
   if (subId && subId.startsWith('veh.') && subId.endsWith('::garage')) {
@@ -1317,9 +1460,9 @@ function classifyPill(text, isPrimary = false) {
   const s = String(text || '');
   const low = s.toLowerCase();
   if (s.includes('🐞') || low.includes('bug ')) return 'pill pill-bug';
-  if (s.includes('⚠️') || low.includes('perdible') || low.includes('misión final') || low.includes('1 intento')) return 'pill pill-warn';
+  if (s.includes('⚠️') || s.includes('⏳') || low.includes('perdible') || low.includes('misión final') || low.includes('1 intento')) return 'pill pill-warn';
   if (s.includes('🌙') || low.includes('noche') || low.includes('00:00') || low.includes('22:00') || low.includes('02:00')) return 'pill pill-night';
-  if (s.includes('⚡') || low.includes('permanente') || s.includes('✓ completo')) return 'pill pill-boost';
+  if (s.includes('⚡') || low.includes('permanente') || low.includes('✓ completo') || low.includes('3/3 completo')) return 'pill pill-boost';
   if (s.includes('🎯') || low.includes('estricto')) return 'pill pill-accent';
   if (s.includes('📊') || low.includes('con margen') || low.includes('coleccionismo opcional')) return 'pill pill-scope';
   if (low.includes('código:') || /^\d{4,7}$/.test(s.trim())) return 'pill pill-code';
