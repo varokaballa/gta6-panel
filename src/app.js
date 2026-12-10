@@ -490,6 +490,7 @@ function bindAppMainDelegationOnce() {
     if (mapCatBtn) {
       const cid = mapCatBtn.dataset.mapCat;
       hdActiveAchievementId = null;
+      hdActiveAchSubId = null;
       hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
@@ -787,6 +788,14 @@ document.addEventListener('click', (e) => {
     focusAchievementOnMap(focusAchBtn.dataset.focusAch);
     return;
   }
+  const focusAchSubBtn = e.target.closest && e.target.closest('[data-focus-ach-sub]');
+  if (focusAchSubBtn) {
+    const [achId, sid, focusHex] = (focusAchSubBtn.dataset.focusAchSub || '').split(':::');
+    if (achId && sid && typeof focusAchSubOnMap === 'function') {
+      focusAchSubOnMap(achId, sid, focusHex || null);
+    }
+    return;
+  }
   const toggleAchBtn = e.target.closest && e.target.closest('[data-toggle-ach]');
   if (toggleAchBtn) {
     const achId = toggleAchBtn.dataset.toggleAch;
@@ -796,11 +805,41 @@ document.addEventListener('click', (e) => {
     render();
     return;
   }
+  const toggleAchSubBtn = e.target.closest && e.target.closest('[data-toggle-ach-sub]');
+  if (toggleAchSubBtn) {
+    const sid = toggleAchSubBtn.dataset.toggleAchSub;
+    const sub = typeof ACH_SUB_MAP_TARGETS !== 'undefined' ? ACH_SUB_MAP_TARGETS.get(sid) : null;
+    const defDone = Boolean(sub && sub.item && sub.item.defaultDone);
+    setSubDone(sid, !isSubDone(sid, defDone));
+    render();
+    return;
+  }
+  const toggleAchStepBtn = e.target.closest && e.target.closest('[data-toggle-ach-step]');
+  if (toggleAchStepBtn) {
+    const sid = toggleAchStepBtn.dataset.toggleAchStep;
+    if (expandedAchSteps.has(sid)) expandedAchSteps.delete(sid);
+    else expandedAchSteps.add(sid);
+    render();
+    return;
+  }
+  const toggleAllAchStepsBtn = e.target.closest && e.target.closest('[data-toggle-all-ach-steps]');
+  if (toggleAllAchStepsBtn) {
+    const achId = toggleAllAchStepsBtn.dataset.toggleAllAchSteps;
+    const achObj = (D.ACHIEVEMENTS || []).find(x => x.id === achId);
+    if (achObj && Array.isArray(achObj.checklist)) {
+      const sids = achObj.checklist.filter(it => Array.isArray(it.steps) && it.steps.length).map(it => it.sid);
+      const anyClosed = sids.some(s => !expandedAchSteps.has(s));
+      sids.forEach(s => { if (anyClosed) expandedAchSteps.add(s); else expandedAchSteps.delete(s); });
+      render();
+    }
+    return;
+  }
   const jumpAchBtn = e.target.closest && e.target.closest('[data-jump-ach]');
   if (jumpAchBtn) {
     const achId = jumpAchBtn.dataset.jumpAch;
     lastTabBeforeMap = null;
     hdActiveAchievementId = null;
+    hdActiveAchSubId = null;
     hdActiveCardSetId = null;
     activeTab = 'achievements';
     ensureTabGroupOpen('achievements');
@@ -905,9 +944,14 @@ document.addEventListener('click', (e) => {
   }
   const clrAchBtn = e.target.closest && e.target.closest('#btnClearHdAchBanner');
   if (clrAchBtn) {
+    const wasIsolated = Boolean(
+      hdActiveAchSubId
+      || (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId].isolatedHexMode)
+    );
     hdActiveAchievementId = null;
+    hdActiveAchSubId = null;
     hdActiveCardSetId = null;
-    if (mfActivePreset === 'achievements') {
+    if (mfActivePreset === 'achievements' || wasIsolated) {
       mfActiveSubs = buildPresetSubSet('weapons_cars');
       saveMfActiveSubs('weapons_cars');
       hdSelectedPinId = null;

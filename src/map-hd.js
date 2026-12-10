@@ -1068,7 +1068,23 @@ const ACHIEVEMENT_MAP_TARGETS = {
   'ach.you_wainker':      { subShorts: ['landmark', 'curiosity', 'sculpture', 'watch', 'ahol-street-art'], label: 'Puntos escaneables WAiNK', tip: 'Escanear 100 puntos de interés del entorno con la app WAiNK (mantén ↑ + R1/RB)' },
   'ach.little_boxes':     { subShorts: ['purchasable-garage'], label: '8 Garajes Comprables', tip: 'Comprar las 8 propiedades de garaje disponibles de Vice City Real Estate' },
   'ach.on_the_spot':      { subShorts: ['pay-n-spray', 'garage', 'purchasable-garage'], label: 'Garajes y Talleres Pay \'n\' Spray', tip: 'Registrar 10 vehículos propios en la app Scooter Bros' },
-  'ach.dime_dollar':      { subShorts: ['fence'], label: 'Receptadores / Lavado (Fence)', tip: 'Ganar 250.000 $ lavando Billetes Marcados' }
+  'ach.dime_dollar':      { subShorts: ['fence'], label: 'Receptadores / Lavado (Fence)', tip: 'Ganar 250.000 $ lavando Billetes Marcados' },
+  'ach.strangers_freaks': {
+    isolatedHexMode: true,
+    extraHexes: [
+      '3f1c46af12eb50969611b8edd8418dbd',
+      '68a624619987c55ecfa5f9147f6f931e',
+      '0a60d6bd49e8dda927e6d404d1f68e57',
+      'ce8f01dbe6fd899303373cf3d99c6203',
+      'efd1d28e227cb0ca3ce3775db5aeb0f4',
+      'b3d202c8aa844732bf581a9383aae015',
+      'ee8029735904519d9ab813344fdedb6c',
+      '8188ce52c6a1806518b06626e0decba6',
+      'a4239adabe87b7fb7a72621e7a11a433'
+    ],
+    label: '8 cadenas de Extraños y Locos (+ Dodos Rising reserva)',
+    tip: 'Pulsa cualquier pin o chip de cadena abajo para aislar sus puntos y ver el paso a paso completo'
+  }
 };
 
 const ACH_BY_ID = new Map((D.ACHIEVEMENTS || []).map(a => [a.id, a]));
@@ -1076,6 +1092,9 @@ const ACH_BY_MF_HEX = new Map();
 const ACH_BY_PANEL_ID = new Map();
 const ACH_EXACT_PRIMARY_HEXES = [];
 const ACH_EXACT_HEX_SET = new Set();
+const ACH_SUB_MAP_TARGETS = new Map();
+const ACH_SUB_BY_MF_HEX = new Map();
+const ACH_SUBS_BY_ACH_ID = new Map();
 
 if (MF_DATA) {
   const addMapArr = (map, key, val) => {
@@ -1108,10 +1127,62 @@ if (MF_DATA) {
       addMapArr(ACH_BY_PANEL_ID, target.panelId, entry);
     }
   }
+  (D.ACHIEVEMENTS || []).forEach(ach => {
+    if (!ach || !Array.isArray(ach.checklist)) return;
+    ach.checklist.forEach(item => {
+      if (!item || !item.sid || !Array.isArray(item.mapStops) || !item.mapStops.length) return;
+      const validStops = item.mapStops.filter(st => st && st.hex && MF_PIN_BY_HEX.has(st.hex));
+      if (!validStops.length) return;
+      const subTarget = {
+        achId: ach.id,
+        ach,
+        item,
+        sid: item.sid,
+        shortName: item.shortName || item.label,
+        label: item.label,
+        where: item.where || '',
+        reqs: Array.isArray(item.reqs) ? item.reqs : [],
+        code: item.code || '',
+        steps: Array.isArray(item.steps) ? item.steps : [],
+        zoom: item.mapZoom || 2.8,
+        pinHex: validStops[0].hex,
+        stops: validStops
+      };
+      ACH_SUB_MAP_TARGETS.set(item.sid, subTarget);
+      let achSubList = ACH_SUBS_BY_ACH_ID.get(ach.id);
+      if (!achSubList) { achSubList = []; ACH_SUBS_BY_ACH_ID.set(ach.id, achSubList); }
+      achSubList.push(subTarget);
+      validStops.forEach((st, idx) => {
+        let arr = ACH_SUB_BY_MF_HEX.get(st.hex);
+        if (!arr) { arr = []; ACH_SUB_BY_MF_HEX.set(st.hex, arr); }
+        if (!arr.some(x => x.sub.sid === item.sid && x.stopIdx === idx)) {
+          arr.push({ sub: subTarget, stopLabel: st.label, stopIdx: idx });
+        }
+      });
+    });
+  });
 }
 
 let hdActiveAchievementId = null;
+let hdActiveAchSubId = null;
 let hdActiveCardSetId = null;
+
+function getActiveAchSpotlightHexSet() {
+  const set = new Set();
+  if (!hdActiveAchievementId) return set;
+  if (hdActiveAchSubId && ACH_SUB_MAP_TARGETS.has(hdActiveAchSubId)) {
+    const sub = ACH_SUB_MAP_TARGETS.get(hdActiveAchSubId);
+    if (sub && sub.achId === hdActiveAchievementId && Array.isArray(sub.stops)) {
+      sub.stops.forEach(st => { if (st && st.hex) set.add(st.hex); });
+      return set;
+    }
+  }
+  const t = ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId];
+  if (!t) return set;
+  if (t.pinHex) set.add(t.pinHex);
+  if (Array.isArray(t.extraHexes)) t.extraHexes.forEach(h => { if (h) set.add(h); });
+  return set;
+}
 
 function resolveAchSubSet(target) {
   const set = new Set();
@@ -1133,7 +1204,11 @@ function getAchMapPinCount(achId) {
   const t = ACHIEVEMENT_MAP_TARGETS[achId];
   if (!t) return 0;
   if (!t.subShorts && !t.subPrefix) {
-    return (t.pinHex && MF_PIN_BY_HEX.has(t.pinHex)) ? 1 : 0;
+    if (t.pinHex && MF_PIN_BY_HEX.has(t.pinHex)) return 1;
+    if (Array.isArray(t.extraHexes)) {
+      return t.extraHexes.filter(h => MF_PIN_BY_HEX.has(h)).length;
+    }
+    return 0;
   }
   const s = resolveAchSubSet(t);
   let cnt = 0;
@@ -1216,6 +1291,7 @@ function clearHdCopilotFocus(turnOffRoute = false) {
 
 function activateCopilotMapFocus(focusId, queueIds, label, mode = 'route', sectionMeta = null) {
   hdActiveAchievementId = null;
+  hdActiveAchSubId = null;
   hdActiveCardSetId = null;
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
@@ -1324,6 +1400,88 @@ function renderHdAchBanner() {
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <button type="button" data-reveal-spoiler="${esc(achId)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">👁️ Revelar</button>
           <button type="button" id="btnClearHdAchBanner" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕ Salir</button>
+        </div>
+      `;
+      return;
+    }
+    if (ACH_SUBS_BY_ACH_ID.has(achId)) {
+      const subList = ACH_SUBS_BY_ACH_ID.get(achId);
+      if (hdActiveAchSubId && ACH_SUB_MAP_TARGETS.has(hdActiveAchSubId)) {
+        const sub = ACH_SUB_MAP_TARGETS.get(hdActiveAchSubId);
+        const sDone = isSubDone(sub.sid, !!sub.item.defaultDone);
+        banner.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+              <span>🏅 ${esc(ach.title)}: ${esc(sub.shortName)}</span>
+              <span class="pill ${sDone ? 'pill-done' : 'pill-ach'}">${sDone ? '✓ Completada' : '⏳ Pendiente'}</span>
+              ${sub.stops.length > 1 ? `<span class="pill pill-muted">${sub.stops.length} puntos en mapa</span>` : ''}
+            </div>
+            ${sub.where ? `<div class="text-[11px] text-[var(--muted-foreground)] leading-snug">📍 ${esc(sub.where)}</div>` : ''}
+            ${sub.stops.length > 1 ? `
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                ${sub.stops.map(st => {
+                  const isSelStop = hdSelectedPinId === ('mf.' + st.hex);
+                  return `
+                    <button type="button" data-focus-ach-sub="${esc(achId)}:::${esc(sub.sid)}:::${esc(st.hex)}"
+                      class="ach-chain-chip ${isSelStop ? 'is-active' : ''}">
+                      🎯 ${esc(st.label)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+            <button type="button" data-toggle-ach-sub="${esc(sub.sid)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${sDone ? 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]' : ''}"
+              style="${sDone ? '' : 'background:#f59e0b;color:#0b111c;'}">
+              ${sDone ? '↩️ Pendiente' : '✓ Marcar cadena'}
+            </button>
+            <button type="button" data-focus-ach="${esc(achId)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              🗺️ Las ${subList.length} cadenas
+            </button>
+            <button type="button" data-jump-ach="${esc(achId)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              ← Logros
+            </button>
+            <button type="button" id="btnClearHdAchBanner" title="Salir del foco de logro"
+              class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              ✕
+            </button>
+          </div>
+        `;
+        return;
+      }
+      const chkInfo = (m.achChecklistMap && m.achChecklistMap[achId]) || { doneCount: 0, target: ach.checklistTarget || subList.length };
+      banner.innerHTML = `
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+            <span>🏅 ${esc(ach.title)} (${ach.g}G)</span>
+            <span class="pill ${aDone ? 'pill-done' : 'pill-ach'}">${chkInfo.doneCount}/${chkInfo.target} cadenas</span>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(t.tip)}</div>
+          <div class="flex flex-wrap items-center gap-1 pt-0.5">
+            ${subList.map(sub => {
+              const sDone = isSubDone(sub.sid, !!sub.item.defaultDone);
+              return `
+                <button type="button" data-focus-ach-sub="${esc(achId)}:::${esc(sub.sid)}"
+                  class="ach-chain-chip ${sDone ? 'is-done' : ''}" title="${esc(sub.where || sub.label)}">
+                  ${sDone ? '✓' : '📍'} ${esc(sub.shortName)}${sub.stops.length > 1 ? ` (${sub.stops.length})` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" data-jump-ach="${esc(achId)}"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            ← Logros
+          </button>
+          <button type="button" id="btnClearHdAchBanner" title="Salir del foco de logro"
+            class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            ✕
+          </button>
         </div>
       `;
       return;
@@ -1499,10 +1657,71 @@ function renderHdAchBanner() {
   banner.innerHTML = '';
 }
 
+function focusAchSubOnMap(achId, sid, focusHex = null) {
+  const sub = ACH_SUB_MAP_TARGETS.get(sid);
+  if (!sub || sub.achId !== achId || !MF_DATA) return;
+  hdActiveCardSetId = null;
+  clearHdCopilotFocus(false);
+  if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
+  activeTab = 'zonas';
+  ensureTabGroupOpen('zonas');
+  safeSet('gtavi_panel_active_tab', 'zonas');
+  realMapEngine = 'synced_hd';
+  safeSet('gtavi_panel_map_engine', 'synced_hd');
+  mapCatFilter = 'ALL';
+  zoneFilter = 'ALL';
+  macroRegionFilter = 'ALL';
+  nightOnly = false;
+  missableOnly = false;
+  strict100Only = false;
+  statBoostOnly = false;
+  clearSearchInputs();
+  if (statusFilter === 'noted') statusFilter = 'all';
+
+  hdActiveAchievementId = achId;
+  hdActiveAchSubId = sid;
+  mfActiveSubs = new Set();
+  saveMfActiveSubs('custom');
+
+  const targetHex = (focusHex && MF_PIN_BY_HEX.has(focusHex)) ? focusHex : sub.pinHex;
+  const p = MF_PINS[MF_PIN_BY_HEX.get(targetHex)];
+  let framed = false;
+  if (!focusHex && Array.isArray(sub.stops) && sub.stops.length > 1) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    sub.stops.forEach(st => {
+      const idx = MF_PIN_BY_HEX.get(st.hex);
+      if (idx !== undefined && MF_PINS[idx]) {
+        const sp = MF_PINS[idx];
+        if (sp[1] < minX) minX = sp[1];
+        if (sp[1] > maxX) maxX = sp[1];
+        if (sp[2] < minY) minY = sp[2];
+        if (sp[2] > maxY) maxY = sp[2];
+      }
+    });
+    if (minX < Infinity) {
+      hdCam.cx = Math.round((minX + maxX) / 2);
+      hdCam.cy = Math.round((minY + maxY) / 2);
+      const span = Math.max(1200, (maxX - minX) * 1.1, (maxY - minY) * 1.55);
+      hdCam.z = Math.max(0.85, Math.min(sub.zoom || 2.8, 5 - Math.log2(span / 460)));
+      hdSelectedPinId = 'mf.' + targetHex;
+      framed = true;
+    }
+  }
+  if (!framed && p) {
+    hdCam.cx = p[1];
+    hdCam.cy = p[2];
+    hdCam.z = focusHex ? Math.max(2.9, sub.zoom || 2.9) : (sub.zoom || 2.8);
+    hdSelectedPinId = 'mf.' + targetHex;
+  }
+  render();
+  if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function focusAchievementOnMap(achId) {
   const target = ACHIEVEMENT_MAP_TARGETS[achId];
   if (!target || !MF_DATA) return;
   hdActiveCardSetId = null;
+  hdActiveAchSubId = null;
   clearHdCopilotFocus(false);
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
@@ -1564,6 +1783,27 @@ function focusAchievementOnMap(achId) {
     hdCam.cy = p[2];
     hdCam.z = target.zoom || 3.4;
     hdSelectedPinId = 'mf.' + target.pinHex;
+  } else if (Array.isArray(target.extraHexes) && target.extraHexes.length) {
+    mfActiveSubs = new Set();
+    saveMfActiveSubs('custom');
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    target.extraHexes.forEach(h => {
+      const idx = MF_PIN_BY_HEX.get(h);
+      if (idx !== undefined && MF_PINS[idx]) {
+        const p = MF_PINS[idx];
+        if (p[1] < minX) minX = p[1];
+        if (p[1] > maxX) maxX = p[1];
+        if (p[2] < minY) minY = p[2];
+        if (p[2] > maxY) maxY = p[2];
+      }
+    });
+    if (minX < Infinity) {
+      hdCam.cx = Math.round((minX + maxX) / 2);
+      hdCam.cy = Math.round((minY + maxY) / 2);
+      const span = Math.max(2400, maxX - minX, maxY - minY);
+      hdCam.z = Math.max(0.85, Math.min(2.2, 5 - Math.log2(span / 460)));
+    }
+    hdSelectedPinId = null;
   }
   render();
   if (!realMapExpanded) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1573,6 +1813,7 @@ function focusCardSetOnMap(setId, focusHex = null) {
   const cat = typeof getCardSetCatalog === 'function' ? getCardSetCatalog(setId) : null;
   if (!cat || !MF_DATA || cat.subIdx < 0) return;
   hdActiveAchievementId = null;
+  hdActiveAchSubId = null;
   clearHdCopilotFocus(false);
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
@@ -1651,6 +1892,7 @@ function focusCardSetOnMap(setId, focusHex = null) {
 function focusAllPendingCardsOnMap(recOnly = false) {
   if (!MF_DATA || typeof getCardSetCatalog !== 'function') return;
   hdActiveAchievementId = null;
+  hdActiveAchSubId = null;
   clearHdCopilotFocus(false);
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   activeTab = 'zonas';
@@ -1804,8 +2046,7 @@ function pruneHiddenSelectedHdPin() {
           && (isSpotlight || (!(statusFilter === 'pending' && achDone) && !(statusFilter === 'done' && !achDone)));
       } else {
         const effSubs = getEffectiveMfSubSet();
-        const actT = hdActiveAchievementId ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
-        const inSpot = Boolean(actT && (actT.pinHex === hex || (actT.extraHexes && actT.extraHexes.includes(hex))));
+        const inSpot = getActiveAchSpotlightHexSet().has(hex);
         const done = isMfPinDone(hex);
         keep = (effSubs.has(pin[3]) || inSpot)
           && (inSpot || !targetZoneIdxSet || targetZoneIdxSet.has(MF_PIN_ZONE_IDX[pIdx]))
@@ -2060,6 +2301,7 @@ function renderMfLayerControls() {
   if (clrCatBtn) {
     clrCatBtn.addEventListener('click', () => {
       hdActiveAchievementId = null;
+      hdActiveAchSubId = null;
       hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
@@ -2072,6 +2314,7 @@ function renderMfLayerControls() {
     btn.addEventListener('click', () => {
       const pId = btn.dataset.mfPreset;
       hdActiveAchievementId = null;
+      hdActiveAchSubId = null;
       hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = 'ALL';
@@ -2128,8 +2371,9 @@ function renderMfLayerControls() {
       });
     }
     const resetCatForDrawerEdit = () => {
-      if (hdActiveAchievementId || hdActiveCardSetId) {
+      if (hdActiveAchievementId || hdActiveAchSubId || hdActiveCardSetId) {
         hdActiveAchievementId = null;
+        hdActiveAchSubId = null;
         hdActiveCardSetId = null;
         renderHdAchBanner();
       }
@@ -2349,6 +2593,8 @@ function renderHdPopup() {
     const vis = getMfPinRichVisual(pHex, subIdx);
     const codeInfo = MF_PIN_CODES[pHex] || null;
     const richHtml = renderPopupRichHtml(vis, codeInfo, title, mfUrl, { showFallbackHint: true });
+    const subMatches = ACH_SUB_BY_MF_HEX.get(pHex) || [];
+    const activeSubMatch = (hdActiveAchSubId && subMatches.find(x => x.sub.sid === hdActiveAchSubId)) || subMatches[0] || null;
     const achEntries = [];
     const seenAch = new Set();
     const pushAch = (e) => { if (e && !seenAch.has(e.achId)) { seenAch.add(e.achId); achEntries.push(e); } };
@@ -2365,7 +2611,73 @@ function renderHdPopup() {
         || (actT.subPrefix && subShort.startsWith(actT.subPrefix));
       if (actObj && matchAct) pushAch({ achId: hdActiveAchievementId, ach: actObj, target: actT });
     }
-    const achHtml = renderAchPopupSection(achEntries);
+    const filteredAchEntries = (activeSubMatch && !isItemSpoiler(activeSubMatch.sub.ach))
+      ? achEntries.filter(e => e.achId !== activeSubMatch.sub.achId)
+      : achEntries;
+    let subAchHtml = '';
+    if (activeSubMatch && !isItemSpoiler(activeSubMatch.sub.ach)) {
+      const sub = activeSubMatch.sub;
+      const sDone = isSubDone(sub.sid, !!sub.item.defaultDone);
+      const stopTitle = activeSubMatch.stopLabel || '';
+      subAchHtml = `
+        <div class="ach-popup-box space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-xs font-bold" style="color:#fbbf24;">🏅 Extraños y Locos · ${esc(sub.shortName)}</span>
+            <span class="pill ${sDone ? 'pill-boost' : 'pill-warn'}">${sDone ? '✓ Completada' : '⏳ Pendiente'}</span>
+          </div>
+          ${stopTitle ? `<div class="text-[11px] font-semibold text-white leading-snug">📌 Parada ${activeSubMatch.stopIdx + 1}/${sub.stops.length}: ${esc(stopTitle)}</div>` : ''}
+          ${sub.where ? `<div class="text-[11px] text-slate-200 leading-snug">📍 ${esc(sub.where)}</div>` : ''}
+          ${sub.reqs.length ? `<div class="flex flex-wrap items-center gap-1">${sub.reqs.map(r => `<span class="${classifyPill(r, false)}">${esc(r)}</span>`).join('')}</div>` : ''}
+          ${sub.stops.length > 1 ? `
+            <div class="flex flex-wrap items-center gap-1 pt-0.5">
+              ${sub.stops.map(st => {
+                const isHere = st.hex === pHex;
+                return `
+                  <button type="button" data-focus-ach-sub="${esc(sub.achId)}:::${esc(sub.sid)}:::${esc(st.hex)}"
+                    class="ach-chain-chip ${isHere ? 'is-active' : ''}">
+                    🎯 ${esc(st.label)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+          ${sub.steps.length ? `
+            <ol class="ach-popup-steps">
+              ${sub.steps.map(stepTxt => `<li>${esc(stepTxt)}</li>`).join('')}
+            </ol>
+          ` : ''}
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <button type="button" data-toggle-ach-sub="${esc(sub.sid)}"
+              class="px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${sDone ? 'bg-slate-700 text-slate-100 hover:bg-slate-600' : ''}"
+              style="${sDone ? '' : 'background:#f59e0b;color:#0b111c;'}">
+              ${sDone ? '↩️ Cadena pendiente' : '✓ Marcar cadena hecha'}
+            </button>
+            ${sub.code ? `
+              <button type="button" data-copy-code="${esc(sub.code)}"
+                class="px-2 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 border border-slate-600 text-sky-300 hover:bg-slate-700 cursor-pointer">
+                📋 ${esc(sub.code)}
+              </button>
+            ` : ''}
+            ${hdActiveAchSubId !== sub.sid ? `
+              <button type="button" data-focus-ach-sub="${esc(sub.achId)}:::${esc(sub.sid)}"
+                class="px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-800 border border-slate-600 text-sky-300 hover:bg-slate-700 cursor-pointer">
+                🎯 Solo puntos (${sub.stops.length})
+              </button>
+            ` : ''}
+            <button type="button" data-jump-ach="${esc(sub.achId)}"
+              class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-800 border border-slate-600 hover:bg-slate-700 cursor-pointer"
+              style="color:#fbbf24;">
+              🏅 Ver en Logros →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    const achHtml = subAchHtml + renderAchPopupSection(filteredAchEntries);
+    const isSubAchPopupMode = Boolean(activeSubMatch && hdActiveAchievementId === activeSubMatch.sub.achId && !isItemSpoiler(activeSubMatch.sub.ach));
+    const popHeaderDone = isSubAchPopupMode
+      ? isSubDone(activeSubMatch.sub.sid, !!activeSubMatch.sub.item.defaultDone)
+      : done;
     const cardEntry = typeof getCardByMfHex === 'function' ? getCardByMfHex(pHex) : null;
     const cardProg = cardEntry && typeof getCardSetProgress === 'function' ? getCardSetProgress(cardEntry.setId, userState) : null;
 
@@ -2382,7 +2694,7 @@ function renderHdPopup() {
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                 <span class="pill" style="border-color:${subMeta[4]};color:#fff;background:${subMeta[4]}33;">${subMeta[3]} ${esc(subMeta[2])}</span>
-                ${done ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
+                ${popHeaderDone ? '<span class="pill pill-boost">✓ Completado</span>' : '<span class="pill pill-warn">⏳ Pendiente</span>'}
                 ${cardProg ? `<span class="pill pill-scope font-mono">${cardProg.done}/${cardProg.total} del set</span>` : ''}
                 ${cardEntry && cardEntry.hexes.length > 1 ? `<span class="pill pill-muted">📍 ${cardEntry.hexes.length} ubicaciones</span>` : ''}
               </div>
@@ -2395,12 +2707,14 @@ function renderHdPopup() {
         ${richHtml}
         ${achHtml}
         <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <button type="button" id="btnHdMfPopupToggle"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-              done ? 'bg-slate-700 text-slate-100 hover:bg-slate-600' : 'bg-[#16a34a] text-white hover:opacity-90'
-            }">
-            ${done ? '↩️ Marcar pendiente' : '✓ Marcar hecho'}
-          </button>
+          ${!isSubAchPopupMode ? `
+            <button type="button" id="btnHdMfPopupToggle"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                done ? 'bg-slate-700 text-slate-100 hover:bg-slate-600' : 'bg-[#16a34a] text-white hover:opacity-90'
+              }">
+              ${done ? '↩️ Marcar pendiente' : '✓ Marcar hecho'}
+            </button>
+          ` : ''}
           ${cardEntry ? `
             <button type="button" data-open-card-set="${esc(cardEntry.setId)}"
               class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 border border-amber-400/50 text-amber-200 hover:bg-amber-500/30 cursor-pointer">
@@ -2900,11 +3214,8 @@ function drawSyncedHdMap() {
   const cardsModeActive = Boolean(!copilotFocusActive && !achModeActive && !uwModeActive && MF_DATA && (mfActivePreset === 'cards_all' || hdActiveCardSetId) && mapCatFilter === 'ALL' && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
   const achMetrics = (achModeActive || hdActiveAchievementId || ACH_BY_PANEL_ID.size > 0 || ACH_BY_MF_HEX.size > 0) ? computeMetrics() : null;
   const activeAchTarget = (!copilotFocusActive && hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
-  const activeAchSpotlightHexes = new Set();
-  if (activeAchTarget) {
-    if (activeAchTarget.pinHex) activeAchSpotlightHexes.add(activeAchTarget.pinHex);
-    if (Array.isArray(activeAchTarget.extraHexes)) activeAchTarget.extraHexes.forEach(h => activeAchSpotlightHexes.add(h));
-  }
+  const achIsolatedActive = Boolean(!copilotFocusActive && activeAchTarget && (activeAchTarget.isolatedHexMode || hdActiveAchSubId));
+  const activeAchSpotlightHexes = (!copilotFocusActive && hdActiveAchievementId) ? getActiveAchSpotlightHexSet() : new Set();
 
   const visiblePins = [];
   const matchingPending = [];
@@ -2912,7 +3223,7 @@ function drawSyncedHdMap() {
   const visibleCoreIds = new Set();
   let totalMatching = 0;
   let doneMatching = 0;
-  if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive) {
+  if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive && !achIsolatedActive) {
     for (const item of hdPinsData) {
       if (copilotFocusActive) {
         if (!copilotIdSet.has(item.id)) continue;
@@ -2984,8 +3295,8 @@ function drawSyncedHdMap() {
         }
         const strokeW = baseR >= 5 ? 1.5 : 1.0;
         const selectedMfHex = (hdSelectedPinId && hdSelectedPinId.startsWith('mf.')) ? hdSelectedPinId.slice(3) : null;
-        const wantVisual = achModeActive || hdCam.z >= 2.05;
-        const visualPr = achModeActive
+        const wantVisual = achModeActive || achIsolatedActive || hdCam.z >= 2.05;
+        const visualPr = (achModeActive || achIsolatedActive)
           ? Math.max(12, Math.min(16, baseR * 2.1 + 4))
           : Math.max(10, Math.min(14.5, baseR * 1.9));
         let selectedDraw = null;
@@ -3146,11 +3457,20 @@ function drawSyncedHdMap() {
               if (!uwModeActive && hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
             }
 
-            const done = isMfPinDone(hex);
+            const subHitsForHex = (achIsolatedActive && inSpotlightExtra) ? (ACH_SUB_BY_MF_HEX.get(hex) || []) : null;
+            const activeSubForHex = subHitsForHex
+              ? ((hdActiveAchSubId && subHitsForHex.find(x => x.sub.sid === hdActiveAchSubId)) || subHitsForHex[0] || null)
+              : null;
+            const done = activeSubForHex
+              ? isSubDone(activeSubForHex.sub.sid, !!activeSubForHex.sub.item.defaultDone)
+              : isMfPinDone(hex);
             mfTotalMatching++;
             if (done) mfDoneMatching++;
             if (copilotFocusActive) {
               if (done && hex !== selectedMfHex) continue;
+            } else if (achIsolatedActive && inSpotlightExtra && !hdActiveAchSubId && hex !== selectedMfHex) {
+              if (statusFilter === 'pending' && done) continue;
+              if (statusFilter === 'done' && !done) continue;
             } else if (!inSpotlightExtra && hex !== selectedMfHex) {
               if (statusFilter === 'pending' && done) continue;
               if (statusFilter === 'done' && !done) continue;
@@ -3170,9 +3490,11 @@ function drawSyncedHdMap() {
             const hasCode = !!(typeof MF_PIN_CODES !== 'undefined' && MF_PIN_CODES[hex]);
             const achHits = ACH_BY_MF_HEX.get(hex);
             const achSpotlight = inSpotlightExtra;
-            const achPending = achSpotlight
-              ? (hdActiveAchievementId ? !isAchEffectivelyDone(hdActiveAchievementId, achMetrics) : true)
-              : (achHits ? !areAllLinkedAchsDone(achHits, achMetrics) : false);
+            const achPending = activeSubForHex
+              ? !done
+              : (achSpotlight
+                ? (hdActiveAchievementId ? !isAchEffectivelyDone(hdActiveAchievementId, achMetrics) : true)
+                : (achHits ? !areAllLinkedAchsDone(achHits, achMetrics) : false));
             const isAch = Boolean(achSpotlight || achPending);
 
             if (isSel) {
@@ -3333,7 +3655,7 @@ function drawSyncedHdMap() {
         if (i > 0) totalMeters += Math.hypot(ordered[i].gx - ordered[i - 1].gx, ordered[i].gy - ordered[i - 1].gy);
       }
       routeInfo = { ordered, totalMeters, stepMap };
-    } else if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
+    } else if (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive && !achIsolatedActive && (visiblePending.length >= 2 || matchingPending.length >= 2)) {
       routeInfo = computeHdRoute(matchingPending, visiblePending);
     } else if (mfVisiblePending.length >= 2) {
       routeInfo = computeHdRoute(mfVisiblePending, mfVisiblePending);
@@ -3356,7 +3678,7 @@ function drawSyncedHdMap() {
     }
   }
 
-  pinsEl.innerHTML = (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive) ? visiblePins.map(({ item, sx, sy }) => {
+  pinsEl.innerHTML = (hdShowCorePins && !achModeActive && !uwModeActive && !cardsModeActive && !achIsolatedActive) ? visiblePins.map(({ item, sx, sy }) => {
     const meta = MAP_CAT_META[item.tab] || { icon: '📍', color: '#ec4899' };
     const active = item.id === hdSelectedPinId;
     const step = routeInfo.stepMap.get(item.id);
@@ -3401,6 +3723,19 @@ function drawSyncedHdMap() {
       statusEl.textContent = `🤿 33 Submarinos: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
     } else if (achModeActive) {
       statusEl.textContent = `🏅 Logros: ${mfTotalMatching - mfDoneMatching} pend. · ${mfDoneMatching}/${mfTotalMatching} hechos · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+    } else if (achIsolatedActive) {
+      if (hdActiveAchSubId && ACH_SUB_MAP_TARGETS.has(hdActiveAchSubId)) {
+        const subObj = ACH_SUB_MAP_TARGETS.get(hdActiveAchSubId);
+        const sDone = isSubDone(subObj.sid, !!subObj.item.defaultDone);
+        statusEl.textContent = `🏅 ${subObj.shortName}: ${subObj.stops.length} ${subObj.stops.length === 1 ? 'punto' : 'puntos'} · ${sDone ? '✓ Completada' : '⏳ Pendiente'} · Z${hdCam.z.toFixed(1)}${routeTxt}`;
+      } else {
+        const mSub = achMetrics || computeMetrics();
+        const chk = mSub.achChecklistMap && mSub.achChecklistMap[hdActiveAchievementId];
+        const doneChains = chk ? chk.doneCount : mfDoneMatching;
+        const targetChains = chk ? chk.target : 8;
+        const pendPins = Math.max(0, mfTotalMatching - mfDoneMatching);
+        statusEl.textContent = `🏅 Strangers & Freaks: ${pendPins} pend. · ${doneChains}/${targetChains} cadenas · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
+      }
     } else if (cardsModeActive) {
       if (hdActiveCardSetId === 'REC_CARDS') {
         const mCard = achMetrics || computeMetrics();
@@ -3500,10 +3835,13 @@ function bindSyncedHdMapOnce() {
             const codeChip = codeArr && codeArr[0]
               ? `<span style="color:#facc15;font-family:monospace;font-weight:700;margin-left:4px;">🔑 ${esc(codeArr[0])}</span>`
               : '';
+            const subHits = ACH_SUB_BY_MF_HEX.get(hit.hex) || [];
             const achHits = (ACH_BY_MF_HEX.get(hit.hex) || []).filter(e => !isItemSpoiler(e.ach));
-            const achLine = achHits.length
-              ? `<div class="text-[10px] truncate" style="color:#fbbf24;font-weight:600;">🏅 Logro: ${esc(achHits[0].ach.title)} (${achHits[0].ach.g}G)</div>`
-              : '';
+            const achLine = subHits.length
+              ? `<div class="text-[10px] truncate" style="color:#fbbf24;font-weight:600;">🏅 ${esc(subHits[0].sub.shortName)} · ${esc(subHits[0].stopLabel)}</div>`
+              : (achHits.length
+                ? `<div class="text-[10px] truncate" style="color:#fbbf24;font-weight:600;">🏅 Logro: ${esc(achHits[0].ach.title)} (${achHits[0].ach.g}G)</div>`
+                : '');
             hoverTip.innerHTML = `
               ${thumb ? `<img src="${esc(thumb)}" alt="" class="hd-hover-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />` : `<span class="text-base shrink-0 leading-none">${sub[3]}</span>`}
               <div class="min-w-0 flex-1">
@@ -3865,6 +4203,7 @@ function updateBackFromMapBtn() {
 function focusItemOnMap(itemId, opts = {}) {
   if (activeTab !== 'zonas') lastTabBeforeMap = activeTab;
   hdActiveAchievementId = null;
+  hdActiveAchSubId = null;
   hdActiveCardSetId = null;
   if (!(opts && opts.keepCopilotFocus)) {
     clearHdCopilotFocus(false);
@@ -3960,6 +4299,7 @@ function renderSyncedMapCatBar() {
     btn.addEventListener('click', () => {
       const cid = btn.dataset.mapCat;
       hdActiveAchievementId = null;
+      hdActiveAchSubId = null;
       hdActiveCardSetId = null;
       clearHdCopilotFocus(false);
       mapCatFilter = (cid !== 'ALL' && mapCatFilter === cid) ? 'ALL' : cid;
@@ -4207,6 +4547,7 @@ if (btnMapFsResetEl) {
     statBoostOnly = false;
     mapCatFilter = 'ALL';
     hdActiveAchievementId = null;
+    hdActiveAchSubId = null;
     hdActiveCardSetId = null;
     const msIn = document.getElementById('hdMapSearchInput');
     const msClear = document.getElementById('btnClearHdMapSearch');

@@ -1515,12 +1515,29 @@ function renderAchievements(m) {
     if (!Array.isArray(a.checklist) || a.checklist.length === 0) return '';
     const chkInfo = (m.achChecklistMap && m.achChecklistMap[a.id]) || { doneCount: 0, target: a.checklistTarget || a.checklist.length, complete: false, itemsState: [] };
     const spoilerMasked = isItemSpoiler({ id: a.id, cat: a.cat, prereq: a.prereq });
+    const hasMapSubs = a.checklist.some(it => Array.isArray(it.mapStops) && it.mapStops.length > 0);
+    const hasStepSubs = a.checklist.some(it => Array.isArray(it.steps) && it.steps.length > 0);
+    const allStepsOpen = hasStepSubs && a.checklist.every(it => !Array.isArray(it.steps) || !it.steps.length || expandedAchSteps.has(it.sid));
     return `
       <div class="mt-1.5 rounded-lg bg-[var(--background)]/80 border border-[var(--card-border)] p-2.5 space-y-2 ${spoilerMasked ? 'spoiler-blur' : ''}"
         ${spoilerMasked ? `data-reveal-spoiler="${esc(a.id)}" title="Pulsa para revelar spoiler"` : ''}>
         <div class="flex flex-wrap items-center justify-between gap-1.5">
           <span class="text-[11px] font-semibold uppercase tracking-wide text-[var(--foreground)]">📋 Qué hay que hacer exactamente</span>
-          <span class="pill ${chkInfo.complete ? 'pill-done' : 'pill-muted'} font-mono font-semibold">${chkInfo.doneCount}/${chkInfo.target}${chkInfo.complete ? ' ✓' : ''}</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${hasMapSubs ? `
+              <button type="button" data-focus-ach="${esc(a.id)}"
+                class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer font-semibold">
+                🗺️ Ver en mapa (${a.checklist.length})
+              </button>
+            ` : ''}
+            ${hasStepSubs ? `
+              <button type="button" data-toggle-all-ach-steps="${esc(a.id)}"
+                class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium">
+                ${allStepsOpen ? '▴ Cerrar guías' : '📖 Abrir guías'}
+              </button>
+            ` : ''}
+            <span class="pill ${chkInfo.complete ? 'pill-done' : 'pill-muted'} font-mono font-semibold">${chkInfo.doneCount}/${chkInfo.target}${chkInfo.complete ? ' ✓' : ''}</span>
+          </div>
         </div>
         ${a.checklistWarn ? `
           <div class="text-[11px] leading-snug px-2 py-1.5 rounded-md bg-[var(--warning)]/10 border border-[var(--warning)]/40 text-[var(--foreground)]">
@@ -1531,16 +1548,77 @@ function renderAchievements(m) {
           ${a.checklist.map((it, i) => {
             const stIt = chkInfo.itemsState[i] || { done: isSubDone(it.sid, !!it.defaultDone), viaGang: false };
             const checked = !!stIt.done;
+            const hasRichRow = Boolean((Array.isArray(it.steps) && it.steps.length) || (Array.isArray(it.mapStops) && it.mapStops.length));
+            if (!hasRichRow) {
+              return `
+                <label class="flex items-start gap-2 text-xs p-1.5 rounded-md border ${checked ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)]/70 bg-[var(--card)]/50 hover:bg-[var(--secondary)]/40'} cursor-pointer transition-colors">
+                  <input type="checkbox" data-subtoggle-id="${esc(it.sid)}" ${checked ? 'checked' : ''} ${stIt.viaGang ? 'disabled title="Completado automáticamente desde la pestaña Bandas"' : ''} class="mt-0.5 w-3.5 h-3.5 shrink-0 rounded" />
+                  <span class="min-w-0 flex-1 leading-snug">
+                    <span class="font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(it.label)}</span>
+                    ${stIt.viaGang ? `<span class="ml-1 pill pill-done text-[10px]">⚡ Bandas</span>` : ''}
+                    ${it.optional ? `<span class="ml-1 pill pill-muted text-[10px]">Reserva</span>` : ''}
+                    ${it.detail ? `<span class="block text-[11px] text-[var(--muted-foreground)] mt-0.5">${esc(it.detail)}</span>` : ''}
+                  </span>
+                </label>
+              `;
+            }
+            const stepsOpen = expandedAchSteps.has(it.sid);
+            const stops = Array.isArray(it.mapStops) ? it.mapStops : [];
+            const reqs = Array.isArray(it.reqs) ? it.reqs : [];
             return `
-              <label class="flex items-start gap-2 text-xs p-1.5 rounded-md border ${checked ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)]/70 bg-[var(--card)]/50 hover:bg-[var(--secondary)]/40'} cursor-pointer transition-colors">
-                <input type="checkbox" data-subtoggle-id="${esc(it.sid)}" ${checked ? 'checked' : ''} ${stIt.viaGang ? 'disabled title="Completado automáticamente desde la pestaña Bandas"' : ''} class="mt-0.5 w-3.5 h-3.5 shrink-0 rounded" />
-                <span class="min-w-0 flex-1 leading-snug">
-                  <span class="font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(it.label)}</span>
-                  ${stIt.viaGang ? `<span class="ml-1 pill pill-done text-[10px]">⚡ Bandas</span>` : ''}
-                  ${it.optional ? `<span class="ml-1 pill pill-muted text-[10px]">Reserva</span>` : ''}
-                  ${it.detail ? `<span class="block text-[11px] text-[var(--muted-foreground)] mt-0.5">${esc(it.detail)}</span>` : ''}
-                </span>
-              </label>
+              <div data-ach-sub-row="${esc(it.sid)}" class="rounded-lg border p-2 space-y-1.5 transition-colors ${checked ? 'border-[var(--success)]/35 bg-[var(--success)]/5' : 'border-[var(--card-border)]/80 bg-[var(--card)]/60'}">
+                <div class="space-y-1.5">
+                  <label class="flex items-start gap-2 text-xs cursor-pointer w-full">
+                    <input type="checkbox" data-subtoggle-id="${esc(it.sid)}" ${checked ? 'checked' : ''} ${stIt.viaGang ? 'disabled title="Completado automáticamente desde la pestaña Bandas"' : ''} class="mt-0.5 w-3.5 h-3.5 shrink-0 rounded" />
+                    <span class="min-w-0 flex-1 leading-snug">
+                      <span class="font-semibold ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(it.label)}</span>
+                      ${stIt.viaGang ? `<span class="ml-1 pill pill-done text-[10px]">⚡ Bandas</span>` : ''}
+                      ${it.optional ? `<span class="ml-1 pill pill-muted text-[10px]">Reserva</span>` : ''}
+                    </span>
+                  </label>
+                  <div class="flex flex-wrap items-center gap-1">
+                    ${stops.length > 0 ? `
+                      <button type="button" data-focus-ach-sub="${esc(a.id)}:::${esc(it.sid)}"
+                        class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--secondary)] cursor-pointer font-semibold">
+                        🎯 Mapa${stops.length > 1 ? ` (${stops.length})` : ''}
+                      </button>
+                    ` : ''}
+                    ${Array.isArray(it.steps) && it.steps.length > 0 ? `
+                      <button type="button" data-toggle-ach-step="${esc(it.sid)}" aria-expanded="${stepsOpen ? 'true' : 'false'}"
+                        class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium">
+                        ${stepsOpen ? '▴ Ocultar' : '📖 Paso a paso'}
+                      </button>
+                    ` : ''}
+                    ${it.code ? `
+                      <button type="button" data-copy-code="${esc(it.code)}" title="Copiar código ${esc(it.code)}"
+                        class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] cursor-pointer font-mono font-semibold">
+                        📋 ${esc(it.code)}
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+                ${it.where ? `<div class="text-[11px] text-[var(--foreground)]/90 leading-snug">📍 ${esc(it.where)}</div>` : ''}
+                ${reqs.length > 0 ? `<div class="flex flex-wrap items-center gap-1">${reqs.map(r => `<span class="${classifyPill(r, false)}">${esc(r)}</span>`).join('')}</div>` : ''}
+                ${!stepsOpen && it.detail ? `<div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(it.detail)}</div>` : ''}
+                ${stepsOpen ? `
+                  <div class="ach-steps-box space-y-2">
+                    <ol class="ach-steps-list">
+                      ${it.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+                    </ol>
+                    ${stops.length > 0 ? `
+                      <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mr-0.5">Puntos en mapa:</span>
+                        ${stops.map(st => `
+                          <button type="button" data-focus-ach-sub="${esc(a.id)}:::${esc(it.sid)}:::${esc(st.hex)}"
+                            class="ach-chain-chip">
+                            🎯 ${esc(st.label)}
+                          </button>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
             `;
           }).join('')}
         </div>

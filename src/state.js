@@ -389,6 +389,7 @@ let statBoostOnly = false;
 let hideSpoilers = safeGet('gtavi_panel_hide_spoilers', '0') === '1';
 let revealedSpoilers = new Set();
 let expandedCards = new Set();
+let expandedAchSteps = new Set();
 let collapsedCards = new Set();
 const cardRenderMeta = new Map();
 let mobileFiltersOpen = false;

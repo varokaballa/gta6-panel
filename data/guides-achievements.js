@@ -31,17 +31,204 @@ window.GTAVI_DATA.ACHIEVEMENTS = [
     checklistTarget: 8,
     checklistWarn: '⚠️ TRAMPA: NO cuentan Andy, Kenton, Billy, Randy, Tyrone (tienen logro propio), Bret, Cal, Moses, Shirley, Yasmani, Scarlet, Eddie ni Shayna.',
     checklist: [
-      { sid: 'ach.strangers_freaks::yago', label: 'Yago — Street Racing (4 misiones · Jason)', detail: 'Join a Street Race (Salton) → Bumper to Bumper (Little Cuba) → Race Against Yago (⏳) → Brother to Brother (El Rincón Notorio). Recompensa: Yago\'s Elegy.', defaultDone: true },
-      { sid: 'ach.strangers_freaks::merle', label: 'Dr. Merle — No Flushers (1 misión · Solo)', detail: 'Escanea un póster "Stop, Don\'t Flush!" con WAiNK → responde TRUTH → ve solo a Frank\'s Waffles (Tequesta, VC). Entra en la cámara para +Resistencia permanente.' },
-      { sid: 'ach.strangers_freaks::freddie', label: 'Freddie — Retest Freddie\'s Defenses (1 misión tras 1ª entrada)', detail: 'Complejo fortificado al N de Lake Leonida (North Leonard County). 1ª vez: empuja contenedor al este con cargadora → interfono del búnker → espera SMS → vuelve por la torre de agua NE.' },
-      { sid: 'ach.strangers_freaks::kirk', label: 'Kirk — Skunk Ape (3 misiones · Noche · Mismo personaje)', detail: 'Lee panfleto Skunk Ape (Rusty Anchor en Key Lento / Skeeter\'s en Hamlet) → llama a Kirk → Pelican Valley: Skunk Apeology 101 → Search for Tree Effigies → Advanced Skunk Apeonomics.' },
-      { sid: 'ach.strangers_freaks::kyle', label: 'Kyle McKittrick — Red Hulk (3 misiones)', detail: 'Lee panfleto "Pilot Wanted" junto a recepción del Starlet Motel (Kelly County): Check Out McKittrick Farm → Collect Chemicals for Kyle (fresa mutada = +Resistencia) → Buddy?. Ambos finales cuentan.' },
-      { sid: 'ach.strangers_freaks::alvan', label: 'Alvan West — Gellhorn\'s Missing Tourists (2 misiones · Solo al final)', detail: 'Inspecciona póster Missing Persons en Port Gellhorn (Starlet Motel / 24/7 al S de Delights) → taquillas al N de Moses → 3 cuerpos (estanque en C, coche rosa desguace E de Pay\'n\'Spray, suelo de caravana junto a torre de agua O de Hank\'s Waffles) → vuelve SOLO a las taquillas → mina en Kalaga.' },
-      { sid: 'ach.strangers_freaks::audacity', label: 'Papa Audacity — AudaCity Stunts (6 misiones · Mismo personaje)', detail: 'Habla con el especialista de blanco en el parque al S de Ocean Beach: The Unknown Stuntman → Trial by Tire → Quit Your Job, Sell Your House → AudaCity Stunts (7 saltos) → Catching a Whale → The Audacity.' },
-      { sid: 'ach.strangers_freaks::pete', label: 'Pilot Pete — The Last Mile (5 misiones · Jason)', detail: 'Sundown Private Airfield (Waning Sands): Passing the Torch (caja fuerte 3718) → Backseat Pilot → Hostile Takeover → Stormy Weather → Over and Out (92.000 $ + Pete\'s Dodo).' },
-      { sid: 'ach.strangers_freaks::dodos', label: '(Reserva #9) Dodos Rising (4 misiones)', detail: 'Activistas de animales al sur de VCIA: Bring Out the Chimp → Sisters of the Sea → Twin Flames → Dodo Rise. Úsala de repuesto si alguna otra cadena no te saltase.', optional: true }
+      {
+        sid: 'ach.strangers_freaks::yago',
+        shortName: 'Yago',
+        label: 'Yago — Street Racing (4 misiones · Jason)',
+        where: 'Salton (Join a Street Race) → Little Cuba → El Rincón Notorio',
+        reqs: ['👤 Solo Jason', '🚗 Yago\'s Elegy'],
+        mapZoom: 2.7,
+        mapStops: [
+          { hex: 'efd1d28e227cb0ca3ce3775db5aeb0f4', label: '1. Inicio Street Race (Salton)' },
+          { hex: 'af7621b6fb2394b9ba6952aae9bd9ce6', label: '4. Final El Rincón Notorio' },
+          { hex: 'd1c427fddabc5d30b84c6d9fdf74f374', label: '🚗 Yago\'s Elegy' }
+        ],
+        steps: [
+          '1. Join a Street Race (Jason · Salton): acude al evento de carreras callejeras en Salton y gana la carrera inicial.',
+          '2. Bumper to Bumper (Little Cuba): cuando te contacten, completa el segundo evento de carrera callejera en Little Cuba.',
+          '3. Race Against Yago: tras avanzar/pasar tiempo in-game, acepta el reto directo contra Yago.',
+          '4. Brother to Brother (El Rincón Notorio): completa el cierre de la cadena y recoge como recompensa su Annis Yago\'s Elegy.'
+        ],
+        detail: 'Join a Street Race (Salton) → Bumper to Bumper (Little Cuba) → Race Against Yago (⏳) → Brother to Brother (El Rincón Notorio). Recompensa: Yago\'s Elegy.',
+        defaultDone: true
+      },
+      {
+        sid: 'ach.strangers_freaks::merle',
+        shortName: 'Dr. Merle',
+        label: 'Dr. Merle — No Flushers (1 misión · Solo)',
+        where: 'Escanea cualquier póster QR #NoFlushers con WAiNK → Frank\'s Waffles (Tequesta, VC)',
+        reqs: ['👤 Ir SOLO', '📱 App WAiNK', '⚡ +Resistencia perm.'],
+        mapZoom: 2.8,
+        mapStops: [
+          { hex: 'b3d202c8aa844732bf581a9383aae015', label: '1. Reunión Frank\'s Waffles (Tequesta)' },
+          { hex: '6f27f3176f34bdd995d9e20293b5d10e', label: '📱 Póster QR (Ocean Beach)' },
+          { hex: 'ad06763d4e2d0d98ac56b44783db80c3', label: '📱 Póster QR (Centro VC)' }
+        ],
+        steps: [
+          '1. Escanea un póster o etiqueta QR "#NoFlushers / Stop, Don\'t Flush!" con la app WAiNK (mantén ↑ + R1/RB) en baños públicos o postes de Vice City / Ocean Beach.',
+          '2. Contesta "TRUTH" al mensaje automático que llega a tu teléfono para recibir el contacto de Dr. Merle.',
+          '3. Ve SOLO (sepárate de tu pareja si vais juntos; si ves candado en el icono, guarda fuera y recarga) a Frank\'s Waffles en Tequesta (Vice City).',
+          '4. Completa "The Final Flush" infiltrándote en la depuradora y entra en la cámara secreta para ganar +Resistencia permanente.'
+        ],
+        detail: 'Escanea un póster "Stop, Don\'t Flush!" con WAiNK → responde TRUTH → ve solo a Frank\'s Waffles (Tequesta, VC). Entra en la cámara para +Resistencia permanente.'
+      },
+      {
+        sid: 'ach.strangers_freaks::freddie',
+        shortName: 'Freddie',
+        label: 'Freddie — Retest Freddie\'s Defenses (1 misión tras 1ª entrada)',
+        where: 'Orilla NO de Lake Leonida (North Leonard County) · Sin icono hasta tu 1ª visita',
+        reqs: ['🌀 Desbloquea huracanes', '🚗 Freddie\'s Dubsta', '👧 Con Lucía = pijama extra'],
+        mapZoom: 3.0,
+        mapStops: [
+          { hex: '3f1c46af12eb50969611b8edd8418dbd', label: '1. Complejo Fortificado de Freddie' },
+          { hex: '2c756f749fba53a1a9b8cb1e4680d9c2', label: '🚗 Benefactor Freddie\'s Dubsta' }
+        ],
+        steps: [
+          '1. Ubicación (sin icono al principio): abre el mapa en la orilla NOROESTE de Lake Leonida (debajo del rótulo "North Leonard County", camino de tierra tras cruzar vías con torre caída y valla electrificada de carteles amarillos).',
+          '2. 1ª visita (no abre la puerta): ignora el interfono exterior. Ve al lado ESTE del complejo, coge la cargadora/excavadora para apartar el contenedor naranja de la trampilla, baja por el túnel bajo la valla y pulsa el interfono del búnker.',
+          '3. Espera 1–2 días in-game hasta recibir un SMS de Freddie y que aparezca en el mapa el marcador "Retest Freddie\'s Defenses".',
+          '4. 2ª infiltración (Retest Freddie\'s Defenses): esquiva minas y 2 oleadas de drones, sube a la torre de agua de la esquina NORESTE, salta al tejado del búnker y toca el pomo de la puerta (o entra por el atajo de la tubería NO).',
+          '5. Final: tanto quedarte durante la alerta de huracán como marcharte cuentan y desbloquean los huracanes dinámicos. Quedarte (ideal con Lucía) otorga 5.000–10.000 $, el Benefactor Freddie\'s Dubsta y el pijama exclusivo.'
+        ],
+        detail: 'Complejo fortificado al N de Lake Leonida (North Leonard County). 1ª vez: empuja contenedor al este con cargadora → interfono del búnker → espera SMS → vuelve por la torre de agua NE.'
+      },
+      {
+        sid: 'ach.strangers_freaks::kirk',
+        shortName: 'Kirk',
+        label: 'Kirk — Skunk Ape (3 misiones · Noche · Mismo personaje)',
+        where: 'Panfleto Skunk Ape en Skeeter\'s (Hamlet) o Key Lento → Llama a Kirk → Pelican Valley',
+        reqs: ['🌙 Solo de noche', '👤 Mismo personaje', '🌲 3 misiones'],
+        mapZoom: 2.6,
+        mapStops: [
+          { hex: 'ee8029735904519d9ab813344fdedb6c', label: '1. Panfleto Kirk (Skeeter\'s, Hamlet)' },
+          { hex: 'b0852f25f60707476beb8cfc96f7d65c', label: '1b. Panfleto Skunk Ape (Key Lento)' },
+          { hex: '558428d2dbc1f511f7467a37a84a3df9', label: '2. Efigie árbol (Pelican Valley N)' },
+          { hex: 'bbb9a72f405220add6e51099f741c0e5', label: '2b. Efigie árbol (Pelican Valley Centro)' },
+          { hex: 'adbaac45621d8470e6df7a02827e48d6', label: '2c. Efigie árbol (Pelican Valley O)' }
+        ],
+        steps: [
+          '1. Lee un panfleto de Kirk (en el bar Skeeter\'s de Hamlet o en The Rusty Anchor / Key Lento) para añadir a Kirk a tus contactos y llámale.',
+          '2. Misión 1 — Skunk Apeology 101 (solo DE NOCHE): reúnete con Kirk junto a su camioneta en Pelican Valley, sigue su dron con la linterna, examina rastros y la primera efigie.',
+          '3. Misión 2 — Search for Tree Effigies: tras su SMS, recorre el círculo de búsqueda en los pantanos de Pelican Valley e inspecciona 3 efigies talladas en los árboles.',
+          '4. Misión 3 — Advanced Skunk Apeonomics (con el MISMO protagonista con el que empezaste): completa el encuentro final con Mr. Mangrove (cualquier decisión final cuenta).'
+        ],
+        detail: 'Lee panfleto Skunk Ape (Rusty Anchor en Key Lento / Skeeter\'s en Hamlet) → llama a Kirk → Pelican Valley: Skunk Apeology 101 → Search for Tree Effigies → Advanced Skunk Apeonomics.'
+      },
+      {
+        sid: 'ach.strangers_freaks::kyle',
+        shortName: 'Kyle',
+        label: 'Kyle McKittrick — Red Hulk (3 misiones)',
+        where: 'Panfleto "Pilot Wanted" junto a recepción del Starlet Motel → Granja McKittrick',
+        reqs: ['⚡ Fresa = +Resistencia perm.', '🛩️ 3 misiones', '🟢 Ambos finales valen'],
+        mapZoom: 2.6,
+        mapStops: [
+          { hex: '8188ce52c6a1806518b06626e0decba6', label: '1. Panfleto "Pilot Wanted" (Starlet Motel)' },
+          { hex: '8658d6450bd082830aea42de2c6370bc', label: '2. Granja McKittrick (Fumigación)' }
+        ],
+        steps: [
+          '1. Ve a recepción del Starlet Motel (Port Gellhorn / Kelly County) desde el Capítulo 2 y examina el panfleto "Pilot Wanted" en la pared exterior.',
+          '2. Misión 1 — Check Out McKittrick Farm: acude a la granja al este y fumiga los cultivos de fresa con la avioneta.',
+          '3. Misión 2 — Collect Chemicals for Kyle: recoge los químicos y cómete la fresa mutada gigante para desbloquear +Resistencia permanente.',
+          '4. Misión 3 — Buddy?: regresa cuando te avise para el clímax de Red Hulk (ambos desenlaces cuentan para el logro).'
+        ],
+        detail: 'Lee panfleto "Pilot Wanted" junto a recepción del Starlet Motel (Kelly County): Check Out McKittrick Farm → Collect Chemicals for Kyle (fresa mutada = +Resistencia) → Buddy?. Ambos finales cuentan.'
+      },
+      {
+        sid: 'ach.strangers_freaks::alvan',
+        shortName: 'Alvan West',
+        label: 'Alvan West — Gellhorn\'s Missing Tourists (2 misiones · Solo al final)',
+        where: 'Póster en Starlet Motel / 24/7 S de Delights (Port Gellhorn) → Almacén al N de Moses',
+        reqs: ['👤 SOLO en la 2ª misión', '🗺️ 3 cuerpos en Gellhorn', '⛰️ Mina en Kalaga'],
+        mapZoom: 2.7,
+        mapStops: [
+          { hex: '68a624619987c55ecfa5f9147f6f931e', label: '2. Almacén / Sala de Trofeos (N de Moses)' },
+          { hex: '580dbb9435fea04fb8a017314985aed1', label: '1. Póster Missing Persons (Port Gellhorn)' },
+          { hex: '84e3bd50703392c6104b8562c14e62d7', label: '3a. Cuerpo 1: Coche rosa (PRTYGRL)' },
+          { hex: '811d7a158adaa3f7ab1d92ebc3658e1b', label: '3b. Cuerpo 2: Coche hundido (estanque C)' },
+          { hex: '4a7de1abfc1f35973fc918cfee711413', label: '3c. Ref. Cuerpo 3: Hank\'s Waffles → caravana O' },
+          { hex: '9cf011a739235992ae52e637c437e702', label: '4. Final: Mina Abandonada (Mount Kalaga)' }
+        ],
+        steps: [
+          '1. Inicio: inspecciona el póster de "Missing Persons" junto a recepción del Starlet Motel (Cap. 2+) o en la pared exterior del 24/7 al sur de Delights (añade Kelly County Tip Line al móvil).',
+          '2. Almacén abandonado (al NORTE de Moses en Port Gellhorn): edificio curvo lleno de maleza. Rodea el lado derecho/noreste, agáchate por la abertura baja del muro, cruza la sala con luz roja y cortinas e inspecciona las 3 taquillas (guarda fotos en galería "Creepy Photos").',
+          '3. Cuerpo 1 — Susanne Keeble (Desguace): justo al ESTE del Pay \'n\' Spray de Port Gellhorn (frente al autocine). Salta la valla con el cartel "No Parking", abre el maletero del coche rosa matrícula PRTYGRL y repórtalo.',
+          '4. Cuerpo 2 — Donald Miller (Estanque en C): entre Port Gellhorn y Wild Hog Point (SE del hangar), en un entrante de agua en forma de "C". Examina el coche semisumergido junto al árbol inclinado y repórtalo.',
+          '5. Cuerpo 3 — Patrick Murray (Caravanas al O de Hank\'s Waffles): conduce desde Hank\'s Waffles hacia la costa oeste hasta la gran torre de agua rodeada de caravanas; entra en la caravana azul-verdosa con un colchón apoyado fuera, revisa las tablas sueltas del suelo a la derecha y repórtalo.',
+          '6. Misión 2 — Missing Person (VE SOLO): sepárate de tu pareja antes de entrar de nuevo a la sala de trofeos del almacén. Revisa la 4ª taquilla → emboscada en la mina abandonada de Mount Kalaga (pulsa □/B rápido si te atrapa, rescata a tu compañero y acaba con Alvan).'
+        ],
+        detail: 'Inspecciona póster Missing Persons en Port Gellhorn (Starlet Motel / 24/7 al S de Delights) → taquillas al N de Moses → 3 cuerpos (estanque en C, coche rosa desguace E de Pay\'n\'Spray, suelo de caravana junto a torre de agua O de Hank\'s Waffles) → vuelve SOLO a las taquillas → mina en Kalaga.'
+      },
+      {
+        sid: 'ach.strangers_freaks::audacity',
+        shortName: 'Papa Audacity',
+        label: 'Papa Audacity — AudaCity Stunts (6 misiones · Mismo personaje)',
+        where: 'Tablón vestíbulo Bayside Apartments → Parque extremo SO de Ocean Beach',
+        reqs: ['👤 Mismo personaje', '⏳ 1–2 días entre misiones', '🏍️ 6 misiones · 7 saltos'],
+        mapZoom: 2.7,
+        mapStops: [
+          { hex: '0a60d6bd49e8dda927e6d404d1f68e57', label: '1. Inicio: Parque Sur Ocean Beach (Stuntman)' },
+          { hex: '0ffc3ed9e3e107ba90dd88326ad418ce', label: '0. Tablón Bayside Apartments (Piso Boobie)' },
+          { hex: 'df4f079cd07e13ff45b6f426156cc3f7', label: '4. Salto: Mastodon Sand Mill' },
+          { hex: 'cd6f4ad637fdd38ff0758dd9b24d6d4c', label: '4. Salto: St. Vitus Medical Center' },
+          { hex: 'e138f2fcf4ab912d3d755ac35092f18d', label: '4. Salto: Vice City Sign' },
+          { hex: '0b18157ff7875bd3eff248ad78ea7cd2', label: '6. Final: Fiesta Neo Paloma Apartments' }
+        ],
+        steps: [
+          '0. Activar (Cap. 3+): mira el tablón de anuncios del portal de Bayside Apartments (justo bajando las escaleras del piso de Boobie) o acércate directo al parque en la esquina SO de Ocean Beach.',
+          '1. The Unknown Stuntman: coloca el bote al final de la rampa. ⚠️ Dale tu número de teléfono al ingeniero de AudaCity al acabar o bloquearás la continuación.',
+          '2. Trial by Tire: espera 1–2 días in-game al SMS del ingeniero y acude al parking abandonado.',
+          '3. Quit Your Job, Sell Your House: lleva a tu pareja contigo a la azotea de Peacock Bay Condominiums.',
+          '4. AudaCity Stunts: completa los 7 saltos del evento por Vice City (Mastodon Sand Mill, St. Vitus Medical Center, Ocean Beach Parking, Dalton Island Statue, Leonida Power & Light, Vice City Sign y Piker Financial Center).',
+          '5–6. Catching a Whale (reúnete en Sundown Airfield → salto en paracaídas al yate) y The Audacity (acude con Jason y Lucía a la fiesta de lanzamiento de DacityCoin en Neo Paloma Apartments).'
+        ],
+        detail: 'Habla con el especialista de blanco en el parque al S de Ocean Beach: The Unknown Stuntman → Trial by Tire → Quit Your Job, Sell Your House → AudaCity Stunts (7 saltos) → Catching a Whale → The Audacity.'
+      },
+      {
+        sid: 'ach.strangers_freaks::pete',
+        shortName: 'Pilot Pete',
+        code: '3718',
+        label: 'Pilot Pete — The Last Mile (5 misiones · Jason)',
+        where: 'Sundown Private Airfield (Waning Sands / Leonard County) tras llamada en Cap. 4',
+        reqs: ['👤 Solo Jason', '🔑 Caja fuerte 3718', '💰 92.000 $ + Pete\'s Dodo'],
+        mapZoom: 2.8,
+        mapStops: [
+          { hex: 'ce8f01dbe6fd899303373cf3d99c6203', label: '1 & 5. Sundown Private Airfield (Pete\'s Dodo)' },
+          { hex: '13bd0e26f377f3ddd2a66cb7751dc5ac', label: '🔑 Caja fuerte 3718 + Rifle KZ-59' },
+          { hex: '47b29af79d8542488e153fb1935eede9', label: '2. Wild Hog Airfield (Backseat Pilot)' },
+          { hex: 'ff2eace5afb54da1bc71b1696ebe66d5', label: '3. Southpoint Airfield (Hostile Takeover)' }
+        ],
+        steps: [
+          '1. Passing the Torch (Sundown Private Airfield): espera la llamada de Pete a Jason en Cap. 4 (tras "Pool Day"). En el hangar cruza la puerta roja trasera, coge el rifle único Pete\'s KZ-59 y abre la caja fuerte con el código 3718; despega, suelta 3 paquetes y aterriza al sur de Port Gellhorn.',
+          '2. Backseat Pilot (Wild Hog Airfield, Kelly County): medio día in-game después, sube al hidroavión Mammoth Dodo del hangar, ameriza junto al barco proveedor, recoge la carga y completa las entregas.',
+          '3. Hostile Takeover (Southpoint Airfield, Grassrivers): se abre junto con la 4ª (puedes hacerlas en cualquier orden). Aterriza en el campo del proveedor, coge la bolsa en el tiroteo y entrega antes de las 20:00 (vuela bajo si salta policía).',
+          '4. Stormy Weather (Avery Allen & Co., norte de Kelly County): ameriza junto al barco y suelta 7 paquetes antes de las 14:00 evitando giros bruscos cuando entre la tormenta.',
+          '5. Over and Out (Sundown Private Airfield): tras 2 días in-game recibe la llamada final, entrega antes de las 08:00 y llévate ~92.000 $ + Pete\'s Dodo en el aeropuerto.'
+        ],
+        detail: 'Sundown Private Airfield (Waning Sands): Passing the Torch (caja fuerte 3718) → Backseat Pilot → Hostile Takeover → Stormy Weather → Over and Out (92.000 $ + Pete\'s Dodo).'
+      },
+      {
+        sid: 'ach.strangers_freaks::dodos',
+        shortName: 'Dodos Rising',
+        label: '(Reserva #9) Dodos Rising (4 misiones)',
+        where: 'Protesta al sur de VCIA o frente al Vice City Oceanarium (Catalan Key)',
+        reqs: ['🔄 Reserva #9', '🐾 4 misiones', '👩 Final con Lucía'],
+        mapZoom: 2.7,
+        mapStops: [
+          { hex: 'a4239adabe87b7fb7a72621e7a11a433', label: '1a. Protesta Santuario Chimpancés (Sur VCIA)' },
+          { hex: '7b1149cd206c9a259dbd37ca7ac65dd8', label: '1b. Protesta Oceanarium (Sisters of the Sea)' },
+          { hex: 'c8100adad52283b6750843e901ab5380', label: '📍 Evento Dodos Rising' }
+        ],
+        steps: [
+          '1. Bring Out the Chimp y Sisters of the Sea (en cualquier orden): habla con los activistas en la protesta al sur del aeropuerto VCIA o en el Vice City Oceanarium (Catalan Key) y dales tu contacto para desbloquear ambas misiones.',
+          '2. Twin Flames: cuando Yvonne te escriba por SMS tras completar las dos primeras, acude al encargo de fracking en Watson Bay.',
+          '3. Dodo, Rise! (final con Lucía): ve al zoo de Emerald Springs como Lucía para cerrar la cadena (5.000 $).',
+          '4. Reserva #9: si alguna de las 8 cadenas principales no te saltara en el logro, esta 9ª cadena suele contar como respaldo en el contador oficial.'
+        ],
+        detail: 'Activistas de animales al sur de VCIA: Bring Out the Chimp → Sisters of the Sea → Twin Flames → Dodo Rise. Úsala de repuesto si alguna otra cadena no te saltase.',
+        optional: true
+      }
     ],
-    guide: 'Solo las 8 cadenas de arriba (+ Dodos Rising como 9ª de reserva) cuentan para el contador oficial de Strangers & Freaks.\n• Todas siguen disponibles tras terminar la historia en exploración libre.\n• Consejo: puedes ver cuántas llevas registradas en el propio rastreador de logros/trofeos de la consola.\n• ⚠️ No pierdas tiempo esperando que cuenten Andy, Kenton, Billy, Randy, Tyrone, Bret, Cal o Moses: esos van aparte.'
+    guide: 'Solo las 8 cadenas de arriba (+ Dodos Rising como 9ª de reserva) cuentan para el contador oficial de Strangers & Freaks.\n• Todas siguen disponibles tras terminar la historia en exploración libre.\n• Consejo: pulsa "🎯 Mapa" en cualquier cadena o "🗺️ Ver en mapa (9)" abajo para ver los puntos exactos en Mi Mapa HD sin ruido de otros pines.\n• ⚠️ No pierdas tiempo esperando que cuenten Andy, Kenton, Billy, Randy, Tyrone, Bret, Cal o Moses: esos van aparte.'
   },
   {
     id: 'ach.rehab',
