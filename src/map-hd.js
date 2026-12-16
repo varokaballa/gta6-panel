@@ -1390,15 +1390,71 @@ function renderHdAchBanner() {
     const m = computeMetrics();
     const c100Pend = D.CHECKLIST_100.filter(ci => !(m.c100Map[ci.id] && m.c100Map[ci.id].done)).length;
     const achPend = D.ACHIEVEMENTS.filter(a => !(m.achEffectiveMap[a.id] && m.achEffectiveMap[a.id].done)).length;
+    const buckets = getRemaining100Cache().buckets || [];
+    const activeCount = buckets.filter(b => isRem100BucketOn(b.id)).length;
+    const anyMuted = activeCount < buckets.length;
+    const anyActive = activeCount > 0;
     banner.classList.remove('hidden');
     banner.innerHTML = `
-      <div class="min-w-0 flex-1 text-xs font-semibold text-[var(--foreground)]" data-rem100-summary>
-        🏁 <strong>Solo lo que me queda</strong> · ${c100Pend}/${D.CHECKLIST_100.length} requisitos del 100% y ${achPend}/${D.ACHIEVEMENTS.length} logros pendientes · lo completado se oculta solo
+      <div class="w-full flex flex-wrap items-center justify-between gap-1.5">
+        <div class="min-w-0 flex-1 text-xs font-semibold text-[var(--foreground)]" data-rem100-summary>
+          🏁 <strong>Solo lo que me queda</strong> · ${c100Pend}/${D.CHECKLIST_100.length} del 100% · ${achPend}/${D.ACHIEVEMENTS.length} logros
+          ${anyMuted ? `<span class="ml-1 pill pill-warn font-mono text-[10px]">${activeCount}/${buckets.length} visibles</span>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-1 min-w-0">
+          ${buckets.length > 1 ? `
+            <button type="button" id="btnRem100All" ${!anyMuted ? 'disabled' : ''} title="Activar todos los subfiltros pendientes"
+              class="px-2 py-0.5 rounded-lg text-[11px] font-semibold border cursor-pointer transition ${anyMuted ? 'border-[var(--primary)]/70 bg-[var(--primary)]/15 text-[var(--primary)] hover:bg-[var(--primary)]/25' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] opacity-50 cursor-default'}">✓ Todos</button>
+            <button type="button" id="btnRem100None" ${!anyActive ? 'disabled' : ''} title="Quitar todos para marcar solo 1 o 2 cosas"
+              class="px-2 py-0.5 rounded-lg text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition ${!anyActive ? 'opacity-50 cursor-default' : ''}">✕ Ninguno</button>
+          ` : ''}
+          <button type="button" id="btnExitRemaining100" class="px-2 py-0.5 rounded-lg text-[11px] border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕ Salir</button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-        <button type="button" id="btnExitRemaining100" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕ Salir</button>
-      </div>
+      ${buckets.length > 0 ? `
+        <div class="w-full flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--border)]/50" data-rem100-subfilters>
+          ${buckets.map(b => {
+            const on = isRem100BucketOn(b.id);
+            return `
+              <button type="button" data-rem100-toggle="${esc(b.id)}" aria-pressed="${on ? 'true' : 'false'}" title="${esc(b.title)} (pulsa para ${on ? 'ocultar' : 'mostrar'})"
+                class="rem100-chip ${on ? 'is-on' : 'is-off'}">
+                <span>${esc(b.label)}</span>
+                ${b.badge ? `<span class="rem100-chip-count">${esc(b.badge)}</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
     `;
+    const refreshRemView = () => {
+      mfActiveSubs = buildPresetSubSet('remaining_100');
+      pruneHiddenSelectedHdPin();
+      updateMfDrawerInPlace();
+      scheduleHdDraw();
+    };
+    banner.querySelectorAll('[data-rem100-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bid = btn.dataset.rem100Toggle;
+        if (!bid) return;
+        if (rem100DisabledIds.has(bid)) rem100DisabledIds.delete(bid);
+        else rem100DisabledIds.add(bid);
+        saveRem100Disabled();
+        refreshRemView();
+      });
+    });
+    const allBtn = document.getElementById('btnRem100All');
+    if (allBtn) allBtn.addEventListener('click', () => {
+      if (rem100DisabledIds.size === 0) return;
+      rem100DisabledIds.clear();
+      saveRem100Disabled();
+      refreshRemView();
+    });
+    const noneBtn = document.getElementById('btnRem100None');
+    if (noneBtn) noneBtn.addEventListener('click', () => {
+      buckets.forEach(b => rem100DisabledIds.add(b.id));
+      saveRem100Disabled();
+      refreshRemView();
+    });
     const exitBtn = document.getElementById('btnExitRemaining100');
     if (exitBtn) exitBtn.addEventListener('click', () => {
       mfActiveSubs = buildPresetSubSet('only_panel');
@@ -2054,36 +2110,212 @@ function getEffectiveMfSubSet() {
 // ========================================================================
 // 🏁 SOLO LO QUE ME QUEDA (remaining_100): capas/pines solo de lo pendiente
 // ========================================================================
-// Cada regla: si algún c100/logro sigue pendiente → activar esas capas.
+// Cada regla: si algún c100/logro sigue pendiente → activar esas capas (si su subfiltro está ON).
 // 'cat|short' fuerza categoría exacta (p. ej. gasolineras de tiendas, no de vehículos).
 const REMAINING_100_RULES = [
-  { c100: ['c100.smash_n_grabs'], ach: ['ach.retail_therapy', 'ach.sneakthief'], shorts: ['jewelry-store', 'jewelry-store-high-end', 'pawn-shop'] },
-  { c100: ['c100.stick_ups'], shorts: ['stores|gas-station', 'stores|liquor-store', 'stores|fast-food', 'stores|convenience-store'] },
-  { c100: ['c100.waink'], ach: ['ach.you_wainker'], shorts: ['landmark', 'curiosity', 'sculpture', 'ahol-street-art', 'no-flusher-tag', 'watch'] },
-  { c100: ['c100.magazines'], shorts: ['magazine', 'book-swap'] },
-  { c100: ['c100.flamingos'], shorts: ['cocaine-flamingo'] },
-  { c100: ['c100.styles'], shorts: ['tattoo-magazine', 'watch', 'magazine'] },
-  { c100: ['c100.races', 'c100.race_challenges'], ach: ['ach.earn_cash'], shorts: ['racing', 'race-gellhorn-raceway', 'race-hit-n-run-vc', 'race-animal-crackers', 'race-thrillbilly-mud-club', 'race-ambrosia-raceway', 'race-hamlet-boone-speedway'] },
-  { c100: ['c100.shooting_ranges'], ach: ['ach.shootist'], shorts: ['shooting-range'] },
-  { c100: ['c100.pool'], shorts: ['pool-table'] },
-  { c100: ['c100.basketball'], shorts: ['basketball'] },
-  { c100: ['c100.drones'], ach: ['ach.top_fun'], shorts: ['drone-race'] },
-  { c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['stunt-jump', 'under-the-bridge', 'knife-flight', 'base-jump'] },
-  { c100: ['c100.gang_ops'], ach: ['ach.pest_control'], prefix: 'gang-' },
-  { c100: ['c100.bank_jobs'], shorts: ['stores|bank', 'stores|big-bank'] },
-  { c100: ['c100.vaults'], ach: ['ach.max_withdrawal'], shorts: ['stores|big-bank'] },
-  { c100: ['c100.payday_loans'], shorts: ['stores|payday-loans'] },
-  { c100: ['c100.underwater', 'c100.kenton_sets'], ach: ['ach.no_boat_accident'], shorts: ['underwater-discovery'] },
-  { c100: ['c100.meditation'], ach: ['ach.positive_mental'], shorts: ['meditation'] },
-  { c100: ['c100.playlists'], shorts: ['playlist'] },
-  { c100: ['c100.video_games'], ach: ['ach.stick_fiddler'], shorts: ['arcade'] },
-  { c100: ['c100.minigolf'], shorts: ['mini-golf'] },
-  { c100: ['c100.bret_decks'], ach: ['ach.fair_game'], shorts: ['hunting', 'hunting-area', 'legendary-animal'] },
-  { c100: ['c100.marked_bills'], ach: ['ach.dime_dollar'], shorts: ['fence'] }
+  { bucket: 'smash_n_grabs',   c100: ['c100.smash_n_grabs'], ach: ['ach.retail_therapy', 'ach.sneakthief'], shorts: ['jewelry-store', 'jewelry-store-high-end', 'pawn-shop'] },
+  { bucket: 'stick_ups',       c100: ['c100.stick_ups'], shorts: ['stores|gas-station', 'stores|liquor-store', 'stores|fast-food', 'stores|convenience-store'] },
+  { bucket: 'waink',           c100: ['c100.waink'], ach: ['ach.you_wainker'], shorts: ['landmark', 'curiosity', 'sculpture', 'ahol-street-art', 'no-flusher-tag', 'watch'] },
+  { bucket: 'magazines',       c100: ['c100.magazines'], shorts: ['magazine', 'book-swap'] },
+  { bucket: 'flamingos',       c100: ['c100.flamingos'], shorts: ['cocaine-flamingo'] },
+  { bucket: 'styles',          c100: ['c100.styles'], shorts: ['tattoo-magazine', 'watch', 'magazine'] },
+  { bucket: 'races',           c100: ['c100.races', 'c100.race_challenges'], ach: ['ach.earn_cash'], shorts: ['racing', 'race-gellhorn-raceway', 'race-hit-n-run-vc', 'race-animal-crackers', 'race-thrillbilly-mud-club', 'race-ambrosia-raceway', 'race-hamlet-boone-speedway'] },
+  { bucket: 'shooting_ranges', c100: ['c100.shooting_ranges'], ach: ['ach.shootist'], shorts: ['shooting-range'] },
+  { bucket: 'pool',            c100: ['c100.pool'], shorts: ['pool-table'] },
+  { bucket: 'basketball',      c100: ['c100.basketball'], shorts: ['basketball'] },
+  { bucket: 'drones',          c100: ['c100.drones'], ach: ['ach.top_fun'], shorts: ['drone-race'] },
+  { bucket: 'stunts',          c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['stunt-jump', 'under-the-bridge', 'knife-flight', 'base-jump'] },
+  { bucket: 'gangs',           c100: ['c100.gang_ops'], ach: ['ach.pest_control'], prefix: 'gang-' },
+  { bucket: 'banks',           c100: ['c100.bank_jobs'], shorts: ['stores|bank', 'stores|big-bank'] },
+  { bucket: 'banks',           c100: ['c100.vaults'], ach: ['ach.max_withdrawal'], shorts: ['stores|big-bank'] },
+  { bucket: 'banks',           c100: ['c100.payday_loans'], shorts: ['stores|payday-loans'] },
+  { bucket: 'diving',          c100: ['c100.underwater', 'c100.kenton_sets'], ach: ['ach.no_boat_accident'], shorts: ['underwater-discovery'] },
+  { bucket: 'meditation',      c100: ['c100.meditation'], ach: ['ach.positive_mental'], shorts: ['meditation'] },
+  { bucket: 'playlists',       c100: ['c100.playlists'], shorts: ['playlist'] },
+  { bucket: 'video_games',     c100: ['c100.video_games'], ach: ['ach.stick_fiddler'], shorts: ['arcade'] },
+  { bucket: 'minigolf',        c100: ['c100.minigolf'], shorts: ['mini-golf'] },
+  { bucket: 'hunting',         c100: ['c100.bret_decks'], ach: ['ach.fair_game'], shorts: ['hunting', 'hunting-area', 'legendary-animal'] },
+  { bucket: 'fences',          c100: ['c100.marked_bills'], ach: ['ach.dime_dollar'], shorts: ['fence'] }
 ];
+
+const REM100_ACH_BUCKET_MAP = {
+  'ach.retail_therapy': 'smash_n_grabs',
+  'ach.sneakthief': 'smash_n_grabs',
+  'ach.no_boat_accident': 'diving',
+  'ach.supply_demand': 'randy',
+  'ach.fair_game': 'hunting',
+  'ach.pest_control': 'gangs',
+  'ach.max_withdrawal': 'banks',
+  'ach.shootist': 'shooting_ranges',
+  'ach.top_fun': 'drones',
+  'ach.earn_cash': 'races',
+  'ach.cunning_stunts': 'stunts',
+  'ach.stick_fiddler': 'video_games',
+  'ach.positive_mental': 'meditation',
+  'ach.dont_touch_deck': 'cards',
+  'ach.you_wainker': 'waink',
+  'ach.little_boxes': 'garages',
+  'ach.dime_dollar': 'fences'
+};
+
+const REM100_SHORT_BUCKET_MAP = {
+  'shooting-range': 'shooting_ranges',
+  'pool-table': 'pool',
+  'basketball': 'basketball',
+  'arcade': 'video_games',
+  'mini-golf': 'minigolf',
+  'racing': 'races',
+  'stunt-jump': 'stunts',
+  'hunting': 'hunting'
+};
+
+let rem100DisabledIds = new Set();
+let rem100FilterRev = 0;
+try {
+  const savedRemDis = safeGet('gtavi_panel_rem100_disabled', null);
+  if (savedRemDis) {
+    const arr = JSON.parse(savedRemDis);
+    if (Array.isArray(arr)) arr.forEach(id => { if (typeof id === 'string' && id) rem100DisabledIds.add(id); });
+  }
+} catch (_) {}
+
+function saveRem100Disabled() {
+  rem100FilterRev++;
+  safeSet('gtavi_panel_rem100_disabled', JSON.stringify(Array.from(rem100DisabledIds)));
+}
+
+function isRem100BucketOn(bucketId) {
+  return !rem100DisabledIds.has(bucketId);
+}
 
 function remC100Pend(m, id) { return !(m && m.c100Map && m.c100Map[id] && m.c100Map[id].done); }
 function remAchPend(m, id) { return !(m && m.achEffectiveMap && m.achEffectiveMap[id] && m.achEffectiveMap[id].done); }
+
+function getRemaining100Buckets(m) {
+  const list = [];
+  if (!MF_DATA || !m) return list;
+  const c = id => remC100Pend(m, id);
+  const a = id => remAchPend(m, id);
+  const c100Badge = (id) => {
+    const st = m.c100Map && m.c100Map[id];
+    return st ? `${st.cur}/${st.target}` : '';
+  };
+
+  // 1. Logros exactos / Extraños y Locos / logros con capas exclusivas
+  let pendingAchMapCount = 0;
+  for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
+    if (!a(achId)) continue;
+    const subs = ACH_SUBS_BY_ACH_ID.get(achId);
+    if (subs && subs.length) {
+      const pendSubs = subs.filter(s => !isSubDone(s.sid, !!(s.item && s.item.defaultDone))).length;
+      if (pendSubs > 0) pendingAchMapCount += pendSubs;
+      continue;
+    }
+    const hasExact = (target.pinHex && MF_PIN_BY_HEX.has(target.pinHex))
+      || (Array.isArray(target.extraHexes) && target.extraHexes.some(h => MF_PIN_BY_HEX.has(h)));
+    const isAchOnlyLayer = Boolean((target.subShorts || target.subPrefix) && !REM100_ACH_BUCKET_MAP[achId]);
+    if (hasExact || isAchOnlyLayer) pendingAchMapCount++;
+  }
+  if (pendingAchMapCount > 0) {
+    list.push({ id: 'ach_exact', label: '🏅 Logros', badge: String(pendingAchMapCount), title: 'Ubicaciones exactas de logros pendientes (incl. Extraños y Locos y Gunslinger)' });
+  }
+
+  // 2. Cartas coleccionables
+  if ((c('c100.cards') || a('ach.dont_touch_deck')) && typeof getCardSetCatalog === 'function') {
+    let pendSets = 0;
+    (D.CARD_SETS || []).forEach(cs => {
+      const cat = getCardSetCatalog(cs.id);
+      if (!cat || cat.subIdx < 0) return;
+      const prog = getCardSetProgress(cs.id, userState);
+      if (prog && prog.setDone) return;
+      if (cs.recommended || (prog && prog.done > 0)) pendSets++;
+    });
+    if (pendSets > 0) {
+      list.push({ id: 'cards', label: '🃏 Cartas', badge: `${pendSets} sets`, title: 'Sets de cartas pendientes (recomendados + iniciados)' });
+    }
+  }
+
+  // 3. Bancos, cámaras acorazadas y préstamos
+  if (c('c100.bank_jobs') || c('c100.vaults') || a('ach.max_withdrawal') || c('c100.payday_loans')) {
+    const remBanks = (c('c100.bank_jobs') ? Math.max(0, (m.c100Map['c100.bank_jobs']?.target || 22) - (m.c100Map['c100.bank_jobs']?.cur || 0)) : 0)
+      + ((c('c100.vaults') || a('ach.max_withdrawal')) ? Math.max(0, (m.c100Map['c100.vaults']?.target || 8) - (m.c100Map['c100.vaults']?.cur || 0)) : 0)
+      + (c('c100.payday_loans') ? Math.max(0, (m.c100Map['c100.payday_loans']?.target || 7) - (m.c100Map['c100.payday_loans']?.cur || 0)) : 0);
+    list.push({ id: 'banks', label: '🏦 Bancos', badge: remBanks > 0 ? `${remBanks} pend.` : '', title: 'Bancos, cámaras acorazadas y préstamos pendientes' });
+  }
+
+  if (c('c100.smash_n_grabs') || a('ach.retail_therapy') || a('ach.sneakthief')) {
+    list.push({ id: 'smash_n_grabs', label: '💎 Joyerías', badge: c100Badge('c100.smash_n_grabs'), title: 'Alunizajes, joyerías y casas de empeño' });
+  }
+  if (c('c100.stick_ups')) {
+    list.push({ id: 'stick_ups', label: '🏪 Tiendas', badge: c100Badge('c100.stick_ups'), title: 'Atracos a tiendas (gasolineras, licorerías, comida rápida)' });
+  }
+  if (c('c100.gang_ops') || a('ach.pest_control')) {
+    list.push({ id: 'gangs', label: '💀 Bandas', badge: c100Badge('c100.gang_ops'), title: 'Operaciones de bandas pendientes' });
+  }
+  if (c('c100.flamingos')) {
+    list.push({ id: 'flamingos', label: '🦩 Flamencos', badge: c100Badge('c100.flamingos'), title: 'Flamencos de cocaína' });
+  }
+  if (c('c100.stunts') || a('ach.cunning_stunts')) {
+    list.push({ id: 'stunts', label: '🪂 Acrobacias', badge: c100Badge('c100.stunts'), title: 'Saltos acrobáticos, bajo el puente, vuelo a cuchillo y salto base' });
+  }
+  if (c('c100.waink') || a('ach.you_wainker')) {
+    list.push({ id: 'waink', label: '📱 WAiNK', badge: c100Badge('c100.waink'), title: 'Escaneos WAiNK (monumentos, esculturas, relojes, arte urbano)' });
+  }
+  if (c('c100.magazines')) {
+    list.push({ id: 'magazines', label: '📖 Revistas', badge: c100Badge('c100.magazines'), title: 'Revistas e intercambios de libros' });
+  }
+  if (c('c100.styles')) {
+    list.push({ id: 'styles', label: '💈 Estilos', badge: c100Badge('c100.styles'), title: 'Revistas de tatuajes, relojes y estilos' });
+  }
+  if (c('c100.races') || c('c100.race_challenges') || a('ach.earn_cash')) {
+    list.push({ id: 'races', label: '🏎️ Carreras', badge: c100Badge('c100.races'), title: 'Carreras y desafíos de carrera' });
+  }
+  if (c('c100.shooting_ranges') || a('ach.shootist')) {
+    list.push({ id: 'shooting_ranges', label: '🎯 Tiro', badge: c100Badge('c100.shooting_ranges'), title: 'Galerías de tiro (42 oros)' });
+  }
+  if (c('c100.drones') || a('ach.top_fun')) {
+    list.push({ id: 'drones', label: '🛸 Drones', badge: c100Badge('c100.drones'), title: 'Carreras de drones Top Fun' });
+  }
+  if (c('c100.underwater') || c('c100.kenton_sets') || a('ach.no_boat_accident')) {
+    list.push({ id: 'diving', label: '🤿 Buceo', badge: c100Badge('c100.underwater'), title: 'Hallazgos submarinos y pecios de Kenton' });
+  }
+  if (c('c100.bret_decks') || a('ach.fair_game')) {
+    list.push({ id: 'hunting', label: '🦌 Caza', badge: c100Badge('c100.bret_decks'), title: 'Listas de caza de Bret y animales únicos' });
+  }
+  if (c('c100.meditation') || a('ach.positive_mental')) {
+    list.push({ id: 'meditation', label: '🧘 Meditación', badge: c100Badge('c100.meditation'), title: 'Sesiones de meditación' });
+  }
+  if (c('c100.playlists')) {
+    list.push({ id: 'playlists', label: '🎵 Playlists', badge: c100Badge('c100.playlists'), title: 'Pósters de playlists únicas' });
+  }
+  if (c('c100.pool')) {
+    list.push({ id: 'pool', label: '🎱 Billar', badge: c100Badge('c100.pool'), title: 'Partidas de billar' });
+  }
+  if (c('c100.basketball')) {
+    list.push({ id: 'basketball', label: '🏀 Basket', badge: c100Badge('c100.basketball'), title: 'Partidos de baloncesto' });
+  }
+  if (c('c100.video_games') || a('ach.stick_fiddler')) {
+    list.push({ id: 'video_games', label: '🕹️ Arcade', badge: c100Badge('c100.video_games'), title: 'Recreativas Arcade y videojuegos' });
+  }
+  if (c('c100.minigolf')) {
+    list.push({ id: 'minigolf', label: '⛳ Mini-Golf', badge: c100Badge('c100.minigolf'), title: 'Campos de Mini-Golf' });
+  }
+  if (c('c100.marked_bills') || a('ach.dime_dollar')) {
+    list.push({ id: 'fences', label: '💵 Receptadores', badge: '', title: 'Receptadores / lavado de billetes marcados' });
+  }
+  if (a('ach.supply_demand')) {
+    list.push({ id: 'randy', label: '🚗 Randy', badge: `${m.randyDone}/${m.randyTotal}`, title: 'Lista de vehículos de Randy' });
+  }
+  if (a('ach.little_boxes')) {
+    list.push({ id: 'garages', label: '🏠 Garajes', badge: `${m.purchasableGaragesDone || 0}/8`, title: 'Garajes comprables (Little Boxes)' });
+  }
+  const pendingCustomCount = (userState.customPins || []).filter(p => !p.done).length
+    + (userState.customTasks || []).filter(t => !t.done).length;
+  if (pendingCustomCount > 0) {
+    list.push({ id: 'custom_pins', label: '📌 Mis Pines', badge: String(pendingCustomCount), title: 'Tus pines y objetivos personalizados pendientes' });
+  }
+  return list;
+}
 
 function buildRemaining100SubSet(m) {
   const set = new Set();
@@ -2092,6 +2324,7 @@ function buildRemaining100SubSet(m) {
   const wantFull = new Set();
   const wantPrefixes = [];
   REMAINING_100_RULES.forEach(rule => {
+    if (!isRem100BucketOn(rule.bucket)) return;
     const pend = (rule.c100 || []).some(id => remC100Pend(m, id)) || (rule.ach || []).some(id => remAchPend(m, id));
     if (!pend) return;
     (rule.shorts || []).forEach(s => (s.includes('|') ? wantFull : wantShort).add(s));
@@ -2107,7 +2340,7 @@ function buildRemaining100SubSet(m) {
     }
   }
   // Cartas: solo sets sin terminar (recomendados + extra ya empezados)
-  if ((remC100Pend(m, 'c100.cards') || remAchPend(m, 'ach.dont_touch_deck')) && typeof getCardSetCatalog === 'function') {
+  if (isRem100BucketOn('cards') && (remC100Pend(m, 'c100.cards') || remAchPend(m, 'ach.dont_touch_deck')) && typeof getCardSetCatalog === 'function') {
     (D.CARD_SETS || []).forEach(cs => {
       const cat = getCardSetCatalog(cs.id);
       if (!cat || cat.subIdx < 0) return;
@@ -2121,14 +2354,24 @@ function buildRemaining100SubSet(m) {
     if (achId === 'ach.dont_touch_deck') continue;
     if (!target.subShorts && !target.subPrefix) continue;
     if (!remAchPend(m, achId)) continue;
-    resolveAchSubSet(target).forEach(idx => set.add(idx));
+    const bucketId = REM100_ACH_BUCKET_MAP[achId] || 'ach_exact';
+    if (!isRem100BucketOn(bucketId)) continue;
+    resolveAchSubSet(target).forEach(idx => {
+      if (achId === 'ach.master_none' && MF_SUBS[idx]) {
+        const fk = MF_SUBS[idx][1] || '';
+        const sk = fk.includes('|') ? fk.split('|')[1] : fk;
+        const dedicated = REM100_SHORT_BUCKET_MAP[sk];
+        if (dedicated && !isRem100BucketOn(dedicated)) return;
+      }
+      set.add(idx);
+    });
   }
   return set;
 }
 
 function getRemainingAchExactHexSet(m) {
   const set = new Set();
-  if (!MF_DATA || !m) return set;
+  if (!MF_DATA || !m || !isRem100BucketOn('ach_exact')) return set;
   for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
     if (!remAchPend(m, achId)) continue;
     const subs = ACH_SUBS_BY_ACH_ID.get(achId);
@@ -2145,11 +2388,18 @@ function getRemainingAchExactHexSet(m) {
   return set;
 }
 
-let _rem100Cache = { rev: -1, ref: null, subs: null, hexes: null };
+let _rem100Cache = { rev: -1, fRev: -1, ref: null, subs: null, hexes: null, buckets: null };
 function getRemaining100Cache() {
-  if (_rem100Cache.subs && _rem100Cache.rev === stateRevision && _rem100Cache.ref === userState) return _rem100Cache;
+  if (_rem100Cache.subs && _rem100Cache.rev === stateRevision && _rem100Cache.fRev === rem100FilterRev && _rem100Cache.ref === userState) return _rem100Cache;
   const m = computeMetrics();
-  _rem100Cache = { rev: stateRevision, ref: userState, subs: buildRemaining100SubSet(m), hexes: getRemainingAchExactHexSet(m) };
+  _rem100Cache = {
+    rev: stateRevision,
+    fRev: rem100FilterRev,
+    ref: userState,
+    subs: buildRemaining100SubSet(m),
+    hexes: getRemainingAchExactHexSet(m),
+    buckets: getRemaining100Buckets(m)
+  };
   return _rem100Cache;
 }
 
@@ -2165,25 +2415,25 @@ function hasPendingLinkedAch(itemId, m) {
 
 function isCorePinNeededForRemaining(item, m) {
   if (!item) return false;
-  if (item.isCustomPin || item.isCustom) return !item.done;
-  if (hasPendingLinkedAch(item.id, m)) return true;
+  if (item.isCustomPin || item.isCustom) return isRem100BucketOn('custom_pins') && !item.done;
+  if (isRem100BucketOn('ach_exact') && hasPendingLinkedAch(item.id, m)) return true;
   const c = id => remC100Pend(m, id);
   const a = id => remAchPend(m, id);
   const id = String(item.id || '');
-  if (id.startsWith('range.')) return c('c100.shooting_ranges') || a('ach.shootist');
-  if (id.startsWith('drone.')) return c('c100.drones') || a('ach.top_fun');
-  if (id.startsWith('vault.')) return c('c100.vaults') || a('ach.max_withdrawal');
-  if (id.startsWith('bank.')) return c('c100.bank_jobs');
-  if (id.startsWith('loan.')) return c('c100.payday_loans');
+  if (id.startsWith('range.')) return isRem100BucketOn('shooting_ranges') && (c('c100.shooting_ranges') || a('ach.shootist'));
+  if (id.startsWith('drone.')) return isRem100BucketOn('drones') && (c('c100.drones') || a('ach.top_fun'));
+  if (id.startsWith('vault.')) return isRem100BucketOn('banks') && (c('c100.vaults') || a('ach.max_withdrawal'));
+  if (id.startsWith('bank.')) return isRem100BucketOn('banks') && c('c100.bank_jobs');
+  if (id.startsWith('loan.')) return isRem100BucketOn('banks') && c('c100.payday_loans');
   switch (item.tab) {
-    case 'gangs': return c('c100.gang_ops') || a('ach.pest_control');
-    case 'diving': return c('c100.kenton_sets') || c('c100.underwater') || a('ach.no_boat_accident');
-    case 'hunting': return c('c100.bret_decks') || a('ach.fair_game');
-    case 'randy': return a('ach.supply_demand');
-    case 'garages': return a('ach.little_boxes') && String(item.badge || item.category || '').startsWith('Comprables');
+    case 'gangs': return isRem100BucketOn('gangs') && (c('c100.gang_ops') || a('ach.pest_control'));
+    case 'diving': return isRem100BucketOn('diving') && (c('c100.kenton_sets') || c('c100.underwater') || a('ach.no_boat_accident'));
+    case 'hunting': return isRem100BucketOn('hunting') && (c('c100.bret_decks') || a('ach.fair_game'));
+    case 'randy': return isRem100BucketOn('randy') && a('ach.supply_demand');
+    case 'garages': return isRem100BucketOn('garages') && a('ach.little_boxes') && String(item.badge || item.category || '').startsWith('Comprables');
     case 'collections':
-      if (id.startsWith('med.')) return c('c100.meditation') || a('ach.positive_mental');
-      if (id.startsWith('pl.') || id.includes('poster') || id.includes('playlist')) return c('c100.playlists');
+      if (id.startsWith('med.')) return isRem100BucketOn('meditation') && (c('c100.meditation') || a('ach.positive_mental'));
+      if (id.startsWith('pl.') || id.includes('poster') || id.includes('playlist')) return isRem100BucketOn('playlists') && c('c100.playlists');
       return false;
     default:
       // weapons, vehicles, easter_eggs, style_money y resto: solo con logro pendiente vinculado (ya cubierto arriba)
@@ -2227,7 +2477,7 @@ function pruneHiddenSelectedHdPin() {
     const item = hdPinsData.find(p => p.id === hdSelectedPinId);
     if (item) {
       const remM = remActive ? computeMetrics() : null;
-      const remKeepDone = remActive && hasPendingLinkedAch(item.id, remM);
+      const remKeepDone = remActive && isRem100BucketOn('ach_exact') && hasPendingLinkedAch(item.id, remM);
       keep = (mapCatFilter === 'ALL' || item.tab === mapCatFilter)
         && (!remActive || isCorePinNeededForRemaining(item, remM))
         && matchesZoneAndMacroFilter(item.zone)
@@ -2503,6 +2753,11 @@ function renderMfLayerControls() {
         statusFilter = 'pending';
         hdShowCorePins = true;
         safeSet('gtavi_panel_hd_core_pins', '1');
+        const pendB = getRemaining100Buckets(computeMetrics());
+        if (pendB.length > 0 && pendB.every(b => !isRem100BucketOn(b.id))) {
+          rem100DisabledIds.clear();
+          saveRem100Disabled();
+        }
       }
       mfActiveSubs = buildPresetSubSet(pId);
       saveMfActiveSubs(pId);
@@ -3432,7 +3687,7 @@ function drawSyncedHdMap() {
         let remKeepDone = false;
         if (remainingModeActive) {
           if (!isCorePinNeededForRemaining(item, remMetrics)) continue;
-          remKeepDone = hasPendingLinkedAch(item.id, remMetrics);
+          remKeepDone = isRem100BucketOn('ach_exact') && hasPendingLinkedAch(item.id, remMetrics);
         }
         totalMatching++;
         if (item.done) doneMatching++;
