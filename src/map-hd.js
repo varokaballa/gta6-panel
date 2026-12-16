@@ -1384,6 +1384,30 @@ function renderHdAchBanner() {
   const banner = document.getElementById('hdAchBanner');
   if (!banner) return;
   const achModeSummary = !hdActiveAchievementId && !hdActiveCardSetId && MF_DATA && mfActivePreset === 'achievements' && mapCatFilter === 'ALL';
+  const remSummary = !hdActiveAchievementId && !hdActiveCardSetId && MF_DATA && mfActivePreset === 'remaining_100' && mapCatFilter === 'ALL'
+    && !(hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.length);
+  if (remSummary) {
+    const m = computeMetrics();
+    const c100Pend = D.CHECKLIST_100.filter(ci => !(m.c100Map[ci.id] && m.c100Map[ci.id].done)).length;
+    const achPend = D.ACHIEVEMENTS.filter(a => !(m.achEffectiveMap[a.id] && m.achEffectiveMap[a.id].done)).length;
+    banner.classList.remove('hidden');
+    banner.innerHTML = `
+      <div class="min-w-0 flex-1 text-xs font-semibold text-[var(--foreground)]" data-rem100-summary>
+        🏁 <strong>Solo lo que me queda</strong> · ${c100Pend}/${D.CHECKLIST_100.length} requisitos del 100% y ${achPend}/${D.ACHIEVEMENTS.length} logros pendientes · lo completado se oculta solo
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+        <button type="button" id="btnExitRemaining100" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕ Salir</button>
+      </div>
+    `;
+    const exitBtn = document.getElementById('btnExitRemaining100');
+    if (exitBtn) exitBtn.addEventListener('click', () => {
+      mfActiveSubs = buildPresetSubSet('only_panel');
+      saveMfActiveSubs('only_panel');
+      pruneHiddenSelectedHdPin();
+      render();
+    });
+    return;
+  }
   if (hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] && ACH_BY_ID.has(hdActiveAchievementId)) {
     const achId = hdActiveAchievementId;
     const ach = ACH_BY_ID.get(achId);
@@ -1945,6 +1969,7 @@ function buildPresetSubSet(presetId) {
   const set = new Set();
   if (!MF_DATA) return set;
   if (presetId === 'only_panel' || presetId === 'achievements') return set;
+  if (presetId === 'remaining_100') return buildRemaining100SubSet(computeMetrics());
   for (let i = 0; i < MF_SUBS.length; i++) {
     const [catIdx, fullKey] = MF_SUBS[i];
     const catKey = MF_CATS[catIdx] ? MF_CATS[catIdx][0] : '';
@@ -2001,6 +2026,7 @@ if (MF_DATA) {
 function getEffectiveMfSubSet() {
   if (!MF_DATA) return MF_EMPTY_SET;
   if (nightOnly || missableOnly || strict100Only || statBoostOnly || statusFilter === 'noted') return MF_EMPTY_SET;
+  if (mapCatFilter === 'ALL' && mfActivePreset === 'remaining_100') return getRemaining100Cache().subs;
   if (mapCatFilter === 'ALL') return mfActiveSubs;
   if (mfActivePreset === 'only_panel' || mapCatFilter === 'custom_pin') return MF_EMPTY_SET;
   if (!MF_CAT_SUB_CACHE.has(mapCatFilter)) {
@@ -2025,11 +2051,153 @@ function getEffectiveMfSubSet() {
   return catSet;
 }
 
+// ========================================================================
+// 🏁 SOLO LO QUE ME QUEDA (remaining_100): capas/pines solo de lo pendiente
+// ========================================================================
+// Cada regla: si algún c100/logro sigue pendiente → activar esas capas.
+// 'cat|short' fuerza categoría exacta (p. ej. gasolineras de tiendas, no de vehículos).
+const REMAINING_100_RULES = [
+  { c100: ['c100.smash_n_grabs'], ach: ['ach.retail_therapy', 'ach.sneakthief'], shorts: ['jewelry-store', 'jewelry-store-high-end', 'pawn-shop'] },
+  { c100: ['c100.stick_ups'], shorts: ['stores|gas-station', 'stores|liquor-store', 'stores|fast-food', 'stores|convenience-store'] },
+  { c100: ['c100.waink'], ach: ['ach.you_wainker'], shorts: ['landmark', 'curiosity', 'sculpture', 'ahol-street-art', 'no-flusher-tag', 'watch'] },
+  { c100: ['c100.magazines'], shorts: ['magazine', 'book-swap'] },
+  { c100: ['c100.flamingos'], shorts: ['cocaine-flamingo'] },
+  { c100: ['c100.styles'], shorts: ['tattoo-magazine', 'watch', 'magazine'] },
+  { c100: ['c100.races', 'c100.race_challenges'], ach: ['ach.earn_cash'], shorts: ['racing', 'race-gellhorn-raceway', 'race-hit-n-run-vc', 'race-animal-crackers', 'race-thrillbilly-mud-club', 'race-ambrosia-raceway', 'race-hamlet-boone-speedway'] },
+  { c100: ['c100.shooting_ranges'], ach: ['ach.shootist'], shorts: ['shooting-range'] },
+  { c100: ['c100.pool'], shorts: ['pool-table'] },
+  { c100: ['c100.basketball'], shorts: ['basketball'] },
+  { c100: ['c100.drones'], ach: ['ach.top_fun'], shorts: ['drone-race'] },
+  { c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['stunt-jump', 'under-the-bridge', 'knife-flight', 'base-jump'] },
+  { c100: ['c100.gang_ops'], ach: ['ach.pest_control'], prefix: 'gang-' },
+  { c100: ['c100.bank_jobs'], shorts: ['stores|bank', 'stores|big-bank'] },
+  { c100: ['c100.vaults'], ach: ['ach.max_withdrawal'], shorts: ['stores|big-bank'] },
+  { c100: ['c100.payday_loans'], shorts: ['stores|payday-loans'] },
+  { c100: ['c100.underwater', 'c100.kenton_sets'], ach: ['ach.no_boat_accident'], shorts: ['underwater-discovery'] },
+  { c100: ['c100.meditation'], ach: ['ach.positive_mental'], shorts: ['meditation'] },
+  { c100: ['c100.playlists'], shorts: ['playlist'] },
+  { c100: ['c100.video_games'], ach: ['ach.stick_fiddler'], shorts: ['arcade'] },
+  { c100: ['c100.minigolf'], shorts: ['mini-golf'] },
+  { c100: ['c100.bret_decks'], ach: ['ach.fair_game'], shorts: ['hunting', 'hunting-area', 'legendary-animal'] },
+  { c100: ['c100.marked_bills'], ach: ['ach.dime_dollar'], shorts: ['fence'] }
+];
+
+function remC100Pend(m, id) { return !(m && m.c100Map && m.c100Map[id] && m.c100Map[id].done); }
+function remAchPend(m, id) { return !(m && m.achEffectiveMap && m.achEffectiveMap[id] && m.achEffectiveMap[id].done); }
+
+function buildRemaining100SubSet(m) {
+  const set = new Set();
+  if (!MF_DATA || !m) return set;
+  const wantShort = new Set();
+  const wantFull = new Set();
+  const wantPrefixes = [];
+  REMAINING_100_RULES.forEach(rule => {
+    const pend = (rule.c100 || []).some(id => remC100Pend(m, id)) || (rule.ach || []).some(id => remAchPend(m, id));
+    if (!pend) return;
+    (rule.shorts || []).forEach(s => (s.includes('|') ? wantFull : wantShort).add(s));
+    if (rule.prefix) wantPrefixes.push(rule.prefix);
+  });
+  for (let i = 0; i < MF_SUBS.length; i++) {
+    const [catIdx, fullKey] = MF_SUBS[i];
+    const catKey = MF_CATS[catIdx] ? MF_CATS[catIdx][0] : '';
+    const shortKey = fullKey.includes('|') ? fullKey.split('|')[1] : fullKey;
+    if (wantShort.has(shortKey) || wantFull.has(fullKey) || wantFull.has(`${catKey}|${shortKey}`)
+      || wantPrefixes.some(p => shortKey.startsWith(p))) {
+      set.add(i);
+    }
+  }
+  // Cartas: solo sets sin terminar (recomendados + extra ya empezados)
+  if ((remC100Pend(m, 'c100.cards') || remAchPend(m, 'ach.dont_touch_deck')) && typeof getCardSetCatalog === 'function') {
+    (D.CARD_SETS || []).forEach(cs => {
+      const cat = getCardSetCatalog(cs.id);
+      if (!cat || cat.subIdx < 0) return;
+      const prog = getCardSetProgress(cs.id, userState);
+      if (prog && prog.setDone) return;
+      if (cs.recommended || (prog && prog.done > 0)) set.add(cat.subIdx);
+    });
+  }
+  // Cualquier otro logro pendiente con capas propias
+  for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
+    if (achId === 'ach.dont_touch_deck') continue;
+    if (!target.subShorts && !target.subPrefix) continue;
+    if (!remAchPend(m, achId)) continue;
+    resolveAchSubSet(target).forEach(idx => set.add(idx));
+  }
+  return set;
+}
+
+function getRemainingAchExactHexSet(m) {
+  const set = new Set();
+  if (!MF_DATA || !m) return set;
+  for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
+    if (!remAchPend(m, achId)) continue;
+    const subs = ACH_SUBS_BY_ACH_ID.get(achId);
+    if (subs && subs.length) {
+      subs.forEach(s => {
+        if (isSubDone(s.sid, !!(s.item && s.item.defaultDone))) return;
+        s.stops.forEach(st => { if (st && st.hex) set.add(st.hex); });
+      });
+      continue;
+    }
+    if (target.pinHex && MF_PIN_BY_HEX.has(target.pinHex)) set.add(target.pinHex);
+    if (Array.isArray(target.extraHexes)) target.extraHexes.forEach(h => { if (MF_PIN_BY_HEX.has(h)) set.add(h); });
+  }
+  return set;
+}
+
+let _rem100Cache = { rev: -1, ref: null, subs: null, hexes: null };
+function getRemaining100Cache() {
+  if (_rem100Cache.subs && _rem100Cache.rev === stateRevision && _rem100Cache.ref === userState) return _rem100Cache;
+  const m = computeMetrics();
+  _rem100Cache = { rev: stateRevision, ref: userState, subs: buildRemaining100SubSet(m), hexes: getRemainingAchExactHexSet(m) };
+  return _rem100Cache;
+}
+
+function isRemaining100ModeActive() {
+  return Boolean(MF_DATA && mfActivePreset === 'remaining_100' && mapCatFilter === 'ALL'
+    && !hdActiveAchievementId && !hdActiveCardSetId);
+}
+
+function hasPendingLinkedAch(itemId, m) {
+  const entries = ACH_BY_PANEL_ID.get(itemId);
+  return Boolean(entries && entries.length && !areAllLinkedAchsDone(entries, m));
+}
+
+function isCorePinNeededForRemaining(item, m) {
+  if (!item) return false;
+  if (item.isCustomPin || item.isCustom) return !item.done;
+  if (hasPendingLinkedAch(item.id, m)) return true;
+  const c = id => remC100Pend(m, id);
+  const a = id => remAchPend(m, id);
+  const id = String(item.id || '');
+  if (id.startsWith('range.')) return c('c100.shooting_ranges') || a('ach.shootist');
+  if (id.startsWith('drone.')) return c('c100.drones') || a('ach.top_fun');
+  if (id.startsWith('vault.')) return c('c100.vaults') || a('ach.max_withdrawal');
+  if (id.startsWith('bank.')) return c('c100.bank_jobs');
+  if (id.startsWith('loan.')) return c('c100.payday_loans');
+  switch (item.tab) {
+    case 'gangs': return c('c100.gang_ops') || a('ach.pest_control');
+    case 'diving': return c('c100.kenton_sets') || c('c100.underwater') || a('ach.no_boat_accident');
+    case 'hunting': return c('c100.bret_decks') || a('ach.fair_game');
+    case 'randy': return a('ach.supply_demand');
+    case 'garages': return a('ach.little_boxes') && String(item.badge || item.category || '').startsWith('Comprables');
+    case 'collections':
+      if (id.startsWith('med.')) return c('c100.meditation') || a('ach.positive_mental');
+      if (id.startsWith('pl.') || id.includes('poster') || id.includes('playlist')) return c('c100.playlists');
+      return false;
+    default:
+      // weapons, vehicles, easter_eggs, style_money y resto: solo con logro pendiente vinculado (ya cubierto arriba)
+      return false;
+  }
+}
+
 function pruneHiddenSelectedHdPin() {
   if (!hdSelectedPinId) return;
   if (hdCopilotFocus && Array.isArray(hdCopilotFocus.ids) && hdCopilotFocus.ids.includes(hdSelectedPinId)) {
     return;
   }
+  const remActive = isRemaining100ModeActive();
+  const remMfAchActive = remActive && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted';
   let keep = false;
   if (hdSelectedPinId.startsWith('mf.')) {
     const hex = hdSelectedPinId.slice(3);
@@ -2047,8 +2215,9 @@ function pruneHiddenSelectedHdPin() {
       } else {
         const effSubs = getEffectiveMfSubSet();
         const inSpot = getActiveAchSpotlightHexSet().has(hex);
-        const done = isMfPinDone(hex);
-        keep = (effSubs.has(pin[3]) || inSpot)
+        const inRem = remMfAchActive && getRemaining100Cache().hexes.has(hex);
+        const done = inRem ? false : isMfPinDone(hex);
+        keep = (effSubs.has(pin[3]) || inSpot || inRem)
           && (inSpot || !targetZoneIdxSet || targetZoneIdxSet.has(MF_PIN_ZONE_IDX[pIdx]))
           && (inSpot || (!(statusFilter === 'pending' && done) && !(statusFilter === 'done' && !done)));
       }
@@ -2057,13 +2226,16 @@ function pruneHiddenSelectedHdPin() {
     if (hdPinsData.length === 0) refreshHdPinsData();
     const item = hdPinsData.find(p => p.id === hdSelectedPinId);
     if (item) {
+      const remM = remActive ? computeMetrics() : null;
+      const remKeepDone = remActive && hasPendingLinkedAch(item.id, remM);
       keep = (mapCatFilter === 'ALL' || item.tab === mapCatFilter)
+        && (!remActive || isCorePinNeededForRemaining(item, remM))
         && matchesZoneAndMacroFilter(item.zone)
         && (!nightOnly || isItemNight(item))
         && (!missableOnly || isItemMissable(item))
         && (!strict100Only || isItemStrict100(item))
         && (!statBoostOnly || isItemStatBoost(item))
-        && !(statusFilter === 'pending' && item.done)
+        && !(statusFilter === 'pending' && item.done && !remKeepDone)
         && !(statusFilter === 'done' && !item.done)
         && !(statusFilter === 'noted' && !(getNote(item.id) || '').trim());
     }
@@ -2228,6 +2400,7 @@ function renderMfLayerControls() {
   const isAchPreset = (mfActivePreset === 'achievements') && (mapCatFilter === 'ALL');
   const activeCatMeta = mapCatFilter !== 'ALL' ? LEONIDA_MAP_CATS.find(c => c.id === mapCatFilter) : null;
   const presets = [
+    { id: 'remaining_100', label: '🏁 Solo lo que me queda',   title: 'Solo capas y pines de requisitos del 100% y logros que aún te faltan (lo completado desaparece solo)' },
     { id: 'only_panel',   label: '🎯 Solo Mi Panel',           title: 'Mostrar solo tus pines sincronizados del panel' },
     { id: 'weapons_cars', label: '🔫 Armas + Coches',          title: 'Armas únicas, coches destacados, Randy, Wyman, easter eggs y animales únicos' },
     { id: 'collectibles', label: '🏆 Coleccionables 100%',     title: 'Todos los coleccionables, cartas, saltos, puentes, drones y baloncesto' },
@@ -2322,6 +2495,15 @@ function renderMfLayerControls() {
         hdShowCorePins = true;
         safeSet('gtavi_panel_hd_core_pins', '1');
       }
+      if (pId === 'remaining_100') {
+        nightOnly = false;
+        missableOnly = false;
+        strict100Only = false;
+        statBoostOnly = false;
+        statusFilter = 'pending';
+        hdShowCorePins = true;
+        safeSet('gtavi_panel_hd_core_pins', '1');
+      }
       mfActiveSubs = buildPresetSubSet(pId);
       saveMfActiveSubs(pId);
       if (pId !== 'only_panel' && realMapEngine !== 'synced_hd') {
@@ -2330,7 +2512,9 @@ function renderMfLayerControls() {
       pruneHiddenSelectedHdPin();
       render();
       const cnt = countActiveMfPins();
-      if (pId === 'achievements') {
+      if (pId === 'remaining_100') {
+        showToast(`🏁 Solo lo que te queda (${cnt.toLocaleString('es-ES')} pines en capas · lo hecho se oculta)`);
+      } else if (pId === 'achievements') {
         showToast(`🏅 Mostrando ${ACH_EXACT_PRIMARY_HEXES.length} ubicaciones exactas de logros (pulsa cualquiera para ver cómo sacarlo)`);
       } else if (pId === 'cards_all') {
         showToast('🃏 Mostrando los 18 sets de cartas coleccionables (480 cartas únicas)');
@@ -2371,6 +2555,9 @@ function renderMfLayerControls() {
       });
     }
     const resetCatForDrawerEdit = () => {
+      if (mfActivePreset === 'remaining_100') {
+        mfActiveSubs = new Set(getRemaining100Cache().subs);
+      }
       if (hdActiveAchievementId || hdActiveAchSubId || hdActiveCardSetId) {
         hdActiveAchievementId = null;
         hdActiveAchSubId = null;
@@ -3216,6 +3403,10 @@ function drawSyncedHdMap() {
   const activeAchTarget = (!copilotFocusActive && hdActiveAchievementId && ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId]) ? ACHIEVEMENT_MAP_TARGETS[hdActiveAchievementId] : null;
   const achIsolatedActive = Boolean(!copilotFocusActive && activeAchTarget && (activeAchTarget.isolatedHexMode || hdActiveAchSubId));
   const activeAchSpotlightHexes = (!copilotFocusActive && hdActiveAchievementId) ? getActiveAchSpotlightHexSet() : new Set();
+  const remainingModeActive = Boolean(!copilotFocusActive && isRemaining100ModeActive());
+  const remMetrics = remainingModeActive ? computeMetrics() : null;
+  const remMfAchActive = Boolean(remainingModeActive && !nightOnly && !missableOnly && !strict100Only && !statBoostOnly && statusFilter !== 'noted');
+  const remAchHexes = remMfAchActive ? getRemaining100Cache().hexes : null;
 
   const visiblePins = [];
   const matchingPending = [];
@@ -3238,11 +3429,16 @@ function drawSyncedHdMap() {
         if (missableOnly && !isItemMissable(item)) continue;
         if (strict100Only && !isItemStrict100(item)) continue;
         if (statBoostOnly && !isItemStatBoost(item)) continue;
+        let remKeepDone = false;
+        if (remainingModeActive) {
+          if (!isCorePinNeededForRemaining(item, remMetrics)) continue;
+          remKeepDone = hasPendingLinkedAch(item.id, remMetrics);
+        }
         totalMatching++;
         if (item.done) doneMatching++;
         else matchingPending.push(item);
         if (item.id !== hdSelectedPinId) {
-          if (statusFilter === 'pending' && item.done) continue;
+          if (statusFilter === 'pending' && item.done && !remKeepDone) continue;
           if (statusFilter === 'done' && !item.done) continue;
           if (statusFilter === 'noted' && !(getNote(item.id) || '').trim()) continue;
         }
@@ -3281,7 +3477,7 @@ function drawSyncedHdMap() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
 
-      if (MF_DATA && (copilotFocusActive || achModeActive || effMfSubs.size > 0 || activeAchSpotlightHexes.size > 0)) {
+      if (MF_DATA && (copilotFocusActive || achModeActive || effMfSubs.size > 0 || activeAchSpotlightHexes.size > 0 || (remAchHexes && remAchHexes.size > 0))) {
         const padM = 20 / ppm;
         const cMinGx = hdCam.cx - (vw / 2) / ppm - padM;
         const cMaxGx = hdCam.cx + (vw / 2) / ppm + padM;
@@ -3448,10 +3644,11 @@ function drawSyncedHdMap() {
             const hex = pin[0];
             const inEffSub = effMfSubs.has(subIdx);
             const inSpotlightExtra = activeAchSpotlightHexes.has(hex);
+            const inRemAchExact = Boolean(remAchHexes && remAchHexes.has(hex));
             if (copilotFocusActive) {
               if (!copilotIdSet.has('mf.' + hex)) continue;
             } else {
-              if (!inEffSub && !inSpotlightExtra) continue;
+              if (!inEffSub && !inSpotlightExtra && !inRemAchExact) continue;
               if (targetZoneIdxSet && !targetZoneIdxSet.has(MF_PIN_ZONE_IDX[i]) && !inSpotlightExtra) continue;
               const linkedPanelId = MF_TO_PANEL[hex];
               if (!uwModeActive && hdShowCorePins && linkedPanelId && visibleCoreIds.has(linkedPanelId) && !inSpotlightExtra && hex !== selectedMfHex) continue;
@@ -3463,7 +3660,7 @@ function drawSyncedHdMap() {
               : null;
             const done = activeSubForHex
               ? isSubDone(activeSubForHex.sub.sid, !!activeSubForHex.sub.item.defaultDone)
-              : isMfPinDone(hex);
+              : (inRemAchExact ? false : isMfPinDone(hex));
             mfTotalMatching++;
             if (done) mfDoneMatching++;
             if (copilotFocusActive) {
@@ -3492,9 +3689,11 @@ function drawSyncedHdMap() {
             const achSpotlight = inSpotlightExtra;
             const achPending = activeSubForHex
               ? !done
-              : (achSpotlight
-                ? (hdActiveAchievementId ? !isAchEffectivelyDone(hdActiveAchievementId, achMetrics) : true)
-                : (achHits ? !areAllLinkedAchsDone(achHits, achMetrics) : false));
+              : (inRemAchExact
+                ? true
+                : (achSpotlight
+                  ? (hdActiveAchievementId ? !isAchEffectivelyDone(hdActiveAchievementId, achMetrics) : true)
+                  : (achHits ? !areAllLinkedAchsDone(achHits, achMetrics) : false)));
             const isAch = Boolean(achSpotlight || achPending);
 
             if (isSel) {
@@ -3509,7 +3708,7 @@ function drawSyncedHdMap() {
                 if (!arr) { arr = []; pendingByColor.set(color, arr); }
                 arr.push(sx, sy);
               }
-              if (isAch && achOverviewPins.length < 40) {
+              if (isAch && achOverviewPins.length < 65) {
                 achOverviewPins.push({ sx, sy, r, done, achSpotlight });
               }
             }
@@ -3758,6 +3957,8 @@ function drawSyncedHdMap() {
         const tot = targetZoneIdxSet ? mfTotalMatching : mCard.cardsTotalAll;
         statusEl.textContent = `🃏 Cartas (18 sets): ${pend} pend. · ${done}/${tot} cartas (${mCard.cardSetsDone}/${mCard.cardSetsTotal} sets) · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
       }
+    } else if (remainingModeActive) {
+      statusEl.textContent = `🏁 Pendientes: ${Math.max(0, totalMatching - doneMatching)} panel · +${Math.max(0, mfTotalMatching - mfDoneMatching)} capas · Z${hdCam.z.toFixed(1)}${filterTxt}${routeTxt}`;
     } else {
       const coreTxt = hdShowCorePins
         ? `${totalMatching - doneMatching} pend. · ${doneMatching}/${totalMatching} panel`
