@@ -1065,7 +1065,7 @@ const ACHIEVEMENT_MAP_TARGETS = {
   'ach.stick_fiddler':    { subShorts: ['arcade', 'safehouse'], label: 'Recreativas Arcade y Pisos Francos (TV)', tip: 'Completar todos los niveles de 1 videojuego entero en casa o recreativas' },
   'ach.positive_mental':  { subShorts: ['meditation'], label: 'Puntos de Meditación', tip: 'Meditar en los 18 puntos con Jason y Lucía (la terraza del tutorial no cuenta)' },
   'ach.dont_touch_deck':  { subPrefix: 'cards-', label: 'Colecciones de Cartas Coleccionables', tip: 'Completar 3 colecciones enteras de cartas (hay 18; 15 para el 100%)' },
-  'ach.you_wainker':      { subShorts: ['landmark', 'curiosity', 'sculpture', 'watch', 'ahol-street-art'], label: 'Puntos escaneables WAiNK', tip: 'Escanear 100 puntos de interés del entorno con la app WAiNK (mantén ↑ + R1/RB)' },
+  'ach.you_wainker':      { subShorts: ['landmark', 'curiosity', 'sculpture', 'no-flusher-tag', 'peewees-billboard'], label: 'Puntos escaneables WAiNK (108)', tip: 'Escanear 100 de las 108 ubicaciones WAiNK a pie (monumentos, curiosidades, esculturas, #NOFLUSHERS y vallas Peewee)' },
   'ach.little_boxes':     { subShorts: ['purchasable-garage'], label: '8 Garajes Comprables', tip: 'Comprar las 8 propiedades de garaje disponibles de Vice City Real Estate' },
   'ach.on_the_spot':      { subShorts: ['pay-n-spray', 'garage', 'purchasable-garage'], label: 'Garajes y Talleres Pay \'n\' Spray', tip: 'Registrar 10 vehículos propios en la app Scooter Bros' },
   'ach.dime_dollar':      { subShorts: ['fence'], label: 'Receptadores / Lavado (Fence)', tip: 'Ganar 250.000 $ lavando Billetes Marcados' },
@@ -2115,16 +2115,17 @@ function getEffectiveMfSubSet() {
 const REMAINING_100_RULES = [
   { bucket: 'smash_n_grabs',   c100: ['c100.smash_n_grabs'], ach: ['ach.retail_therapy', 'ach.sneakthief'], shorts: ['jewelry-store', 'jewelry-store-high-end', 'pawn-shop'] },
   { bucket: 'stick_ups',       c100: ['c100.stick_ups'], shorts: ['stores|gas-station', 'stores|liquor-store', 'stores|fast-food', 'stores|convenience-store'] },
-  { bucket: 'waink',           c100: ['c100.waink'], ach: ['ach.you_wainker'], shorts: ['landmark', 'curiosity', 'sculpture', 'ahol-street-art', 'no-flusher-tag', 'watch'] },
+  { bucket: 'waink',           c100: ['c100.waink'], ach: ['ach.you_wainker'], shorts: ['landmark', 'curiosity', 'sculpture', 'no-flusher-tag', 'peewees-billboard'] },
   { bucket: 'magazines',       c100: ['c100.magazines'], shorts: ['magazine', 'book-swap'] },
   { bucket: 'flamingos',       c100: ['c100.flamingos'], shorts: ['cocaine-flamingo'] },
-  { bucket: 'styles',          c100: ['c100.styles'], shorts: ['tattoo-magazine', 'watch', 'magazine'] },
+  { bucket: 'styles',          c100: ['c100.styles'], shorts: ['tattoo-magazine', 'watch'] },
   { bucket: 'races',           c100: ['c100.races', 'c100.race_challenges'], ach: ['ach.earn_cash'], shorts: ['racing', 'race-gellhorn-raceway', 'race-hit-n-run-vc', 'race-animal-crackers', 'race-thrillbilly-mud-club', 'race-ambrosia-raceway', 'race-hamlet-boone-speedway'] },
   { bucket: 'shooting_ranges', c100: ['c100.shooting_ranges'], ach: ['ach.shootist'], shorts: ['shooting-range'] },
   { bucket: 'pool',            c100: ['c100.pool'], shorts: ['pool-table'] },
   { bucket: 'basketball',      c100: ['c100.basketball'], shorts: ['basketball'] },
   { bucket: 'drones',          c100: ['c100.drones'], ach: ['ach.top_fun'], shorts: ['drone-race'] },
-  { bucket: 'stunts',          c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['stunt-jump', 'under-the-bridge', 'knife-flight', 'base-jump'] },
+  { bucket: 'stunts_car',      c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['stunt-jump'] },
+  { bucket: 'stunts_air',      c100: ['c100.stunts'], ach: ['ach.cunning_stunts'], shorts: ['under-the-bridge', 'knife-flight', 'base-jump'] },
   { bucket: 'gangs',           c100: ['c100.gang_ops'], ach: ['ach.pest_control'], prefix: 'gang-' },
   { bucket: 'banks',           c100: ['c100.bank_jobs'], shorts: ['stores|bank', 'stores|big-bank'] },
   { bucket: 'banks',           c100: ['c100.vaults'], ach: ['ach.max_withdrawal'], shorts: ['stores|big-bank'] },
@@ -2149,7 +2150,7 @@ const REM100_ACH_BUCKET_MAP = {
   'ach.shootist': 'shooting_ranges',
   'ach.top_fun': 'drones',
   'ach.earn_cash': 'races',
-  'ach.cunning_stunts': 'stunts',
+  'ach.cunning_stunts': 'stunts_car',
   'ach.stick_fiddler': 'video_games',
   'ach.positive_mental': 'meditation',
   'ach.dont_touch_deck': 'cards',
@@ -2165,7 +2166,7 @@ const REM100_SHORT_BUCKET_MAP = {
   'arcade': 'video_games',
   'mini-golf': 'minigolf',
   'racing': 'races',
-  'stunt-jump': 'stunts',
+  'stunt-jump': 'stunts_car',
   'hunting': 'hunting'
 };
 
@@ -2256,16 +2257,18 @@ function getRemaining100Buckets(m) {
     list.push({ id: 'flamingos', label: '🦩 Flamencos', badge: c100Badge('c100.flamingos'), title: 'Flamencos de cocaína' });
   }
   if (c('c100.stunts') || a('ach.cunning_stunts')) {
-    list.push({ id: 'stunts', label: '🪂 Acrobacias', badge: c100Badge('c100.stunts'), title: 'Saltos acrobáticos, bajo el puente, vuelo a cuchillo y salto base' });
+    const stuntBadge = c100Badge('c100.stunts');
+    list.push({ id: 'stunts_car', label: '🚗 Acrob. Coche', badge: stuntBadge, title: 'Saltos acrobáticos en coche o moto (130)' });
+    list.push({ id: 'stunts_air', label: '✈️ Puentes / Aéreas', badge: stuntBadge, title: 'Bajo el puente (202), vuelos a cuchillo (40) y saltos base (25) en avión/helicóptero' });
   }
   if (c('c100.waink') || a('ach.you_wainker')) {
-    list.push({ id: 'waink', label: '📱 WAiNK', badge: c100Badge('c100.waink'), title: 'Escaneos WAiNK (monumentos, esculturas, relojes, arte urbano)' });
+    list.push({ id: 'waink', label: '📱 WAiNK', badge: c100Badge('c100.waink'), title: '108 ubicaciones WAiNK (monumentos, curiosidades, esculturas, #NOFLUSHERS y vallas Peewee)' });
   }
   if (c('c100.magazines')) {
     list.push({ id: 'magazines', label: '📖 Revistas', badge: c100Badge('c100.magazines'), title: 'Revistas e intercambios de libros' });
   }
   if (c('c100.styles')) {
-    list.push({ id: 'styles', label: '💈 Estilos', badge: c100Badge('c100.styles'), title: 'Revistas de tatuajes, relojes y estilos' });
+    list.push({ id: 'styles', label: '💈 Estilos', badge: c100Badge('c100.styles'), title: 'Solo revistas de estilo/tatuajes (46) y relojes coleccionables (34)' });
   }
   if (c('c100.races') || c('c100.race_challenges') || a('ach.earn_cash')) {
     list.push({ id: 'races', label: '🏎️ Carreras', badge: c100Badge('c100.races'), title: 'Carreras y desafíos de carrera' });
@@ -2351,7 +2354,7 @@ function buildRemaining100SubSet(m) {
   }
   // Cualquier otro logro pendiente con capas propias
   for (const [achId, target] of Object.entries(ACHIEVEMENT_MAP_TARGETS)) {
-    if (achId === 'ach.dont_touch_deck') continue;
+    if (achId === 'ach.dont_touch_deck' || achId === 'ach.cunning_stunts') continue;
     if (!target.subShorts && !target.subPrefix) continue;
     if (!remAchPend(m, achId)) continue;
     const bucketId = REM100_ACH_BUCKET_MAP[achId] || 'ach_exact';
