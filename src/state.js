@@ -79,7 +79,7 @@ function safeSet(key, val) {
         '--foreground': '#f1f5f9',
         '--muted-foreground': '#aebbd0',
         '--placeholder': '#8b9bb2',
-        '--primary': '#ec4899',
+        '--primary': '#db2777',
         '--primary-foreground': '#ffffff',
         '--secondary': '#1f2937',
         '--secondary-foreground': '#e5e7eb',
@@ -138,6 +138,16 @@ const IDB_NAME = 'GTAVI_Panel_BackupDB';
 const IDB_STORE = 'saves';
 const isPlainObj = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v));
 const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function sanitizeHttpUrl(raw, fallback = '') {
+  const s = String(raw || '').trim();
+  if (!s) return fallback;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+  } catch (_) {}
+  return fallback;
+}
 
 function cloneDefault(mode = 'fresh') {
   const resolved = (mode === 'seed_varo') ? 'seed_varo' : 'fresh';
@@ -243,7 +253,7 @@ function normalizeState(raw) {
           title: t.title.trim(),
           zone: typeof t.zone === 'string' ? t.zone : 'Todo Leonida (Múltiples Zonas)',
           guide: typeof t.guide === 'string' ? t.guide : '',
-          mapUrl: typeof t.mapUrl === 'string' ? t.mapUrl : '',
+          mapUrl: typeof t.mapUrl === 'string' ? sanitizeHttpUrl(t.mapUrl, '') : '',
           done: !!t.done
         }))
     : [];

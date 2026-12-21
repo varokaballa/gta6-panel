@@ -2435,4 +2435,212 @@ html[data-theme="light"] .card-variant-pill.tone-green { background: rgba(34, 19
     height: 22px;
     min-width: 22px;
   }
+  #topHeader button,
+  #mobileTabs [data-tab],
+  #mainTabs button,
+  .filter-chip,
+  .rem100-chip,
+  .site-footer a,
+  .site-footer button {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
+
+/* ========================================================================
+   COOKIE CONSENT BANNER (RGPD / LOPDGDD / LSSI-CE) & LEGAL PAGES
+   ======================================================================== */
+.cookie-banner {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  width: min(460px, calc(100vw - 1.5rem));
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: var(--card, #151c27);
+  border: 1px solid var(--border, #33435b);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: var(--foreground, #f1f5f9);
+}
+.cookie-banner-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cookie-banner-text {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted-foreground, #aebbd0);
+  margin: 0;
+}
+.cookie-banner-text a {
+  color: var(--link, #38bdf8);
+  text-decoration: underline;
+}
+.cookie-config-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--background, #0c1017);
+  border: 1px solid var(--border, #33435b);
+}
+.cookie-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.cookie-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.cookie-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+.cookie-btn:hover { opacity: 0.92; }
+.cookie-btn-sec {
+  background: var(--secondary, #1f2937);
+  border-color: var(--border, #33435b);
+  color: var(--foreground, #f1f5f9);
+}
+.cookie-btn-pri {
+  background: var(--primary, #db2777);
+  color: var(--primary-foreground, #ffffff);
+}
+.site-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border, #33435b);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted-foreground, #aebbd0);
+}
+.site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+.site-footer a,
+.site-footer button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--link, #38bdf8);
+  background: transparent;
+  border: 0;
+  padding: 0.15rem 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.site-footer a:hover,
+.site-footer button:hover { text-decoration: underline; }
+.legal-body {
+  min-height: 100vh;
+  background: #0c1017;
+  color: #f1f5f9;
+  padding: 1.5rem 1rem 3rem;
+}
+.legal-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.65rem;
+  background: #db2777;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.legal-back:hover { opacity: 0.92; }
+.legal-card {
+  background: #151c27;
+  border: 1px solid #2a374b;
+  border-radius: 0.95rem;
+  padding: 1.5rem;
+}
+.legal-card h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+  color: #f8fafc;
+}
+.legal-meta {
+  font-size: 0.8rem;
+  color: #aebbd0;
+  margin: 0 0 1.25rem;
+}
+.legal-card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.45rem;
+  color: #f472b6;
+}
+.legal-card p,
+.legal-card li {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 0.4rem 0;
+}
+.legal-card ul {
+  padding-left: 1.25rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.legal-card a {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+.legal-card code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+  background: #0c1017;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.2rem;
+}
+.legal-footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.legal-footer a:hover { text-decoration: underline; }
+

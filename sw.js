@@ -21,7 +21,8 @@ const PRECACHE_URLS = [
   './src/renderers.js',
   './src/database.js',
   './src/modals.js',
-  './src/app.js'
+  './src/app.js',
+  './src/consent.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -339,7 +339,7 @@ function renderItemCard(opts) {
                     ${spoilerMasked
                       ? `data-reveal-spoiler="${esc(id)}" title="Pulsa para revelar spoiler"`
                       : `data-zoom-img="${esc(itemMedia.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(effMfUrl)}" title="Ampliar imagen"`}>
-                    <img src="${esc(itemMedia.imgUrl)}" alt="${esc(title)}" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                    <img src="${esc(itemMedia.imgUrl)}" alt="${esc(title)}" width="56" height="56" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
                   </button>
                 ` : ''}
                 <div class="min-w-0 flex-1 ${spoilerMasked ? 'spoiler-blur' : ''}"

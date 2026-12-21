@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /scratch/
+
+Sitemap: https://varokaballa.github.io/gta6-panel/sitemap.xml

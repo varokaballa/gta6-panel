@@ -113,7 +113,7 @@ function renderDbComparatorInner() {
         ${item.imgUrl ? `
           <button type="button" class="db-card-img-wrap" data-zoom-img="${esc(item.imgUrl)}"
             data-zoom-title="${esc(item.name)}" data-zoom-mf="${esc(mfHref)}" title="Pulsa para ampliar">
-            <img src="${esc(item.imgUrl)}" alt="${esc(item.name)}" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+            <img src="${esc(item.imgUrl)}" alt="${esc(item.name)}" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
           </button>
         ` : ''}
         <div class="p-3 space-y-2.5 flex-1 flex flex-col justify-between">
@@ -242,7 +242,7 @@ function renderDbCatalogInner() {
           ${it.imgUrl ? `
             <button type="button" class="db-card-img-wrap" data-zoom-img="${esc(it.imgUrl)}"
               data-zoom-title="${esc(it.name)}" data-zoom-mf="${esc(mfHref)}" title="Pulsa para ampliar foto">
-              <img src="${esc(it.imgUrl)}" alt="${esc(it.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+              <img src="${esc(it.imgUrl)}" alt="${esc(it.name)}" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
             </button>
           ` : ''}
           <div class="p-3 space-y-2">

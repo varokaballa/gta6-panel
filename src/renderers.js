@@ -178,7 +178,7 @@ function renderResumen(m) {
           <h3 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)]">${esc(topAction.title)}</h3>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(topAction.rationale)}</p>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
           ${topAction.macroId ? `
             <button type="button" data-jump-macro="${esc(topAction.macroId)}"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
@@ -390,6 +390,7 @@ function renderResumen(m) {
     <!-- Vice City Hero Player Status -->
     <section class="vc-hero-banner p-4 sm:p-5 lg:p-6">
       <img src="${esc(getMfImgUrl('wallpapers/thumbs/jason-and-lucia-landscape.webp'))}" alt="Vice City GTA VI"
+        width="1200" height="420" fetchpriority="high" decoding="async"
         class="vc-hero-bg" crossorigin="anonymous" referrerpolicy="no-referrer" />
       <div class="vc-hero-scrim"></div>
       <div class="relative z-10 space-y-3">
@@ -416,11 +417,11 @@ function renderResumen(m) {
         ${progressBar(userState.officialPct, 100, '--primary')}
         ${heroBreakdownStrip}
 
-        <div class="pt-1 flex flex-wrap items-center gap-1.5">
-          <button type="button" data-jump-tab="zonas" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">🗺️ Mapa HD</button>
-          <button type="button" data-jump-tab="database" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-600 text-white hover:border-pink-400 font-semibold cursor-pointer">📚 Base de Datos</button>
-          <button type="button" data-open-copilot="route" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/90 border border-pink-400/70 text-pink-300 hover:bg-slate-800 font-semibold cursor-pointer">🎯 Copiloto</button>
-          <button type="button" data-open-codes="1" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-600 text-slate-100 hover:bg-slate-800 font-medium cursor-pointer">🔑 ${totalCodesCount} Códigos</button>
+        <div class="pt-1 flex flex-wrap items-center gap-2">
+          <button type="button" data-jump-tab="zonas" class="text-sm px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-bold cursor-pointer shadow-lg">🗺️ Abrir Mapa HD →</button>
+          <button type="button" data-jump-tab="database" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/75 border border-slate-600 text-slate-200 hover:border-pink-400 font-medium cursor-pointer">📚 Base de Datos</button>
+          <button type="button" data-open-copilot="route" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/75 border border-slate-600 text-slate-200 hover:border-pink-400 font-medium cursor-pointer">🎯 Copiloto</button>
+          <button type="button" data-open-codes="1" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/75 border border-slate-600 text-slate-200 hover:border-pink-400 font-medium cursor-pointer">🔑 ${totalCodesCount} Códigos</button>
         </div>
       </div>
     </section>
@@ -432,6 +433,7 @@ function renderResumen(m) {
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <button type="button" data-jump-tab="zonas" class="bento-card bento-card-lg">
           <img src="${esc(getMfImgUrl('wallpapers/thumbs/vice-city-postcard-landscape.webp'))}" alt="Mapa Interactivo HD de Leonida"
+            width="640" height="360" loading="lazy" decoding="async"
             class="bento-bg" crossorigin="anonymous" referrerpolicy="no-referrer" />
           <div class="bento-scrim"></div>
           <span class="bento-badge">🗺️ 9.660 pines</span>
@@ -444,8 +446,10 @@ function renderResumen(m) {
         <button type="button" data-jump-tab="database" class="bento-card bento-card-lg">
           <div class="bento-split">
             <img src="${esc(getMfImgUrl('progress/vehicles/andrew-nodes-thrax.webp'))}" alt="Andrew Node Thrax"
+              width="320" height="360" loading="lazy" decoding="async"
               crossorigin="anonymous" referrerpolicy="no-referrer" />
             <img src="${esc(getMfImgUrl('progress/weapons/cold-war-556.webp'))}" alt="Cold War 556"
+              width="320" height="360" loading="lazy" decoding="async"
               crossorigin="anonymous" referrerpolicy="no-referrer" />
           </div>
           <div class="bento-scrim"></div>
@@ -463,7 +467,7 @@ function renderResumen(m) {
           const doneB = bc.max > 0 && bc.cur >= bc.max;
           return `
             <button type="button" ${bc.attr} class="bento-card bento-card-sm">
-              <img src="${esc(getMfImgUrl(bc.img))}" alt="${esc(bc.title)}" class="bento-bg"
+              <img src="${esc(getMfImgUrl(bc.img))}" alt="${esc(bc.title)}" width="320" height="180" loading="lazy" decoding="async" class="bento-bg"
                 crossorigin="anonymous" referrerpolicy="no-referrer" />
               <div class="bento-scrim"></div>
               <span class="bento-badge" ${doneB ? 'style="border-color:rgba(74,222,128,0.65);color:#86efac;"' : ''}>${doneB ? '✓ ' : ''}${esc(bc.badge)}</span>
@@ -1963,7 +1967,7 @@ function renderCheats(m) {
                         ${cVis ? `
                           <button type="button" class="card-thumb-wrap is-${esc(cVis.shape)} is-compact"
                             data-zoom-img="${esc(cVis.imgUrl)}" data-zoom-title="${esc(c.name)}" title="Ampliar imagen">
-                            <img src="${esc(cVis.imgUrl)}" alt="${esc(c.name)}" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                            <img src="${esc(cVis.imgUrl)}" alt="${esc(c.name)}" width="44" height="44" class="card-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
                           </button>
                         ` : ''}
                         <span class="font-semibold text-sm leading-snug ${st.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${esc(c.name)}</span>

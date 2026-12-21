@@ -3,16 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTA VI — Panel Táctico 100%, Mapa 60 FPS, Armas, Trucos y Guías</title>
-  <meta name="description" content="Guía táctica interactiva 100% offline de GTA VI: mapa táctico 60 FPS de Leonida, checklist 100%, Lista de Randy, 21 garajes + 1010, bancos con códigos, 39 bandas, 26 armas únicas, Top 10 vehículos Standout + F&F, 32 Easter Eggs, 36 controles ocultos, 61 trucos y 55 logros." />
-  <meta name="theme-color" content="#ec4899" />
+  <title>GTA VI — Mapa Interactivo 100%, Códigos y Logros</title>
+  <meta name="description" content="Panel táctico 100% de GTA VI con mapa HD de Leonida, 9.660 pines, códigos de bancos, 480 cartas, guías paso a paso y seguimiento de los 55 logros." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://static.metaforge.app https://map.gtadb.org https://*.jsdelivr.net https://raw.githubusercontent.com; frame-src https://www.youtube-nocookie.com https://mapgenie.io https://gta6map.page; connect-src 'self' https://metaforge.app https://www.google-analytics.com https://region1.google-analytics.com; base-uri 'self'; form-action 'self';" />
+  <link rel="canonical" href="https://varokaballa.github.io/gta6-panel/" />
+  <link rel="preconnect" href="https://static.metaforge.app" crossorigin />
+  <link rel="preconnect" href="https://map.gtadb.org" crossorigin />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="GTA VI Panel Táctico 100%" />
+  <meta property="og:url" content="https://varokaballa.github.io/gta6-panel/" />
+  <meta property="og:title" content="GTA VI — Mapa Interactivo 100% y Guía de Leonida" />
+  <meta property="og:description" content="Sigue tu 100% oficial de GTA VI gratis y sin spoilers: mapa HD con filtros por lo que te queda, códigos de bancos, cartas y 55 logros." />
+  <meta property="og:image" content="https://varokaballa.github.io/gta6-panel/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GTA VI Panel Táctico 100% — Mapa Interactivo HD de Leonida" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GTA VI — Mapa Interactivo 100% y Guía de Leonida" />
+  <meta name="twitter:description" content="Mapa HD interactivo de Leonida con 9.660 pines, códigos de cajas fuertes, 480 cartas y guía de los 55 logros." />
+  <meta name="twitter:image" content="https://varokaballa.github.io/gta6-panel/og-cover.jpg" />
+
+  <meta name="theme-color" content="#db2777" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="GTA VI — Panel Táctico 100% y Guía de Leonida" />
-  <meta property="og:description" content="Checklist interactivo sin spoilers (empieza en 0% en tu navegador): 100% oficial, códigos confirmados, Easter Eggs con horarios exactos y logros auto-vinculados." />
-  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./styles/tailwind-compiled.css" />
   <link rel="stylesheet" href="./styles/panel.css" />
@@ -377,6 +396,17 @@
       <!-- MAIN CONTENT -->
       <main id="appMain" class="space-y-4 lg:space-y-5">
       </main>
+
+      <!-- LEGAL FOOTER (LSSI-CE / RGPD / LOPDGDD) -->
+      <footer class="site-footer">
+        <span>Proyecto fan independiente sin afiliación con Rockstar Games ni Take-Two Interactive.</span>
+        <nav aria-label="Enlaces legales" class="site-footer-nav">
+          <a href="./aviso-legal.html">Aviso Legal</a>
+          <a href="./privacidad.html">Privacidad</a>
+          <a href="./terminos.html">Términos</a>
+          <button type="button" id="btnOpenCookiePrefs">🍪 Configurar cookies</button>
+        </nav>
+      </footer>
     </div>
   </div>
 
@@ -741,7 +771,7 @@
       <div class="card-album-head p-3 sm:p-4 border-b border-[var(--border)] bg-[var(--sidebar)] space-y-2.5">
         <div class="flex items-start justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
-            <img id="cardSetModalThumb" src="" alt="" crossorigin="anonymous" referrerpolicy="no-referrer"
+            <img id="cardSetModalThumb" src="" alt="" width="48" height="48" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer"
               class="card-album-set-thumb hidden"
               onerror="this.classList.add('hidden')" />
             <div class="min-w-0 flex-1">
@@ -807,7 +837,7 @@
         </div>
       </div>
       <div class="p-3 sm:p-4 bg-black/90 flex items-center justify-center">
-        <img id="imgLightboxImg" src="" alt="" crossorigin="anonymous" referrerpolicy="no-referrer"
+        <img id="imgLightboxImg" src="" alt="" width="800" height="500" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer"
           class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-lg" />
       </div>
     </div>
@@ -841,19 +871,20 @@
 
 
   <!-- DATA & APPLICATION MODULES (ZERO-BUILD CLASSIC SCRIPTS FOR file:// & GITHUB PAGES) -->
-  <script src="./data/core-100.js"></script>
-  <script src="./data/activities.js"></script>
-  <script src="./data/collectibles.js"></script>
-  <script src="./data/guides-achievements.js"></script>
-  <script src="./metaforge-pins.js"></script>
-  <script src="./metaforge-media.js"></script>
-  <script src="./src/state.js"></script>
-  <script src="./src/metrics.js"></script>
-  <script src="./src/ui-shared.js"></script>
-  <script src="./src/map-hd.js"></script>
-  <script src="./src/renderers.js"></script>
-  <script src="./src/database.js"></script>
-  <script src="./src/modals.js"></script>
-  <script src="./src/app.js"></script>
+  <script defer src="./data/core-100.js"></script>
+  <script defer src="./data/activities.js"></script>
+  <script defer src="./data/collectibles.js"></script>
+  <script defer src="./data/guides-achievements.js"></script>
+  <script defer src="./metaforge-pins.js"></script>
+  <script defer src="./metaforge-media.js"></script>
+  <script defer src="./src/state.js"></script>
+  <script defer src="./src/metrics.js"></script>
+  <script defer src="./src/ui-shared.js"></script>
+  <script defer src="./src/map-hd.js"></script>
+  <script defer src="./src/renderers.js"></script>
+  <script defer src="./src/database.js"></script>
+  <script defer src="./src/modals.js"></script>
+  <script defer src="./src/app.js"></script>
+  <script defer src="./src/consent.js"></script>
 </body>
 </html>

@@ -764,7 +764,7 @@ function renderPopupRichHtml(vis, codeInfo, title, mfUrl, opts = {}) {
     parts.push(`
       <button type="button" class="hd-popup-hero-btn" data-zoom-img="${esc(vis.imgUrl)}"
         data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl || '')}" title="Pulsa para ampliar imagen">
-        <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" class="hd-popup-hero" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+        <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" width="320" height="180" loading="lazy" decoding="async" class="hd-popup-hero" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
         <span class="hd-popup-hero-zoom">🔍 Ampliar</span>
       </button>
     `);
@@ -3133,7 +3133,7 @@ function renderHdPopup() {
             ${vis && (vis.shape === 'blip' || vis.shape === 'square') ? `
               <button type="button" class="card-thumb-wrap is-${esc(vis.shape)} shrink-0"
                 data-zoom-img="${esc(vis.imgUrl)}" data-zoom-title="${esc(title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen">
-                <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+                <img src="${esc(vis.imgUrl)}" alt="${esc(title)}" width="56" height="56" loading="lazy" decoding="async" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
               </button>
             ` : ''}
             <div class="min-w-0 flex-1">
@@ -3267,7 +3267,7 @@ function renderHdPopup() {
           ${coreVis && (coreVis.shape === 'blip' || coreVis.shape === 'square') ? `
             <button type="button" class="card-thumb-wrap is-${esc(coreVis.shape)} shrink-0"
               data-zoom-img="${esc(coreVis.imgUrl)}" data-zoom-title="${esc(item.title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar imagen">
-              <img src="${esc(coreVis.imgUrl)}" alt="${esc(item.title)}" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+              <img src="${esc(coreVis.imgUrl)}" alt="${esc(item.title)}" width="56" height="56" loading="lazy" decoding="async" class="card-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
             </button>
           ` : ''}
           <div class="min-w-0 flex-1">
@@ -4302,7 +4302,7 @@ function bindSyncedHdMapOnce() {
                 ? `<div class="text-[10px] truncate" style="color:#fbbf24;font-weight:600;">🏅 Logro: ${esc(achHits[0].ach.title)} (${achHits[0].ach.g}G)</div>`
                 : '');
             hoverTip.innerHTML = `
-              ${thumb ? `<img src="${esc(thumb)}" alt="" class="hd-hover-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />` : `<span class="text-base shrink-0 leading-none">${sub[3]}</span>`}
+              ${thumb ? `<img src="${esc(thumb)}" alt="" width="36" height="36" loading="lazy" decoding="async" class="hd-hover-thumb" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />` : `<span class="text-base shrink-0 leading-none">${sub[3]}</span>`}
               <div class="min-w-0 flex-1">
                 <div class="font-semibold text-[11px] leading-tight text-white truncate">${hit.done ? '✓ ' : ''}${esc(lbl)}${codeChip}</div>
                 <div class="text-[10px] text-slate-300 truncate">${esc(sub[2])}</div>

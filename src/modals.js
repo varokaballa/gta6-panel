@@ -933,12 +933,18 @@ customModal.addEventListener('click', (e) => { if (e.target === customModal) clo
 document.getElementById('btnSaveCustom').addEventListener('click', () => {
   const title = document.getElementById('customTitle').value.trim();
   if (!title) { showToast('Escribe un título para tu objetivo'); return; }
+  const rawMapUrl = document.getElementById('customMapUrl').value.trim();
+  const safeMapUrl = typeof sanitizeHttpUrl === 'function' ? sanitizeHttpUrl(rawMapUrl, '') : rawMapUrl;
+  if (rawMapUrl && !safeMapUrl) {
+    showToast('⚠️ El enlace al mapa debe empezar por https://');
+    return;
+  }
   const ct = {
     id: 'custom.' + Date.now(),
     title,
     zone: document.getElementById('customZone').value,
     guide: document.getElementById('customGuide').value.trim(),
-    mapUrl: document.getElementById('customMapUrl').value.trim() || D.MAPS.leonida_mapgenie,
+    mapUrl: safeMapUrl || D.MAPS.leonida_mapgenie,
     done: false
   };
   pushUndo();
@@ -2554,7 +2560,7 @@ function renderCardSetModalBody(preserveScroll = false) {
           <input id="${esc(chkId)}" type="checkbox" class="card-album-check" data-card-toggle-hex="${esc(c.primaryHex)}" ${cDone ? 'checked' : ''} aria-label="${esc(c.title)}" />
           ${c.imgUrl ? `
             <button type="button" class="card-album-thumb-btn" data-zoom-img="${esc(c.imgUrl)}" data-zoom-title="${esc(c.title)}" data-zoom-mf="${esc(mfUrl)}" title="Ampliar carta ${esc(c.title)}">
-              <img src="${esc(c.imgUrl)}" alt="${esc(c.title)}" class="card-album-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
+              <img src="${esc(c.imgUrl)}" alt="${esc(c.title)}" width="56" height="56" class="card-album-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentElement.remove()" />
             </button>
           ` : ''}
           <label for="${esc(chkId)}" class="min-w-0 flex-1 cursor-pointer space-y-0.5">
